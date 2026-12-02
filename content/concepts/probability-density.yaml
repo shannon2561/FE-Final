@@ -1,0 +1,14 @@
+id: probability-density
+title: "機率密度"
+level: 高中
+summary: "連續的隨機變數用一條曲線描述，曲線下一段的面積就是落在那一段的機率。"
+keywords: ["機率密度函數", "probability density function", "PDF"]
+body: |
+  隨機變數 $X$ 的密度是 $f(x)$，則
+
+  $$\Pr(a < X < b) = \int_a^b f(x)\,dx$$
+
+  整條曲線下的總面積是 1。曲線越高的地方，$X$ 越容易落在那附近。
+  離散的情形（擲骰子）用「每個點數的機率」，連續的情形改用「面積」。
+links:
+  - basic-probability

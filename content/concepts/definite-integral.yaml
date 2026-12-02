@@ -1,0 +1,18 @@
+id: definite-integral
+title: "定積分"
+level: 高中
+summary: "曲線在 a 到 b 之間圍出的面積，常數可以提到積分外面，和可以拆開積。"
+keywords: ["定積分", "definite integral", "improper integral", "linearity of the integral"]
+body: |
+  $$\int_a^b f(x)\,dx$$
+
+  是 $f$ 的圖形和 $x$ 軸在 $a$ 到 $b$ 之間圍出的（有正負號的）面積。上下限可以是 $\pm\infty$，那就是整條線的面積，叫瑕積分。
+
+  兩條常用性質：
+
+  $$\int_a^b c\,f(x)\,dx = c\int_a^b f(x)\,dx,\qquad \int_a^b\big(f+g\big)\,dx = \int_a^b f\,dx + \int_a^b g\,dx$$
+
+  高度固定的情形最簡單，見常數的積分。
+links:
+  - integral-of-constant
+  - area-of-rectangle

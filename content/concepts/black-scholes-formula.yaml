@@ -1,0 +1,14 @@
+id: black-scholes-formula
+title: "Black-Scholes 買權公式"
+level: 研究所
+summary: "C = S·N(d₁) − K·e^(−rτ)·N(d₂)，是買權折現後期望報酬的封閉解。"
+keywords: ["Black-Scholes formula", "BS 公式", "European call pricing", "N(d1) N(d2)"]
+body: |
+  $$C = S_t\,N(d_1) - K e^{-r\tau}\,N(d_2),\qquad \tau = T - t$$
+
+  $$d_1 = \frac{\ln\frac{S_t}{K} + (r + \tfrac12\sigma^2)\tau}{\sigma\sqrt\tau},\qquad d_2 = d_1 - \sigma\sqrt\tau$$
+
+  兩項各有意義：$K e^{-r\tau}N(d_2)$ 是「付出履約價」折現後乘上到期會履約的機率（$Q$ 下）；$S_t N(d_1)$ 是「領到股票」的價值，用 $R$ 測度算機率。
+links:
+  - risk-neutral-measure
+  - normal-cdf

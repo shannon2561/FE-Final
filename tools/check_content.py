@@ -1,0 +1,106 @@
+"""檢查 content/ 的知識庫連結。
+
+1. 每條 why / links 都指到存在的概念頁
+2. 每條連結鏈最後都走到 level: 國中（斷掉的列出來）
+3. 列出沒有被任何地方連到的概念頁（孤兒）
+4. 標題重複的概念頁
+用法：python tools/check_content.py
+"""
+import re
+import sys
+from pathlib import Path
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+CONTENT = ROOT / "content"
+BOTTOM = "國中"
+
+
+def load(path):
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def main():
+    concepts = {}
+    problems_kw = []
+    for p in sorted((CONTENT / "concepts").glob("*.yaml")):
+        c = load(p)
+        if c["id"] != p.stem:
+            print(f"[錯] {p.name}: id 是 {c['id']}，要跟檔名一致")
+        concepts[c["id"]] = c
+        kws = c.get("keywords") or []
+        if len(kws) < 2:
+            print(f"[缺關鍵字] concepts/{p.name}: keywords 至少要 2 個（中文一個、英文標準名稱一個）")
+            problems_kw.append(p.name)
+        elif not any(any(ch.isascii() and ch.isalpha() for ch in k) for k in kws):
+            print(f"[缺關鍵字] concepts/{p.name}: 至少要有一個英文標準名稱，方便上網搜尋")
+            problems_kw.append(p.name)
+
+    problems = len(problems_kw)
+    referenced = set()
+
+    # 主軸（課程、習題）用到的 why
+    for p in sorted(CONTENT.glob("ch*/*.yaml")):
+        doc = load(p)
+        steps = list(doc.get("steps", []))
+        for sec in doc.get("sections", []):
+            steps += sec.get("steps", [])
+        for step in steps:
+            fa = {int(n) for n in re.findall(r"\\fa\{(\d+)\}", step.get("from", ""))}
+            fb = {int(n) for n in re.findall(r"\\fb\{(\d+)\}", step.get("to", ""))}
+            for t in step.get("terms", []):
+                for n in t.get("from", []):
+                    if n not in fa:
+                        print(f"[錯] {p.name} {step['id']}: terms 的 from 第 {n} 項，但原式沒有標 \\fa{{{n}}}")
+                        problems += 1
+                for n in t.get("to", []):
+                    if n not in fb:
+                        print(f"[錯] {p.name} {step['id']}: terms 的 to 第 {n} 項，但新式沒有標 \\fb{{{n}}}")
+                        problems += 1
+                why = t["why"]
+                referenced.add(why)
+                if why not in concepts:
+                    print(f"[錯] {p.name} {step['id']}: why '{why}' 沒有對應的概念頁")
+                    problems += 1
+
+    # 概念頁之間的 links
+    for cid, c in concepts.items():
+        for target in c.get("links", []):
+            referenced.add(target)
+            if target not in concepts:
+                print(f"[錯] concepts/{cid}: links 裡的 '{target}' 不存在")
+                problems += 1
+
+    # 每個被主軸直接引用的概念，往下走都要能到國中
+    def reaches_bottom(cid, seen):
+        if cid in seen or cid not in concepts:
+            return False
+        c = concepts[cid]
+        if c["level"] == BOTTOM:
+            return True
+        return any(reaches_bottom(n, seen | {cid}) for n in c.get("links", []))
+
+    for cid in sorted(concepts):
+        c = concepts[cid]
+        if c["level"] != BOTTOM and not reaches_bottom(cid, frozenset()):
+            print(f"[斷鏈] {cid}（{c['title']}）往下點走不到「{BOTTOM}」層")
+            problems += 1
+
+    orphans = sorted(set(concepts) - referenced)
+    for cid in orphans:
+        print(f"[孤兒] {cid} 沒有被任何地方連到")
+
+    titles = {}
+    for cid, c in concepts.items():
+        titles.setdefault(c["title"], []).append(cid)
+    for title, ids in titles.items():
+        if len(ids) > 1:
+            print(f"[重複] 標題「{title}」: {ids}")
+            problems += 1
+
+    print(f"概念頁 {len(concepts)} 個，問題 {problems} 個，孤兒 {len(orphans)} 個")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

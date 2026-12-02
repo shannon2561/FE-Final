@@ -1,0 +1,13 @@
+id: bull-spread
+title: "牛市價差（上限型買權）"
+level: 大學
+summary: "買低履約價 K₁ 的買權、賣高履約價 K₂ 的買權，報酬封頂在 K₂ − K₁。"
+keywords: ["bull spread", "牛市價差", "capped call", "上限型買權"]
+body: |
+  $$\text{報酬} = (S_T-K_1)^+ - (S_T-K_2)^+ = \begin{cases}0 & S_T\le K_1\\ S_T-K_1 & K_1\le S_T\le K_2\\ K_2-K_1 & S_T\ge K_2\end{cases}$$
+
+  股價在 $K_2$ 以上時，兩張買權的獲利一正一負，剛好抵銷，報酬停在 $K_2-K_1$。
+  所以這個合約的價值是兩個買權的價差，不必另外推導。
+links:
+  - call-option-payoff
+  - sum-of-pieces

@@ -1,0 +1,84 @@
+# 公式裡的項用 \fa{n}{…}（原式第 n 項）和 \fb{n}{…}（新式第 n 項）標出來。
+# from/to 用單引號，反斜線不用加倍。
+id: ch07-ex01
+chapter: ch07
+source: "07 Martingale定價理論.pdf p.10 習題1"
+title: 歐式買權的定價公式
+problem: |
+  在到期時，歐式買權的報酬為 $H(T) = \max(S_T - K,\, 0)$。
+  利用無套利下相對價格服從 martingale，求時間 $t$ 時選擇權的理論價格 $H(t)$。
+answer: 'H(t)=E^{Q}\!\left[e^{-\int_t^T r(u)\,du}\cdot\max(S_T-K,\,0)\,\Big|\,\mathcal F_t\right]'
+
+steps:
+  - id: s1
+    title: 相對價格在 Q 下是 martingale
+    from: '\fa{1}{\dfrac{H(T)}{\beta(T)}\ \text{在 }Q\text{ 測度下服從 martingale}}'
+    to: '\fb{1}{\dfrac{H(t)}{\beta(t)}}=\fb{2}{E^{Q}\!\left[\dfrac{H(T)}{\beta(T)}\,\Big|\,\mathcal F_t\right]}'
+    terms:
+      - { from: [1], to: [1, 2], why: martingale,
+          ask: "martingale 的條件期望式為什麼能套到 $\\frac{H}{\\beta}$ 上？",
+          apply: "martingale 的定義是 $X(t)=E^Q[X(T)\\mid\\mathcal F_t]$。取 $X(u)=\\frac{H(u)}{\\beta(u)}$：$X(t)=\\frac{H(t)}{\\beta(t)}$ 是新式第 1 項，$X(T)=\\frac{H(T)}{\\beta(T)}$ 放進條件期望是第 2 項。條件期望的意思是：以 $t$ 時刻已知的資訊預測 $T$ 時刻的相對價格，平均值等於現在的相對價格。" }
+      - { from: [1], to: [2], why: risk-neutral-measure,
+          ask: "為什麼期望要加上 $Q$ 的標記？",
+          apply: "這個 martingale 性質只在特定的測度下成立，那個測度叫風險中立測度 $Q$。無套利時存在這樣的 $Q$（l1-1-b），在真實測度 $P$ 下相對價格通常有漂移（股票有風險溢酬），不是 martingale。所以期望寫成 $E^Q$，表示用 $Q$ 的機率來算。" }
+    narration: "無套利的時候，有一個 Q 測度，讓報酬除以貨幣帳戶的相對價格是 martingale。意思是今天的相對價格，就等於未來相對價格的條件期望值。"
+
+  - id: s2
+    title: 兩邊乘 β(t)
+    from: '\dfrac{H(t)}{\beta(t)}=\fa{1}{E^{Q}\!\left[\dfrac{H(T)}{\beta(T)}\,\Big|\,\mathcal F_t\right]}'
+    to: 'H(t)=\fb{1}{\beta(t)\,E^{Q}\!\left[\dfrac{H(T)}{\beta(T)}\,\Big|\,\mathcal F_t\right]}'
+    terms:
+      - { from: [1], to: [1], why: equation-both-sides,
+          ask: "為什麼乘 $\\beta(t)$ 就能把 $H(t)$ 單獨留在左邊？",
+          apply: "左邊是 $\\frac{H(t)}{\\beta(t)}$，乘上 $\\beta(t)$：\n\n$$\\frac{H(t)}{\\beta(t)}\\cdot\\beta(t)=H(t)$$\n\n分母的 $\\beta(t)$ 約掉。右邊同乘（等式兩邊做同樣的運算），就是在期望前面多一個 $\\beta(t)$，成為新式第 1 項。目的是看出 $H(t)$ 是未來報酬折現後的期望，而不是相對價格。" }
+    narration: "我們要的是 H 在 t 時的價格，所以兩邊同乘貝它 t，左邊的分母就約掉了。"
+
+  - id: s3
+    title: β(t) 已知，搬進期望值
+    from: 'H(t)=\fa{1}{\beta(t)}\,E^{Q}\!\left[\fa{2}{\dfrac{H(T)}{\beta(T)}}\,\Big|\,\mathcal F_t\right]'
+    to: 'H(t)=E^{Q}\!\left[\fb{1}{H(T)\cdot\dfrac{\beta(t)}{\beta(T)}}\,\Big|\,\mathcal F_t\right]'
+    terms:
+      - { from: [1, 2], to: [1], why: known-factor-out,
+          ask: "為什麼 $\\beta(t)$ 能被搬進條件期望裡？",
+          apply: "條件期望的「已知因子」性質：若 $Z$ 在 $\\mathcal F_t$ 下已知，則 $Z\\,E[Y\\mid\\mathcal F_t]=E[ZY\\mid\\mathcal F_t]$。$\\beta(t)=e^{\\int_0^tr(u)du}$ 只用到 $t$ 以前的利率，$t$ 時刻已知，對條件期望而言是常數。取 $Y=\\frac{H(T)}{\\beta(T)}$：\n\n$$\\beta(t)E^Q\\!\\left[\\frac{H(T)}{\\beta(T)}\\Big|\\mathcal F_t\\right]=E^Q\\!\\left[\\beta(t)\\cdot\\frac{H(T)}{\\beta(T)}\\Big|\\mathcal F_t\\right]=E^Q\\!\\left[H(T)\\cdot\\frac{\\beta(t)}{\\beta(T)}\\Big|\\mathcal F_t\\right]$$\n\n最後把 $\\beta(t)$ 與 $\\frac1{\\beta(T)}$ 合成 $\\frac{\\beta(t)}{\\beta(T)}$，得新式第 1 項。" }
+    narration: "貝它 t 在 t 時刻已經知道，等於一個常數，可以放進期望值裡面。這樣期望值裡面是 H(T) 乘上貝它 t 除以貝它 T。"
+
+  - id: s4
+    title: 貝它的比值就是折現因子
+    from: '\fa{1}{\dfrac{\beta(t)}{\beta(T)}}=\dfrac{e^{\int_0^t r(u)du}}{e^{\int_0^T r(u)du}}'
+    to: '\fb{1}{e^{-\int_t^T r(u)\,du}}'
+    terms:
+      - { from: [1], to: [1], why: exponent-rules,
+          ask: "$\\frac{\\beta(t)}{\\beta(T)}$ 怎麼變成 $e^{-\\int_t^Tr}$？",
+          apply: "代入 $\\beta$ 的定義，同底指數相除，指數相減：\n\n$$\\frac{e^{\\int_0^tr}}{e^{\\int_0^Tr}}=e^{\\int_0^tr(u)du-\\int_0^Tr(u)du}$$\n\n積分區間可加 $\\int_0^T=\\int_0^t+\\int_t^T$，所以指數是 $-\\int_t^Tr(u)\\,du$。這就是新式。" }
+      - { from: [1], to: [1], why: discount-factor,
+          ask: "這個量為什麼叫折現因子？",
+          apply: "$e^{\\int_t^Tr}$ 是 $t$ 時的 1 塊錢存到 $T$ 的本利和，倒數 $e^{-\\int_t^Tr}$ 是 $T$ 時的 1 塊錢在 $t$ 時值多少。把 $T$ 時刻的報酬乘上它，等於折回 $t$ 時刻。所以價格 $=$ 折現後報酬在 $Q$ 下的期望。" }
+    narration: "同底的指數相除，指數相減。從 0 積分到 t 減掉從 0 積分到 T，剩下負的 t 到 T 的積分。這個就是從 T 折回 t 的折現因子。"
+
+  - id: s5
+    title: 代入買權的報酬
+    from: 'H(t)=E^{Q}\!\left[e^{-\int_t^T r(u)du}\cdot\fa{1}{H(T)}\,\Big|\,\mathcal F_t\right],\quad \fa{2}{H(T)=\max(S_T-K,0)}'
+    to: 'H(t)=E^{Q}\!\left[e^{-\int_t^T r(u)du}\cdot\fb{1}{\max(S_T-K,\,0)}\,\Big|\,\mathcal F_t\right]'
+    terms:
+      - { from: [1, 2], to: [1], why: substitution,
+          ask: "$H(T)$ 換成 $\\max(S_T-K,0)$ 是在哪裡替換？",
+          apply: "期望裡的 $H(T)$ 是還沒指定的到期報酬。題目的商品是歐式買權，到期報酬為 $\\max(S_T-K,0)$，直接代入 $H(T)$ 的位置，前面的 $e^{-\\int_t^Tr\\,du}$ 保持不動，得新式第 1 項。" }
+      - { from: [2], to: [1], why: call-option-payoff,
+          ask: "為什麼買權的到期報酬是 $\\max(S_T-K,0)$？",
+          apply: "買權持有人有權利（不是義務）用 $K$ 買股票。$S_T>K$ 時履約，用 $K$ 買、市價 $S_T$ 賣，賺 $S_T-K$。$S_T\\le K$ 時放棄，報酬 0，不會是負的，所以報酬是兩者取大：$\\max(S_T-K,0)$。" }
+    narration: "把買權到期的報酬代進去。股價高過履約價才有報酬，不然就是零。這就是習題要的公式。"
+
+  - id: s6
+    title: 利率固定時，折現因子可以提出來
+    from: 'H(t)=E^{Q}\!\left[\fa{1}{e^{-\int_t^T r\,du}}\cdot\max(S_T-K,0)\,\Big|\,\mathcal F_t\right]'
+    to: 'H(t)=\fb{1}{e^{-r(T-t)}}\,E^{Q}\!\left[\max(S_T-K,0)\,\Big|\,\mathcal F_t\right]'
+    terms:
+      - { from: [1], to: [1], why: integral-of-constant,
+          ask: "利率固定時，$\\int_t^Tr\\,du$ 怎麼變成 $r(T-t)$？",
+          apply: "$r$ 是常數，不依賴 $u$：$\\int_t^Tr\\,du=r\\int_t^Tdu=r(T-t)$。所以 $e^{-\\int_t^Tr\\,du}=e^{-r(T-t)}$，是確定的數字。簡報這裡先寫變動利率版本，常數利率版本在 p.20 才出現，所以這一步標 `added`。" }
+      - { from: [1], to: [1], why: known-factor-out,
+          ask: "為什麼這個因子可以搬到期望外面？",
+          apply: "條件期望對常數是線性的：$E[cY\\mid\\mathcal F_t]=c\\,E[Y\\mid\\mathcal F_t]$（$c$ 不含隨機性）。$e^{-r(T-t)}$ 沒有隨機性，所以提到期望外，剩下 $E^Q[\\max(S_T-K,0)\\mid\\mathcal F_t]$。這個形式就是後面算 $E_1$、$E_2$ 的起點。" }
+    narration: "如果利率是固定的 r，從 t 到 T 的積分就是 r 乘上 T 減 t。折現因子變成確定的數字，可以直接提到期望值外面。後面講 Black-Scholes 公式就是從這一行開始。"
+    added: true   # 簡報 p.10 只寫到變動利率的公式，常數利率版本在 p.20 才出現

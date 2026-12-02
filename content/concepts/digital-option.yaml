@@ -1,0 +1,18 @@
+id: digital-option
+title: "數據選擇權（二元選擇權）"
+level: 大學
+summary: "到期條件成立就給固定金額 X，不成立就是 0；價值是 X 乘折現因子乘條件成立的機率。"
+keywords: ["digital option", "binary option", "cash-or-nothing", "數據選擇權", "二元素選擇權"]
+body: |
+  $$DC_T = X\cdot 1_{\{S_T>K\}}$$
+
+  在風險中立測度 $Q$ 下，
+
+  $$DC_t = e^{-r(T-t)}\,X\,\Pr{}^Q(S_T>K) = X\,e^{-r(T-t)}\,N(d_2)$$
+
+  複合數據買權在 $K_1<S_T<K_2$ 給 $X$，價值是兩個數據買權的差：$Xe^{-r(T-t)}[N(d_{2,1})-N(d_{2,2})]$。
+  普通買權可以看成「股票或無」減「現金或無」，兩個都是數據選擇權的變形。
+links:
+  - indicator-function
+  - call-option-payoff
+  - normal-cdf

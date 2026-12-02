@@ -1,0 +1,25 @@
+id: central-limit-theorem
+title: 中央極限定理
+level: 大學
+summary: 很多個獨立、不大的隨機量加起來，總和的分配會趨近常態分配。
+keywords:
+- 中央極限定理
+- central limit theorem
+- CLT
+- Lindeberg-Feller
+body: '$X_1,\dots,X_N$ 獨立、平均 $m$、變異數 $v$，總和 $\sum X_i$ 的平均 $Nm$、變異數 $Nv$。標準化之後
+
+
+  $$\frac{\sum X_i - Nm}{\sqrt{Nv}} \;\xrightarrow{N\to\infty}\; N(0,1)$$
+
+
+  二項樹的對數報酬 $\ln(S_T/S_0)$ 是 $N$ 期獨立的上升或下降相加，只要平均和變異數有穩定的極限，分配就趨近常態，也就是到期股價趨近對數常態。
+
+  （每期的分布隨 $N$ 改變，嚴格說要用 Lindeberg-Feller 版本，這裡每期只取兩個值，條件容易滿足。）
+
+  '
+links:
+- normal-density
+- variance
+- arithmetic-mean
+- limit-of-sequence

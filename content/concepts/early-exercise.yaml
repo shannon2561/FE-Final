@@ -1,0 +1,24 @@
+id: early-exercise
+title: 提前履約
+level: 大學
+summary: 美式選擇權在每個節點比較「立刻履約」和「繼續持有」，取比較大的。
+keywords:
+- early exercise
+- 提前履約
+- American option pricing
+- optimal stopping
+body: '每個節點的價值：
+
+
+  $$f = \max\Big(\underbrace{\text{立刻履約的報酬}}_{K-S\ (\text{賣權})},\ \underbrace{e^{-r\Delta t}[q f_u+(1-q)f_d]}_{\text{繼續持有}}\Big)$$
+
+
+  賣權深度價內（股價遠低於 $K$）時，立刻拿到 $K-S$ 再存銀行賺利息，常常比等下去划算，所以美式賣權有提前履約的可能。
+
+  不付股利時，美式買權不會提前履約，價格和歐式買權相同。
+
+  '
+links:
+- exercise-style
+- backward-induction
+- max-function

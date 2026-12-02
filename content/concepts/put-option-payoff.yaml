@@ -1,0 +1,16 @@
+id: put-option-payoff
+title: "歐式賣權的到期報酬"
+level: 大學
+summary: "到期時股價低於履約價 K 才有賺，報酬是 max(K − S_T, 0)。"
+keywords: ["賣權", "European put option", "put payoff", "strike price"]
+body: |
+  賣權讓持有人在到期日 $T$ 可以用履約價 $K$ 賣出股票。
+
+  - $S_T < K$：用 $S_T$ 買、用 $K$ 賣，賺 $K - S_T$
+  - $S_T \ge K$：不履約，報酬 0
+
+  $$P(T) = \max(K - S_T,\, 0)$$
+
+  例：$K = 100$，到期股價 80，報酬 20；股價 130，報酬 0。
+links:
+  - max-function

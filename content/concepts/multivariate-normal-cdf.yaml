@@ -1,0 +1,19 @@
+id: multivariate-normal-cdf
+title: "多元常態累積分配 Nₙ"
+level: 研究所
+summary: "Nₙ(c₁,…,cₙ; Σ) 是 n 個彼此相關的標準常態變數，同時各自小於 c₁,…,cₙ 的機率。"
+keywords: ["multivariate normal distribution", "多元常態分配", "bivariate normal CDF", "joint cumulative distribution function", "二維常態"]
+body: |
+  設 $(\varepsilon_1,\dots,\varepsilon_n)$ 各自是標準常態，相關係數矩陣是 $\Sigma$：
+
+  $$N_n(c_1,\dots,c_n;\Sigma) = \Pr(\varepsilon_1<c_1,\ \dots,\ \varepsilon_n<c_n)
+  = \int_{-\infty}^{c_1}\!\!\cdots\!\int_{-\infty}^{c_n}\frac{1}{(2\pi)^{n/2}|\Sigma|^{1/2}}e^{-\frac12 x^T\Sigma^{-1}x}\,dx_n\cdots dx_1$$
+
+  $n=1$ 就是 $N(c_1)$。$n=2$ 叫雙變量（二維）常態累積分配，$\Sigma$ 只有一個相關係數 $\rho$。
+  相關係數是 0 時，各個變數獨立，$N_n$ 等於各個 $N(c_i)$ 相乘。
+  沒有初等的封閉形式，要用數值方法算（程式裡有現成的函數，例如 Python 的 scipy）。
+links:
+  - normal-cdf
+  - covariance-correlation
+  - correlation-matrix
+  - probability-density

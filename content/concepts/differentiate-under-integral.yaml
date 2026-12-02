@@ -1,0 +1,13 @@
+id: differentiate-under-integral
+title: "積分號內微分"
+level: 大學
+summary: "對參數微分時，可以先對被積函數微分，再積分（條件夠好時）。"
+keywords: ["Leibniz integral rule", "differentiation under the integral sign", "積分號內微分"]
+body: |
+  $$\frac{\partial}{\partial t}\int_{-\infty}^{\infty} k(x)\,U(x,t)\,dx = \int_{-\infty}^{\infty} k(x)\,\frac{\partial U(x,t)}{\partial t}\,dx$$
+
+  這裡 $k(x) = \frac{1}{\sqrt{2\pi}}e^{i\lambda x}$ 不含 $t$。積分是無數個小長條相加，每個長條各自對 $t$ 微分，再加起來，和先加再微分是同一件事。
+  要求 $U$ 和 $U_t$ 夠平滑、衰減夠快；熱傳導的溫度分布符合。
+links:
+  - definite-integral
+  - partial-in-t

@@ -1,0 +1,11 @@
+id: expand-square
+title: "完全平方展開"
+level: 國中
+summary: "(A + B) 的平方等於 A 平方加 2AB 加 B 平方。"
+keywords: ["完全平方公式", "perfect square formula", "expand (a+b)^2"]
+body: |
+  $$(A + B)^2 = A^2 + 2AB + B^2$$
+
+  例：$(3 + 4)^2 = 49$，另一邊 $9 + 24 + 16 = 49$。
+  三項以上也一樣，每一項平方，再加上每兩項相乘的兩倍。
+links: []

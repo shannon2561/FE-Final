@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.venv/
+*.blend
+*.blend1
+*.zip
+# renders, backups and review images
+blender/out/
+blender/orig_body/
+blender/shoe_tex/
+blender/*.py.v*
+blender/*.v[0-9]*
+blender/frames*/
+# private references (photos and recordings of the teacher), voice work, finished videos (committed only when final)
+tools/ref/
+tools/shots/
+tools/demo/
+video/out/
+voice/
+# texture folders: only the files the scene actually uses are added (see blender/ASSETS.md)
+blender/suit_tex/
+blender/tex_room/
+blender/ref/

@@ -1,0 +1,13 @@
+id: money-market-account
+title: "貨幣帳戶"
+level: 大學
+summary: "把 1 元存進銀行，一直滾利息，t 時刻累積成 β(t) = e 的利率累積次方。"
+keywords: ["貨幣帳戶", "money market account", "bank account numeraire", "continuously compounded value"]
+body: |
+  $$\beta(t) = e^{\int_0^t r(u)\,du}$$
+
+  利率 $r(t)$ 是隨時間變動的函數；若利率固定為 $r$，$\beta(t) = e^{rt}$。
+  $\beta$ 沒有風險（利率已知時），是衡量其他資產的「尺」：資產價格除以 $\beta$ 就是折現後的價格。
+links:
+  - continuous-compounding
+  - integral-of-constant

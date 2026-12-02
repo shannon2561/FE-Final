@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>財務工程教室</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+</head>
+<body>
+<div id="stage"><canvas id="view"></canvas></div>
+
+<div id="intro">
+  <div class="intro-box">
+    <div class="intro-title">財務工程習題教室</div>
+    <div class="intro-press">按任意鍵進入</div>
+  </div>
+</div>
+<div id="fade"></div>
+<div id="caption" hidden></div>
+<div id="loading">載入教室…</div>
+
+<div id="board" hidden></div>
+
+<div id="solver" hidden>
+  <header>
+    <button id="sv-back" class="btn">← 回教室</button>
+    <h2 id="sv-title"></h2>
+    <div class="sv-controls">
+      <button id="sv-play" class="btn primary">▶ 播放講解</button>
+      <button id="sv-follow" class="btn" hidden>回到目前進度</button>
+    </div>
+  </header>
+  <main>
+    <div id="sv-scroll"><div id="sv-stream"></div></div>
+    <aside id="sv-concept" hidden></aside>
+  </main>
+  <div id="sv-caption"></div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

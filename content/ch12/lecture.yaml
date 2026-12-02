@@ -1,0 +1,309 @@
+# 第 12 章課程講解（簡報 p.3–p.28；本章簡報沒有習題，所以沒有 ex 檔）
+# 架構照簡報頁序；added: true 是簡報沒寫、我補的說明，或與簡報不同、照自己推導和驗算改正的地方，請檢查
+# 取捨：極小值（p.5–14）和極大值（p.15–25）的證明結構一樣，極大值只收和極小值不同的地方（A_i 的條件、
+#       K 項取補集、Σ_i 的符號），重複的步驟不再寫一次；p.11、17、20、25 的四張相關矩陣用推導出的公式取代。
+# 記號：T 是到期日，現在是 0；σ_{ji}² = σ_j²+σ_i²-2ρ_{ji}σ_jσ_i；
+#       R_i 是以 S_i 為計價單位的測度，W_j 是 R_i 下的標準布朗運動；
+#       U_j = (σ_jW_j - σ_iW_i)/(σ_{ji}√T)，標準常態；X_i = -W_i/√T。
+#       d*_{1,ii} = [ln(S_i(0)/K)+(r+½σ_i²)T]/(σ_i√T)，d*_{1,ji}（j≠i）= [ln(S_j(0)/S_i(0)) - ½σ_{ji}²T]/(σ_{ji}√T)，
+#       d_{2,j} = [ln(S_j(0)/K)+(r-½σ_j²)T]/(σ_j√T)。
+# 簡報有誤處（驗算見 verify/ch12_lecture.py，蒙地卡羅證明）：
+#   p.6、14、16、24：i≠j 的 d*_{1,ji} 寫 +½σ_{ji}²T，應為 -½；p.6 的 i=j 分母 σ_1 應為 σ_i，S_i(T) 應為 S_i(0)；
+#   p.12、21、23：ln 裡 S_i(T) 應為 S_i(0)；p.21 第二個機率的不等號寫反；
+#   四張 Σ 矩陣的正負號（min 與 max 用了同一組）與推導不符。
+# 公式的項標記方式同習題：\fa{n}{…} 原式、\fb{n}{…} 新式（from/to 用單引號，反斜線不用加倍）
+id: ch12-lecture
+chapter: ch12
+source: "12 極大及極小值選擇權.pdf"
+title: 極大及極小值選擇權
+
+sections:
+  - id: l1
+    title: "1 簡介"
+    source_pages: [3, 4]
+    steps:
+      - id: l1-a
+        title: 彩虹選擇權
+        from: '\fa{1}{S_{1,T},\ S_{2,T},\ \dots,\ S_{n,T}}'
+        to: '\fb{1}{\max(S_{1,T},\dots,S_{n,T})},\quad \fb{2}{\min(S_{1,T},\dots,S_{n,T})}'
+        terms:
+          - { from: [1], to: [1], why: max-function,
+              ask: "n 個資產取最大值，怎麼看收益？",
+              apply: "$\\max(S_{1,T},\\dots,S_{n,T})$ 是 $n$ 個到期價格中最大的那個。$n=2$ 時 $\\max(a,b)=a$（$a\\ge b$）或 $b$（$a<b$）。取哪個資產，由到期當天誰最高決定，所以收益依賴全部 $n$ 個價格，不能只看其中一個。" }
+          - { from: [1], to: [2], why: min-function,
+              ask: "min 跟 max 是什麼關係？",
+              apply: "$\\min(S_{1,T},\\dots,S_{n,T})$ 是最小的那個。$n=2$ 時有恆等式 $\\min(a,b)=a+b-\\max(a,b)$：兩數之和減去大的，就剩小的。所以極小值和極大值的收益有關聯，$n=2$ 時兩者之和是 $S_1+S_2$（l4-c 會用到）。$n>2$ 沒有這麼簡單的關係。" }
+          - { from: [1], to: [1, 2], why: rainbow-option,
+              ask: "為什麼彩虹選擇權的價格一定要算相關係數？",
+              apply: "單一資產選擇權只需要那個資產自己的分配（邊際分配）。極大、極小要比較資產之間誰大，這依賴聯合分配。\n\n用 $n=2$ 看：$\\Pr(S_1>S_2)$ 取決於 $\\ln\\frac{S_1}{S_2}$ 的變異數 $(\\sigma_1^2+\\sigma_2^2-2\\rho\\sigma_1\\sigma_2)T$。$\\rho$ 不同，這個變異數不同，機率就不同。極端例子：$\\rho=1$ 且 $\\sigma_1=\\sigma_2$，變異數為 0，兩個資產永遠排序不變，誰最大沒有不確定性。" }
+        narration: "彩虹選擇權看好幾個資產，像彩虹由好幾種顏色組成。常見的是取這幾個資產裡最大的，或最小的那一個，再跟履約價比。一般的選擇權只看一個資產的不確定性，彩虹選擇權看好幾個，所以資產之間的相關係數會直接影響價格。"
+
+  - id: l2
+    title: "2 極小值選擇權的評價"
+    source_pages: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    steps:
+      - id: l2-a
+        title: 到期收益：K 移進最小值
+        from: '\fa{1}{\max\{\min(S_{1,T},\dots,S_{n,T})-K,\ 0\}}'
+        to: '\fb{1}{\max\{\min(S_{1,T}-K,\ \dots,\ S_{n,T}-K),\ 0\}}'
+        terms:
+          - { from: [1], to: [1], why: min-function,
+              ask: "K 為什麼可以從 min 外面移到裡面？",
+              apply: "對任何數 $x_1,\\dots,x_n$ 和常數 $K$：每個數都減同一個 $K$，大小順序不變，最小的那個還是同一個，最小值也被減去 $K$：\n\n$$\\min(x_1,\\dots,x_n)-K=\\min(x_1-K,\\dots,x_n-K)$$\n\n令 $x_i=S_{i,T}$ 即得新式。這一步的目的是讓每個資產都帶著自己的 $S_{i,T}-K$，之後只要判斷「哪一個最小」，收益就是那個資產的 $S_i-K$。" }
+        narration: "極小值買權的收益，是 n 個資產裡最小的那個減履約價，再跟零取大值。每個資產都減同一個 K，最小的還是同一個，所以 K 可以先減進去。"
+
+      - id: l2-b
+        title: 到期收益：拆成 n 個互斥的情況
+        from: '\fa{1}{\max\{\min(S_{1,T}-K,\ \dots,\ S_{n,T}-K),\ 0\}}'
+        to: '\sum_{i=1}^{n}\fb{1}{(S_{i,T}-K)}\,\fb{2}{1_{B_i}},\quad B_i=\{S_{i,T}>K,\ S_{j,T}>S_{i,T}\ (j\ne i)\}'
+        terms:
+          - { from: [1], to: [1, 2], why: indicator-function,
+              ask: "怎麼想到把收益拆成 n 個情況，用 B_i 當條件？",
+              apply: "判斷依據：min 的值取決於「誰最小」，每個可能的答案是一個互斥的情況。逐一檢查：\n\n若第 $i$ 個資產最小，且 $S_{i,T}>K$：$\\min(S_{j,T}-K)=S_{i,T}-K>0$，收益是 $S_{i,T}-K$。\n\n若最小的資產 $\\le K$：$\\min(\\cdot)\\le0$，收益 $\\max\\{\\cdot,0\\}=0$。\n\n把第一種情況定義為 $B_i=\\{S_{i,T}>K,\\,S_{j,T}>S_{i,T}\\ (j\\ne i)\\}$，收益就是 $\\sum_i(S_{i,T}-K)1_{B_i}$：發生哪個 $B_i$，就拿到那個資產的 $S_i-K$。" }
+          - { from: [1], to: [1, 2], why: payoff-decomposition,
+              ask: "為什麼 n 項加起來不會重複算？",
+              apply: "$B_1,\\dots,B_n$ 互斥：每一項都要求「第 $i$ 個資產嚴格最小」，同一時間只有一個資產能嚴格最小。連續分配下兩個資產剛好相等的機率是 0，可忽略。\n\n所以對每一組價格，$\\sum_i1_{B_i}\\le1$：至多一項非零。加總時沒有兩項同時貢獻，不會重複計算。互斥還有第二個用處：之後 $\\sum_i\\Pr(B_i)$ 可以直接合成聯集的機率（l2-h）。" }
+        narration: "每一次，n 個資產裡只有一個是最小的。如果是第 i 個資產最小，而且它比 K 大，收益就是 S i 減 K。否則收益是零。所以收益可以寫成把 n 個情況加起來，每一項是 S i 減 K，乘上指示函數，B i 是 S i 大於 K，並且是最小的那個。"
+
+      - id: l2-c
+        title: 定價公式
+        from: '\fa{1}{\sum_{i=1}^{n}(S_{i,T}-K)\,1_{B_i}}'
+        to: 'C^{\min}_0=\sum_{i=1}^{n}S_i(0)\,\fb{1}{N_n\!\left(d^*_{1,ii},\ d^*_{1,ji}\ (j\ne i);\ \Sigma_i\right)}-Ke^{-rT}\,\fb{2}{N_n\!\left(d_{2,1},\dots,d_{2,n};\ \Sigma\right)},\quad d^*_{1,ji}=\dfrac{\ln\frac{S_j(0)}{S_i(0)}-\frac12\sigma_{ji}^2T}{\sigma_{ji}\sqrt T}'
+        terms:
+          - { from: [1], to: [1, 2], why: multivariate-normal-cdf,
+              ask: "n 個條件同時成立的機率，為什麼剛好是 N_n？",
+              apply: "$S_i(0)$ 項對應 $\\Pr^{R_i}(B_i)$，$B_i$ 包含 $n$ 個不等式：$S_i>K$ 和 $n-1$ 個 $S_j>S_i$。每個不等式取對數後，在 $R_i$ 下變成「一個標準常態變數 $<$ 某個數」（l2-f 會算）。\n\n$n$ 個標準常態變數合在一起是聯合常態（它們都是同一組布朗運動的線性組合），要它們同時小於各自上限，機率就是多元常態累積分配 $N_n(c_1,\\dots,c_n;\\Sigma)$ 的定義（l2-d）。$K$ 項同理：$n$ 個 $S_j>K$ 同時成立，是 $N_n(d_{2,1},\\dots,d_{2,n};\\Sigma)$。" }
+          - { from: [1], to: [1, 2], why: black-scholes-formula,
+              ask: "n=1 的時候怎麼確認這個公式是對的？",
+              apply: "$n=1$ 時只有一個資產，$\\min=S_1$，$B_1=\\{S_1>K\\}$，沒有 $j\\ne1$ 的條件。公式變成：\n\n$$C=S_1(0)N(d^*_{1,11})-Ke^{-rT}N(d_{2,1})$$\n\n$d^*_{1,11}=\\frac{\\ln\\frac{S_1(0)}{K}+(r+\\frac12\\sigma_1^2)T}{\\sigma_1\\sqrt T}$，$d_{2,1}=\\frac{\\ln\\frac{S_1(0)}{K}+(r-\\frac12\\sigma_1^2)T}{\\sigma_1\\sqrt T}$，就是 Black-Scholes 買權。公式在 $n=1$ 能還原已知結果，是一個基本的檢查。" }
+        narration: "先看結果。每個情況各貢獻一項，是 S i 乘一個 n 維常態累積分配，減去履約價折現，乘另一個 n 維常態累積分配。簡報 p.6 的 d 星 1 ji，i 不等於 j 的時候，二分之一 σ 平方 T 寫成加號。我推導加驗算的結果，這裡應該是減號，後面的步驟會說明原因。"
+        added: true   # 簡報 p.6 的 ½ 符號寫成 +，用蒙地卡羅驗證後改成 -
+
+      - id: l2-d
+        title: 多元標準常態累積分配
+        from: '\fa{1}{\varepsilon=(\varepsilon_1,\dots,\varepsilon_n)\sim N(0,\Sigma)}'
+        to: 'N_n(c_1,\dots,c_n;\Sigma)=\fb{1}{\Pr(\varepsilon_1<c_1,\dots,\varepsilon_n<c_n)}=\fb{2}{\int_{-\infty}^{c_1}\!\!\cdots\!\int_{-\infty}^{c_n}\dfrac{1}{(2\pi)^{n/2}|\Sigma|^{1/2}}e^{-\frac{x^T\Sigma^{-1}x}{2}}dx_n\cdots dx_1}'
+        terms:
+          - { from: [1], to: [1], why: multivariate-normal-cdf,
+              ask: "N_n 的括號裡的 c 是什麼？",
+              apply: "$\\varepsilon=(\\varepsilon_1,\\dots,\\varepsilon_n)$ 是一個 $n$ 維的隨機向量，每個分量是標準常態，彼此相關。$N_n(c_1,\\dots,c_n;\\Sigma)$ 問的是：所有分量同時落在各自上限以下的機率：\n\n$$\\Pr(\\varepsilon_1<c_1,\\dots,\\varepsilon_n<c_n)$$\n\n幾何上，是 $\\varepsilon$ 落在 $n$ 維空間裡左下方無限延伸的長方體 $\\prod(-\\infty,c_k)$ 的機率。$n=1$ 就是一般的 $N(c_1)$。" }
+          - { from: [1], to: [2], why: normal-density,
+              ask: "積分式裡的密度是怎麼來的？",
+              apply: "多元常態可以由獨立標準常態 $\\eta\\sim N(0,I)$ 的線性變換得到：$\\varepsilon=A\\eta$，$AA^T=\\Sigma$。密度用變數變換：$\\eta$ 的密度是 $(2\\pi)^{-n/2}e^{-\\eta^T\\eta/2}$，代入 $\\eta=A^{-1}\\varepsilon$，Jacobian 是 $|\\det A^{-1}|=|\\Sigma|^{-1/2}$：\n\n$$f(x)=\\frac{1}{(2\\pi)^{n/2}|\\Sigma|^{1/2}}e^{-\\frac12x^T\\Sigma^{-1}x}$$\n\n$\\eta^T\\eta=x^T(A^{-1})^TA^{-1}x=x^T\\Sigma^{-1}x$。對上面那個長方體積分，就是新式。" }
+          - { from: [1], to: [1, 2], why: correlation-matrix,
+              ask: "為什麼只有相關係數矩陣 Σ，沒有各自的變異數？",
+              apply: "$\\varepsilon_k$ 都已經標準化，各自變異數是 1，所以 $\\Sigma$ 的對角元全是 1，剩下的非對角元是相關係數 $\\mathrm{Corr}(\\varepsilon_k,\\varepsilon_l)$。\n\n標準化的做法是除以各自的標準差，上限同時換成對應的 $c_k$（上限也被同一個標準差除過），事件不變。這樣所有「單位」都放進 $c_k$ 裡，只剩相關結構需要由 $\\Sigma$ 來交代。" }
+        narration: "N n 是多元標準常態分配的累積分配函數，意思是 n 個變數同時各自小於 c 一 到 c n 的機率。每個變數都是標準常態，彼此的相關寫在相關係數矩陣 Σ 裡。n 等於一就是我們熟悉的 N，n 等於二叫雙變量常態累積分配。"
+
+      - id: l2-e
+        title: 價值拆成兩部分
+        from: '\fa{1}{C^{\min}_0=\sum_{i=1}^{n}E^Q\!\left[e^{-rT}(S_i(T)-K)\,1_{B_i}\,\Big|\,\mathcal F_0\right]}'
+        to: '\sum_{i=1}^{n}S_i(0)\,\fb{1}{E^{R_i}\!\left[1_{B_i}\,\Big|\,\mathcal F_0\right]}-Ke^{-rT}\,\fb{2}{\sum_{i=1}^{n}E^{Q}\!\left[1_{B_i}\,\Big|\,\mathcal F_0\right]}'
+        terms:
+          - { from: [1], to: [1, 2], why: expectation-linearity,
+              ask: "加總怎麼處理？K 那一塊怎麼變成 ΣE^Q[1_{B_i}]？",
+              apply: "$(S_i(T)-K)1_{B_i}=S_i(T)1_{B_i}-K\\,1_{B_i}$，期望值有線性，每個 $i$ 拆成兩塊：\n\n$$E^Q[e^{-rT}S_i(T)1_{B_i}]-Ke^{-rT}E^Q[1_{B_i}]$$\n\n$Ke^{-rT}$ 是常數，從期望值提出。對 $i$ 的加總是有限和，可以放到期望值裡面或外面。所以 $K$ 那一塊是 $Ke^{-rT}\\sum_iE^Q[1_{B_i}]$，就是新式的第二項。" }
+          - { from: [1], to: [1], why: numeraire,
+              ask: "換到 R_i 以後，S_i(0) 怎麼提出來、機率在哪個測度？",
+              apply: "$e^{-rt}S_i(t)$ 在 $Q$ 下是 martingale，所以 $\\frac{e^{-rT}S_i(T)}{S_i(0)}$ 是正的、期望為 1，可當密度定義 $R_i$：\n\n$$\\frac{dR_i}{dQ}=\\frac{e^{-rT}S_i(T)}{S_i(0)}$$\n\n$$E^Q[e^{-rT}S_i(T)1_{B_i}]=S_i(0)\\,E^Q\\Big[\\frac{dR_i}{dQ}1_{B_i}\\Big]=S_i(0)\\,E^{R_i}[1_{B_i}]$$\n\n$S_i(0)$ 是已知常數，提到前面。機率在 $R_i$ 下算，就是新式第一項。" }
+          - { from: [1], to: [1], why: change-of-measure,
+              ask: "為什麼 K 那一塊不換測度？",
+              apply: "換測度的目的，是把隨機的 $e^{-rT}S_i(T)$ 變成密度吸收掉。$K$ 那一塊的 $e^{-rT}K$ 是確定的常數，沒有隨機項需要吸收，直接提出就好，不用也不該換測度（換了反而要多算一個密度）。所以它仍在 $Q$ 下，事件 $B_i$ 的機率用 $Q$ 下的 $S_i$ 動態來算（l2-i）。" }
+        narration: "價值是折現後的期望值，無套利之下，相對價格是 martingale。每一項拆成領到 S i，和付出 K 兩塊。領到 S i 那一塊，換成以 S i 當計價單位的測度 R i，期望值變成 S i 乘一個機率。付出 K 那一塊，仍然在 Q 下算。"
+
+      - id: l2-f
+        title: R_i 下，事件寫成標準化的不等式
+        from: '\fa{1}{\ln S_i(T)=\ln S_i(0)+\left(r+\tfrac12\sigma_i^2\right)T+\sigma_iW_i},\quad \fa{2}{\ln\dfrac{S_j(T)}{S_i(T)}=\ln\dfrac{S_j(0)}{S_i(0)}-\tfrac12\sigma_{ji}^2T+\sigma_jW_j-\sigma_iW_i}'
+        to: '\fb{1}{S_i(T)>K\ \iff\ -\dfrac{W_i}{\sqrt T}<d^*_{1,ii}},\quad \fb{2}{S_j(T)>S_i(T)\ \iff\ -U_j<d^*_{1,ji}}'
+        terms:
+          - { from: [1], to: [1], why: gbm-solution,
+              ask: "S_i(T) > K 怎麼一步步變成 −W_i/√T < d*？",
+              apply: "$R_i$ 下 $\\ln S_i(T)=\\ln S_i(0)+(r+\\frac12\\sigma_i^2)T+\\sigma_iW_i$。事件 $S_i(T)>K$ 取 $\\ln$（嚴格遞增）：\n\n$$\\ln\\frac{S_i(0)}{K}+\\Big(r+\\tfrac12\\sigma_i^2\\Big)T+\\sigma_iW_i>0$$\n\n移項：$-\\sigma_iW_i<\\ln\\frac{S_i(0)}{K}+(r+\\frac12\\sigma_i^2)T$。兩邊除以正數 $\\sigma_i\\sqrt T$：\n\n$$-\\frac{W_i}{\\sqrt T}<\\frac{\\ln\\frac{S_i(0)}{K}+(r+\\frac12\\sigma_i^2)T}{\\sigma_i\\sqrt T}=d^*_{1,ii}$$\n\n$W_i\\sim N(0,T)$，所以 $-W_i/\\sqrt T$ 是標準常態。" }
+          - { from: [1], to: [1], why: girsanov-theorem,
+              ask: "R_i 下的漂移為什麼是 r + ½σ_i²？",
+              apply: "$Q$ 下 $\\ln S_i$ 的漂移是 $r-\\frac12\\sigma_i^2$，隨機項 $\\sigma_iW^Q_i$。$R_i$ 的密度是 $e^{-\\frac12\\sigma_i^2T+\\sigma_iW^Q_i}$，由 Girsanov（l3-g 的動差生成函數算法）：$W^Q_i=W_i+\\sigma_iT$，$W_i$ 是 $R_i$ 下的標準布朗運動。代入：\n\n$$\\ln S_i(T)=\\ln S_i(0)+\\big(r-\\tfrac12\\sigma_i^2\\big)T+\\sigma_i(W_i+\\sigma_iT)=\\ln S_i(0)+\\big(r+\\tfrac12\\sigma_i^2\\big)T+\\sigma_iW_i$$\n\n$-\\frac12\\sigma_i^2+\\sigma_i^2=+\\frac12\\sigma_i^2$。" }
+          - { from: [2], to: [2], why: numeraire,
+              ask: "S_j/S_i 的漂移為什麼是 −½σ_{ji}²？",
+              apply: "$Q$ 下 $\\ln\\frac{S_j(T)}{S_i(T)}=\\ln\\frac{S_j(0)}{S_i(0)}-\\frac12(\\sigma_j^2-\\sigma_i^2)T+\\sigma_jW^Q_j-\\sigma_iW^Q_i$。換到 $R_i$：$W^Q_i=W_i+\\sigma_iT$，$W^Q_j=W_j+\\rho_{ij}\\sigma_iT$（$W_j$ 與 $W_i$ 的相關係數 $\\rho_{ij}$，位移是密度的指數係數乘共變異數）。新增的常數：\n\n$$\\sigma_j\\rho_{ij}\\sigma_iT-\\sigma_i\\cdot\\sigma_iT=(\\rho_{ij}\\sigma_i\\sigma_j-\\sigma_i^2)T$$\n\n加上原常數：\n\n$$-\\tfrac12\\sigma_j^2+\\tfrac12\\sigma_i^2+\\rho_{ij}\\sigma_i\\sigma_j-\\sigma_i^2=-\\tfrac12(\\sigma_i^2+\\sigma_j^2-2\\rho_{ij}\\sigma_i\\sigma_j)=-\\tfrac12\\sigma_{ji}^2$$\n\n也可以直接用計價單位定理：$S_j/S_i$ 在 $R_i$ 下是 martingale，Itô 修正項就是 $-\\frac12\\times$ 變異數，結果相同。" }
+          - { from: [1, 2], to: [1, 2], why: inequality-rearrange,
+              ask: "U_j 是怎麼定義的？不等號為什麼這樣翻？",
+              apply: "事件 $S_j(T)>S_i(T)$ 取對數：\n\n$$\\ln\\frac{S_j(0)}{S_i(0)}-\\tfrac12\\sigma_{ji}^2T+(\\sigma_jW_j-\\sigma_iW_i)>0$$\n\n令 $U_j=\\frac{\\sigma_jW_j-\\sigma_iW_i}{\\sigma_{ji}\\sqrt T}$（均值 0、變異數 $\\frac{\\sigma_{ji}^2T}{\\sigma_{ji}^2T}=1$，標準常態），不等式是 $\\ln\\frac{S_j(0)}{S_i(0)}-\\frac12\\sigma_{ji}^2T+\\sigma_{ji}\\sqrt T\\,U_j>0$。移項、除以 $\\sigma_{ji}\\sqrt T$：\n\n$$-U_j<\\frac{\\ln\\frac{S_j(0)}{S_i(0)}-\\frac12\\sigma_{ji}^2T}{\\sigma_{ji}\\sqrt T}=d^*_{1,ji}$$\n\n寫成 $-U_j<$ 是為了讓所有條件都是「變數 $<$ 上限」，這樣才能直接套 $N_n$ 的定義。" }
+        narration: "在 R i 之下，S i 取對數以後的漂移是 r 加二分之一 σ i 平方，比 Q 下多一個 σ i 平方。S j 除以 S i 的比值是 martingale，所以它取對數以後的漂移是負的二分之一 σ j i 平方。兩個事件各自移項、除以標準差，變成標準常態小於一個數。注意這個漂移是負號，簡報 p.10 寫成加號，我用蒙地卡羅比較過，加號算出來的價格差很多。"
+        added: true   # 簡報 p.10 直接給出最後的不等式，漂移符號與推導不符
+
+      - id: l2-g
+        title: 得到 N_n，相關矩陣 Σ_i
+        from: '\fa{1}{\Pr^{R_i}\!\left(X_i<d^*_{1,ii},\ X_j<d^*_{1,ji}\ (j\ne i)\right)},\quad \fa{2}{(X_i,X_j)\text{ 聯合常態，各自 }N(0,1)}'
+        to: '\fb{1}{N_n\!\left(d^*_{1,ii},\ d^*_{1,ji};\ \Sigma_i\right)},\quad \rho(X_i,X_j)=\fb{2}{\dfrac{\sigma_j\rho_{ij}-\sigma_i}{\sigma_{ji}}},\ \ \rho(X_j,X_k)=\fb{3}{\dfrac{\sigma_j\sigma_k\rho_{jk}-\sigma_i\sigma_j\rho_{ij}-\sigma_i\sigma_k\rho_{ik}+\sigma_i^2}{\sigma_{ji}\sigma_{ki}}}'
+        terms:
+          - { from: [1, 2], to: [1], why: multivariate-normal-cdf,
+              ask: "為什麼這個機率直接就是 N_n？",
+              apply: "事件是 $\\{X_i<d^*_{1,ii},\\ X_j<d^*_{1,ji}\\ (j\\ne i)\\}$，其中 $X_i=-W_i/\\sqrt T$、$X_j=-U_j$。這 $n$ 個變數都是 $R_i$ 下布朗運動的線性組合，所以聯合常態；每個都均值 0、變異數 1。\n\n聯合常態且標準化的 $n$ 個變數，同時小於各自上限的機率，就是 $N_n(\\text{上限};\\Sigma_i)$ 的定義，$\\Sigma_i$ 是它們的相關矩陣。剩下的問題是把 $\\Sigma_i$ 的元素算出來。" }
+          - { from: [2], to: [2, 3], why: covariance-correlation,
+              ask: "X_i 和 X_j 的相關係數怎麼算？",
+              apply: "標準化的變數，相關係數就是共變異數。用 $\\mathrm{Cov}(W_a,W_b)=\\rho_{ab}T$（$\\rho_{ii}=1$）：\n\n$$\\mathrm{Cov}(X_i,X_j)=\\frac{1}{\\sigma_{ji}T}\\mathrm{Cov}\\big(W_i,\\ \\sigma_jW_j-\\sigma_iW_i\\big)=\\frac{\\sigma_j\\rho_{ij}T-\\sigma_iT}{\\sigma_{ji}T}$$\n\n$$\\rho(X_i,X_j)=\\frac{\\sigma_j\\rho_{ij}-\\sigma_i}{\\sigma_{ji}}$$\n\n（$X_i=-W_i/\\sqrt T$、$X_j=-U_j$ 兩個負號相乘變正。）" }
+          - { from: [2], to: [2, 3], why: correlation-matrix,
+              ask: "X_j 和 X_k 的分子四項怎麼來的？",
+              apply: "$\\mathrm{Cov}(X_j,X_k)=\\mathrm{Cov}(U_j,U_k)$（兩個負號抵消），分子是：\n\n$$\\mathrm{Cov}(\\sigma_jW_j-\\sigma_iW_i,\\ \\sigma_kW_k-\\sigma_iW_i)$$\n\n雙線性展開成四項：\n\n$$\\sigma_j\\sigma_k\\mathrm{Cov}(W_j,W_k)-\\sigma_j\\sigma_i\\mathrm{Cov}(W_j,W_i)-\\sigma_i\\sigma_k\\mathrm{Cov}(W_i,W_k)+\\sigma_i^2\\mathrm{Var}(W_i)$$\n\n代入 $\\rho_{ab}T$ 和 $T$：$(\\sigma_j\\sigma_k\\rho_{jk}-\\sigma_i\\sigma_j\\rho_{ij}-\\sigma_i\\sigma_k\\rho_{ik}+\\sigma_i^2)T$。分母是兩個標準差的乘積 $\\sigma_{ji}\\sqrt T\\cdot\\sigma_{ki}\\sqrt T$。把這些元素和對角的 1 放進 $n\\times n$ 矩陣，就是 $\\Sigma_i$。" }
+        narration: "這 n 個變數是一起常態分配，每個都標準化過，所以機率就是 N n，相關矩陣 Σ i 的元素，用共變異數除以標準差算出來。X i 和 X j 的相關，是 σ j ρ i j 減 σ i，除以 σ j i。X j 和 X k 的相關，分子有四項，分母是 σ j i 乘 σ k i。簡報 p.11 的四張矩陣符號不太清楚，我用這兩條公式取代。"
+        added: true
+
+      - id: l2-h
+        title: 履約價那一項：互斥事件加起來
+        from: '\fa{1}{\sum_{i=1}^{n}\Pr^Q(B_i)}'
+        to: '\fb{1}{\Pr^Q\!\left(S_1(T)>K,\ S_2(T)>K,\ \dots,\ S_n(T)>K\right)}'
+        terms:
+          - { from: [1], to: [1], why: disjoint-events-union,
+              ask: "互斥事件的聯集為什麼就是「全部 > K」？",
+              apply: "互斥事件機率相加：$\\sum_i\\Pr(B_i)=\\Pr(\\bigcup_iB_i)$。\n\n聯集 $\\bigcup_iB_i$ 的意思是「存在某個 $i$：它最小而且大於 $K$」。若某個資產是最小的且 $>K$，所有資產都 $\\ge$ 它，所以都 $>K$。反過來，若所有資產都 $>K$，最小的那個也 $>K$，就是某個 $B_i$ 發生。兩個方向都成立，所以：\n\n$$\\bigcup_iB_i=\\{S_1(T)>K,\\dots,S_n(T)>K\\}$$" }
+        narration: "B i 是第 i 個資產最小，而且大於 K。每一次只有一個資產最小，所以這 n 個事件互斥，機率直接相加，就是它們的聯集的機率。聯集是最小的那個大於 K，也就是 n 個資產都大於 K。"
+
+      - id: l2-i
+        title: 履約價那一項：標準化
+        from: '\fa{1}{\Pr^Q\!\left(S_j(T)>K,\ j=1,\dots,n\right)},\quad S_j(T)=S_j(0)\,e^{(r-\frac12\sigma_j^2)T+\sigma_jW_j}'
+        to: '\fb{1}{N_n\!\left(d_{2,1},\dots,d_{2,n};\ \Sigma\right)},\quad d_{2,j}=\dfrac{\ln\frac{S_j(0)}{K}+\left(r-\frac12\sigma_j^2\right)T}{\sigma_j\sqrt T}'
+        terms:
+          - { from: [1], to: [1], why: gbm-solution,
+              ask: "S_j > K 怎麼變成 −W_j/√T < d_{2,j}？",
+              apply: "$Q$ 下 $\\ln S_j(T)=\\ln S_j(0)+(r-\\frac12\\sigma_j^2)T+\\sigma_jW_j$。事件 $S_j(T)>K$：\n\n$$\\ln\\frac{S_j(0)}{K}+\\Big(r-\\tfrac12\\sigma_j^2\\Big)T+\\sigma_jW_j>0$$\n\n移項、除以 $\\sigma_j\\sqrt T$：\n\n$$-\\frac{W_j}{\\sqrt T}<\\frac{\\ln\\frac{S_j(0)}{K}+(r-\\frac12\\sigma_j^2)T}{\\sigma_j\\sqrt T}=d_{2,j}$$\n\n跟 l2-f 的第一個事件相比，漂移是 $r-\\frac12\\sigma_j^2$（$Q$ 下，不換測度）。" }
+          - { from: [1], to: [1], why: multivariate-normal-cdf,
+              ask: "Σ 為什麼就是布朗運動的相關矩陣？",
+              apply: "$-W_j/\\sqrt T$ 都是標準常態，兩個之間的相關係數：\n\n$$\\mathrm{Corr}\\Big(-\\frac{W_j}{\\sqrt T},-\\frac{W_k}{\\sqrt T}\\Big)=\\frac{\\mathrm{Cov}(W_j,W_k)}{T}=\\rho_{jk}$$\n\n負號相乘抵消。所以 $n$ 個變數的相關矩陣是 $\\Sigma=(\\rho_{jk})$，對角線是 1。聯合機率 $N_n(d_{2,1},\\dots,d_{2,n};\\Sigma)$。" }
+        narration: "S j 大於 K，取對數移項，變成負的 W j 除以根號 T，小於 d 二 j。這 n 個變數的相關矩陣，就是各個布朗運動之間的相關矩陣 Σ。所以機率是 N n，括號裡放 d 二 一 到 d 二 n。"
+
+      - id: l2-j
+        title: 合起來
+        from: '\fa{1}{\sum_{i=1}^{n}S_i(0)\,\Pr^{R_i}(B_i)},\quad \fa{2}{Ke^{-rT}\,\Pr^Q\!\left(\text{全部}>K\right)}'
+        to: 'C^{\min}_0=\sum_{i=1}^{n}S_i(0)\,\fb{1}{N_n\!\left(d^*_{1,ii},\ d^*_{1,ji};\Sigma_i\right)}-Ke^{-rT}\,\fb{2}{N_n\!\left(d_{2,1},\dots,d_{2,n};\Sigma\right)}'
+        terms:
+          - { from: [1], to: [1], why: multivariate-normal-cdf,
+              ask: "每個 S_i(0) 乘的機率，怎麼對上 N_n？",
+              apply: "l2-f 把 $B_i$ 在 $R_i$ 下的機率化成「$n$ 個標準常態同時小於上限」，l2-g 算出它們的相關矩陣 $\\Sigma_i$，所以：\n\n$$\\Pr^{R_i}(B_i)=N_n\\big(d^*_{1,ii},d^*_{1,ji}\\ (j\\ne i);\\Sigma_i\\big)$$\n\n每個 $i$ 各乘 $S_i(0)$，對 $i$ 加總，就是新式第一部分。不同的 $i$ 有不同的上限和不同的 $\\Sigma_i$，因為每一項換的測度 $R_i$ 不一樣。" }
+          - { from: [2], to: [2], why: multivariate-normal-cdf,
+              ask: "K 那項為什麼只有一個 N_n，不用對 i 加總？",
+              apply: "l2-h 已經把 $\\sum_i\\Pr^Q(B_i)$ 合成一個事件「全部 $>K$」的機率。這個事件不依賴 $i$，所以只有一個機率，在 $Q$ 下算（l2-i），得到一個 $N_n(d_{2,1},\\dots,d_{2,n};\\Sigma)$，再乘 $Ke^{-rT}$ 前面加負號。" }
+        narration: "把兩部分放在一起，就是定價公式。n 等於二的時候，用雙變量常態累積分配，電腦裡有現成的函數可以算。我用 n 等於二和三，各自對蒙地卡羅模擬比較過，差距在模擬誤差之內。"
+
+  - id: l3
+    title: "3 極大值選擇權的評價"
+    source_pages: [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+    steps:
+      - id: l3-a
+        title: 到期收益
+        from: '\fa{1}{\max\{\max(S_{1,T},\dots,S_{n,T})-K,\ 0\}}'
+        to: '\sum_{i=1}^{n}\fb{1}{(S_{i,T}-K)}\,\fb{2}{1_{A_i}},\quad A_i=\{S_{i,T}>K,\ S_{j,T}<S_{i,T}\ (j\ne i)\}'
+        terms:
+          - { from: [1], to: [1, 2], why: indicator-function,
+              ask: "怎麼想到把極大值也拆成 A_i？",
+              apply: "跟極小值同一個想法：max 的值取決於「誰最大」。若第 $i$ 個資產最大而且 $S_{i,T}>K$，$\\max(S)-K=S_{i,T}-K>0$，收益是它。若最大的資產 $\\le K$，所有資產都 $\\le K$，收益是 0。\n\n定義 $A_i=\\{S_{i,T}>K,\\ S_{j,T}<S_{i,T}\\ (j\\ne i)\\}$，收益是 $\\sum_i(S_{i,T}-K)1_{A_i}$。跟 min 的差別只有不等號：$S_{j,T}>S_{i,T}$ 變成 $S_{j,T}<S_{i,T}$。" }
+          - { from: [1], to: [1, 2], why: payoff-decomposition,
+              ask: "A_i 為什麼互斥？",
+              apply: "每個 $A_i$ 要求第 $i$ 個資產嚴格最大，同一時間至多一個資產嚴格最大（連續分配下平手的機率是 0）。所以每一組價格至多一個 $1_{A_i}=1$，加總不會重複。這也使 $\\sum_i\\Pr(A_i)=\\Pr(\\bigcup_iA_i)$（l3-d）。" }
+          - { from: [1], to: [1], why: max-function,
+              ask: "max 這個函數拆開的時候發生了什麼？",
+              apply: "$\\max\\{\\max(S_{1,T},\\dots,S_{n,T})-K,\\ 0\\}$ 內層的 max 取到哪個 $S_{i,T}$，由 $A_i$ 的指示函數挑出，其他項為 0。外層的 $\\max\\{\\cdot,0\\}$ 對應條件 $S_{i,T}>K$（已經放進 $A_i$ 的定義）。所以兩層 max 都被指示函數取代，剩下的是 $n$ 個互斥事件的加總，之後只要算機率。" }
+        narration: "做法跟極小值一樣，只是這次看最大的那個。第 i 個資產是最大的，而且比 K 大，收益是 S i 減 K。A i 是這個事件。每一次最多只有一個資產是最大的。"
+
+      - id: l3-b
+        title: 定價公式
+        from: '\fa{1}{\sum_{i=1}^{n}(S_{i,T}-K)\,1_{A_i}}'
+        to: 'C^{\max}_0=\sum_{i=1}^{n}S_i(0)\,\fb{1}{N_n\!\left(d^*_{1,ii},\ -d^*_{1,ji}\ (j\ne i);\ \Sigma^{\max}_i\right)}-Ke^{-rT}\Big[1-\fb{2}{N_n\!\left(-d_{2,1},\dots,-d_{2,n};\Sigma\right)}\Big]'
+        terms:
+          - { from: [1], to: [1, 2], why: multivariate-normal-cdf,
+              ask: "為什麼 S_j < S_i 的上限變成 −d*？",
+              apply: "極小值版（l2-f）：$S_j>S_i\\iff-U_j<d^*_{1,ji}$。極大值版事件反過來，$S_j<S_i$：\n\n$$\\ln\\frac{S_j(0)}{S_i(0)}-\\tfrac12\\sigma_{ji}^2T+\\sigma_{ji}\\sqrt T\\,U_j<0\\iff U_j<-d^*_{1,ji}$$\n\n$U_j$ 保持原來的符號，右邊變成 $-d^*_{1,ji}$。所以 $N_n$ 裡 $j\\ne i$ 的上限是 $-d^*_{1,ji}$，相關矩陣記為 $\\Sigma_i^{\\max}$（l3-c）。" }
+          - { from: [1], to: [2], why: complement-probability,
+              ask: "K 那一項為什麼是 1 − N_n(…)？",
+              apply: "$\\sum_i\\Pr^Q(A_i)=\\Pr^Q(\\bigcup A_i)$ 是「至少一個資產 $>K$」的機率。直接算要處理 $n$ 個資產各種可能，改算補集「全部 $<K$」：\n\n$$\\Pr^Q\\Big(\\bigcup_iA_i\\Big)=1-\\Pr^Q(S_1<K,\\dots,S_n<K)=1-N_n(-d_{2,1},\\dots,-d_{2,n};\\Sigma)$$\n\n全部 $<K$ 的機率是一個多元常態累積分配，所以整體是 $1$ 減它（l3-d、l3-e 有詳細步驟）。" }
+        narration: "極大值買權的結果。S i 的那一項，其他資產要比 S i 小，所以放進去的是負的 d 星。履約價那一項，是一減去 n 個資產都小於 K 的機率。d 星的定義跟極小值相同，i 不等於 j 的那一個，二分之一 σ 平方 T 是減號。"
+        added: true   # 簡報 p.16 的 ½ 符號同 p.6，改成 -½
+
+      - id: l3-c
+        title: R_i 下的事件和相關矩陣
+        from: '\fa{1}{\Pr^{R_i}\!\left(S_i(T)>K,\ S_j(T)<S_i(T)\ (j\ne i)\right)}'
+        to: '\fb{1}{\Pr\!\left(X_i<d^*_{1,ii},\ U_j<-d^*_{1,ji}\right)},\quad \rho(X_i,U_j)=\fb{2}{\dfrac{\sigma_i-\sigma_j\rho_{ij}}{\sigma_{ji}}},\ \ \rho(U_j,U_k)\text{ 與極小值相同}'
+        terms:
+          - { from: [1], to: [1], why: numeraire,
+              ask: "R_i 下 S_j < S_i 怎麼寫成 U_j < −d*？",
+              apply: "$R_i$ 下事件 $S_i(T)>K$ 跟 l2-f 完全一樣，得 $X_i<d^*_{1,ii}$（$X_i=-W_i/\\sqrt T$）。事件 $S_j(T)<S_i(T)$ 取對數：\n\n$$\\ln\\frac{S_j(0)}{S_i(0)}-\\tfrac12\\sigma_{ji}^2T+\\sigma_{ji}\\sqrt T\\,U_j<0$$\n\n移項除以 $\\sigma_{ji}\\sqrt T$：$U_j<-\\frac{\\ln\\frac{S_j(0)}{S_i(0)}-\\frac12\\sigma_{ji}^2T}{\\sigma_{ji}\\sqrt T}=-d^*_{1,ji}$。" }
+          - { from: [1], to: [1], why: multivariate-normal-cdf,
+              ask: "X_i 和 U_j 的符號不同，還能直接用 N_n 嗎？",
+              apply: "$N_n$ 的定義是向量 $(\\varepsilon_1,\\dots,\\varepsilon_n)$ 各分量小於上限的機率，沒有規定每個分量是怎麼定義的。這裡取向量 $(X_i,U_j,\\dots)$：所有分量都是標準常態，所有條件都是「分量 $<$ 上限」，上限分別是 $d^*_{1,ii}$ 和 $-d^*_{1,ji}$。所以聯合機率是 $N_n$。符號不同只影響相關矩陣的符號，上限已經分開給了。" }
+          - { from: [1], to: [2], why: correlation-matrix,
+              ask: "相關係數的符號是怎麼翻的？",
+              apply: "極小值版變數是 $(X_i,-U_j)$，極大值版是 $(X_i,U_j)$，只有 $U_j$ 差一個負號。對 $\\mathrm{Corr}(X_i,U_j)$：\n\n$$\\mathrm{Cov}(X_i,U_j)=-\\frac{\\sigma_j\\rho_{ij}-\\sigma_i}{\\sigma_{ji}}=\\frac{\\sigma_i-\\sigma_j\\rho_{ij}}{\\sigma_{ji}}$$\n\n跟極小值版的 $\\frac{\\sigma_j\\rho_{ij}-\\sigma_i}{\\sigma_{ji}}$ 差一個負號。\n\n$\\mathrm{Corr}(U_j,U_k)$ 在極小值版是 $\\mathrm{Corr}(-U_j,-U_k)$，兩個都翻號，$\\mathrm{Cov}(-a,-b)=\\mathrm{Cov}(a,b)$，所以兩版相同。" }
+        narration: "S j 小於 S i 的方向跟極小值相反，所以標準化之後，不等號的右邊是負的 d 星。U j 這邊的符號不翻，X i 和 U j 的相關，剛好是極小值那條公式的相反數。U j 彼此的相關不變，因為兩個變數同時翻號，乘起來不變。簡報用同一組矩陣，與這個推導不符。"
+        added: true   # 簡報 p.17–20、25 的矩陣符號
+
+      - id: l3-d
+        title: 履約價那一項：補集
+        from: '\fa{1}{\sum_{i=1}^{n}\Pr^Q(A_i)}'
+        to: '\fb{1}{1-\Pr^Q\!\left(S_1(T)<K,\dots,S_n(T)<K\right)}'
+        terms:
+          - { from: [1], to: [1], why: disjoint-events-union,
+              ask: "A_i 的聯集為什麼是「最大者 > K」？",
+              apply: "互斥，所以 $\\sum_i\\Pr(A_i)=\\Pr(\\bigcup_iA_i)$。聯集的意思是「存在 $i$：它最大，而且 $S_i>K$」。若有資產最大且 $>K$，則 $\\max>K$。反過來，若 $\\max(S)>K$，取到最大的那個資產就是某個 $A_i$ 發生。所以聯集是 $\\{\\max(S_1,\\dots,S_n)>K\\}$，也就是至少有一個資產 $>K$。" }
+          - { from: [1], to: [1], why: complement-probability,
+              ask: "為什麼改算補集？",
+              apply: "「至少一個 $>K$」這個事件由 $n$ 個資產各種組合構成（至少一個、至少兩個⋯），直接算要用容斥原理，很繁。它的補集是「全部 $\\le K$」，只有一種情況，是 $n$ 個條件同時成立的聯合機率，可以直接用 $N_n$：\n\n$$\\Pr(\\text{至少一個}>K)=1-\\Pr(\\text{全部}\\le K)$$\n\n$S_j$ 是連續分配，$\\le K$ 跟 $<K$ 機率相同。" }
+        narration: "A i 是第 i 個資產最大，而且大於 K，互斥，加起來是最大的那個大於 K，也就是至少有一個資產大於 K。直接算不好算，先算它的反面，n 個資產全都小於 K，再用一減。"
+
+      - id: l3-e
+        title: 履約價那一項：標準化
+        from: '\fa{1}{\Pr^Q\!\left(S_j(T)<K,\ j=1,\dots,n\right)}'
+        to: '\fb{1}{N_n\!\left(-d_{2,1},\dots,-d_{2,n};\ \Sigma\right)}'
+        terms:
+          - { from: [1], to: [1], why: multivariate-normal-cdf,
+              ask: "n 個 S_j < K 為什麼是 N_n？相關矩陣為什麼沒變？",
+              apply: "每個事件 $S_j(T)<K$ 都化成「標準常態 $<$ 上限」的形式（下一個 term）。$n$ 個合起來是聯合常態，同時小於上限的機率就是 $N_n$。\n\n相關矩陣：變數是 $\\frac{W_j}{\\sqrt T}$，$\\mathrm{Corr}\\big(\\frac{W_j}{\\sqrt T},\\frac{W_k}{\\sqrt T}\\big)=\\rho_{jk}$，所以仍是 $\\Sigma=(\\rho_{jk})$。跟 l2-i 的變數 $-\\frac{W_j}{\\sqrt T}$ 相比，兩個都翻號，相關不變。" }
+          - { from: [1], to: [1], why: gbm-solution,
+              ask: "上限為什麼是 −d_{2,j}？",
+              apply: "事件 $S_j(T)<K$ 取對數：\n\n$$\\ln\\frac{S_j(0)}{K}+\\Big(r-\\tfrac12\\sigma_j^2\\Big)T+\\sigma_jW_j<0$$\n\n移項、除以 $\\sigma_j\\sqrt T$：\n\n$$\\frac{W_j}{\\sqrt T}<-\\frac{\\ln\\frac{S_j(0)}{K}+(r-\\frac12\\sigma_j^2)T}{\\sigma_j\\sqrt T}=-d_{2,j}$$\n\n跟極小值的 l2-i 比，不等號方向反過來，所以變數不用加負號，上限加負號。" }
+        narration: "S j 小於 K，取對數移項，變成 W j 除以根號 T，小於負的 d 二 j。所以是 N n，括號裡放負的 d 二 一 到負的 d 二 n。簡報 p.21 的第二個機率，不等號方向寫反了，p.23 才是對的。"
+
+  - id: l4
+    title: "4 避險策略"
+    source_pages: [26, 27, 28]
+    steps:
+      - id: l4-a
+        title: 價值等於持有單位數乘價格
+        from: '\fa{1}{C_t^{\max},\quad C_t^{\min}}'
+        to: 'C_t=\sum_{i=1}^{n}\fb{1}{\dfrac{\partial C_t}{\partial S_{i,t}}}S_{i,t}+\fb{2}{\dfrac{\partial C_t}{\partial K}}K=\sum_{i=1}^{n}\Delta_{i,t}S_{i,t}+\Delta_{K,t}K'
+        terms:
+          - { from: [1], to: [1, 2], why: option-greeks,
+              ask: "∂C/∂S_i 為什麼是持有資產 i 的單位數？",
+              apply: "複製的要求是組合的價值變動等於選擇權的價值變動。$C$ 是 $(S_1,\\dots,S_n,K)$ 的函數，Itô 展開的隨機項是 $\\sum_i\\frac{\\partial C}{\\partial S_i}\\sigma_iS_i\\,dW_i$。持有 $\\Delta_i$ 單位資產 $i$ 的組合，隨機項是 $\\sum_i\\Delta_i\\sigma_iS_i\\,dW_i$。\n\n要抵消風險，各隨機源的係數要相等：$\\Delta_i=\\frac{\\partial C}{\\partial S_i}$。（資產之間的相關係數 $|\\rho|<1$，隨機源互相獨立到可以逐項比對。）選擇權價格隨 $S_i$ 上升，$\\Delta_i>0$。" }
+          - { from: [1], to: [1, 2], why: delta-hedging,
+              ask: "∂C/∂K·K 為什麼是借錢？",
+              apply: "$K$ 在這裡是一個計價的金額（履約價），$\\frac{\\partial C}{\\partial K}K$ 是它的部位。履約價越高，買權越不值錢：$\\frac{\\partial C}{\\partial K}<0$。所以 $\\Delta_{K}K<0$，是一個負的金額，等於借入。\n\n類比 Black-Scholes：複製買權要買股票、借錢，$C=\\Delta S-\\text{借款}$，借款就是這個負的部位。簡報稱為「存款的單位數」，指的是這個負部位。" }
+        narration: "極大值和極小值選擇權的價值，都可以寫成持有單位數乘價格，加起來。對資產 i 的偏微分是持有資產 i 的單位數，是正的。對 K 的偏微分是負的，這一項是負的金額，等於借錢。簡報寫的是存款的單位數，指的是這個負的部位。我用數值微分算過，每個資產的 Δ 是正的，Δ K 是負的。"
+
+      - id: l4-b
+        title: 為什麼是這個形式：一階齊次
+        from: '\fa{1}{C(\lambda S_1,\dots,\lambda S_n,\lambda K)=\lambda\,C(S_1,\dots,S_n,K)}'
+        to: '\fb{1}{C=\sum_{i=1}^{n}\dfrac{\partial C}{\partial S_i}S_i+\dfrac{\partial C}{\partial K}K}'
+        terms:
+          - { from: [1], to: [1], why: linear-homogeneous,
+              ask: "為什麼定價公式是一階齊次的？",
+              apply: "看公式的結構：\n\n$d^*_{1,ji}$、$d_{2,j}$ 只含比值 $\\frac{S_j}{S_i}$ 和 $\\frac{S_j}{K}$，以及 $r,\\sigma,T$。所有 $S_i$ 和 $K$ 同時乘 $\\lambda$，比值不變，所以所有 $d$ 和 $\\Sigma$ 都不變。\n\n公式前面的 $S_i(0)$、$K$ 是一次的：\n\n$$C(\\lambda S,\\lambda K)=\\sum_i\\lambda S_i\\,N_n(\\cdots)-\\lambda Ke^{-rT}N_n(\\cdots)=\\lambda\\,C(S,K)$$\n\n一階齊次。經濟意義：換一個貨幣單位量價格，價值也按同一比例換算。" }
+          - { from: [1], to: [1], why: chain-rule,
+              ask: "怎麼從齊次得到 C = ΣΔ·S + Δ_K·K？",
+              apply: "跟 l2-d 同一個做法，Euler 定理。令 $g(\\lambda)=C(\\lambda S_1,\\dots,\\lambda S_n,\\lambda K)=\\lambda C(S,K)$。左邊用連鎖律：\n\n$$g'(\\lambda)=\\sum_i\\frac{\\partial C}{\\partial S_i}S_i+\\frac{\\partial C}{\\partial K}K$$\n\n右邊 $g'(\\lambda)=C(S,K)$。令 $\\lambda=1$ 得：\n\n$$C=\\sum_{i=1}^n\\frac{\\partial C}{\\partial S_i}S_i+\\frac{\\partial C}{\\partial K}K$$" }
+        narration: "原因是定價公式是一階齊次的。所有資產價格和履約價同時放大 λ 倍，價值也放大 λ 倍。從公式看，d 裡面只有價格的比值，放大以後不變，前面的 S 和 K 各自放大。兩邊對 λ 微分再令 λ 等於一，就是 Euler 定理。"
+        added: true   # 簡報 p.27 只講結論；齊次性的理由是補的
+
+      - id: l4-c
+        title: 極大值加極小值（n = 2）
+        from: '\fa{1}{\max\{\max(S_1,S_2)-K,\ 0\}+\max\{\min(S_1,S_2)-K,\ 0\}}'
+        to: '\fb{1}{\max\{S_1-K,0\}+\max\{S_2-K,0\}},\quad \text{所以 }C^{\max}_0+C^{\min}_0=\fb{2}{C(S_1(0),K,T)+C(S_2(0),K,T)}'
+        terms:
+          - { from: [1], to: [1], why: max-plus-min,
+              ask: "極大加極小的恆等式怎麼看出來？",
+              apply: "$n=2$ 時，$\\{\\max(S_1,S_2),\\min(S_1,S_2)\\}$ 是同一組兩個數 $\\{S_1,S_2\\}$，只是順序不同。左邊 $\\max\\{\\max(S)-K,0\\}+\\max\\{\\min(S)-K,0\\}$ 對兩個數是對稱的加法。\n\n分兩種情況：\n\n$S_1\\ge S_2$：$\\max=S_1$、$\\min=S_2$，左邊 $=\\max\\{S_1-K,0\\}+\\max\\{S_2-K,0\\}$。\n\n$S_1<S_2$：$\\max=S_2$、$\\min=S_1$，左邊 $=\\max\\{S_2-K,0\\}+\\max\\{S_1-K,0\\}$，只是兩項順序對調，相同。" }
+          - { from: [1], to: [2], why: no-arbitrage,
+              ask: "收益恆等，為什麼價值也相等？",
+              apply: "無套利：到期收益在每一個情況都相同的兩個證券，現在價格必須相同。否則賣貴的、買便宜的，到期收益互相抵消，現在白賺差額。\n\n價值是收益在 $Q$ 下折現的期望值，兩邊收益相同，期望值也相同，所以直接得到 $C^{\\max}_0+C^{\\min}_0=$ 兩個普通買權之和，不用再看公式。" }
+          - { from: [1], to: [2], why: black-scholes-formula,
+              ask: "兩個普通買權為什麼是 BS 公式？",
+              apply: "右邊每個 $\\max\\{S_i-K,0\\}$ 是單一資產、履約價 $K$ 的買權，價值就是 Black-Scholes 公式：\n\n$$C(S_i(0),K,T)=S_i(0)N(d^*_{1,ii})-Ke^{-rT}N(d_{2,i})$$\n\n（跟 l2-c 的 $n=1$ 同一個式子。）兩個資產各算一個，相加，就是新式右邊。這個恆等式只在 $n=2$ 成立，$n>2$ 時 max 和 min 之外還有中間的資產，加起來不再等於各資產買權之和。" }
+        narration: "兩個資產的時候有一個恆等式。如果 S 一比較大，最大值是 S 一、最小值是 S 二，兩項加起來是 S 一減 K 的取大值，加上 S 二減 K 的取大值。如果 S 二比較大，只是兩項順序對調，總和不變。到期日的收益一樣，現在的價值也要一樣，所以極大值買權加極小值買權，等於兩個普通買權相加。這個關係只在 n 等於二的時候成立，我用兩邊的封閉解數值驗算過，差距是零。"

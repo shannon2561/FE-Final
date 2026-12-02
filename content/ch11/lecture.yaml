@@ -1,0 +1,146 @@
+# 第 11 章課程講解（簡報 p.3–p.9；p.1 封面、p.2 大綱不收）。簡報說明沒有習題，所以只有這份。
+# 取捨：簡報 p.7、p.8、p.9 是同一個證明被切成三頁，合成「買權價值、賣權價值、相加」三步。
+# 簡報與正確結果不符的地方，照正確的做並標 added: true，記錄在 verify/ch11_lecture.py：
+#  p.4「t = T 時是複合選擇權」（t = T 其實是跨式）；p.6–p.8 賣權那一項分母 σ√T 與 σ√t 混用（正確是 σ√t）。
+# 記號：τ = T−t；K' = K e^{-r(T-t)}；
+#       d_1 = [ln(S_0/K)+(r+σ²/2)T]/(σ√T)，d_2 = d_1 − σ√T；
+#       y_1 = [ln(S_0/(K e^{-rT}))+σ²t/2]/(σ√t)，y_2 = y_1 − σ√t（簡報的 d_{1,Ke^{-rT},t}、d_{2,Ke^{-rT},t}）。
+# 公式的項標記方式同習題：\fa{n}{…} 原式、\fb{n}{…} 新式（from/to 用單引號，反斜線不用加倍）
+id: ch11-lecture
+chapter: ch11
+source: "11 後定選擇權.pdf"
+title: 後定選擇權
+
+sections:
+  - id: l1
+    title: "1 簡介"
+    source_pages: [3]
+    steps:
+      - id: l1-a
+        title: 跨式要付兩份權利金
+        from: 'C_T+P_T=\fa{1}{(S_T-K)^+}+\fa{2}{(K-S_T)^+}'
+        to: 'C_T+P_T=\fb{1}{|S_T-K|}'
+        terms:
+          - { from: [1, 2], to: [1], why: straddle,
+              ask: "為什麼兩個報酬加起來剛好是絕對值？",
+              apply: "先看 $S_T$ 在 $K$ 的哪一邊。$(x)^+$ 和 $(-x)^+$ 不會同時為正，所以兩項裡至少一項是 0。\n\n$$S_T>K:\\ (S_T-K)^+ + (K-S_T)^+ = (S_T-K)+0 = S_T-K$$\n\n$$S_T<K:\\ (S_T-K)^+ + (K-S_T)^+ = 0+(K-S_T) = K-S_T$$\n\n兩種情況的結果都是 $S_T-K$、$K-S_T$ 中非負的那個，這就是恆等式 $x^++(-x)^+=|x|$（令 $x=S_T-K$）。所以原式兩項合成新式的 $|S_T-K|$，付兩份權利金換到的是離履約價的距離。" }
+        narration: "不確定行情是漲還是跌，可以同時買買權和賣權，這叫跨式。到期報酬是股價離履約價的距離，漲跌都賺，但權利金要付兩份。後定選擇權想省掉這筆錢：先買進，等到約定的時間點再決定它是買權還是賣權。"
+        added: true   # 簡報 p.3 只用文字提到跨式，沒有寫報酬式
+
+  - id: l2
+    title: "2 後定選擇權的收益"
+    source_pages: [4, 5]
+    steps:
+      - id: l2-a
+        title: 選擇時點取較大的那個
+        from: 'w(T)=\fa{1}{\max\{S_T-K,\,0\}}\ \text{或}\ \fa{2}{\max\{K-S_T,\,0\}}'
+        to: 'w(t)=\fb{1}{\max\big\{C(K,T-t,T),\ P(K,T-t,T)\big\}}'
+        terms:
+          - { from: [1, 2], to: [1], why: chooser-option,
+              ask: "到期日 T 的兩個報酬，為什麼變成 t 時刻的兩個價值？",
+              apply: "持有人要在 $t$ 做決定，而 $t$ 時 $S_T$ 還沒發生，他看得到的只有這兩個報酬在 $t$ 的價格。\n\n報酬 $(S_T-K)^+$ 是履約價 $K$、到期日 $T$ 的買權，在 $t$ 時剩餘期限 $T-t$，價格記成 $C(K,T-t,T)$。報酬 $(K-S_T)^+$ 同理是賣權 $P(K,T-t,T)$。\n\n這兩個價格在 $t$ 時都是已知數（由 $S_t$ 決定）。所以新式 $\\max$ 括號裡放的是 $t$ 時的價值，不是到期日的報酬。" }
+          - { from: [1, 2], to: [1], why: max-function,
+              ask: "為什麼取 max，而且是對兩個價格取？",
+              apply: "選擇只能做一次：選了買權就持有買權，選了賣權就持有賣權，之後不能換。持有人在 $t$ 比較兩個已知價格，選較貴的，因為他持有的資產價值更高。\n\n所以 $t$ 時後定選擇權的價值是 $\\max\\{C,P\\}$。這裡沒有期望值，因為 $C$ 和 $P$ 在 $t$ 時已經是確定的數字，$\\max$ 只是兩個確定數字取大。把這個 $t$ 時價值寫成 $w(t)$，就是新式。" }
+        narration: "到期日 T 的報酬，不是買權就是賣權。選擇時點 t 到了，持有人看當時兩個選擇權的價值，挑比較貴的那個。所以 t 時的價值，是買權價值和賣權價值取較大值。t 等於零就是一開始決定，後定選擇權就是一般買權或賣權；t 等於 T 的情形後面再說。"
+
+      - id: l2-b
+        title: 把賣權換成買權
+        from: 'w(t)=\max\{C,\ \fa{1}{P}\}'
+        to: 'w(t)=\max\{C,\ \fb{1}{C+Ke^{-r(T-t)}-S_t}\}'
+        terms:
+          - { from: [1], to: [1], why: put-call-parity,
+              ask: "買賣權平價怎麼把 P 換成 C？",
+              apply: "買一個買權、賣一個賣權（同履約價 $K$、同到期日 $T$），到期報酬是\n\n$$(S_T-K)^+-(K-S_T)^+=S_T-K$$\n\n這裡用了 $x^+-(-x)^+=x$。$S_T-K$ 等於一份股票減 $K$ 元現金，沒有套利時它在 $t$ 的價值是 $S_t-Ke^{-r(T-t)}$。所以\n\n$$C-P=S_t-Ke^{-r(T-t)}\\ \\Rightarrow\\ P=C+Ke^{-r(T-t)}-S_t$$\n\n把這個 $P$ 代回 $\\max\\{C,P\\}$，第二個引數就是新式的 $C+Ke^{-r(T-t)}-S_t$。" }
+        narration: "簡報用買賣權平價，把賣權換成買權加履約價的現值減股價。這樣兩邊都有買權，後面可以合併。"
+
+      - id: l2-c
+        title: 買權提出來
+        from: 'w(t)=\max\{\fa{1}{C},\ \fa{2}{C}+Ke^{-r(T-t)}-S_t\}'
+        to: 'w(t)=\fb{1}{C}+\max\{0,\ Ke^{-r(T-t)}-S_t\}'
+        terms:
+          - { from: [1, 2], to: [1], why: equation-both-sides,
+              ask: "為什麼兩個引數都減 C，max 的值不變，可以把 C 提出來？",
+              apply: "對任意實數 $a,b,c$，有 $\\max\\{a,b\\}=c+\\max\\{a-c,\\,b-c\\}$。理由：$a\\ge b$ 與 $a-c\\ge b-c$ 是同一個條件，兩邊較大的都對應同一個引數，只差一個常數 $c$。\n\n取 $a=C,\\ b=C+X,\\ c=C$，其中 $X=Ke^{-r(T-t)}-S_t$：\n\n$$\\max\\{C,\\,C+X\\}=C+\\max\\{0,\\,X\\}$$\n\n原式兩個 $C$ 一個是 $\\max$ 的第一引數，一個藏在第二引數裡，都被這一步吃掉，只剩外面的一個 $C$，是新式第 1 項。" }
+          - { from: [1, 2], to: [1], why: max-function,
+              ask: "括號裡的 0 和 Ke^{-r(T-t)}−S_t 從哪裡來？",
+              apply: "逐項減去 $C$：\n\n$$C-C=0,\\qquad (C+Ke^{-r(T-t)}-S_t)-C=Ke^{-r(T-t)}-S_t$$\n\n這兩個差放進 $\\max$ 的括號，就是新式的 $\\max\\{0,\\ Ke^{-r(T-t)}-S_t\\}$。第一個引數變成 0，是因為它本來就是 $C$；第二個引數剩下平價式裡 $C$ 以外的部分。" }
+        narration: "取較大值的兩個數，都含有 C，同時減掉 C，大小順序不變。所以 C 可以提到外面，裡面留下零，和履約價現值減股價，兩個取較大。"
+
+      - id: l2-d
+        title: 剩下的是一個賣權
+        from: '\fa{1}{\max\{0,\ Ke^{-r(T-t)}-S_t\}}'
+        to: '\fb{1}{P\big(Ke^{-r(T-t)},\,0,\,t\big)}'
+        terms:
+          - { from: [1], to: [1], why: put-option-payoff,
+              ask: "為什麼 max{0, K'−S_t} 是賣權，到期日怎麼變成 t？",
+              apply: "賣權的到期報酬是 $\\max\\{0,\\ K-S_T\\}$。把這個式子裡的履約價換成 $K'=Ke^{-r(T-t)}$，把「到期那一刻的股價」換成 $S_t$，就得到 $\\max\\{0,\\ K'-S_t\\}$。\n\n所以它是履約價 $K'$、到期日 $t$ 的賣權在到期時的報酬。記號 $P(K',0,t)$ 的第二個位置 0 是剩餘期限（在 $t$ 時剛好到期，剩 0），第三個位置 $t$ 是到期日。\n\n履約價 $K'$ 在 0 時就是已知常數，因為 $K,r,T,t$ 都是已知。到這裡 $w(t)=C(K,T-t,T)+P(K',0,t)$ 完成。" }
+        narration: "零和履約價現值減股價取較大，正好是賣權的到期報酬，履約價是 K 乘 e 的負 r 剩餘期限，到期日是選擇時點 t。所以後定選擇權的 t 時報酬，等於一個到期日 T 的買權，加一個到期日 t 的賣權。"
+
+  - id: l3
+    title: "3 後定選擇權的評價"
+    source_pages: [6, 7, 8, 9]
+    steps:
+      - id: l3-a
+        title: 價值是兩個選擇權的價值相加
+        from: '\fa{1}{w(t)=C(K,T-t,T)+P\big(Ke^{-r(T-t)},0,t\big)}'
+        to: 'w(0)=\fb{1}{C(K,T,T)}+\fb{2}{P\big(Ke^{-r(T-t)},\,t,\,t\big)}'
+        terms:
+          - { from: [1], to: [1, 2], why: no-arbitrage,
+              ask: "t 時刻的等式，為什麼可以搬到 0 時刻？",
+              apply: "用無套利。設組合 $V$ 是一個買權加一個賣權，後定選擇權是 $w$。上一節證明了在每個 $t$ 時的情境下 $w(t)=V(t)$。\n\n若 $w(0)>V(0)$：賣一份後定選擇權，買一個組合，0 時淨收 $w(0)-V(0)>0$。到了 $t$，兩邊價值相等，部位互相抵銷，沒有後續現金流。這是零風險的獲利，所以不會出現。$w(0)<V(0)$ 時反方向操作。因此 $w(0)=V(0)$。\n\n這一步靠的是「$t$ 時所有情境都相等」，所以不需要知道 $t$ 時的股價，直接比 0 時價格。" }
+          - { from: [1], to: [1, 2], why: discounted-price,
+              ask: "0 時刻組合的價值怎麼算？",
+              apply: "組合有兩個成員，各自是標準的歐式選擇權，0 時的價值用風險中立期望值折現。\n\n買權：履約價 $K$、到期日 $T$，0 時剩餘期限 $T$，價值 $C(K,T,T)$。\n\n賣權：到期日 $t$，剩餘期限 $t$。它的履約價 $K'=Ke^{-r(T-t)}$ 是由 $K,r,T,t$ 決定的常數，不是隨機變數，所以可以當成一般的賣權評價，價值 $P(K',t,t)$。\n\n兩項分別對應新式第 1、2 項，下面兩步各用一次 Black-Scholes。" }
+        narration: "沒有套利，後定選擇權今天的價值，要等於複製它的投資組合今天的價值。這個組合是一個到期日 T、履約價 K 的買權，加一個到期日 t、履約價 K 乘 e 的負 r 剩餘期限的賣權。兩個分別用 Black-Scholes 評價就好。"
+
+      - id: l3-b
+        title: 買權的價值
+        from: 'C(K,T,T)=\fa{1}{E^Q\!\left[\dfrac{C(K,0,T)}{B(T)}\Big|\mathcal F_0\right]}'
+        to: 'C(K,T,T)=\fb{1}{S_0N(d_1)-Ke^{-rT}N(d_2)}'
+        terms:
+          - { from: [1], to: [1], why: black-scholes-formula,
+              ask: "E^Q[C/B(T)] 怎麼算成 S₀N(d₁)−Ke^{-rT}N(d₂)？",
+              apply: "$C(K,0,T)=(S_T-K)^+$，$B(T)=e^{rT}$，所以\n\n$$E^Q\\big[e^{-rT}(S_T-K)^+\\big]=e^{-rT}E^Q\\big[S_T1_{\\{S_T>K\\}}\\big]-Ke^{-rT}\\,Q(S_T>K)$$\n\n第二項：$Q$ 下 $\\ln S_T=\\ln S_0+(r-\\tfrac12\\sigma^2)T+\\sigma\\sqrt T\\varepsilon$，$S_T>K\\iff-\\varepsilon<d_2$，所以 $Q(S_T>K)=N(d_2)$，$d_2=\\dfrac{\\ln(S_0/K)+(r-\\frac12\\sigma^2)T}{\\sigma\\sqrt T}$。\n\n第一項：以股價為計價單位換測度，$e^{-rT}E^Q[S_T1]=S_0\\,\\Pr{}^R(S_T>K)$。$R$ 下漂移多 $\\sigma^2$，機率是 $N(d_1)$，$d_1=d_2+\\sigma\\sqrt T$。\n\n合起來就是新式（細節在第 9 章資產或無償、現金或無償兩節有展開）。" }
+        narration: "買權的部分是標準的 Black-Scholes 買權，S 零乘 N d 1，減 K 乘 e 的負 rT 乘 N d 2。"
+
+      - id: l3-c
+        title: 賣權的價值
+        from: 'P\big(Ke^{-r(T-t)},t,t\big)=\fa{1}{E^Q\!\left[\dfrac{P\big(Ke^{-r(T-t)},0,t\big)}{B(t)}\Big|\mathcal F_0\right]}'
+        to: 'P=\fb{1}{Ke^{-rT}N(-y_2)}-\fb{2}{S_0N(-y_1)}'
+        terms:
+          - { from: [1], to: [1], why: black-scholes-formula,
+              ask: "為什麼可以直接套賣權的 Black-Scholes 公式？",
+              apply: "這個賣權是歐式、標的同一支股票（同樣的幾何布朗運動）、履約價 $K'$ 是常數、到期日 $t$，符合 Black-Scholes 的全部假設，只要把公式裡的（履約價，到期日）從 $(K,T)$ 換成 $(K',t)$。\n\nBlack-Scholes 賣權：$Ke^{-rT}N(-d_2)-S_0N(-d_1)$。換掉以後：\n\n$$P=K'e^{-rt}N(-d_2')-S_0N(-d_1')$$\n\n$d_1',d_2'$ 是用 $K'$ 和 $t$ 算的。第一項的係數 $K'e^{-rt}$ 與括號裡的 $d'$ 還要整理，下面兩個 term 各整理一處。" }
+          - { from: [1], to: [1], why: exponent-rules,
+              ask: "K'e^{-rt} 怎麼變成 Ke^{-rT}？",
+              apply: "把 $K'=Ke^{-r(T-t)}$ 代入係數：\n\n$$K'e^{-rt}=Ke^{-r(T-t)}\\cdot e^{-rt}=Ke^{-r(T-t)-rt}=Ke^{-rT}$$\n\n同底數相乘，指數相加，$-(T-t)-t=-T$，$t$ 被抵銷。意思是：先折現到 $t$ 再折現 $t$ 年，總共折現 $T$ 年。這就是新式第 1 項的 $Ke^{-rT}$。" }
+          - { from: [1], to: [2], why: log-and-exp,
+              ask: "d₁' 裡的 K' 怎麼消失，換成 y₁？",
+              apply: "寫出 $d_1'$ 的分子，只處理對數那一項：\n\n$$\\ln\\frac{S_0}{K'}+rt=\\ln S_0-\\ln K+r(T-t)+rt=\\ln\\frac{S_0}{K}+rT$$\n\n而 $\\ln\\dfrac{S_0}{Ke^{-rT}}=\\ln S_0-\\ln K+rT$，與上式相同。所以\n\n$$d_1'=\\frac{\\ln\\frac{S_0}{Ke^{-rT}}+\\frac{\\sigma^2}{2}t}{\\sigma\\sqrt t}=y_1$$\n\n分子的 $rt$ 被吃進對數，$K'$ 被換成 $Ke^{-rT}$。$d_2'=d_1'-\\sigma\\sqrt t$，所以 $y_2=y_1-\\sigma\\sqrt t$。這就是新式第 2 項 $S_0N(-y_1)$ 的由來。" }
+        narration: "賣權也是標準的 Black-Scholes 賣權，只是履約價換成 K 乘 e 的負 r 剩餘期限，到期日是 t。履約價再乘折現因子 e 的負 r t，指數相加，剛好是 K 乘 e 的負 rT。d 裡面的對數也一樣：S 零除以 K'，再加 r t，等於 S 零除以 K 乘 e 的負 rT。這樣整理出來，就是簡報第 9 頁 的寫法，我們記成 y 1 和 y 2，分母都是西格瑪根號 t。簡報第 6 到 8 頁 有幾處分母寫成根號 T，是印錯。"
+        added: true   # 簡報 p.6–p.8 分母 σ√T 與 σ√t 混用
+
+      - id: l3-d
+        title: 相加得到後定選擇權的價值
+        from: '\fa{1}{S_0N(d_1)-Ke^{-rT}N(d_2)}+\fa{2}{Ke^{-rT}N(-y_2)-S_0N(-y_1)}'
+        to: 'w(0)=\fb{1}{S_0\big[N(d_1)-N(-y_1)\big]}-\fb{2}{Ke^{-rT}\big[N(d_2)-N(-y_2)\big]}'
+        terms:
+          - { from: [1, 2], to: [1, 2], why: combine-terms,
+              ask: "四項怎麼分組，負號為什麼放到括號外？",
+              apply: "把兩個價值寫在一起：\n\n$$S_0N(d_1)-Ke^{-rT}N(d_2)+Ke^{-rT}N(-y_2)-S_0N(-y_1)$$\n\n含 $S_0$ 的兩項：$S_0N(d_1)-S_0N(-y_1)=S_0\\big[N(d_1)-N(-y_1)\\big]$。\n\n含 $Ke^{-rT}$ 的兩項：$-Ke^{-rT}N(d_2)+Ke^{-rT}N(-y_2)=-Ke^{-rT}\\big[N(d_2)-N(-y_2)\\big]$。提出 $-Ke^{-rT}$ 時，$N(d_2)$ 保持原樣，$N(-y_2)$ 前面本來是正號，提出負號後變成括號內的減號。\n\n兩組括號的形式相同，所以新式整齊地寫成「$S_0$ 乘一個差，減 $Ke^{-rT}$ 乘一個差」。" }
+        narration: "兩個價值加起來，S 零的項放一起，K 乘 e 的負 rT 的項放一起，各自提出來。後定選擇權的價值，就是 S 零乘 N d 1 減 N 負 y 1，減 K e 的負 rT 乘 N d 2 減 N 負 y 2。"
+
+      - id: l3-e
+        title: 兩個極端：t 趨近 0 或 T
+        from: '\fa{1}{t\to T},\qquad\fa{2}{t\to0}'
+        to: '\fb{1}{w(0)\to C(K,T,T)+P(K,T,T)},\qquad\fb{2}{w(0)\to\max\{C(K,T,T),\,P(K,T,T)\}}'
+        terms:
+          - { from: [1], to: [1], why: straddle,
+              ask: "t→T 時 y 為什麼變成 d，結果為什麼是 C+P？",
+              apply: "令 $t=T$ 代入 $y_1$：\n\n$$y_1=\\frac{\\ln\\frac{S_0}{Ke^{-rT}}+\\frac{\\sigma^2}{2}T}{\\sigma\\sqrt T}=\\frac{\\ln\\frac{S_0}{K}+rT+\\frac{\\sigma^2}{2}T}{\\sigma\\sqrt T}=d_1,\\qquad y_2=y_1-\\sigma\\sqrt T=d_2$$\n\n代入上一步的 $w(0)$：\n\n$$w(0)\\to S_0\\big[N(d_1)-N(-d_1)\\big]-Ke^{-rT}\\big[N(d_2)-N(-d_2)\\big]$$\n\n另一方面 $C+P=\\big[S_0N(d_1)-Ke^{-rT}N(d_2)\\big]+\\big[Ke^{-rT}N(-d_2)-S_0N(-d_1)\\big]$，同類項整理後與上式一致。所以極限是買權加賣權，也就是跨式。" }
+          - { from: [2], to: [2], why: max-function,
+              ask: "t→0 時為什麼剩下 max{C,P}？",
+              apply: "$t\\to0$ 時 $y_1$ 的分母 $\\sigma\\sqrt t\\to0$，分子趨近 $\\ln\\dfrac{S_0}{Ke^{-rT}}$（$S_0\\ne Ke^{-rT}$ 時不為 0），所以 $y_1,y_2$ 跑向 $\\pm\\infty$，由 $S_0$ 與 $Ke^{-rT}$ 的大小決定。\n\n若 $S_0>Ke^{-rT}$：$y\\to+\\infty$，$N(-y_1),N(-y_2)\\to0$，$w(0)\\to S_0N(d_1)-Ke^{-rT}N(d_2)=C$。\n\n若 $S_0<Ke^{-rT}$：$y\\to-\\infty$，$N(-y)\\to1$，$w(0)\\to S_0[N(d_1)-1]-Ke^{-rT}[N(d_2)-1]=Ke^{-rT}N(-d_2)-S_0N(-d_1)=P$。\n\n再看哪個較大：平價式 $C-P=S_0-Ke^{-rT}$，所以 $S_0>Ke^{-rT}$ 時 $C>P$，反之 $C<P$。兩種情況下極限都是較大者，即 $\\max\\{C,P\\}$。" }
+        narration: "t 趨近 T 的時候，y 1 變成 d 1，y 2 變成 d 2，價值就是買權加賣權，也就是跨式，最貴的選擇。t 趨近零，一開始就決定，價值是買權和賣權取較大。後定選擇權的價值就落在這兩個之間。簡報第 4 頁 說 t 等於 T 是複合選擇權，我們算出來是跨式，所以照跨式寫。"
+        added: true   # 簡報 p.4 的說法與計算不符（見 verify/ch11_lecture.py）

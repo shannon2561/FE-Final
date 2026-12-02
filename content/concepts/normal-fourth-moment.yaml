@@ -1,0 +1,22 @@
+id: normal-fourth-moment
+title: 常態分配的四次動差
+level: 大學
+summary: N(0, σ²) 的四次方期望值是 3σ⁴，所以平方的變異數是 2σ⁴。
+keywords:
+- fourth moment of normal distribution
+- Isserlis theorem
+- kurtosis
+- 常態分配四次動差
+body: |
+  若 $Z \sim N(0, \sigma^2)$：
+
+          $$E(Z^2) = \sigma^2, \qquad E(Z^4) = 3\sigma^4$$
+
+          所以
+
+          $$\mathrm{Var}(Z^2) = E(Z^4) - \big(E(Z^2)\big)^2 = 3\sigma^4 - \sigma^4 = 2\sigma^4$$
+
+          對 Wiener 增量 $\Delta B \sim N(0,\Delta t)$：$\mathrm{Var}\big((\Delta B)^2\big) = 2(\Delta t)^2$。
+links:
+- variance
+- standard-normal

@@ -1,0 +1,21 @@
+id: dividend-yield
+title: "股息殖利率 q"
+level: 大學
+summary: "股息每年占股價的比例；連續配息時，一小段時間 dt 內，每股可以領到 q·S·dt 的現金。"
+keywords: ["股息殖利率", "dividend yield", "continuous dividend yield", "q"]
+body: |
+  年殖利率 $q$ 的意思：股價 100 元、$q = 3\%$，一年領到大約 3 元股息。
+
+  Merton 模型把配息想成連續發生：在極短的時間 $dt$ 內，每持有一股，現金增加
+
+  $$q\,S_t\,dt$$
+
+  配息是從公司的價值裡拿出去的，所以除息之後股價會比較低。在風險中立的世界，股價的平均成長率因此不是 $r$，是 $r - q$：
+
+  $$dS_t = (r-q)S_t\,dt + \sigma S_t\,dz_t^Q$$
+
+  持有股票的總報酬 = 價格上漲的部分 + 股息的部分，兩者加起來才等於無風險利率 $r$。
+links:
+  - rate-of-return
+  - continuous-compounding
+  - percentage

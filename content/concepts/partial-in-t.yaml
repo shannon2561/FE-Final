@@ -1,0 +1,13 @@
+id: partial-in-t
+title: "偏微分"
+level: 大學
+summary: "多個變數的函數，只讓其中一個動，其他當成常數去微分。"
+keywords: ["偏微分", "partial derivative", "multivariable calculus"]
+body: |
+  $f(t, S)$ 有兩個變數。$\frac{\partial f}{\partial t}$ 是把 $S$ 固定，只看 $t$ 變動時 $f$ 的變化率。
+
+  若 $f$ 的式子裡根本沒有 $t$，例如 $f = \ln S$，那 $t$ 動了 $f$ 也不會變，所以
+
+  $$\frac{\partial f}{\partial t} = 0$$
+links:
+  - derivative

@@ -1,0 +1,12 @@
+id: complete-the-square
+title: "配方"
+level: 國中
+summary: "把 x² 加 x 的項，湊成一個完整的平方，再扣掉多算的常數。"
+keywords: ["配方法", "completing the square", "perfect square"]
+body: |
+  $$x^2 + 2ax = (x + a)^2 - a^2$$
+
+  例：$x^2 + 6x = (x + 3)^2 - 9$。
+  常態分配的密度裡常出現 $-\tfrac12\varepsilon^2 - c\,\varepsilon$ 這種式子，配方以後變成 $-\tfrac12(\varepsilon + c)^2 + \tfrac12 c^2$，就看得出新的中心點在 $-c$。
+links:
+  - expand-square

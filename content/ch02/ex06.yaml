@@ -1,0 +1,55 @@
+id: ch02-ex06
+chapter: ch02
+source: "2 股價動態過程及Ito定理.pdf p.38 習題6"
+title: 以新台幣計價的 IBM 股價
+problem: |
+  IBM 的股價過程及匯率變動過程為
+  $dS_t = \mu_S S_t\,dt + \sigma_S S_t\,dz_{S}$，
+  $dX_t = \mu_X X_t\,dt + \sigma_X X_t\,dz_{X}$，
+  $\mathrm{Cov}(dz_S, dz_X) = \rho\,dt$。
+  令 $f_t = S_tX_t$，求以新台幣計價之 IBM 股價 $f_t$ 的變動過程。
+answer: "\\frac{df_t}{f_t} = \\left(\\mu_S + \\mu_X + \\rho\\sigma_S\\sigma_X\\right)dt + \\sigma_S\\,dz_S + \\sigma_X\\,dz_X"
+
+steps:
+  - id: s1
+    title: 套用二維 Itô 定理
+    from: "dS_t = \\fa{1}{\\mu_S S_t\\,dt} + \\fa{2}{\\sigma_S S_t\\,dz_S},\\;\\;dX_t = \\fa{3}{\\mu_X X_t\\,dt} + \\fa{4}{\\sigma_X X_t\\,dz_X},\\;\\;\\fa{5}{dz_S\\,dz_X=\\rho\\,dt}"
+    to: "df = \\Big(\\fb{1}{\\frac{\\partial f}{\\partial t}} + \\fb{2}{\\frac{\\partial f}{\\partial S}\\mu_S S_t} + \\fb{3}{\\frac{\\partial f}{\\partial X}\\mu_X X_t} + \\fb{4}{\\tfrac12\\frac{\\partial^2 f}{\\partial S^2}\\sigma_S^2S_t^2} + \\fb{5}{\\tfrac12\\frac{\\partial^2 f}{\\partial X^2}\\sigma_X^2X_t^2} + \\fb{6}{\\frac{\\partial^2 f}{\\partial S\\partial X}\\sigma_S S_t\\,\\sigma_X X_t\\,\\rho}\\Big)dt + \\fb{7}{\\frac{\\partial f}{\\partial S}\\sigma_S S_t\\,dz_S} + \\fb{8}{\\frac{\\partial f}{\\partial X}\\sigma_X X_t\\,dz_X}"
+    terms:
+      - { from: [1], to: [2], why: ito-lemma-2d, ask: "$S$ 的漂移是怎麼進到 $f$ 的 $dt$ 係數裡的？", apply: "二維泰勒展開的一階項是 $\\frac{\\partial f}{\\partial S}dS+\\frac{\\partial f}{\\partial X}dX$。把 $dS=\\mu_SS_t\\,dt+\\sigma_SS_t\\,dz_S$ 代進第一部分，漂移那份是\n\n$$\\frac{\\partial f}{\\partial S}\\,\\mu_SS_t\\,dt$$\n\n$f$ 對 $S$ 的斜率乘 $S$ 的漂移，就是新式 $dt$ 括號裡的第 2 項。" }
+      - { from: [2], to: [4, 7], why: ito-lemma-2d, ask: "$\\sigma_SS_t\\,dz_S$ 為什麼同時出現在第 4 項和第 7 項？第 4 項裡的平方是怎麼來的？", apply: "第 7 項來自一階項：$\\frac{\\partial f}{\\partial S}\\sigma_SS_t\\,dz_S$。\n\n第 4 項來自二階項 $\\frac12\\frac{\\partial^2f}{\\partial S^2}(dS)^2$。$(dS)^2$ 中只有波動的平方留下來：\n\n$$(dS)^2=\\sigma_S^2S_t^2(dz_S)^2=\\sigma_S^2S_t^2\\,dt$$\n\n用了 $(dz_S)^2\\to dt$（$dz_S$ 的變異數是 $dt$）。其他項是高階小量。乘上 $\\frac12\\frac{\\partial^2f}{\\partial S^2}$ 就是第 4 項。" }
+      - { from: [3], to: [3], why: ito-lemma-2d, ask: "$X$ 的漂移進 $f$ 的方式和 $S$ 一樣嗎？", apply: "一樣。一階項 $\\frac{\\partial f}{\\partial X}dX$ 裡，漂移那份是 $\\frac{\\partial f}{\\partial X}\\mu_XX_t\\,dt$，$f$ 對 $X$ 的斜率乘 $X$ 的漂移，對應新式第 3 項。對 $X$ 的處理和對 $S$ 對稱，只是把 $S$ 換成 $X$。" }
+      - { from: [4], to: [5, 8], why: ito-lemma-2d, ask: "$X$ 的波動項為什麼也分到第 5 項和第 8 項？", apply: "和 $S$ 的情況對稱。一階項給出第 8 項 $\\frac{\\partial f}{\\partial X}\\sigma_XX_t\\,dz_X$。二階項 $\\frac12\\frac{\\partial^2f}{\\partial X^2}(dX)^2$ 中 $(dX)^2=\\sigma_X^2X_t^2(dz_X)^2=\\sigma_X^2X_t^2\\,dt$，給出第 5 項。" }
+      - { from: [5], to: [6], why: covariance-correlation, ask: "為什麼會多出一個含 $\\rho$ 的交叉項？$dz_S\\,dz_X$ 為什麼等於 $\\rho\\,dt$？", apply: "兩個變數的二階展開有交叉項。$(dS\\,\\partial_S+dX\\,\\partial_X)^2f$ 展開，交叉項是 $2\\frac{\\partial^2f}{\\partial S\\partial X}dS\\,dX$，乘上前面的 $\\frac12$，剩 $\\frac{\\partial^2f}{\\partial S\\partial X}dS\\,dX$。\n\n$$dS\\,dX=\\sigma_SS_t\\,\\sigma_XX_t\\,dz_S\\,dz_X$$\n\n題目給的條件 $\\mathrm{Cov}(dz_S,dz_X)=\\rho\\,dt$，意思是 $dz_S\\,dz_X\\to\\rho\\,dt$。道理和 $(dz)^2\\to dt$ 一樣：兩個 Brownian 運動的增量乘積累加起來（二次共變異）收斂到確定值 $\\rho\\,t$。代入得\n\n$$\\frac{\\partial^2f}{\\partial S\\partial X}\\,\\sigma_SS_t\\,\\sigma_XX_t\\,\\rho\\,dt$$\n\n這是第 6 項。含 $dt\\,dz$ 的交叉項是高階小量，丟掉。" }
+    narration: "f 同時取決於股價和匯率，所以用二維 Itô 定理。兩個隨機項不是獨立的，它們的乘積是 ρ dt，這會多出一個交叉項。"
+
+  - id: s2
+    title: 算出偏微分
+    from: "\\fa{1}{f=S_tX_t}"
+    to: "\\fb{1}{\\frac{\\partial f}{\\partial t}=0},\\;\\;\\fb{2}{\\frac{\\partial f}{\\partial S}=X_t},\\;\\;\\fb{3}{\\frac{\\partial f}{\\partial X}=S_t},\\;\\;\\fb{4}{\\frac{\\partial^2 f}{\\partial S^2}=\\frac{\\partial^2 f}{\\partial X^2}=0},\\;\\;\\fb{5}{\\frac{\\partial^2 f}{\\partial S\\partial X}=1}"
+    terms:
+      - { from: [1], to: [1], why: partial-in-t, ask: "$f=S_tX_t$ 為什麼 $\\frac{\\partial f}{\\partial t}=0$？$S_t$、$X_t$ 不都隨時間變嗎？", apply: "$f=S_tX_t$ 的式子裡沒有單獨出現 $t$。Itô 定理把 $S$、$X$ 當獨立變數，它們隨時間的變動由 $dS$、$dX$ 的項處理。偏微分 $\\frac{\\partial f}{\\partial t}$ 只量「$S$、$X$ 固定、只有時間流逝」的影響，$SX$ 的值不變，所以是 0。" }
+      - { from: [1], to: [2, 3, 5], why: partial-in-t, ask: "$\\frac{\\partial f}{\\partial S}$、$\\frac{\\partial f}{\\partial X}$ 和混合偏微分各是怎麼算的？", apply: "對 $S$ 偏微分時 $X$ 視為常數，$\\frac{\\partial(SX)}{\\partial S}=X$。對 $X$ 偏微分，$S$ 視為常數，得 $S$。\n\n混合偏微分是對 $\\frac{\\partial f}{\\partial S}=X$ 再對 $X$ 微分：$\\frac{\\partial X}{\\partial X}=1$。先對 $X$ 再對 $S$ 也得 1，兩個順序相同。" }
+      - { from: [1], to: [4], why: constant-derivative-zero, ask: "為什麼二階偏微分 $\\frac{\\partial^2f}{\\partial S^2}$ 和 $\\frac{\\partial^2f}{\\partial X^2}$ 都是 0？", apply: "$\\frac{\\partial f}{\\partial S}=X$ 不含 $S$，對 $S$ 再微分是 0。$\\frac{\\partial f}{\\partial X}=S$ 不含 $X$，對 $X$ 再微分也是 0。意思是 $f$ 對各自變數是線性的，單獨看沒有曲率。這題的二階修正全部來自混合項。" }
+    narration: "對 S 偏微分時，X 當常數，得到 X。對 X 偏微分得到 S。各自再微分一次都是零，但先對 S 再對 X 微分，得到 1。"
+
+  - id: s3
+    title: 代入並合併
+    from: "df = \\Big(\\fa{1}{0} + \\fa{2}{X_t\\mu_S S_t} + \\fa{3}{S_t\\mu_X X_t} + \\fa{4}{0} + \\fa{5}{0} + \\fa{6}{1\\cdot\\sigma_S S_t\\sigma_X X_t\\rho}\\Big)dt + \\fa{7}{X_t\\sigma_S S_t\\,dz_S} + \\fa{8}{S_t\\sigma_X X_t\\,dz_X}"
+    to: "df = \\fb{1}{\\left(\\mu_S+\\mu_X+\\rho\\sigma_S\\sigma_X\\right)S_tX_t}\\,dt + \\fb{2}{\\sigma_S S_tX_t\\,dz_S} + \\fb{3}{\\sigma_X S_tX_t\\,dz_X}"
+    terms:
+      - { from: [1, 4, 5], to: [], why: constant-derivative-zero, ask: "為什麼有三個 0 就直接消失了？", apply: "把 s2 的偏微分代進 s1 的 $dt$ 括號。第 1 項是 $\\frac{\\partial f}{\\partial t}=0$，第 4 項是 $\\frac12\\cdot0\\cdot\\sigma_S^2S_t^2$，第 5 項是 $\\frac12\\cdot0\\cdot\\sigma_X^2X_t^2$，都是 0。\n\n加 0 不改變和，所以這三項不進新式的括號。" }
+      - { from: [2, 3, 6], to: [1], why: combine-terms, ask: "剩下的三項怎麼合併成 $\\left(\\mu_S+\\mu_X+\\rho\\sigma_S\\sigma_X\\right)S_tX_t$？", apply: "剩下的三項：\n\n$$X_t\\mu_SS_t+S_t\\mu_XX_t+\\sigma_S\\sigma_X\\rho\\,S_tX_t$$\n\n每一項都含 $S_tX_t$：第一項是 $\\mu_S\\cdot S_tX_t$，第二項是 $\\mu_X\\cdot S_tX_t$，第三項是 $\\rho\\sigma_S\\sigma_X\\cdot S_tX_t$。把 $S_tX_t$ 提出來（分配律的反向）：\n\n$$\\left(\\mu_S+\\mu_X+\\rho\\sigma_S\\sigma_X\\right)S_tX_t$$\n\n這是新式第 1 項。" }
+      - { from: [7], to: [2], why: combine-terms, ask: "$X_t\\sigma_SS_t\\,dz_S$ 怎麼整理成 $\\sigma_SS_tX_t\\,dz_S$？", apply: "乘法可交換。$X_t\\sigma_SS_t=\\sigma_S\\cdot S_t\\cdot X_t$，把 $\\sigma_S$ 放前面、$S_tX_t$ 放在一起，後面接 $dz_S$。這樣之後除以 $f=S_tX_t$ 時容易看出約分。" }
+      - { from: [8], to: [3], why: combine-terms, ask: "$S_t\\sigma_XX_t\\,dz_X$ 怎麼整理成 $\\sigma_XS_tX_t\\,dz_X$？", apply: "同樣是乘法交換。$S_t\\sigma_XX_t=\\sigma_X\\cdot S_t\\cdot X_t$，寫成 $\\sigma_XS_tX_t\\,dz_X$，和上一項對稱。" }
+    narration: "三個零直接消失。剩下的三項都有 S 乘 X，把它們提出來，括號裡是 μ S 加 μ X 加 ρ σ S σ X。"
+
+  - id: s4
+    title: 兩邊除以 f
+    from: "df = \\fa{1}{\\left(\\mu_S+\\mu_X+\\rho\\sigma_S\\sigma_X\\right)S_tX_t\\,dt} + \\fa{2}{\\sigma_S S_tX_t\\,dz_S} + \\fa{3}{\\sigma_X S_tX_t\\,dz_X}"
+    to: "\\frac{df}{f} = \\fb{1}{\\left(\\mu_S+\\mu_X+\\rho\\sigma_S\\sigma_X\\right)dt} + \\fb{2}{\\sigma_S\\,dz_S} + \\fb{3}{\\sigma_X\\,dz_X}"
+    terms:
+      - { from: [1], to: [1], why: cancel-common-factor, ask: "除以 $f$ 以後，$dt$ 的係數為什麼只剩 $\\mu_S+\\mu_X+\\rho\\sigma_S\\sigma_X$？", apply: "$f=S_tX_t$。$dt$ 那一項除以 $f$：\n\n$$\\frac{\\left(\\mu_S+\\mu_X+\\rho\\sigma_S\\sigma_X\\right)S_tX_t\\,dt}{S_tX_t}=\\left(\\mu_S+\\mu_X+\\rho\\sigma_S\\sigma_X\\right)dt$$\n\n$S_t,X_t>0$，可以約掉。左邊 $\\frac{df}{f}$ 是報酬率，右邊是報酬率的漂移。" }
+      - { from: [2], to: [2], why: cancel-common-factor, ask: "$\\sigma_S\\,dz_S$ 為什麼不再有 $S_tX_t$？", apply: "$\\frac{\\sigma_SS_tX_t\\,dz_S}{S_tX_t}=\\sigma_S\\,dz_S$。$S_tX_t$ 上下相同，約掉，剩下的 $\\sigma_S\\,dz_S$ 就是 $S$ 的報酬率波動。" }
+      - { from: [3], to: [3], why: cancel-common-factor, ask: "$\\sigma_X\\,dz_X$ 為什麼也一樣乾淨？", apply: "$\\frac{\\sigma_XS_tX_t\\,dz_X}{S_tX_t}=\\sigma_X\\,dz_X$，$S_tX_t$ 約掉。結果是新台幣計價的報酬率波動有兩份來源：股價的 $\\sigma_S\\,dz_S$ 和匯率的 $\\sigma_X\\,dz_X$，兩者的相關性已經放在漂移的 $\nho\\sigma_S\\sigma_X$ 裡。" }
+    narration: "f 就是 S 乘 X，兩邊同除以 f，每一項的 S 乘 X 都約掉。這表示以新台幣計價的 IBM 股價，漂移是兩者的漂移加上相關項。"

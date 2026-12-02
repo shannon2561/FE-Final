@@ -1,0 +1,31 @@
+id: binomial-risk-neutral-q
+title: 二項樹的風險中立機率 q
+level: 大學
+summary: q = (e^{rΔt} − d)/(u − d)：讓股票的期望報酬率剛好等於無風險利率的上升機率。
+keywords:
+- risk-neutral probability
+- 風險中立機率
+- binomial model
+- no-arbitrage condition 0<q<1
+body: '二項樹每期的上升機率取
+
+
+  $$q = \frac{e^{r\Delta t}-d}{u-d}$$
+
+
+  這個 $q$ 讓股票平均成長率等於利率：
+
+
+  $$q\,S u + (1-q)\,S d = S\,e^{r\Delta t}$$
+
+
+  它不是真實世界股價真的上升的機率，是用來定價的工具。用它算期望值再折現，剛好等於用股票和銀行複製出來的成本。
+
+  $0<q<1$ 等價於 $d<e^{r\Delta t}<u$，反過來的話就有套利：例如 $e^{r\Delta t}<d$，借錢買股票，無論漲跌都賺。
+
+  '
+links:
+- no-arbitrage
+- risk-neutral-measure
+- binomial-tree
+- discount-factor

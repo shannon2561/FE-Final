@@ -1,0 +1,16 @@
+id: integral-change-of-variable
+title: "積分的變數變換"
+level: 高中
+summary: "把積分裡的變數換成另一個，被積函數、dx 和上下限都要跟著換。"
+keywords: ["換元積分", "integration by substitution", "change of variables in an integral"]
+body: |
+  令 $y = \sigma\sqrt\tau\,z + x$，則 $dy = \sigma\sqrt\tau\,dz$，上下限也用同一條式子換算：
+
+  $$\int_a^b f(y)\,dy = \int_{(a-x)/(\sigma\sqrt\tau)}^{(b-x)/(\sigma\sqrt\tau)} f\big(\sigma\sqrt\tau\,z+x\big)\,\sigma\sqrt\tau\,dz$$
+
+  三件事缺一不可：被積函數代換、微小量 $dy$ 換成 $dz$ 乘上係數、上下限換算。
+  例：$\int_0^2 2x\,dx$ 令 $u = x^2$，$du = 2x\,dx$，上下限變成 0 到 4，結果 $\int_0^4 du = 4$。
+links:
+  - chain-rule
+  - definite-integral
+  - substitution

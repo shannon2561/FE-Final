@@ -1,0 +1,15 @@
+id: correlation-matrix
+title: "相關係數矩陣"
+level: 大學
+summary: "把 n 個變數兩兩之間的相關係數排成表：對角線是 1，第 i 列第 j 行是 ρᵢⱼ，左右對稱。"
+keywords: ["correlation matrix", "相關係數矩陣", "covariance matrix", "共變異數矩陣"]
+body: |
+  $$\Sigma = \begin{pmatrix} 1 & \rho_{12} & \cdots & \rho_{1n}\\ \rho_{21} & 1 & \cdots & \rho_{2n}\\ \vdots & \vdots & \ddots & \vdots\\ \rho_{n1} & \rho_{n2} & \cdots & 1\end{pmatrix},\qquad \rho_{ij}=\rho_{ji}$$
+
+  對角線是 1，因為每個變數跟自己的相關係數是 1。
+  三個變數的例子：$\rho_{12}=0.4$、$\rho_{13}=0.2$、$\rho_{23}=-0.3$，就是一張 $3\times3$ 的表。
+  變數經過換算（例如變成兩個資產的比值）之後，相關係數會變，要用共變異數重算一次：
+  $\rho(X,Y)=\mathrm{Cov}(X,Y)/(\sigma_X\sigma_Y)$。
+links:
+  - covariance-correlation
+  - variance

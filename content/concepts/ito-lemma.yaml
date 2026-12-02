@@ -1,0 +1,16 @@
+id: ito-lemma
+title: "Itô 定理"
+level: 研究所
+summary: "股價 S 服從隨機過程時，S 的函數 f(t,S) 的變動過程怎麼算。"
+keywords: ["Itô's lemma", "伊藤引理", "Itô formula", "stochastic calculus"]
+body: |
+  若 $dX_t = a\,dt + b\,dz_t$，$f = f(t, X_t)$，則
+
+  $$df = \left(\frac{\partial f}{\partial t} + \frac{\partial f}{\partial X}a + \frac12\frac{\partial^2 f}{\partial X^2}b^2\right)dt + \frac{\partial f}{\partial X}b\,dz_t$$
+
+  跟一般微積分的連鎖律比，多了 $\frac12\frac{\partial^2 f}{\partial X^2}b^2\,dt$ 這一項。
+  推導做法是把 $df$ 用泰勒展開寫到二階，再用 $(dz)^2 \to dt$ 化簡。
+links:
+  - taylor-expansion
+  - dz-squared-dt
+  - partial-in-t

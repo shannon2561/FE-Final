@@ -1,0 +1,20 @@
+id: girsanov-theorem
+title: "Girsanov 定理"
+level: 研究所
+summary: "用 exp(∫β dw − ½∫β² dt) 當密度換測度，布朗運動只是多了一個 β dt 的漂移，波動不變。"
+keywords: ["Girsanov theorem", "Girsanov 定理", "Cameron-Martin", "drift change"]
+body: |
+  設 $w^Q$ 是 $Q$ 下的布朗運動，$\beta_t$ 是一個適當的過程（要滿足可積條件，例如 Novikov 條件）。定義
+
+  $$\xi_t = \frac{d\tilde Q}{dQ}\Big|_{\mathcal F_t} = e^{\int_0^t \beta_s\,dw^Q_s - \frac12\int_0^t \beta_s^2\,ds}$$
+
+  則在 $\tilde Q$ 下
+
+  $$w^{\tilde Q}_t = w^Q_t - \int_0^t\beta_s\,ds,\qquad\text{即}\quad dw^Q_t = dw^{\tilde Q}_t + \beta_t\,dt$$
+
+  是布朗運動。$\beta$ 只改變漂移，不改變波動 $\sigma$。
+  常數 $\beta$ 時，$\xi_t = e^{\beta w^Q_t - \frac12\beta^2 t}$，可以直接檢查它平均是 1，而且 $w^Q_t$ 在 $\tilde Q$ 下平均變成 $\beta t$。
+links:
+  - radon-nikodym
+  - change-of-measure
+  - wiener-process

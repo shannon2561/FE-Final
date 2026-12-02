@@ -1,0 +1,16 @@
+id: radon-nikodym
+title: "Radon-Nikodym 導數"
+level: 研究所
+summary: "兩個測度的機率密度比值；用它當權重，就能把一個測度下的期望值換成另一個測度下的。"
+keywords: ["Radon-Nikodym derivative", "likelihood ratio", "密度比", "change of measure density"]
+body: |
+  若 $\tilde Q$ 和 $Q$ 等價，存在正的隨機變數 $\xi = \dfrac{d\tilde Q}{dQ}$，使得對任何事件 $A$：
+
+  $$\tilde Q(A) = E^{Q}\big[\xi\,1_{\{A\}}\big]$$
+
+  也就是 $\xi$ 是「$\tilde Q$ 的密度」除以「$Q$ 的密度」。$\xi$ 大的地方，$\tilde Q$ 認為比較可能發生。
+  例：$Q$ 下正面機率 0.5，$\tilde Q$ 下正面機率 0.7，則正面時 $\xi = 0.7/0.5 = 1.4$，反面時 $\xi = 0.3/0.5 = 0.6$。平均 $0.5(1.4) + 0.5(0.6) = 1$。
+links:
+  - probability-density
+  - probability-measure
+  - indicator-function

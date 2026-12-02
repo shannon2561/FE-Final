@@ -1,0 +1,177 @@
+id: ch03-ex01
+chapter: ch03
+source: "3 BS模型和BS選擇權定價公式_260916_005303.pdf p.29 習題（Feyman-Kac 定理證明；配合 p.10–19）"
+title: Feynman-Kac 定理證明
+problem: |
+  若 $C(t,S)$ 滿足 Black-Scholes 偏微分方程 $rC=C_t+rSC_S+\tfrac12\sigma^2S^2C_{SS}$，
+  終端條件 $C(T,S)=\max(S-K,0)$，證明
+  $C_t=e^{-r(T-t)}E^{Q}[C_T\mid\mathcal F_t]=S_tN(d_1)-Ke^{-r(T-t)}N(d_2)$。
+  （簡報 p.29 只寫「Feyman-Kac 定理證明」。p.12–19 已經證明第二個等號，第一個等號簡報沒證，這裡兩個都做。）
+answer: 'C_t=e^{-r(T-t)}E^{Q}\left[C_T\mid\mathcal F_t\right]=S_tN(d_1)-Ke^{-r(T-t)}N(d_2)'
+
+steps:
+  - id: s1
+    title: 對折現後的價格 e^{-rt}C 用 Itô 定理
+    from: '\fa{1}{g(t,S_t)=e^{-rt}C(t,S_t)},\quad \fa{2}{dS_t=rS_t\,dt+\sigma S_t\,dz^{Q}_t}'
+    to: 'dg=e^{-rt}\Big(\fb{1}{C_t-rC}+\fb{2}{rS_tC_S}+\fb{3}{\tfrac12\sigma^2S_t^2C_{SS}}\Big)dt+\fb{4}{e^{-rt}\sigma S_tC_S\,dz^{Q}_t}'
+    terms:
+      - { from: [1], to: [1], why: partial-in-t,
+          ask: "e^{-rt} 本來只是折現因子，為什麼對 t 偏微分會多出一個 −rC？",
+          apply: "$g=e^{-rt}C(t,S)$ 是兩個都跟 $t$ 有關的因子相乘：折現因子隨 $t$ 縮小，$C$ 自己也顯含 $t$。所以對 $t$ 微分要用乘法規則，兩個因子各被微分一次：\n\n$$\\frac{\\partial g}{\\partial t}=\\underbrace{(-r e^{-rt})\\,C}_{\\text{折現因子在動}}+\\underbrace{e^{-rt}\\,C_t}_{C\\text{ 顯含 }t}=e^{-rt}\\,(C_t-rC)$$\n\n多出的 $-rC$ 來自第一塊。提出 $e^{-rt}$ 後括號裡的 $C_t-rC$ 就是新式第 1 項。" }
+      - { from: [2], to: [2, 3, 4], why: ito-lemma,
+          ask: "這裡 S 的漂移為什麼寫 r（原本是 μ 的位置）？dS 又怎麼同時生出三項？",
+          apply: "在風險中立測度 $Q$ 下，股價過程是 $dS_t=rS_t\\,dt+\\sigma S_t\\,dz^Q_t$（lecture 2.4 的換測度）。Itô 定理的完整式是\n\n$$dg=g_t\\,dt+g_S\\,dS+\\tfrac12 g_{SS}(dS)^2$$\n\n其中 $g_S=e^{-rt}C_S$，$g_{SS}=e^{-rt}C_{SS}$。把 $dS$ 代進 $g_S\\,dS$：\n\n$$g_S\\,dS=e^{-rt}C_S\\,(rS_t\\,dt+\\sigma S_t\\,dz^Q_t)$$\n\n漂移那塊給新式第 2 項 $e^{-rt}rS_tC_S\\,dt$，波動那塊給第 4 項 $e^{-rt}\\sigma S_tC_S\\,dz^Q_t$。二階項要算 $(dS)^2$，用乘法表 $(dt)^2=0,\\ dt\\,dz=0,\\ (dz)^2=dt$，得 $(dS)^2=\\sigma^2S_t^2\\,dt$。所以 $\\tfrac12g_{SS}(dS)^2=e^{-rt}\\tfrac12\\sigma^2S_t^2C_{SS}\\,dt$，這是第 3 項。一個 $dS$ 同時出現在一階項和二階項，所以生出三塊。" }
+      - { from: [1, 2], to: [1, 2, 3, 4], why: ito-lemma,
+          ask: "dg 的各塊怎麼湊成括號？為什麼可以把 e^{-rt} 提出來？",
+          apply: "把上面三個來源的 $dt$ 係數寫在一起：\n\n$$dg=\\big[\\,e^{-rt}(C_t-rC)+e^{-rt}rS_tC_S+e^{-rt}\\tfrac12\\sigma^2S_t^2C_{SS}\\,\\big]dt+e^{-rt}\\sigma S_tC_S\\,dz^Q_t$$\n\n每一塊都帶 $e^{-rt}$，因為 $g$ 對 $C$ 是線性的：每次微分只作用在 $C$ 上（$e^{-rt}$ 原樣留下）或作用在 $e^{-rt}$ 上（變成 $-re^{-rt}$，也還是 $e^{-rt}$ 的倍數）。提出公因子後，括號裡的三塊加上 $dz$ 項，就是新式的第 1、2、3 項（dt）和第 4 項（dz）。" }
+    narration: "第一個等號，要看折現後的價格 e 的負 r t 乘 C，在 Q 測度之下怎麼動。股價在 Q 下的漂移是 r。用 Itô 定理，dt 的係數有四塊。對 t 偏微分，除了 C t，還多一個負 r C，因為 e 的負 r t 也在動。接著是 r S C S 和二分之一西格瑪平方 S 平方 C S S。dz 的係數是 e 的負 r t 乘西格瑪 S 乘 C S。"
+    added: true   # 簡報沒證第一個等號，這步和後三步是我補的
+
+  - id: s2
+    title: 套用 PDE，dt 的係數是零
+    from: 'dg=e^{-rt}\fa{1}{\Big(C_t-rC+rS_tC_S+\tfrac12\sigma^2S_t^2C_{SS}\Big)}dt+\fa{2}{e^{-rt}\sigma S_tC_S\,dz^{Q}_t}'
+    to: 'dg=\fb{1}{0}+\fb{2}{e^{-rt}\sigma S_tC_S\,dz^{Q}_t}'
+    terms:
+      - { from: [1], to: [1], why: black-scholes-pde,
+          ask: "為什麼括號整個等於 0？PDE 跟這個括號是怎麼對上的？",
+          apply: "題目的 PDE 是\n\n$$rC=C_t+rSC_S+\\tfrac12\\sigma^2S^2C_{SS}$$\n\n把左邊的 $rC$ 全部移到右邊：\n\n$$0=C_t-rC+rSC_S+\\tfrac12\\sigma^2S^2C_{SS}$$\n\n右邊正好是括號。PDE 對所有 $(t,S)$ 都成立，沿著路徑代入 $S=S_t$ 也成立，所以括號在每個時刻都是 $0$，$e^{-rt}\\cdot0\\cdot dt=0$，新式第 1 項是 $0$。" }
+      - { from: [2], to: [2], why: wiener-process,
+          ask: "dz 那一項為什麼沒有跟著消失？",
+          apply: "PDE 只管 $dt$ 的係數，只能消掉 $dt$ 那一塊。$dz$ 的係數 $e^{-rt}\\sigma S_tC_S$ 含有 $C_S$（價格對股價的敏感度），一般不為零，PDE 沒有任何一條式子能讓它消失。所以它原樣帶到新式第 2 項，$dg$ 因此變成純粹的隨機積分，下一步就是從這個形狀看出 martingale。" }
+    narration: "括號裡正好是 Black-Scholes 偏微分方程移項以後的左邊，PDE 說它等於零。所以 dt 的部分整個消失，只剩 dz 這一項。"
+    added: true
+
+  - id: s3
+    title: 沒有 dt 項，所以是 martingale
+    from: '\fa{1}{g_T-g_t=\int_t^T e^{-ru}\sigma S_uC_S\,dz^{Q}_u}'
+    to: '\fb{1}{E^{Q}\left[g_T\mid\mathcal F_t\right]=g_t}'
+    terms:
+      - { from: [1], to: [1], why: martingale,
+          ask: "為什麼積分會變成期望值？怎麼看出 g 是 martingale？",
+          apply: "令 $H_u=e^{-ru}\\sigma S_uC_S(u,S_u)$，則 $g_T-g_t=\\int_t^TH_u\\,dz^Q_u$。Itô 積分是黎曼和的極限，而且係數取每個小區間的左端點：\n\n$$\\int_t^TH_u\\,dz_u=\\lim\\sum_iH_{u_i}\\,(z_{u_{i+1}}-z_{u_i})$$\n\n看每一項的條件期望。$H_{u_i}$ 只用到 $u_i$ 以前的資訊，在 $\\mathcal F_{u_i}$ 已知；增量 $\\Delta z_i$ 與 $\\mathcal F_{u_i}$ 獨立且平均為 $0$。所以\n\n$$E[H_{u_i}\\Delta z_i\\mid\\mathcal F_{u_i}]=H_{u_i}\\,E[\\Delta z_i]=0$$\n\n再用塔性質 $E[\\cdot\\mid\\mathcal F_t]=E\\big[E[\\cdot\\mid\\mathcal F_{u_i}]\\mid\\mathcal F_t\\big]$，每一項對 $\\mathcal F_t$ 的條件期望都是 $0$。有限和是 $0$，取極限（$L^2$ 收斂，條件期望對 $L^2$ 極限連續）仍是 $0$。適用條件是 $E\\int_t^TH_u^2\\,du<\\infty$，滿足時這個積分是真正的 martingale，否則只是局部 martingale（ex01 敘述裡的「係數夠規矩」就是這個）。所以 $E^Q[g_T-g_t\\mid\\mathcal F_t]=0$。" }
+      - { from: [1], to: [1], why: conditional-expectation,
+          ask: "E[g_T−g_t|F_t]=0 怎麼變成 E[g_T|F_t]=g_t？g_t 為什麼能拿出來？",
+          apply: "條件期望是線性的：\n\n$$E^Q[g_T-g_t\\mid\\mathcal F_t]=E^Q[g_T\\mid\\mathcal F_t]-E^Q[g_t\\mid\\mathcal F_t]$$\n\n$g_t=e^{-rt}C(t,S_t)$ 只由時刻 $t$ 已知的 $S_t$ 決定，是 $\\mathcal F_t$ 可測的，已知的量在條件期望裡等於自己：$E^Q[g_t\\mid\\mathcal F_t]=g_t$。所以左邊 $=E^Q[g_T\\mid\\mathcal F_t]-g_t=0$，移項就是新式 $E^Q[g_T\\mid\\mathcal F_t]=g_t$，這正是 martingale 的定義。" }
+    narration: "只剩 dz 的過程，從 t 到 T 的增量，是一個 dz 的積分。Wiener 過程的增量平均是零，所以取條件期望，增量消失。也就是說 g 在 Q 之下的條件期望值，等於現在的 g。這裡假設積分的係數夠規矩，這是 martingale 而不是局部 martingale 的條件。"
+    added: true
+
+  - id: s4
+    title: 還原成 C
+    from: '\fa{1}{e^{-rT}E^{Q}\left[C_T\mid\mathcal F_t\right]=e^{-rt}C_t}'
+    to: '\fb{1}{C_t=e^{-r(T-t)}E^{Q}\left[C_T\mid\mathcal F_t\right]}'
+    terms:
+      - { from: [1], to: [1], why: equation-both-sides,
+          ask: "e^{-rT} 和 e^{-rt} 怎麼變成 e^{-r(T−t)}？",
+          apply: "由 $g_T=e^{-rT}C_T$、$g_t=e^{-rt}C_t$，martingale 式 $E^Q[g_T\\mid\\mathcal F_t]=g_t$ 變成\n\n$$e^{-rT}E^Q[C_T\\mid\\mathcal F_t]=e^{-rt}C_t$$\n\n兩邊同乘 $e^{rt}$：右邊剩 $C_t$，左邊係數 $e^{rt}e^{-rT}=e^{-r(T-t)}$。所以\n\n$$C_t=e^{-r(T-t)}E^Q[C_T\\mid\\mathcal F_t]$$" }
+      - { from: [1], to: [1], why: known-factor-out,
+          ask: "e^{-rT} 為什麼可以從條件期望裡拿出來？",
+          apply: "$r$ 是常數，$e^{-rT}$ 是確定的數，對任何資訊集都已知，是 $\\mathcal F_t$ 可測的。已知的因子可以拿出條件期望：$E[aX\\mid\\mathcal F_t]=a\\,E[X\\mid\\mathcal F_t]$。martingale 式左邊原本是 $E^Q[e^{-rT}C_T\\mid\\mathcal F_t]$，拿出 $e^{-rT}$ 之後才能用 $e^{rt}$ 跟它合併。若利率是隨機的，這一步就不成立。" }
+    narration: "把 g 換回 e 的負 r t 乘 C，T 時刻是 e 的負 r T 乘 C T，這時 e 的負 r T 是常數，可以放到期望值外面。兩邊乘 e 的 r t，就得到第一個等號：C t 等於 e 的負 r 乘 T 減 t，乘 C T 的條件期望。"
+    added: true
+
+  - id: s5
+    title: 代入買權報酬，拆成兩項
+    from: '\fa{1}{C_T=\max(S_T-K,0)=(S_T-K)\,1_{\{S_T>K\}}}'
+    to: 'C_t=\fb{1}{e^{-r\tau}E^{Q}\left[S_T\,1_{\{S_T>K\}}\mid\mathcal F_t\right]}-\fb{2}{Ke^{-r\tau}E^{Q}\left[1_{\{S_T>K\}}\mid\mathcal F_t\right]},\quad \tau=T-t'
+    terms:
+      - { from: [1], to: [1, 2], why: call-option-payoff,
+          ask: "max(S_T−K, 0) 為什麼可以寫成 (S_T−K) 乘一個指示函數？",
+          apply: "逐情況對照。$S_T>K$ 時，$\\max(S_T-K,0)=S_T-K$，指示函數是 $1$，右邊也是 $S_T-K$。$S_T\\le K$ 時，左邊是 $0$，指示函數是 $0$，右邊也是 $0$。兩種情況都相等，所以是恆等式。代入 $C_t=e^{-r\\tau}E^Q[C_T\\mid\\mathcal F_t]$（$\\tau=T-t$），期望值裡就是 $(S_T-K)1_{\\{S_T>K\\}}$。" }
+      - { from: [1], to: [1, 2], why: indicator-function,
+          ask: "寫成指示函數，對後面的計算有什麼好處？",
+          apply: "$\\max$ 是分段函數，沒辦法直接拆開。乘進指示函數之後變成普通的乘法：\n\n$$(S_T-K)\\,1_{\\{S_T>K\\}}=S_T\\,1_{\\{S_T>K\\}}-K\\,1_{\\{S_T>K\\}}$$\n\n兩塊各自留著一個 $1_{\\{S_T>K\\}}$，這就是新式第 1 項和第 2 項裡期望值的被積函數。指示函數的好處是履約條件被收進一個因子，後面可以單獨變成機率或積分範圍。" }
+      - { from: [1], to: [1, 2], why: expectation-linearity,
+          ask: "K 為什麼能拿出期望值，S_T 不行？",
+          apply: "期望值是線性的：$E[aX+bY]=aE[X]+bE[Y]$，$a,b$ 是常數。$K$ 是常數，所以 $E^Q[K\\,1_{\\{S_T>K\\}}\\mid\\mathcal F_t]=K\\,E^Q[1_{\\{S_T>K\\}}\\mid\\mathcal F_t]$。$S_T$ 是隨機變數，而且跟指示函數一起決定 $S_T>K$ 時的值，不能寫成 $E[S_T]\\cdot E[1]$（兩者不獨立），要整塊 $S_T1_{\\{S_T>K\\}}$ 留在期望值裡。最後 $e^{-r\\tau}$ 乘到兩項上，就是新式。" }
+    narration: "買權的報酬是股價減履約價，而且只有股價高過履約價才有。寫成乘以指示函數，期望值就能拆成兩項，第一項記成 E 一，第二項記成 E 二，要分開算。"
+
+  - id: s6
+    title: 把 S_T 寫成標準常態的函數
+    from: '\fa{1}{dS_t=rS_t\,dt+\sigma S_t\,dz^{Q}_t}'
+    to: '\fb{1}{S_T=S_t\,e^{(r-\frac12\sigma^2)\tau+\sigma\sqrt{\tau}\,\varepsilon}},\quad \fb{2}{\varepsilon\sim N(0,1)}'
+    terms:
+      - { from: [1], to: [1], why: gbm-solution,
+          ask: "S_T 的式子怎麼從 dS=rS dt+σS dz 解出來？−½σ² 哪來的？",
+          apply: "直接積分 $dS/S$ 會漏掉 Itô 修正，要先轉成 $\\ln S$。令 $f=\\ln S$：$f_t=0$，$f_S=1/S$，$f_{SS}=-1/S^2$。Itô 定理：\n\n$$d\\ln S_t=\\frac1S\\,dS_t+\\tfrac12\\left(-\\frac1{S^2}\\right)(dS_t)^2=(r\\,dt+\\sigma\\,dz^Q_t)-\\tfrac12\\sigma^2\\,dt$$\n\n（這跟 ch02 習題 4 是同一個計算，$\\mu$ 換成 $r$。）漂移裡多出的 $-\\tfrac12\\sigma^2$ 來自二階項。從 $t$ 積分到 $T$：\n\n$$\\ln S_T=\\ln S_t+(r-\\tfrac12\\sigma^2)\\tau+\\sigma\\,(z^Q_T-z^Q_t)$$\n\n兩邊取指數就是新式第 1 項。" }
+      - { from: [1], to: [2], why: wiener-process,
+          ask: "z_T−z_t 為什麼能換成 √τ·ε？",
+          apply: "Wiener 過程的增量服從 $z_T-z_t\\sim N(0,\\,T-t)=N(0,\\tau)$。若 $\\varepsilon\\sim N(0,1)$，則 $\\sqrt\\tau\\,\\varepsilon$ 的平均是 $0$、變異數是 $\\tau$，也是常態，所以兩者同分布。我們只需要 $S_T$ 的分布來算期望值，用 $\\sqrt\\tau\\,\\varepsilon$ 取代 $z_T-z_t$ 沒有損失，這就是新式第 2 項。" }
+    narration: "Q 之下股價的解，漂移是 r 減二分之一西格瑪平方。布朗運動從 t 到 T 的增量是根號 τ 乘上標準常態 ε，所以到期股價就是 S t 乘 e 的某個次方，裡面只有 ε 是隨機的。"
+
+  - id: s7
+    title: 股價高過履約價，等於 ε 大於 −d₂
+    from: '\fa{1}{S_T>K}'
+    to: '\fb{1}{\varepsilon>-d_2},\quad d_2=\dfrac{\ln\frac{S_t}{K}+\left(r-\frac12\sigma^2\right)\tau}{\sigma\sqrt\tau}'
+    terms:
+      - { from: [1], to: [1], why: log-and-exp,
+          ask: "兩邊取對數，不等號為什麼不用變向？",
+          apply: "$\\ln$ 是嚴格遞增函數，$S_T>K\\iff\\ln S_T>\\ln K$。把上一步的 $\\ln S_T$ 代入：\n\n$$\\ln S_t+(r-\\tfrac12\\sigma^2)\\tau+\\sigma\\sqrt\\tau\\,\\varepsilon>\\ln K$$\n\n這樣就把乘法的條件變成加法，$\\varepsilon$ 單獨出現在左邊的一項裡。" }
+      - { from: [1], to: [1], why: inequality-rearrange,
+          ask: "不等式怎麼一步步變成 ε>−d₂？",
+          apply: "把 $\\varepsilon$ 以外的項移到右邊：\n\n$$\\sigma\\sqrt\\tau\\,\\varepsilon>\\ln K-\\ln S_t-(r-\\tfrac12\\sigma^2)\\tau=-\\Big[\\ln\\frac{S_t}{K}+(r-\\tfrac12\\sigma^2)\\tau\\Big]$$\n\n除以 $\\sigma\\sqrt\\tau>0$（方向不變）：\n\n$$\\varepsilon>-\\frac{\\ln\\frac{S_t}{K}+(r-\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}=-d_2$$\n\n分數正好是 $d_2$ 的定義，所以條件就是 $\\varepsilon>-d_2$。" }
+    narration: "兩邊取對數，再把 ε 以外的東西移到另一邊，條件變成 ε 大於負的 d 二。簡報這裡把右邊整個寫出來，d 二就是 d 一減西格瑪根號 τ。"
+
+  - id: s8
+    title: E₂ 是一個機率
+    from: '\fa{1}{E_2=Ke^{-r\tau}\Pr\!\left(\varepsilon>-d_2\right)}'
+    to: '\fb{1}{Ke^{-r\tau}N(d_2)}'
+    terms:
+      - { from: [1], to: [1], why: normal-cdf,
+          ask: "Pr(ε>−d₂) 為什麼等於 N(d₂)？",
+          apply: "$$\\Pr(\\varepsilon>-d_2)=1-\\Pr(\\varepsilon\\le-d_2)=1-N(-d_2)$$\n\n標準常態密度 $\\varphi$ 是偶函數，$\\varphi(x)=\\varphi(-x)$，所以\n\n$$N(-x)=\\int_{-\\infty}^{-x}\\varphi(u)\\,du=\\int_{x}^{\\infty}\\varphi(u)\\,du=1-N(x)$$\n\n取 $x=d_2$，$1-N(-d_2)=N(d_2)$。" }
+      - { from: [1], to: [1], why: indicator-function,
+          ask: "指示函數的期望值為什麼是機率？",
+          apply: "$1_A$ 只取兩個值：機率 $\\Pr(A)$ 時是 $1$，其餘是 $0$。\n\n$$E[1_A]=1\\cdot\\Pr(A)+0\\cdot(1-\\Pr(A))=\\Pr(A)$$\n\n這裡 $A=\\{S_T>K\\}$，由 s7 等於 $\\{\\varepsilon>-d_2\\}$。$Ke^{-r\\tau}$ 是常數，留在前面，所以 $E_2=Ke^{-r\\tau}\\Pr(\\varepsilon>-d_2)$。" }
+    narration: "指示函數的期望值就是機率。標準常態大於負 d 二的機率，因為鐘形曲線左右對稱，等於小於 d 二的機率，也就是 N d 二。所以 E 二等於 K 乘 e 的負 r τ 乘 N d 二。"
+
+  - id: s9
+    title: E₁ 先把 ε 的函數寫成積分
+    from: '\fa{1}{E_1=e^{-r\tau}E^{Q}\!\left[S_te^{(r-\frac12\sigma^2)\tau+\sigma\sqrt\tau\,\varepsilon}\,1_{\{\varepsilon>-d_2\}}\right]}'
+    to: 'E_1=\fb{1}{S_te^{-\frac12\sigma^2\tau}}\int_{-d_2}^{\infty}\fb{2}{e^{\sigma\sqrt\tau\,\varepsilon}}\,\fb{3}{\tfrac{1}{\sqrt{2\pi}}e^{-\varepsilon^2/2}}\,d\varepsilon'
+    terms:
+      - { from: [1], to: [1], why: exponent-rules,
+          ask: "e^{−rτ} 和 e^{rτ} 怎麼消掉？剩下的常數為什麼可以移到外面？",
+          apply: "把 $S_T$ 代入並合併指數：\n\n$$e^{-r\\tau}\\cdot S_te^{(r-\\frac12\\sigma^2)\\tau+\\sigma\\sqrt\\tau\\varepsilon}=S_t\\,e^{-r\\tau+r\\tau}\\,e^{-\\frac12\\sigma^2\\tau}\\,e^{\\sigma\\sqrt\\tau\\varepsilon}=S_te^{-\\frac12\\sigma^2\\tau}\\,e^{\\sigma\\sqrt\\tau\\varepsilon}$$\n\n$S_t$ 在時刻 $t$ 已知，$\\sigma,\\tau$ 是常數，所以 $S_te^{-\\frac12\\sigma^2\\tau}$ 不含 $\\varepsilon$，可以放到期望值（積分）外面，是新式第 1 項。" }
+      - { from: [1], to: [2], why: known-factor-out,
+          ask: "e^{σ√τ ε} 為什麼要留在積分裡面？",
+          apply: "它含有隨機變數 $\\varepsilon$，期望值的作用就是對 $\\varepsilon$ 的所有可能值加權平均，所以不能抽出去。它和指示函數一起構成被積函數 $e^{\\sigma\\sqrt\\tau\\,\\varepsilon}1_{\\{\\varepsilon>-d_2\\}}$，$e^{\\sigma\\sqrt\\tau\\,\\varepsilon}$ 是新式第 2 項。" }
+      - { from: [1], to: [3], why: normal-density,
+          ask: "期望值怎麼寫成積分？密度函數哪裡來？",
+          apply: "$\\varepsilon\\sim N(0,1)$ 的密度是 $\\varphi(x)=\\frac1{\\sqrt{2\\pi}}e^{-x^2/2}$。對隨機變數的函數 $g(\\varepsilon)$，$E[g(\\varepsilon)]=\\int g(x)\\varphi(x)\\,dx$。這裡 $g(x)=e^{\\sigma\\sqrt\\tau\\,x}1_{\\{x>-d_2\\}}$。指示函數在 $x\\le-d_2$ 時為 $0$，積分只剩 $(-d_2,\\infty)$，所以\n\n$$E_1=S_te^{-\\frac12\\sigma^2\\tau}\\int_{-d_2}^{\\infty}e^{\\sigma\\sqrt\\tau\\,x}\\,\\tfrac1{\\sqrt{2\\pi}}e^{-x^2/2}\\,dx$$\n\n多出的 $\\tfrac1{\\sqrt{2\\pi}}e^{-\\varepsilon^2/2}$ 是新式第 3 項。" }
+    narration: "E 一前面的 e 的負 r τ，和股價裡的 e 的 r τ 抵消。剩下 S t 乘 e 的負二分之一西格瑪平方 τ，是常數，放在積分外面。ε 是標準常態，期望值就是積分，要乘上標準常態的密度函數。1 的指示函數把積分範圍限制在負 d 二到無限大。"
+
+  - id: s10
+    title: 配方，指數變成平移後的常態密度
+    from: 'E_1=S_te^{-\frac12\sigma^2\tau}\int_{-d_2}^{\infty}\fa{1}{e^{\sigma\sqrt\tau\,\varepsilon-\frac12\varepsilon^2}}\tfrac{1}{\sqrt{2\pi}}d\varepsilon'
+    to: 'E_1=S_t\int_{-d_2}^{\infty}\fb{1}{\tfrac{1}{\sqrt{2\pi}}e^{-\frac12\left(\varepsilon-\sigma\sqrt\tau\right)^2}}\,d\varepsilon'
+    terms:
+      - { from: [1], to: [1], why: complete-the-square,
+          ask: "為什麼要配方？配完怎麼看出密度和消掉的常數？",
+          apply: "目標是把指數整理成平均數為 $a$ 的常態密度的形狀 $-\\frac12(\\varepsilon-a)^2$。展開\n\n$$-\\tfrac12(\\varepsilon-a)^2=-\\tfrac12\\varepsilon^2+a\\varepsilon-\\tfrac12a^2$$\n\n跟被積函數的指數 $\\sigma\\sqrt\\tau\\,\\varepsilon-\\tfrac12\\varepsilon^2$ 比較，一次項係數對得上 $a=\\sigma\\sqrt\\tau$，差一個 $\\tfrac12a^2=\\tfrac12\\sigma^2\\tau$，補回去：\n\n$$\\sigma\\sqrt\\tau\\,\\varepsilon-\\tfrac12\\varepsilon^2=-\\tfrac12(\\varepsilon-\\sigma\\sqrt\\tau)^2+\\tfrac12\\sigma^2\\tau$$\n\n所以被積函數 $=e^{\\frac12\\sigma^2\\tau}\\cdot\\frac1{\\sqrt{2\\pi}}e^{-\\frac12(\\varepsilon-\\sigma\\sqrt\\tau)^2}$。$e^{\\frac12\\sigma^2\\tau}$ 提到積分外，與前面的 $e^{-\\frac12\\sigma^2\\tau}$ 相乘為 $1$，只剩 $S_t$。積分裡就是新式的密度：平均數移到 $\\sigma\\sqrt\\tau$ 的常態。" }
+    narration: "指數裡有 σ 根號 τ 乘 ε，減二分之一 ε 平方，配方成負二分之一乘 ε 減 σ 根號 τ 的平方，再加二分之一 σ 平方 τ。多出來的這個 e 的二分之一 σ 平方 τ，剛好和積分外面的 e 的負二分之一 σ 平方 τ 抵消。剩下的是中心移到 σ 根號 τ 的常態密度。"
+
+  - id: s11
+    title: 換元，積分變成 N(d₁)
+    from: 'E_1=S_t\fa{1}{\int_{-d_2}^{\infty}\tfrac{1}{\sqrt{2\pi}}e^{-\frac12\left(\varepsilon-\sigma\sqrt\tau\right)^2}d\varepsilon},\quad \varepsilon^{\prime}=-\varepsilon+\sigma\sqrt\tau'
+    to: 'E_1=S_t\fb{1}{\int_{-\infty}^{d_1}\tfrac{1}{\sqrt{2\pi}}e^{-\frac12\varepsilon^{\prime2}}d\varepsilon^{\prime}}=\fb{2}{S_tN(d_1)}'
+    terms:
+      - { from: [1], to: [1], why: integral-change-of-variable,
+          ask: "換元時上下限和 dε 的負號怎麼處理？",
+          apply: "令 $\\varepsilon'=-\\varepsilon+\\sigma\\sqrt\\tau$。\n\n$$(\\varepsilon-\\sigma\\sqrt\\tau)^2=(-\\varepsilon')^2=\\varepsilon'^2$$\n\n下限 $\\varepsilon=-d_2$ 對應 $\\varepsilon'=d_2+\\sigma\\sqrt\\tau=d_1$；上限 $\\varepsilon\\to\\infty$ 對應 $\\varepsilon'\\to-\\infty$；$d\\varepsilon=-d\\varepsilon'$。代入：\n\n$$\\int_{\\varepsilon=-d_2}^{\\infty}f\\,d\\varepsilon=\\int_{\\varepsilon'=d_1}^{-\\infty}f\\,(-d\\varepsilon')=\\int_{-\\infty}^{d_1}f\\,d\\varepsilon'$$\n\n$d\\varepsilon$ 的負號和上下限對調的負號互相抵消，被積函數變成標準常態密度 $\\frac1{\\sqrt{2\\pi}}e^{-\\varepsilon'^2/2}$。" }
+      - { from: [1], to: [2], why: normal-cdf,
+          ask: "這個積分為什麼剛好是 N(d₁)？",
+          apply: "標準常態累積分配的定義就是 $N(x)=\\int_{-\\infty}^{x}\\frac1{\\sqrt{2\\pi}}e^{-u^2/2}du$。上一步的積分是 $x=d_1$ 的情況，所以等於 $N(d_1)$。乘上積分外面的 $S_t$，$E_1=S_tN(d_1)$。" }
+    narration: "令 ε 撇等於負 ε 加 σ 根號 τ。指數裡的平方變成 ε 撇的平方。積分的下限 ε 等於負 d 二，換算成 ε 撇是 d 二加 σ 根號 τ，也就是 d 一。上限無限大變成負無限大，dε 變成負的 dε 撇，兩個負號抵消，積分變成從負無限大到 d 一，這就是 N d 一。所以 E 一是 S t 乘 N d 一。"
+
+  - id: s12
+    title: 兩項合併
+    from: '\fa{1}{E_1=S_tN(d_1)},\quad \fa{2}{E_2=Ke^{-r\tau}N(d_2)}'
+    to: 'C_t=\fb{1}{S_tN(d_1)-Ke^{-r(T-t)}N(d_2)},\quad d_1=\dfrac{\ln\frac{S_t}{K}+\left(r+\frac12\sigma^2\right)\tau}{\sigma\sqrt\tau},\ d_2=d_1-\sigma\sqrt\tau'
+    terms:
+      - { from: [1, 2], to: [1], why: black-scholes-formula,
+          ask: "E₁、E₂ 合起來為什麼就是 Black-Scholes 公式？減號從哪來？",
+          apply: "s5 把 $C_t$ 拆成 $E_1-E_2$：$E_2$ 是履約價 $K$ 的那一塊，前面帶負號。代入 $E_1=S_tN(d_1)$ 和 $E_2=Ke^{-r\\tau}N(d_2)$：\n\n$$C_t=S_tN(d_1)-Ke^{-r(T-t)}N(d_2)$$\n\n這是證明的終點，$\\tau=T-t$。" }
+      - { from: [1, 2], to: [1], why: substitution,
+          ask: "d₁ 和 d₂ 的關係是怎麼定下來的？",
+          apply: "s7 得到的是 $d_2=\\dfrac{\\ln\\frac{S_t}{K}+(r-\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}$。s11 換元時 $E_1$ 的上限是 $d_2+\\sigma\\sqrt\\tau$，把它定義成 $d_1$：\n\n$$d_1=d_2+\\sigma\\sqrt\\tau=\\frac{\\ln\\frac{S_t}{K}+(r-\\frac12\\sigma^2)\\tau+\\sigma^2\\tau}{\\sigma\\sqrt\\tau}=\\frac{\\ln\\frac{S_t}{K}+(r+\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}$$\n\n所以 $d_2=d_1-\\sigma\\sqrt\\tau$。$d_1$ 裡是 $+\\frac12\\sigma^2$，$d_2$ 裡是 $-\\frac12\\sigma^2$。" }
+    narration: "E 一減 E 二，就是 Black-Scholes 買權公式。d 一是 d 二加上西格瑪根號 τ，d 一、d 二的差是西格瑪根號 τ。證明完成。"

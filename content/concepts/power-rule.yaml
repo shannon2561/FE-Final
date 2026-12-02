@@ -1,0 +1,13 @@
+id: power-rule
+title: "冪函數微分"
+level: 高中
+summary: "x 的 n 次方微分，變成 n 乘 x 的 n-1 次方。"
+keywords: ["冪函數微分", "power rule", "derivative of x^n"]
+body: |
+  $$\frac{d}{dx}x^n = n\,x^{n-1}$$
+
+  例：$\frac{d}{dx}x^3 = 3x^2$。倒數也適用，因為 $\frac1x = x^{-1}$：
+
+  $$\frac{d}{dx}\frac1x = \frac{d}{dx}x^{-1} = -x^{-2} = -\frac1{x^2}$$
+links:
+  - exponent-rules

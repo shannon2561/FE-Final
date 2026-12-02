@@ -1,0 +1,536 @@
+// 財務工程教室：Blender 預先算好的教室畫面（assets/scene/*.mp4）＋貼在白板和投影幕上的內容
+import { quadMatrix } from "./warp.js";
+import { tex, md, esc } from "./content.js";
+
+const $ = (s) => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+const REC = !!params.get("rec");                       // 錄影模式：不顯示控制，自動播放
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const stage = $("#stage");
+const state = { phase: "loading", view: "door", data: null, scene: null, voice: { chapters: [] }, lesson: null };
+window.__app = state;
+
+const SURF = {                                          // 設計尺寸（要和 style.css 一致）
+  boards: { el: $("#boards"), w: 1000, h: 460 },
+  screen: { el: $("#screen"), w: 440, h: 380 },   // 選章節時，投影幕上的章節說明
+};
+
+// ---------- 舞台尺寸和貼合 ----------
+function layout() {
+  const W = stage.clientWidth, H = stage.clientHeight;
+  stage.style.setProperty("--s", W / 1600);
+  state.W = W; state.H = H;
+  placeSurfaces();
+}
+function placeSurface(key, view) {
+  const S = SURF[key];
+  // 講課時白板右邊留給老師，字只放左邊那一塊（scene.json 的 "lesson" 四邊形）；選單用整塊白板
+  const qk = key === "boards" && view === "board" ? "lesson" : key;
+  const q = state.scene && state.scene.views[view] && state.scene.views[view][qk];
+  if (!q) return;
+  if (key === "boards") { S.w = 1000; S.h = view === "board" ? 583 : 460; $("#boards-in").style.height = S.h + "px"; }
+  const px = (c) => [c[0] * state.W, c[1] * state.H];
+  // scene.json 的四個角：左下、右下、右上、左上
+  const quad = [px(q[3]), px(q[2]), px(q[1]), px(q[0])];
+  S.el.style.width = S.w + "px";
+  S.el.style.height = S.h + "px";
+  if (key === "screen") { const a = $("#screen-in"); a.style.width = S.w + "px"; a.style.height = S.h + "px"; }
+  S.el.style.transform = quadMatrix(S.w, S.h, quad);
+}
+function placeSurfaces() {
+  if (!state.scene) return;
+  const v = state.view;
+  if (v === "seat" || v === "board") placeSurface("boards", v);
+  if (v === "seat") placeSurface("screen", v);
+}
+function setView(v) {
+  state.view = v;
+  SURF.boards.el.hidden = !(v === "seat" || v === "board");
+  SURF.screen.el.hidden = v !== "seat";
+  placeSurfaces();
+}
+window.addEventListener("resize", layout);
+
+// ---------- 背景影片（兩個 video 輪流，換片時不會閃黑） ----------
+const vids = [$("#vA"), $("#vB")];
+const still = $("#still");
+let cur = 0;
+function clipUrl(name) { return `assets/scene/${name}.mp4`; }
+function showStill(name) {
+  still.src = `assets/scene/${name}.png`;
+  still.classList.add("on");
+}
+// 播放一段背景影片。loop=false 時，播完才 resolve；影片缺檔就直接 resolve，介面照常運作
+function playClip(name, { loop = false } = {}) {
+  return new Promise((resolve) => {
+    const nxt = vids[1 - cur], old = vids[cur];
+    let done = false;
+    const finish = () => { if (!done) { done = true; resolve(); } };
+    nxt.onerror = () => { console.warn("缺少影片", name); finish(); };
+    nxt.onended = loop ? null : finish;
+    nxt.loop = loop;
+    nxt.src = clipUrl(name);
+    nxt.onloadeddata = () => {
+      nxt.currentTime = 0;
+      nxt.play().then(() => {
+        nxt.classList.add("on");
+        still.classList.remove("on");
+        old.classList.remove("on");
+        old.pause();
+        cur = 1 - cur;
+        if (loop) finish();
+      }).catch(finish);
+    };
+    nxt.load();
+  });
+}
+function skipClip() {
+  const v = vids[cur];
+  if (v.duration && !v.loop) v.currentTime = Math.max(0, v.duration - 0.05);
+}
+
+// ---------- 載入 ----------
+async function load() {
+  const j = (u) => fetch(u).then((r) => (r.ok ? r.json() : null));
+  const [data, scene, voice] = await Promise.all([j("data/content.json"), j("assets/scene/scene.json"), j("assets/voice/index.json")]);
+  state.data = data; state.scene = scene; state.voice = voice || { chapters: [] };
+  showStill("door_still");
+  layout();
+  $("#loading").hidden = true;
+  state.phase = "intro";
+}
+
+// ---------- 開場：門口 → 亮暗轉場 → 老師走進來 ----------
+async function enterClassroom() {
+  state.phase = "transition";
+  const intro = $("#intro"), fade = $("#fade");
+  intro.style.opacity = 0;
+  fade.style.transition = "none";
+  fade.style.background = "#fff";
+  fade.style.opacity = 0;
+  void fade.offsetWidth;
+  fade.style.transition = "opacity .5s ease-out";
+  fade.style.opacity = 1;
+  await sleep(550);
+  fade.style.transition = "background .45s linear";
+  fade.style.background = "#000";
+  await sleep(500);
+  intro.hidden = true;
+  setView("seat");
+  $("#boards").hidden = true;
+  $("#screen").hidden = true;          // 老師走進來的時候，白板和投影幕上先不放字
+  const walk = playClip("walkin");
+  fade.style.transition = "opacity .7s ease-in";
+  fade.style.opacity = 0;
+  state.phase = "walkin";
+  await walk;
+  await playClip("idle_seat", { loop: true });
+  state.phase = "menu";
+  showMenu();
+}
+function startKey() {
+  if (state.phase === "intro") enterClassroom();
+  else if (state.phase === "walkin") skipClip();
+}
+window.addEventListener("keydown", (e) => { if (state.phase === "intro" || state.phase === "walkin") startKey(); });
+window.addEventListener("pointerdown", () => { if (state.phase === "intro" || state.phase === "walkin") startKey(); });
+
+// ---------- 白板上的選單 ----------
+function showMenu(chId) {
+  state.phase = "menu";
+  if (state.lesson) stopLesson();
+  setView("seat");
+  hideHud();
+  caption("");
+  const b = $("#boards-in");
+  if (!chId) {
+    b.innerHTML = `<div class="menu"><h2>選章節</h2><div class="sub">財務工程與金融創新（一）</div><div class="grid">${state.data.chapters.map((c, i) => {
+      const n = c.id.replace("ch", "").replace(/^0/, "");
+      const meta = [c.lecture ? "課程講解" : "", c.exercises.length ? `習題 ${c.exercises.length} 題` : ""].filter(Boolean).join("　");
+      return `<button class="mbtn" data-ch="${c.id}">第 ${n} 章　${esc(c.title)}<small>${meta}</small></button>`;
+    }).join("")}</div></div>`;
+    b.querySelectorAll("[data-ch]").forEach((x) => {
+      x.addEventListener("click", () => showMenu(x.dataset.ch));
+      x.addEventListener("mouseenter", () => previewChapter(x.dataset.ch));
+      x.addEventListener("mouseleave", () => previewChapter(null));
+      x.addEventListener("focus", () => previewChapter(x.dataset.ch));
+    });
+    previewChapter(null);
+  } else {
+    const c = state.data.chapters.find((x) => x.id === chId);
+    b.innerHTML = `<div class="menu"><button class="mback" data-back>← 換一章</button><h2>${esc(c.title)}</h2><div class="grid">
+      ${c.lecture ? `<button class="mbtn" data-lec>課程講解<small>照簡報的順序，把每一步講清楚</small></button>` : ""}
+      ${c.exercises.map((e) => `<button class="mbtn" data-ex="${e.id}">習題：${esc(e.title)}<small>${esc((e.source || "").replace(/^.*pdf\s*/i, ""))}</small></button>`).join("")}</div></div>`;
+    b.querySelector("[data-back]").onclick = () => showMenu();
+    previewChapter(chId);
+    b.querySelector("[data-lec]")?.addEventListener("click", () => startLesson(c, "lecture"));
+    b.querySelectorAll("[data-ex]").forEach((x) => x.addEventListener("click", () => startLesson(c, "exercise", x.dataset.ex)));
+  }
+  placeSurfaces();
+}
+
+// 投影幕上的章節說明：滑鼠移到哪一章，就列出那一章的小節和習題
+function previewChapter(chId) {
+  const a = $("#screen-in");
+  if (state.view !== "seat") return;
+  if (!chId) { a.innerHTML = `<div class="hint">把滑鼠移到白板上的章節，這裡會顯示那一章講什麼。</div>`; return; }
+  const c = state.data.chapters.find((x) => x.id === chId);
+  const secs = c.lecture ? c.lecture.sections.map((s) => s.title) : [];
+  const more = (arr, n) => arr.slice(0, n).map((t) => `<li>${esc(t)}</li>`).join("") + (arr.length > n ? `<li>⋯⋯還有 ${arr.length - n} 項</li>` : "");
+  a.innerHTML = `<h3>${esc(c.title)}</h3>
+    ${secs.length ? `<h4>課程講解（${secs.length} 節）</h4><ul>${more(secs, 3)}</ul>` : ""}
+    ${c.exercises.length ? `<h4>習題（${c.exercises.length} 題）</h4><ul>${more(c.exercises.map((e) => e.title), 3)}</ul>` : ""}`;
+}
+
+// ---------- 講解 ----------
+function buildPages(doc, kind) {
+  const pages = [];
+  if (kind === "exercise") {
+    pages.push({ type: "problem", doc });
+    doc.steps.forEach((s) => pages.push({ type: "step", s, sec: "" }));
+    pages.push({ type: "answer", doc });
+  } else {
+    doc.sections.forEach((sec) => sec.steps.forEach((s) => pages.push({ type: "step", s, sec: sec.title })));
+  }
+  return pages;
+}
+function voiceUrl(L, key) { return `assets/voice/${L.chapter.id}/${key}.mp3`; }
+function hasVoice(L) { return state.voice.chapters.includes(L.chapter.id) && !params.get("mute"); }
+
+async function startLesson(chapter, kind, exId) {
+  const doc = kind === "lecture" ? chapter.lecture : chapter.exercises.find((e) => e.id === exId) || chapter.exercises[0];
+  state.phase = "lesson";
+  SURF.boards.el.hidden = true;
+  setView("transition");
+  await playClip("push_board");
+  await playClip("idle_board", { loop: true });
+  const L = state.lesson = { chapter, kind, doc, pages: buildPages(doc, kind), i: 0, playing: true, audio: new Audio(), dur: {}, tick: 0, token: 0, concepts: [], path: [] };
+  if (hasVoice(L)) {
+    try { L.dur = await fetch(`assets/voice/${chapter.id}/durations.json`).then((r) => r.json()); } catch (e) { L.dur = {}; }
+  }
+  setView("board");
+  showHud();
+  goPage(0);
+}
+function stopLesson() {
+  const L = state.lesson;
+  if (!L) return;
+  L.token++;
+  L.audio.pause();
+  cancelAnimationFrame(L.tick);
+  clearTimeout(L.next);
+  state.lesson = null;
+}
+function pageKey(L, p) { return p.type === "step" ? `${L.doc.id}.${p.s.id}` : ""; }
+function pageSeconds(L, p) {
+  const k = pageKey(L, p);
+  if (k && L.dur[k]) return L.dur[k];
+  if (p.type === "step") return Math.max(3, (p.s.narration || "").length * 0.3 + 1.5);
+  if (p.type === "problem") return Math.max(5, p.doc.problem.length * 0.12);
+  return 5;
+}
+
+function renderPage(L) {
+  const p = L.pages[L.i];
+  const b = $("#boards-in");
+  if (p.type === "problem") {
+    b.innerHTML = `<div class="prob"><span class="tag">題目</span>${md(p.doc.problem)}</div>`;
+  } else if (p.type === "answer") {
+    b.innerHTML = `<div class="prob"><span class="tag">答案</span><div class="fm"><div>${tex(p.doc.answer, true)}</div></div></div>`;
+  } else {
+    const s = p.s;
+    const whys = [...new Set((s.terms || []).map((t) => t.why))].filter((w) => state.data.concepts[w]);
+    b.innerHTML = `<div class="page">
+      <div class="tit"><span>${esc(s.title)}${s.added ? '<span class="added">補充說明</span>' : ""}</span><span class="sec">${esc(p.sec)}</span></div>
+      <div class="fm" data-fit><div>${tex(s.from, true)}</div></div>
+      <div class="arrow">⇓</div>
+      <div class="fm" data-fit><div>${tex(s.to, true)}</div></div>
+      <div class="whys">${whys.map((w) => `<button class="chip" data-why="${w}"><b>為什麼</b>${esc(state.data.concepts[w].title)}</button>`).join("")}</div>
+    </div>`;
+    const page = b.querySelector(".page");
+    (s.terms || []).forEach((t, k) => {
+      (t.from || []).forEach((n) => page.querySelectorAll(".fa-" + n).forEach((e) => markTerm(e, k)));
+      (t.to || []).forEach((n) => page.querySelectorAll(".fb-" + n).forEach((e) => markTerm(e, k)));
+    });
+    page.querySelectorAll(".term").forEach((e) => {
+      e.addEventListener("mouseenter", () => lightTerm(page, e, true));
+      e.addEventListener("mouseleave", () => lightTerm(page, e, false));
+      e.addEventListener("click", () => { const k = +e.dataset.k.split(",")[0]; openConcept(s.terms[k].why, { s, k }); });
+    });
+    page.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => { const k = (s.terms || []).findIndex((t) => t.why === c.dataset.why); openConcept(c.dataset.why, { s, k }); }));
+    fitPage(page);
+  }
+  $("#h-count").textContent = `${L.i + 1} / ${L.pages.length}`;
+}
+function fitPage(page) {
+  // 每條公式太寬就縮小，整頁太高也縮小，讓一頁剛好放得進白板
+  page.querySelectorAll("[data-fit]").forEach((box) => {
+    const inner = box.firstElementChild;
+    inner.style.transform = "";
+    const k = Math.min(1, (box.clientWidth - 20) / inner.scrollWidth);
+    if (k < 1) inner.style.transform = `scale(${k})`;
+    box.style.height = inner.getBoundingClientRect().height ? "" : "";
+  });
+  page.style.transform = "";
+  const k = Math.min(1, (SURF.boards.h - 8) / page.scrollHeight);
+  if (k < 1) page.style.transform = `scale(${k})`;
+}
+function markTerm(e, k) {
+  e.classList.add("term");
+  e.dataset.k = e.dataset.k ? e.dataset.k + "," + k : String(k);
+}
+function lightTerm(page, e, on) {
+  const ks = e.dataset.k.split(",");
+  page.querySelectorAll(".term").forEach((t) => {
+    const mine = t.dataset.k.split(",");
+    const hit = ks.find((k) => mine.includes(k));
+    t.classList.toggle("hl", on && hit !== undefined);
+    for (let c = 1; c < 4; c++) t.classList.remove("hl-" + c);
+    if (on && hit !== undefined) t.classList.add("hl-" + (+hit % 4));
+  });
+}
+function setMark(k) {
+  const page = $("#boards-in .page");
+  if (!page) return;
+  page.querySelectorAll(".term").forEach((t) => {
+    const mine = t.dataset.k.split(",");
+    const on = k !== null && mine.includes(String(k));
+    t.classList.toggle("mark", on);
+    for (let c = 1; c < 4; c++) t.classList.remove("hl-" + c);
+    if (on) t.classList.add("hl-" + (k % 4));
+  });
+}
+
+function caption(text) {
+  const c = $("#caption");
+  c.textContent = text || "";
+  c.hidden = !text;
+}
+
+// 播放一頁：口白 → 講到哪一項就標哪一項 → 講完換下一頁
+function goPage(i) {
+  const L = state.lesson;
+  if (!L) return;
+  L.i = Math.max(0, Math.min(L.pages.length - 1, i));
+  L.token++;
+  const token = L.token;
+  cancelAnimationFrame(L.tick);
+  clearTimeout(L.next);
+  L.audio.pause();
+  renderPage(L);
+  const p = L.pages[L.i];
+  caption(p.type === "step" ? p.s.narration || "" : "");
+  const dur = pageSeconds(L, p);
+  const terms = p.type === "step" ? p.s.terms || [] : [];
+  const key = pageKey(L, p);
+  const useAudio = key && L.dur[key];
+  L.clock = { t: 0, dur, start: performance.now(), base: 0 };
+  if (useAudio) {
+    L.audio.src = voiceUrl(L, key);
+    L.audio.currentTime = 0;
+    L.audio.muted = !!params.get("mute");
+    if (L.playing) L.audio.play().catch(() => {});
+  }
+  const loop = () => {
+    if (token !== L.token) return;
+    let t;
+    if (useAudio) t = L.audio.currentTime;
+    else { t = L.clock.base + (L.playing ? (performance.now() - L.clock.start) / 1000 : 0); }
+    L.clock.t = t;
+    const u = t / dur;
+    if (terms.length) {
+      const f = (u - 0.12) / 0.8;                          // 前 12% 先看整頁，之後每一項平均分到時間
+      setMark(f < 0 || f > 1 ? (f > 1 ? terms.length - 1 : null) : Math.min(terms.length - 1, Math.floor(f * terms.length)));
+    }
+    const finished = useAudio ? L.audio.ended : t >= dur;
+    if (finished && L.playing) {
+      L.next = setTimeout(() => { if (token === L.token && L.playing) { if (L.i < L.pages.length - 1) goPage(L.i + 1); else endOfLesson(); } }, 800);
+      return;
+    }
+    L.tick = requestAnimationFrame(loop);
+  };
+  L.tick = requestAnimationFrame(loop);
+}
+function endOfLesson() {
+  caption("這一段講完了。想看別的，按「目錄」。");
+}
+function pauseLesson() {
+  const L = state.lesson;
+  if (!L || !L.playing) return;
+  L.playing = false;
+  L.audio.pause();
+  L.clock.base = L.clock.t;
+  $("#h-play").textContent = "播放";
+}
+function resumeLesson() {
+  const L = state.lesson;
+  if (!L || L.playing) return;
+  L.playing = true;
+  const p = L.pages[L.i], key = pageKey(L, p);
+  if (key && L.dur[key]) L.audio.play().catch(() => {});
+  $("#h-play").textContent = "暫停";
+  goPageContinue(L, L.clock.t);        // 從目前進度接著播，不重畫頁面、不重播口白
+}
+function goPageContinue(L, t0) {
+  // 從目前進度接著播（不重畫頁面、不重新播口白）
+  const token = ++L.token;
+  const p = L.pages[L.i], dur = pageSeconds(L, p);
+  const terms = p.type === "step" ? p.s.terms || [] : [];
+  const key = pageKey(L, p), useAudio = key && L.dur[key];
+  L.clock.base = t0; L.clock.start = performance.now();
+  const loop = () => {
+    if (token !== L.token) return;
+    const t = useAudio ? L.audio.currentTime : L.clock.base + (L.playing ? (performance.now() - L.clock.start) / 1000 : 0);
+    L.clock.t = t;
+    const f = (t / dur - 0.12) / 0.8;
+    if (terms.length) setMark(f < 0 ? null : f > 1 ? terms.length - 1 : Math.min(terms.length - 1, Math.floor(f * terms.length)));
+    const finished = useAudio ? L.audio.ended : t >= dur;
+    if (finished && L.playing) {
+      L.next = setTimeout(() => { if (token === L.token && L.playing) { if (L.i < L.pages.length - 1) goPage(L.i + 1); else endOfLesson(); } }, 800);
+      return;
+    }
+    L.tick = requestAnimationFrame(loop);
+  };
+  L.tick = requestAnimationFrame(loop);
+}
+
+// ---------- 控制 ----------
+function showHud() { $("#hud").hidden = REC; }
+function hideHud() { $("#hud").hidden = true; }
+$("#h-play").onclick = () => { const L = state.lesson; if (!L) return; L.playing ? pauseLesson() : resumeLesson(); };
+$("#h-prev").onclick = () => state.lesson && goPage(state.lesson.i - 1);
+$("#h-next").onclick = () => state.lesson && goPage(state.lesson.i + 1);
+$("#h-menu").onclick = async () => {
+  const L = state.lesson;
+  const chId = L && L.chapter.id;
+  if (!L) return;
+  modal.hidden = true;
+  stopLesson();
+  SURF.boards.el.hidden = true;
+  setView("transition");
+  caption("");
+  hideHud();
+  await playClip("pull_seat");
+  await playClip("idle_seat", { loop: true });
+  showMenu(chId);
+};
+window.addEventListener("keydown", (e) => {
+  if (state.phase !== "lesson" || !state.lesson || !modal.hidden) return;
+  if (e.key === " ") { e.preventDefault(); $("#h-play").click(); }
+  else if (e.key === "ArrowRight") $("#h-next").click();
+  else if (e.key === "ArrowLeft") $("#h-prev").click();
+  else if (e.key === "Escape") $("#h-menu").click();
+});
+
+// ---------- 彈出視窗：這一步怎麼套、概念頁 ----------
+const modal = $("#modal"), mIn = $("#modal-in");
+function closeModal() {
+  const L = state.lesson;
+  if (modal.hidden) return;
+  modal.hidden = true;
+  if (L) {
+    L.path = [];
+    if (L.wasPlaying) resumeLesson();
+  }
+}
+modal.addEventListener("pointerdown", (e) => { if (e.target === modal) closeModal(); });
+window.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) { e.stopPropagation(); closeModal(); } }, true);
+
+// ctx = { s: 步驟, k: 被點的 term 編號 }：第一層顯示「這一步怎麼從 A 式變成 B 式」
+async function openConcept(id, ctx) {
+  const L = state.lesson;
+  if (!L) return;
+  if (modal.hidden) { L.wasPlaying = L.playing; pauseLesson(); }
+  L.path = [id];
+  L.ctx = ctx || null;
+  modal.hidden = false;
+  renderModal();
+}
+function stepBlock(L) {
+  const c = L.ctx;
+  if (!c) return "";
+  const s = c.s, t = c.k !== null && c.k !== undefined ? (s.terms || [])[c.k] : null;
+  const mark = t ? `<div class="mformula">${tex(s.from, true)}</div><div class="arrow">⇓</div><div class="mformula">${tex(s.to, true)}</div>` : "";
+  const ask = t && t.ask ? `<div class="ask">同學會問：${esc(t.ask)}</div>` : "";
+  const apply = t && t.apply ? `<div class="apply">${md(t.apply)}</div>` : "";
+  const auto = t && !t.apply ? `<div class="apply">這一項在原式的第 ${(t.from || []).join("、") || "—"} 項，變成新式的第 ${(t.to || []).join("、") || "—"} 項，用到下面的概念。</div>` : "";
+  return `<section class="stepbox"><h4>這一步：${esc(s.title)}</h4>${mark}${ask}${apply}${auto}</section>`;
+}
+function renderModal() {
+  const L = state.lesson, a = mIn;
+  const C = state.data.concepts;
+  const id = L.path[L.path.length - 1], c = C[id];
+  const first = L.path.length === 1;
+  const crumbs = [`<button data-pop="-1">回這一步</button>`].concat(L.path.map((q, i) => (i === L.path.length - 1
+    ? `<span class="cur">${esc(C[q].title)}</span>` : `<button data-pop="${i}">${esc(C[q].title)}</button>`)));
+  const en = (c.keywords || []).find((k) => /[A-Za-z]/.test(k)) || c.title;
+  const prompt = `請用高中生看得懂的方式解釋：${c.title}（${en}），並給一個簡單的例子。`;
+  const rel = (c.backlinks || []).filter((b) => b.kind === "concept").map((b) => `<button data-go="${b.id}">${esc(C[b.id].title)}</button>`).join("");
+  a.innerHTML = `<div class="mtop"><div class="crumbs">${crumbs.join('<span>›</span>')}</div><button class="mxbtn" data-close>關閉　Esc</button></div>
+    ${first ? stepBlock(L) : ""}
+    <h3>${first ? "用到的概念：" : ""}${esc(c.title)}</h3><p class="summary">${esc(c.summary || "")}</p><div>${md(c.body)}</div>
+    ${(c.links || []).length ? `<h4>往下看（這一頁用到的概念）</h4><div class="crel">${c.links.map((l) => `<button data-go="${l}">${esc(C[l].title)}</button>`).join("")}</div>` : ""}
+    <div class="cbox"><h4 style="margin-top:0">還是看不懂？</h4>
+      <div class="kw">${(c.keywords || []).map((k) => `<a href="https://www.google.com/search?q=${encodeURIComponent(k)}" target="_blank" rel="noopener noreferrer">${esc(k)}</a>`).join("")}</div>
+      <button class="cbtn" data-copy>複製成問 AI 的句子</button></div>
+    ${rel ? `<h4>哪些概念會用到這一頁</h4><div class="crel">${rel}</div>` : ""}`;
+  if (first && L.ctx) {
+    const box = a.querySelector(".stepbox"), s = L.ctx.s, k = L.ctx.k;
+    const t = k !== null && k !== undefined ? (s.terms || [])[k] : null;
+    if (t) {
+      (t.from || []).forEach((n) => box.querySelectorAll(".fa-" + n).forEach((e) => e.classList.add("term", "mark", "hl-" + (k % 4))));
+      (t.to || []).forEach((n) => box.querySelectorAll(".fb-" + n).forEach((e) => e.classList.add("term", "mark", "hl-" + (k % 4))));
+    }
+  }
+  a.querySelector("[data-close]").onclick = closeModal;
+  a.querySelector("[data-copy]").addEventListener("click", async (ev) => {
+    const btn = ev.currentTarget;
+    try { await navigator.clipboard.writeText(prompt); btn.textContent = "已複製"; } catch { window.prompt("複製這句話去問 AI：", prompt); }
+    setTimeout(() => (btn.textContent = "複製成問 AI 的句子"), 1600);
+  });
+  a.querySelectorAll("[data-pop]").forEach((b) => b.addEventListener("click", () => {
+    const i = +b.dataset.pop;
+    if (i < 0) { L.path = [L.path[0]]; } else L.path = L.path.slice(0, i + 1);
+    renderModal();
+  }));
+  a.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => { L.path.push(b.dataset.go); renderModal(); }));
+  modal.scrollTop = 0; $("#modal-box").scrollTop = 0;
+}
+
+// ---------- 啟動 ----------
+load().then(async () => {
+  // 測試和錄影用：?s=menu 直接到選單，?s=lec / ?s=ex 直接開講解（&ch= &id=）
+  const s = params.get("s");
+  if (!s) return;
+  $("#intro").hidden = true;
+  setView("seat");
+  await playClip("idle_seat", { loop: true });
+  if (s === "menu") { showMenu(); return; }
+  const ch = state.data.chapters.find((c) => c.id === (params.get("ch") || "ch02")) || state.data.chapters[0];
+  startLesson(ch, s === "lec" ? "lecture" : "exercise", params.get("id") || undefined);
+}).catch((e) => { $("#loading").textContent = "載入失敗：" + e.message; console.error(e); });
+
+// ---------- 滑鼠視差：還沒進入教學畫面時，畫面跟著滑鼠往反方向移動一點點，有立體感 ----------
+// 背景影片和貼在白板、投影幕上的內容一起動，所以字會一直貼在白板上。教學中（phase === "lesson"）慢慢回到原位，不影響閱讀。
+(function parallax() {
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const stage = $("#stage"), layers = [$("#plates"), $("#ui")];
+  const P = { tx: 0, ty: 0, x: 0, y: 0, s: 1.045 };
+  window.addEventListener("pointermove", (e) => {
+    const r = stage.getBoundingClientRect();
+    P.tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+    P.ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+  });
+  window.addEventListener("pointerleave", () => { P.tx = 0; P.ty = 0; });
+  function tick() {
+    const on = state.phase !== "lesson";
+    const tx = on ? P.tx : 0, ty = on ? P.ty : 0, ts = on ? 1.045 : 1.0;
+    P.x += (tx - P.x) * 0.07; P.y += (ty - P.y) * 0.07; P.s += (ts - P.s) * 0.07;
+    const w = stage.clientWidth;
+    const dx = -P.x * w * 0.012, dy = -P.y * w * 0.007;          // 滑鼠往右，畫面往左
+    const t = `translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px) scale(${P.s.toFixed(4)})`;
+    for (const el of layers) el.style.transform = t;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();

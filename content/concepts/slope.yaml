@@ -1,0 +1,13 @@
+id: slope
+title: "斜率"
+level: 國中
+summary: "直線每往右走 1 格，往上升（或下降）幾格。"
+keywords: ["斜率", "slope of a line", "rise over run"]
+body: |
+  兩點 $(x_1, y_1)$、$(x_2, y_2)$ 之間的斜率：
+
+  $$m = \frac{y_2 - y_1}{x_2 - x_1}$$
+
+  例：從 $(1, 2)$ 走到 $(3, 6)$，往右 2 格、往上 4 格，斜率是 $4 \div 2 = 2$。
+  斜率是正的，線往右上走；是負的，往右下走。
+links: []

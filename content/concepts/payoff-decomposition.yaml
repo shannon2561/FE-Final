@@ -1,0 +1,18 @@
+id: payoff-decomposition
+title: "報酬拆解"
+level: 大學
+summary: "把複雜的分段報酬寫成買權、數據選擇權的加減，再分別用已知公式定價。"
+keywords: ["payoff decomposition", "報酬拆解", "static replication", "replicating portfolio of options"]
+body: |
+  無套利下，報酬相加的合約，價值也相加。所以先把分段報酬拆成容易定價的零件：
+
+  - 買權：$(S_T-K)^+$
+  - 數據選擇權：$X\cdot 1_{\{S_T>K\}}$
+  - 股票或無：$S_T\cdot 1_{\{S_T>K\}}$
+
+  方法是在每個轉折點（例如 $K$、$H$）看斜率和跳躍：斜率變多少，就加（減）幾張那個履約價的買權；報酬跳多高，就加（減）幾張數據選擇權。
+  例：報酬在 $K<S_T\le H$ 是 $S_T-K$，在 $S_T>H$ 是 $\alpha(S_T-K)$。$H$ 處不跳，斜率從 1 降到 $\alpha$，所以是買權 $K$ 減 $(1-\alpha)$ 張在 $H$ 之後才起算的買權。
+links:
+  - call-option-payoff
+  - sum-of-pieces
+  - indicator-function

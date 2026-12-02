@@ -1,0 +1,14 @@
+id: variance
+title: "變異數"
+level: 高中
+summary: "資料離平均有多散，離差平方的平均。"
+keywords: ["變異數", "variance", "標準差", "standard deviation"]
+body: |
+  $$\mathrm{Var}(X) = E\big[(X-\mu)^2\big]$$
+
+  先算每筆資料跟平均 $\mu$ 差多少，平方（避免正負抵銷），再取平均。
+  平均是 0 時，變異數就是 $E[X^2]$。
+
+  例：資料 $-1, 1$，平均 0，變異數是 $(1 + 1)/2 = 1$。
+links:
+  - arithmetic-mean

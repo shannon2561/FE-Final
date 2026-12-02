@@ -1,0 +1,16 @@
+id: numeraire
+title: "Numeraire（計價單位）"
+level: 研究所
+summary: "用哪個資產當尺來衡量價格；換尺，對應的 martingale 測度也跟著換。"
+keywords: ["numeraire", "計價單位", "change of numeraire", "forward measure"]
+body: |
+  一般定價用貨幣帳戶 $\beta(t)$ 當 numeraire，測度是 $Q$。
+  若改用股價 $S_t$ 當 numeraire，$\dfrac{\text{資產價格}}{S_t}$ 在新測度 $R$ 下是 martingale。從 $Q$ 到 $R$ 的密度是
+
+  $$\frac{dR}{dQ}\Big|_{\mathcal F_t} = \frac{S_t/\beta(t)}{S_0/\beta(0)}$$
+
+  股價 $S_t$ 本身在 $Q$ 下有 $r\,dt$ 的漂移，這個密度剛好對應 Girsanov 定理裡 $\beta = \sigma$ 的情形。
+  好處是：買權價值裡「領到一股股票」的那一半，在 $R$ 下直接變成一個機率。
+links:
+  - discounted-price
+  - change-of-measure

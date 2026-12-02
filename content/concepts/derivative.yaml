@@ -1,0 +1,12 @@
+id: derivative
+title: "導數"
+level: 高中
+summary: "函數在某一點的變化率，也就是那一點切線的斜率。"
+keywords: ["導數", "微分", "derivative", "limit definition of derivative"]
+body: |
+  $$f'(x) = \lim_{h\to 0}\frac{f(x+h)-f(x)}{h}$$
+
+  分子是 $x$ 往前走 $h$ 以後函數多了多少，除以 $h$ 就是平均每走一步多多少。
+  $h$ 取到非常小，得到的就是那一點的變化率。
+links:
+  - slope

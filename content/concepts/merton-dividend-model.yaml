@@ -1,0 +1,19 @@
+id: merton-dividend-model
+title: "Merton 股息模型（連續股息的選擇權公式）"
+level: 研究所
+summary: "標的資產以殖利率 q 連續配息時，歐式買權 C = S·e^(−qτ)·N(d₁) − K·e^(−rτ)·N(d₂)，d₁ 裡的 r 換成 r−q。"
+keywords: ["Merton model", "Merton 1973", "continuous dividend yield option pricing", "Black-Scholes-Merton"]
+body: |
+  $$C_t = S_t e^{-q\tau}N(d_1) - K e^{-r\tau}N(d_2),\qquad d_1 = \frac{\ln\frac{S_t}{K} + (r-q+\tfrac12\sigma^2)\tau}{\sigma\sqrt\tau},\ d_2 = d_1-\sigma\sqrt\tau$$
+
+  跟 Black-Scholes 只差兩處：股價 $S_t$ 換成 $S_te^{-q\tau}$（持有股票到期前會領股息，所以現在只需要 $e^{-q\tau}$ 股），漂移 $r$ 換成 $r-q$。
+
+  對應的 PDE：
+
+  $$rC = C_t + (r-q)S\,C_S + \tfrac12\sigma^2S^2C_{SS}$$
+
+  令 $q=0$ 就是原本的 Black-Scholes。它也是幾個特例的母公式：外匯選擇權 $q=r_f$，期貨選擇權 $q=r$。
+links:
+  - black-scholes-formula
+  - black-scholes-pde
+  - dividend-yield

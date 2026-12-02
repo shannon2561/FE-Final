@@ -1,0 +1,20 @@
+id: binomial-distribution
+title: 二項分配
+level: 高中
+summary: 做 N 次獨立試驗，每次成功機率 q，成功 j 次的機率是 C(N,j) q^j (1−q)^(N−j)。
+keywords:
+- 二項分配
+- binomial distribution
+- Bernoulli trials
+body: '$$\Pr(J=j) = \binom Nj q^{j}(1-q)^{N-j},\qquad j=0,1,\dots,N$$
+
+
+  平均 $Nq$，變異數 $Nq(1-q)$。
+
+  二項樹每期獨立地以機率 $q$ 上升，$N$ 期後上升的次數 $J$ 就服從二項分配。到期股價 $S_0u^Jd^{N-J}$ 的機率分配因此可以直接寫出來。
+
+  '
+links:
+- binomial-coefficient
+- basic-probability
+- variance

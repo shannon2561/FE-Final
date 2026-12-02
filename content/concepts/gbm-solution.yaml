@@ -1,0 +1,15 @@
+id: gbm-solution
+title: "幾何布朗運動的解"
+level: 研究所
+summary: "dS/S = μ dt + σ dw 的解是 S_t = S_0 乘 e 的 (μ − ½σ²)t + σw_t 次方，所以 ln S 服從常態。"
+keywords: ["geometric Brownian motion", "幾何布朗運動", "lognormal stock price", "對數常態"]
+body: |
+  對 $\ln S_t$ 用 Itô 定理（這是第 2 章的習題 4），得到 $d\ln S_t = (\mu - \tfrac12\sigma^2)dt + \sigma\,dw_t$，積分：
+
+  $$S_t = S_0\,e^{(\mu - \frac12\sigma^2)t + \sigma w_t}$$
+
+  因為 $w_t \sim N(0, t)$，$\ln S_t$ 是常態分配，$S_t$ 是對數常態。
+  在 $Q$ 測度下 $\mu$ 換成 $r$；在 $R$ 測度下 $\mu$ 換成 $r + \sigma^2$，指數的漂移就變成 $r + \tfrac12\sigma^2$。
+links:
+  - ito-lemma
+  - log-and-exp

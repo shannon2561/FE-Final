@@ -1,0 +1,25 @@
+id: binomial-tree
+title: 二項樹
+level: 高中
+summary: 把時間切成一期一期，每期股價只有上升或下降兩種可能，畫出來像一棵往右分岔的樹。
+keywords:
+- 二項樹
+- binomial tree
+- binomial model
+- Cox-Ross-Rubinstein
+body: '每一期股價 $S$ 只會變成兩個值：上升到 $S\,u$，或下降到 $S\,d$（通常 $u>1>d$）。
+
+
+  一期：
+
+
+  $$S \to \{\,Su,\; Sd\,\}$$
+
+
+  兩期：上升再下降和下降再上升會回到同一個值 $S\,u\,d$，所以樹有 3 個終點，不是 4 個（兩條路徑合併）。
+
+  每個節點都可以標上衍生性商品的價格，終點的價格由合約的到期報酬決定，往回倒推可以得到現在的價格。
+
+  '
+links:
+- basic-probability

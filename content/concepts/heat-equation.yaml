@@ -1,0 +1,17 @@
+id: heat-equation
+title: "熱傳導方程式"
+level: 大學
+summary: "溫度隨時間的變化率，和溫度分布彎曲的程度成正比：U_t = c²U_xx。"
+keywords: ["heat equation", "熱傳導方程式", "diffusion equation", "heat kernel", "partial differential equation"]
+body: |
+  $$U_t(x,t) = c^2\,U_{xx}(x,t),\qquad U(x,0) = g(x)$$
+
+  $U(x,t)$ 是位置 $x$、時間 $t$ 的溫度。$U_{xx}$ 是溫度曲線的彎曲程度：尖尖的山峰（向下彎）會降溫，凹谷（向上彎）會升溫，所以整條曲線慢慢攤平。
+  給定起始溫度 $g(x)$，解是 $g$ 和一條常態曲線的加權平均：
+
+  $$U(x,t) = \int_{-\infty}^{\infty}\frac{1}{\sqrt{4\pi c^2 t}}\,e^{-\frac{(x-y)^2}{4c^2t}}\,g(y)\,dy$$
+
+  這條常態曲線的變異數是 $2c^2t$，時間越久攤得越開。
+links:
+  - partial-in-t
+  - derivative

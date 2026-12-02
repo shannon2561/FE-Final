@@ -1,0 +1,13 @@
+id: option-greeks
+title: "避險參數（Greeks）"
+level: 大學
+summary: "選擇權價格對各個輸入的敏感度：δ 對股價、Γ 對 δ、ν 對波動率、ρ 對利率、θ 對時間。"
+keywords: ["option Greeks", "避險參數", "delta gamma vega rho theta", "sensitivity analysis"]
+body: |
+  $$\delta = \frac{\partial C}{\partial S},\quad \Gamma = \frac{\partial^2 C}{\partial S^2},\quad \nu = \frac{\partial C}{\partial\sigma},\quad \rho = \frac{\partial C}{\partial r},\quad \theta = \frac{\partial C}{\partial t}$$
+
+  都是偏微分：只動一個變數，其他固定。$\theta$ 對的是日曆時間 $t$（時間往前走，剩餘期限 $\tau=T-t$ 變短），所以 $\theta = -\partial C/\partial\tau$。
+  標準買權：$\delta = N(d_1)$，$\rho = K\tau e^{-r\tau}N(d_2)$，$\theta = -\dfrac{S\,n(d_1)\sigma}{2\sqrt\tau}-rKe^{-r\tau}N(d_2)$。
+links:
+  - partial-in-t
+  - derivative

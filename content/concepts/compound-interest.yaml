@@ -1,0 +1,13 @@
+id: compound-interest
+title: "複利"
+level: 國中
+summary: "利息也會再生利息，本金每期乘上 (1 + 利率)。"
+keywords: ["複利", "compound interest", "interest rate"]
+body: |
+  本金 $P$，年利率 $r$，存 $n$ 年，每年把利息滾進本金：
+
+  $$P(1+r)^n$$
+
+  例：存 100 元，年利率 5%，兩年後是 $100 \times 1.05^2 = 110.25$ 元。
+  反過來問「兩年後的 110.25 元現在值多少」，就是除以 $1.05^2$，這叫折現。
+links: []

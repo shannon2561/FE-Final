@@ -1,0 +1,18 @@
+id: variance-of-difference
+title: "兩變數之差的變異數"
+level: 大學
+summary: "Var(aX − bY) = a²Var(X) + b²Var(Y) − 2ab·Cov(X, Y)；相關越高，差的波動越小。"
+keywords: ["variance of a difference", "兩變數之差的變異數", "variance of a linear combination", "Var(X-Y)"]
+body: |
+  $$\mathrm{Var}(aX - bY) = a^2\mathrm{Var}(X) + b^2\mathrm{Var}(Y) - 2ab\,\mathrm{Cov}(X,Y)$$
+
+  把 $(a X - bY)^2$ 展開，平均起來就得到。若 $\mathrm{Var}(X)=\sigma_1^2$、$\mathrm{Var}(Y)=\sigma_2^2$，$a=b=1$，相關係數 $\rho$：
+
+  $$\sigma^2 = \sigma_1^2 + \sigma_2^2 - 2\rho\sigma_1\sigma_2$$
+
+  兩個資產同漲同跌（$\rho$ 接近 1），它們的價差波動小；完全反向（$\rho = -1$），價差波動最大，是 $(\sigma_1+\sigma_2)^2$。
+  互換選擇權就是用這個 $\sigma$ 代進 Black-Scholes 的形式。
+links:
+  - variance-properties
+  - covariance-correlation
+  - expand-square

@@ -1,0 +1,12 @@
+id: risk-premium
+title: "風險溢酬"
+level: 大學
+summary: "承擔風險換來的額外報酬，股票預期報酬 μ 減去無風險利率 r。"
+keywords: ["風險溢酬", "risk premium", "market price of risk", "Sharpe ratio"]
+body: |
+  $$\text{風險溢酬} = \mu - r$$
+
+  投資人願意買有風險的股票，是因為預期報酬 $\mu$ 比銀行利率 $r$ 高。
+  除以波動 $\sigma$ 得到 $\lambda = \frac{\mu - r}{\sigma}$，叫做風險的市場價格（每承擔 1 單位波動，多拿多少報酬）。
+links:
+  - rate-of-return

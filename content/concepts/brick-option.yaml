@@ -1,0 +1,18 @@
+id: brick-option
+title: "磚塊選擇權（C-Brick、A-Brick）"
+level: 大學
+summary: "兩個標的都落在各自的一段區間裡才給付，收益圖像一塊磚；價值是四個二元常態機率的加減。"
+keywords: ["brick option", "C-Brick", "A-Brick", "磚塊選擇權", "rectangle payoff"]
+body: |
+  C-Brick 的到期收益：$K_1<S_{1,T}<K_2$ 且 $K_3<S_{2,T}<K_4$ 時給 $X$，否則 0。
+  A-Brick 把給付金額換成 $S_{1,T}$。
+
+  價值的算法和長方形區域的機率一樣，用四個 $N_2$ 加減：
+
+  $$\text{C-Brick}_t=Xe^{-r\tau}\big[N_2(\cdot_{K_1},\cdot_{K_3})-N_2(\cdot_{K_1},\cdot_{K_4})-N_2(\cdot_{K_2},\cdot_{K_3})+N_2(\cdot_{K_2},\cdot_{K_4})\big]$$
+
+  也就是買兩個履約價為 $(K_1,K_3)$、$(K_2,K_4)$ 的二元素現金或無償買權，賣兩個履約價為 $(K_2,K_3)$、$(K_1,K_4)$ 的。
+links:
+  - digital-option
+  - rectangle-probability
+  - bivariate-normal-cdf

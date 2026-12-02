@@ -1,0 +1,48 @@
+# 公式裡的項用 \fa{n}{…}（原式第 n 項）和 \fb{n}{…}（新式第 n 項）標出來。
+# from/to 用單引號，反斜線不用加倍。
+id: ch06-ex01
+chapter: ch06
+source: "06 Black-Scholes之PDE推導Black-Scholes定價公式.pdf p.7 習題1"
+title: 一階導數的傅立葉轉換
+problem: |
+  $f(x)$ 的傅立葉轉換為 $F(\lambda)=\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}}e^{i\lambda x}f(x)\,dx$。
+  證明 $f^{\prime}(x)$ 的傅立葉轉換是 $-i\lambda F(\lambda)$。
+answer: '\mathcal F\left[f^{\prime}\right](\lambda)=-i\lambda\,F(\lambda)'
+
+steps:
+  - id: s1
+    title: 套用定義，準備分部積分
+    from: '\fa{1}{\mathcal F[f^{\prime}](\lambda)=\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}}e^{i\lambda x}\,f^{\prime}(x)\,dx}'
+    to: '\fb{1}{\left[\frac{1}{\sqrt{2\pi}}e^{i\lambda x}f(x)\right]_{-\infty}^{\infty}}-\fb{2}{\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}}\left(i\lambda\,e^{i\lambda x}\right)f(x)\,dx}'
+    terms:
+      - { from: [1], to: [1, 2], why: integration-by-parts,
+          ask: "分部積分裡 u 和 dv 要怎麼選？為什麼會跑出一個邊界項？",
+          apply: "目標是把 $f'$ 換成 $f$，所以讓 $f'(x)\\,dx$ 當 $dv$（它積分得到 $v=f$，一步就完成），另一個因子 $\\frac{1}{\\sqrt{2\\pi}}e^{i\\lambda x}$ 當 $u$。分部積分公式來自乘法法則 $(uv)'=u'v+uv'$ 兩邊積分，移項後：\n\n$$\\int_{-\\infty}^{\\infty}u\\,dv=[uv]_{-\\infty}^{\\infty}-\\int_{-\\infty}^{\\infty}v\\,du$$\n\n邊界項 $[uv]$ 是 $(uv)'$ 的積分，由微積分基本定理就是兩端點的值相減，所以一定會出現。代入 $u=\\frac{1}{\\sqrt{2\\pi}}e^{i\\lambda x}$、$v=f$：$[uv]$ 成為新式第 1 項，$-\\int v\\,du$ 成為第 2 項。" }
+      - { from: [1], to: [2], why: euler-formula,
+          ask: "$e^{i\\lambda x}$ 對 $x$ 微分，為什麼是 $i\\lambda e^{i\\lambda x}$？",
+          apply: "上一項的 $-\\int v\\,du$ 裡 $du=u'\\,dx$，要先算 $u'$。用 Euler 公式 $e^{i\\lambda x}=\\cos\\lambda x+i\\sin\\lambda x$ 逐項微分：\n\n$$\\frac{d}{dx}e^{i\\lambda x}=-\\lambda\\sin\\lambda x+i\\lambda\\cos\\lambda x=i\\lambda(\\cos\\lambda x+i\\sin\\lambda x)=i\\lambda e^{i\\lambda x}$$\n\n（中間用了 $-\\sin=i\\cdot i\\sin$）。所以 $du=\\frac{1}{\\sqrt{2\\pi}}i\\lambda e^{i\\lambda x}dx$，積分裡的 $f'$ 變成 $f$，核多一個 $i\\lambda$，就是新式第 2 項。" }
+    narration: "照定義，f 一次微分的轉換，是根號 2 派分之一乘 e 的 i 蘭姆達 x 次方，再乘 f 一次微分，積分。把微分搬到另一邊，用分部積分。f 一次微分是 v 微分，e 的 i 蘭姆達 x 是 u。結果是邊界項，減掉 u 微分乘 f 的積分。e 的 i 蘭姆達 x 次方對 x 微分，是 i 蘭姆達乘它自己。"
+
+  - id: s2
+    title: 邊界項在無窮遠處是 0
+    from: '\fa{1}{\left[\frac{1}{\sqrt{2\pi}}e^{i\lambda x}f(x)\right]_{-\infty}^{\infty}}'
+    to: '\fb{1}{0}'
+    terms:
+      - { from: [1], to: [1], why: integration-by-parts,
+          ask: "邊界項為什麼直接等於 0？題目只說 $f$ 是函數啊。",
+          apply: "關鍵是 $|e^{i\\lambda x}|=\\sqrt{\\cos^2\\lambda x+\\sin^2\\lambda x}=1$，所以邊界項的大小只由 $f$ 決定：\n\n$$\\left|\\frac{1}{\\sqrt{2\\pi}}e^{i\\lambda x}f(x)\\right|=\\frac{|f(x)|}{\\sqrt{2\\pi}}$$\n\n要它在 $x\\to\\pm\\infty$ 時為 0，需要 $f(\\pm\\infty)=0$。這個條件簡報沒有寫（所以這一步標 `added`），但它是合理的預設：$f$ 若是機率密度或溫度分布，積分要收斂就必須在兩端衰減到 0。因此 $[\\cdots]_{-\\infty}^{\\infty}=0-0=0$。若 $f$ 不衰減，$F(\\lambda)$ 的積分本身也不存在，這一題的結論就無從談起。" }
+    narration: "e 的 i 蘭姆達 x 次方絕對值永遠是一，所以邊界項要看 f。f 是機率密度或溫度分布，兩端都會趨近零，邊界項就是零。"
+    added: true   # 簡報沒有寫這個條件
+
+  - id: s3
+    title: 把常數 −iλ 提出來
+    from: '-\fa{1}{i\lambda}\int_{-\infty}^{\infty}\fa{2}{\frac{1}{\sqrt{2\pi}}e^{i\lambda x}f(x)}\,dx'
+    to: '\fb{1}{-i\lambda}\,\fb{2}{F(\lambda)}'
+    terms:
+      - { from: [1], to: [1], why: definite-integral,
+          ask: "$i\\lambda$ 為什麼能搬到積分外面？前面那個負號到哪去了？",
+          apply: "積分變數是 $x$，$i\\lambda$ 與 $x$ 無關，對積分來說是常數，常數可以提出（積分的線性）。式子原本是 $-\\int i\\lambda\\,(\\cdots)\\,dx$，負號在整個積分前面，提出 $i\\lambda$ 後負號和它留在一起，合成一個常數 $-i\\lambda$，這就是新式第 1 項。" }
+      - { from: [2], to: [2], why: fourier-transform,
+          ask: "提出常數以後，剩下的積分為什麼正好是 $F(\\lambda)$？",
+          apply: "提出後剩下 $\\int_{-\\infty}^{\\infty}\\frac{1}{\\sqrt{2\\pi}}e^{i\\lambda x}f(x)\\,dx$。把它和 $F$ 的定義 $F(\\lambda)=\\int_{-\\infty}^{\\infty}\\frac{1}{\\sqrt{2\\pi}}e^{i\\lambda x}f(x)\\,dx$ 逐字對照，核、被積函數、積分範圍都相同，所以就是 $F(\\lambda)$。合起來：\n\n$$\\mathcal F[f'](\\lambda)=-i\\lambda\\,F(\\lambda)$$" }
+    narration: "i 蘭姆達跟 x 無關，是常數，可以提到積分外面。剩下的積分，就是 f 自己的傅立葉轉換 F。所以 f 一次微分的轉換，等於負 i 蘭姆達乘 F。"

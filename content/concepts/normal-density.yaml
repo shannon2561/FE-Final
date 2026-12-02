@@ -1,0 +1,14 @@
+id: normal-density
+title: "標準常態的密度函數"
+level: 高中
+summary: "鐘形曲線的公式：1/√(2π) 乘 e 的 -ε²/2 次方。"
+keywords: ["標準常態密度", "standard normal density", "bell curve", "Gaussian"]
+body: |
+  $$\phi(\varepsilon) = \frac{1}{\sqrt{2\pi}}\,e^{-\varepsilon^2/2}$$
+
+  $\varepsilon = 0$ 時最高，往兩邊對稱下降。指數裡的 $-\varepsilon^2/2$ 決定了形狀；前面的 $1/\sqrt{2\pi}$ 只是讓總面積剛好是 1。
+  如果指數變成 $-(\varepsilon - m)^2/2$，曲線形狀不變，中心移到 $m$。
+links:
+  - probability-density
+  - standard-normal
+  - exponent-rules

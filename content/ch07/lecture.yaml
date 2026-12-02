@@ -1,0 +1,400 @@
+# 第 7 章課程講解（簡報 p.3–p.25，習題頁 p.10、p.16–18 不放在這裡，放在 ex01–ex04）
+# 架構照簡報頁序；added: true 是簡報沒寫、我補的說明，請檢查
+# 公式的項標記方式同習題：\fa{n}{…} 原式、\fb{n}{…} 新式（from/to 用單引號，反斜線不用加倍）
+id: ch07-lecture
+chapter: ch07
+source: "07 Martingale定價理論.pdf"
+title: Martingale 定價理論
+
+sections:
+  - id: l1-1
+    title: "1.1 無套利理論"
+    source_pages: [3, 4, 5]
+    steps:
+      - id: l1-1-a
+        title: 機率空間與資訊
+        from: '\fa{1}{\{\Omega,\ \mathcal F,\ P\}}'
+        to: '\fb{1}{\Omega},\quad \fb{2}{\mathcal F=\{\mathcal F_t\}},\quad \fb{3}{P}'
+        terms:
+          - { from: [1], to: [1, 3], why: probability-measure,
+              ask: "這個三元組裡，$\\Omega$ 和 $P$ 各是什麼？為什麼說 $\\Omega$、$P$ 是直接取出來？",
+              apply: "$\\{\\Omega,\\mathcal F,P\\}$ 是機率論的標準機率空間：$\\Omega$ 是樣本空間（所有可能的結果，例如一條完整的股價路徑），$P$ 是定義在可測集合上的機率測度，這裡指真實世界的機率（簡報用 $P$ 區分之後會出現的 $Q$、$R$）。它們原樣從三元組取出，成為新式第 1、3 項。" }
+          - { from: [1], to: [2], why: filtration,
+              ask: "$\\mathcal F$ 為什麼要展開成 $\\{\\mathcal F_t\\}$？",
+              apply: "財務裡資訊隨時間累積，所以把 $\\mathcal F$ 換成一族遞增的 sigma 代數（filtration）：$s<t\\Rightarrow\\mathcal F_s\\subseteq\\mathcal F_t$，代表 $t$ 時刻已知的事件，$s<t$ 時也已知（只增不減）。條件期望 $E[\\cdot\\mid\\mathcal F_t]$ 就是「已知 $t$ 時刻的資訊後的期望」，後面所有 martingale 的定義都靠它。" }
+        narration: "先把舞台搭好。歐米加是所有可能發生的結果。F t 是 t 時刻已經知道的資訊，時間越往後，知道的越多。P 是真實世界的機率。"
+
+      - id: l1-1-b
+        title: 無套利，就存在風險中立測度
+        from: '\fa{1}{\text{市場無套利}}'
+        to: '\fb{1}{\exists\ Q\sim P},\quad \fb{2}{\dfrac{\text{資產價格}}{\beta(t)}\text{ 在 }Q\text{ 下是 martingale}}'
+        terms:
+          - { from: [1], to: [1], why: risk-neutral-measure,
+              ask: "「無套利」為什麼會推出「存在 $Q$」？$Q\\sim P$ 是什麼意思？",
+              apply: "這是 Harrison-Pliska 的結果（簡報直接引用，不在這裡證明）：市場無套利等價於存在一個與 $P$ 等價的測度 $Q$。$Q\\sim P$ 是「等價」：對任何事件 $A$，$P(A)=0\\iff Q(A)=0$，兩個測度對「不可能發生」的看法一致，只是賦予的機率大小不同。直覺：無套利代表沒有不冒風險就獲利的方式，所有資產價格才能被同一個加權（$Q$）平均解釋。這是新式第 1 項。" }
+          - { from: [1], to: [2], why: martingale,
+              ask: "為什麼是「資產價格除以 $\\beta(t)$」才是 martingale？",
+              apply: "若價格 $X$ 本身在 $Q$ 下是 martingale，代表 $E[X(T)]=X(t)$，期望報酬為 0，與錢有時間價值衝突。除以 $\\beta(t)=e^{\\int r}$（把錢存銀行的成長）後，$\\frac{X}{\\beta}$ 是以貨幣帳戶計價的相對價格。$Q$ 的定義就是讓所有資產的相對價格都沒有漂移：$\\frac{X(t)}{\\beta(t)}=E^Q\\!\\left[\\frac{X(T)}{\\beta(T)}\\Big|\\mathcal F_t\\right]$，這是新式第 2 項。" }
+          - { from: [1], to: [2], why: no-arbitrage,
+              ask: "反過來呢：有這樣的 $Q$ 為什麼就沒有套利？",
+              apply: "簡報 p.5 說明這個方向。假設有套利：初始成本 0 的策略，到期報酬 $H\\ge0$ 且 $P(H>0)>0$。因為 $Q\\sim P$，$Q(H>0)>0$。但在 $Q$ 下折現報酬是 martingale，期望值等於初始成本 0：$E^Q\\!\\left[\\frac{H}{\\beta(T)}\\right]=0$。非負的隨機變數期望為 0，只能幾乎處處為 0，與 $Q(H>0)>0$ 矛盾。所以不存在套利。（這是標準論證，簡報只簡述，不是逐字推導。）" }
+        narration: "Harrison 和 Pliska 在一九八一年證明，市場沒有套利機會的時候，存在一個跟 P 對等的測度 Q。在這個測度下，資產價格除以貨幣帳戶之後，是 martingale。簡報 p.5 再講一次：只要有這樣的 Q，市場就不會有套利。"
+
+  - id: l1-2
+    title: "1.2 Martingale"
+    source_pages: [6, 7]
+    steps:
+      - id: l1-2-a
+        title: 相對價格服從 martingale
+        from: '\fa{1}{\dfrac{H(T)}{\beta(T)}\ \text{服從 martingale}}'
+        to: '\fb{1}{\dfrac{H(t)}{\beta(t)}}=\fb{2}{E^{Q}\!\left[\dfrac{H(T)}{\beta(T)}\Big|\mathcal F_t\right]}'
+        terms:
+          - { from: [1], to: [1, 2], why: martingale,
+              ask: "martingale 的條件期望式怎麼套到 $\\frac{H}{\\beta}$ 上？",
+              apply: "martingale 的定義：$X$ 在 $Q$ 下滿足 $X(t)=E^Q[X(T)\\mid\\mathcal F_t]$（$t<T$）。取 $X(u)=\\frac{H(u)}{\\beta(u)}$：$X(t)=\\frac{H(t)}{\\beta(t)}$ 是新式第 1 項，$X(T)=\\frac{H(T)}{\\beta(T)}$ 放進條件期望是第 2 項。等式說：今天的相對價格，就是未來相對價格在 $Q$ 下的條件期望。" }
+          - { from: [1], to: [1], why: discounted-price,
+              ask: "什麼是「相對價格」？除以 $\\beta$ 有什麼用？",
+              apply: "相對價格 $\\frac{H}{\\beta}$ 是以貨幣帳戶為計價單位的價格。利率可以是隨機的或時間函數（$\\beta(t)=e^{\\int_0^tr(u)du}$），直接取 $H$ 的期望會混入利率的時間價值。除以 $\\beta$ 之後，利率造成的成長被扣掉，剩下的部分在 $Q$ 下沒有漂移，才是 martingale。" }
+        narration: "H T 是 T 時才會知道的報酬，貝它是貨幣帳戶，也就是把錢存銀行，連續複利滾出來的值。報酬除以貝它是相對價格。相對價格服從 martingale，今天的相對價格就等於未來的條件期望值。利率可以是隨機的，可以是時間的函數，也可以是常數。"
+
+      - id: l1-2-b
+        title: martingale、sub-martingale、super-martingale
+        from: '\fa{1}{X(t)=E^{Q}[X(T)|\mathcal F_t]},\quad \fa{2}{X(t)<E^{Q}[X(T)|\mathcal F_t]},\quad \fa{3}{X(t)>E^{Q}[X(T)|\mathcal F_t]}'
+        to: '\fb{1}{\text{martingale}},\quad \fb{2}{\text{sub-martingale}},\quad \fb{3}{\text{super-martingale}}'
+        terms:
+          - { from: [1], to: [1], why: martingale,
+              ask: "什麼時候是 martingale？它在說什麼？",
+              apply: "$X(t)=E^Q[X(T)\\mid\\mathcal F_t]$ 代表以現在的資訊預測未來，平均值等於現在的值，沒有往上或往下的趨勢，是「公平賭局」。這是新式第 1 項。" }
+          - { from: [2], to: [2], why: martingale,
+              ask: "$X(t)<E^Q[X(T)\\mid\\mathcal F_t]$ 為什麼叫 sub-martingale？",
+              apply: "現在的值小於未來的期望，平均來說會往上走，像有正漂移的過程。名稱的 sub 是相對於 martingale 的「在下方」：$X(t)$ 比未來期望低。例如帶正漂移的布朗運動 $X_t=\\mu t+w_t$（$\\mu>0$）。這是新式第 2 項。" }
+          - { from: [3], to: [3], why: martingale,
+              ask: "$X(t)>E^Q[X(T)\\mid\\mathcal F_t]$ 為什麼叫 super-martingale？",
+              apply: "現在的值大於未來的期望，平均來說往下走，像帶負漂移的過程。super 指 $X(t)$ 在期望之上。三者只差在 $X(t)$ 與未來期望之間的不等號方向，這是新式第 3 項。" }
+        narration: "現在的值等於未來的期望，叫 martingale。現在的值比未來的期望小，平均會往上走，叫 sub-martingale。現在的值比未來的期望大，平均往下走，叫 super-martingale。簡報 p.7 的圖，三條線從同一點出發，往三個方向。"
+
+  - id: l1-3
+    title: "1.3 或有求償權之定價公式"
+    source_pages: [8, 9]
+    steps:
+      - id: l1-3-a
+        title: 貨幣帳戶
+        from: '\fa{1}{r(u)}'
+        to: '\fb{1}{\beta(t)=e^{\int_0^t r(u)\,du}}'
+        terms:
+          - { from: [1], to: [1], why: money-market-account,
+              ask: "$\\beta(t)=e^{\\int_0^tr(u)du}$ 是怎麼來的？",
+              apply: "貨幣帳戶是把 1 塊錢存進去，瞬間利率 $r(u)$ 連續複利。價值 $\\beta(u)$ 的成長率就是利率：$d\\beta=r(u)\\beta\\,du$，$\\beta(0)=1$。這是可分離變數的 ODE：\n\n$$\\frac{d\\beta}{\\beta}=r(u)\\,du\\ \\Rightarrow\\ \\ln\\beta(t)-\\ln\\beta(0)=\\int_0^tr(u)\\,du\\ \\Rightarrow\\ \\beta(t)=e^{\\int_0^tr(u)\\,du}$$\n\n$\\beta(0)=1$，$\\ln1=0$。利率是常數 $r$ 時，$\\int_0^tr\\,du=rt$，得 $e^{rt}$。" }
+        narration: "貨幣帳戶是把一塊錢存進去，用利率 r 連續複利，t 時刻累積成多少。利率固定的話，這個值就是 e 的 r t 次方。"
+
+      - id: l1-3-b
+        title: 兩邊乘 β(t)
+        from: '\dfrac{H(t)}{\beta(t)}=\fa{1}{E^{Q}\!\left[\dfrac{H(T)}{\beta(T)}\Big|\mathcal F_t\right]}'
+        to: 'H(t)=\fb{1}{\beta(t)\cdot E^{Q}\!\left[\dfrac{H(T)}{\beta(T)}\Big|\mathcal F_t\right]}'
+        terms:
+          - { from: [1], to: [1], why: equation-both-sides,
+              ask: "為什麼兩邊乘 $\\beta(t)$ 就能得到 $H(t)$ 的價格？",
+              apply: "上一步 $\\frac{H(t)}{\\beta(t)}=E^Q[\\cdots]$ 左邊被 $\\beta(t)$ 除。兩邊同乘 $\\beta(t)$：左邊 $\\frac{H(t)}{\\beta(t)}\\cdot\\beta(t)=H(t)$；右邊只是在期望前面多一個因子 $\\beta(t)$，成為新式。這樣 $H(t)$ 就單獨在一邊，直接是「$t$ 時刻的價格」。" }
+        narration: "在無套利之下，這個 martingale 的式子就是合理價格。兩邊乘貝它 t，就能直接寫出 H 在 t 時的價格。"
+
+      - id: l1-3-c
+        title: β(t) 搬進期望值
+        from: 'H(t)=\fa{1}{\beta(t)}\,E^{Q}\!\left[\fa{2}{\dfrac{H(T)}{\beta(T)}}\Big|\mathcal F_t\right]'
+        to: 'H(t)=E^{Q}\!\left[\fb{1}{H(T)\cdot\dfrac{\beta(t)}{\beta(T)}}\Big|\mathcal F_t\right]'
+        terms:
+          - { from: [1, 2], to: [1], why: known-factor-out,
+              ask: "$\\beta(t)$ 為什麼可以搬進條件期望裡？",
+              apply: "條件期望 $E[\\cdot\\mid\\mathcal F_t]$ 的性質：若 $Z$ 是 $\\mathcal F_t$-可測的（$t$ 時刻已知），則 $E[ZY\\mid\\mathcal F_t]=Z\\,E[Y\\mid\\mathcal F_t]$（「已知因子可以搬進搬出」）。$\\beta(t)=e^{\\int_0^tr(u)du}$ 只依賴 $t$ 以前的利率，$t$ 時刻已知。取 $Y=\\frac{H(T)}{\\beta(T)}$：\n\n$$\\beta(t)\\,E\\!\\left[\\frac{H(T)}{\\beta(T)}\\Big|\\mathcal F_t\\right]=E\\!\\left[\\beta(t)\\frac{H(T)}{\\beta(T)}\\Big|\\mathcal F_t\\right]=E\\!\\left[H(T)\\cdot\\frac{\\beta(t)}{\\beta(T)}\\Big|\\mathcal F_t\\right]$$\n\n最後把 $\\beta(t)$ 與 $\\frac{1}{\\beta(T)}$ 併成 $\\frac{\\beta(t)}{\\beta(T)}$，得新式第 1 項。簡報這裡沒有說明為什麼能搬，所以這一步標 `added`。" }
+        narration: "貝它 t 是 t 時刻已經知道的數字，可以搬進條件期望值裡面。"
+        added: true   # 簡報 p.9 直接寫出等號，沒有說明為什麼可以搬
+
+      - id: l1-3-d
+        title: 折現因子
+        from: '\fa{1}{\dfrac{\beta(t)}{\beta(T)}}'
+        to: '\fb{1}{e^{-\int_t^T r(u)\,du}}'
+        terms:
+          - { from: [1], to: [1], why: exponent-rules,
+              ask: "$\\frac{\\beta(t)}{\\beta(T)}$ 怎麼變成 $e^{-\\int_t^Tr}$？",
+              apply: "代入 $\\beta$ 的定義，同底指數相除，指數相減：\n\n$$\\frac{\\beta(t)}{\\beta(T)}=\\frac{e^{\\int_0^tr(u)du}}{e^{\\int_0^Tr(u)du}}=e^{\\int_0^tr-\\int_0^Tr}$$\n\n積分區間可加：$\\int_0^T=\\int_0^t+\\int_t^T$，所以 $\\int_0^tr-\\int_0^Tr=-\\int_t^Tr(u)\\,du$。得 $e^{-\\int_t^Tr(u)du}$。" }
+          - { from: [1], to: [1], why: discount-factor,
+              ask: "為什麼這個量叫折現因子？",
+              apply: "$\\beta(T)/\\beta(t)=e^{\\int_t^Tr}$ 是 $t$ 時的 1 塊錢到 $T$ 會變成多少。倒數 $e^{-\\int_t^Tr}$ 就是 $T$ 時的 1 塊錢在 $t$ 時值多少。所以 $H(t)=E^Q\\!\\left[e^{-\\int_t^Tr}H(T)\\mid\\mathcal F_t\\right]$：價格是折現後報酬在 $Q$ 下的期望值。" }
+        narration: "貝它 t 除以貝它 T，指數相減，得到 e 的負的 t 到 T 的利率積分。這就是把 T 時刻的錢折回 t 時刻的折現因子。所以價格就是：折現後的報酬，在 Q 測度下取期望值。"
+
+  - id: l2-1
+    title: "2.1 從 P 測度轉到 Q 測度"
+    source_pages: [11, 12]
+    steps:
+      - id: l2-1-a
+        title: 把布朗運動換成 Q 下的
+        from: '\fa{1}{\dfrac{dS_t}{S_t}=\mu\,dt+\sigma\,dw^{P}_t},\quad \fa{2}{dw^{P}_t=dw^{Q}_t-\dfrac{\mu-r}{\sigma}\,dt}'
+        to: '\fb{1}{\dfrac{dS_t}{S_t}=\mu\,dt+\sigma\left(dw^{Q}_t-\dfrac{\mu-r}{\sigma}\,dt\right)}'
+        terms:
+          - { from: [1, 2], to: [1], why: substitution,
+              ask: "為什麼可以直接把 $dw^P$ 換成 $dw^Q-\\frac{\\mu-r}{\\sigma}dt$？",
+              apply: "原式 $\\frac{dS}{S}=\\mu\\,dt+\\sigma\\,dw^P$ 裡 $dw^P$ 是 $P$ 下的布朗運動增量。已知（下一項解釋）$dw^P=dw^Q-\\frac{\\mu-r}{\\sigma}dt$，這是恆等式，所以整個替換進去：\n\n$$\\frac{dS}{S}=\\mu\\,dt+\\sigma\\left(dw^Q-\\frac{\\mu-r}{\\sigma}dt\\right)$$\n\n$\\mu\\,dt$ 不動，$\\sigma(\\cdots)$ 的括號是新式的第 2 部分。" }
+          - { from: [2], to: [1], why: girsanov-theorem,
+              ask: "$dw^P=dw^Q-\\frac{\\mu-r}{\\sigma}dt$ 的係數怎麼選的？",
+              apply: "Girsanov 定理：$dw^{\\text{舊}}=dw^{\\text{新}}+\\beta\\,dt$。這裡刻意選 $\\beta=-\\frac{\\mu-r}{\\sigma}$，因為下一步會看到它剛好讓股價漂移變成 $r$（$\\beta$ 的選擇由「要消去 $\\mu$」決定）。習題 4 有完整推導：用 $\\beta$ 寫出密度 $\\xi_t$，算出 $Q$ 下 $w^Q_t=w^P_t+\\frac{\\mu-r}{\\sigma}t$。" }
+        narration: "真實世界裡，股價的報酬是繆 dt 加西格瑪乘布朗運動。依據 Girsanov 定理，P 下的布朗運動等於 Q 下的布朗運動，減去繆減 r 除以西格瑪乘 dt。把它代進去。"
+
+      - id: l2-1-b
+        title: 展開並合併
+        from: '\fa{1}{\mu\,dt}+\fa{2}{\sigma\left(dw^{Q}_t-\dfrac{\mu-r}{\sigma}\,dt\right)}'
+        to: '\fb{1}{r\,dt}+\fb{2}{\sigma\,dw^{Q}_t}'
+        terms:
+          - { from: [2], to: [2], why: cancel-common-factor,
+              ask: "括號裡的 $\\sigma$ 是怎麼跟分母的 $\\sigma$ 約掉的？",
+              apply: "展開 $\\sigma\\left(dw^Q-\\frac{\\mu-r}{\\sigma}dt\\right)=\\sigma\\,dw^Q-\\sigma\\cdot\\frac{\\mu-r}{\\sigma}dt$。第二塊的 $\\sigma\\cdot\\frac{1}{\\sigma}=1$，得 $-(\\mu-r)\\,dt$。留下的 $\\sigma\\,dw^Q$ 就是新式第 2 項。" }
+          - { from: [1, 2], to: [1], why: combine-terms,
+              ask: "$\\mu\\,dt$ 和 $-(\\mu-r)dt$ 怎麼合成 $r\\,dt$？",
+              apply: "同是 $dt$ 的係數，直接相加：\n\n$$\\mu\\,dt-(\\mu-r)\\,dt=\\left[\\mu-\\mu+r\\right]dt=r\\,dt$$\n\n$\\mu$ 抵消，只剩 $r$。所以 $Q$ 下股價報酬的漂移是無風險利率，這是新式第 1 項。風險溢酬被換測度「吃掉」了。" }
+        narration: "西格瑪乘括號裡的分數，西格瑪約掉，剩下負的繆減 r。跟前面的繆 dt 合併，繆互相抵消，只剩 r dt。所以在風險中立的世界，股價的漂移就是無風險利率 r。"
+
+      - id: l2-1-c
+        title: 風險溢酬到哪裡去了
+        from: '\fa{1}{E^{P}\!\left[\dfrac{dS_t}{S_t}\right]=\mu\,dt}'
+        to: '\fb{1}{r\,dt}+\fb{2}{(\mu-r)\,dt}'
+        terms:
+          - { from: [1], to: [1], why: rate-of-return,
+              ask: "$E^P[\\frac{dS}{S}]=\\mu\\,dt$ 怎麼拆成 $r\\,dt$？",
+              apply: "$P$ 下 $E^P[dw^P]=0$（布朗運動增量期望為 0），所以 $E^P\\!\\left[\\frac{dS}{S}\\right]=\\mu\\,dt$。把 $\\mu$ 寫成 $r+(\\mu-r)$：$\\mu\\,dt=r\\,dt+(\\mu-r)\\,dt$。第一塊 $r\\,dt$ 是無風險資產也能賺的報酬（錢的時間價值），是新式第 1 項。" }
+          - { from: [1], to: [2], why: risk-premium,
+              ask: "$(\\mu-r)\\,dt$ 這一項在 $Q$ 下去哪了？",
+              apply: "$(\\mu-r)\\,dt$ 是風險溢酬：承擔風險多賺的報酬，是新式第 2 項。換到 $Q$ 後，l2-1-b 說明風險溢酬被收進布朗運動的漂移裡（$dw^P=dw^Q-\\frac{\\mu-r}{\\sigma}dt$），股價整體漂移變成 $r$。溢酬沒有消失，只是記帳方式不同：$P$ 下記在 $dt$ 係數裡，$Q$ 下記在 $dw$ 的漂移裡。" }
+        narration: "在 P 測度下，期望報酬是繆 dt，拆開來是無風險的 r dt，加上風險溢酬繆減 r 乘 dt。在 Q 測度下，期望報酬只剩 r dt。這不是說風險溢酬應該被忽略，它只是被放進了布朗運動的漂移裡。"
+
+  - id: l2-2
+    title: "2.2 從 Q 測度轉到 R 測度"
+    source_pages: [14]
+    steps:
+      - id: l2-2-a
+        title: R 測度下的股價漂移
+        from: '\dfrac{dS_t}{S_t}=r\,dt+\sigma\,\fa{1}{dw^{Q}_t},\quad \fa{1}{dw^{Q}_t=dw^{R}_t+\sigma\,dt}'
+        to: '\dfrac{dS_t}{S_t}=\fb{1}{(r+\sigma^2)\,dt}+\fb{2}{\sigma\,dw^{R}_t}'
+        terms:
+          - { from: [1], to: [1, 2], why: substitution,
+              ask: "把 $dw^Q$ 換成 $dw^R+\\sigma\\,dt$ 之後，漂移怎麼變成 $r+\\sigma^2$？",
+              apply: "原式 $\\frac{dS}{S}=r\\,dt+\\sigma\\,dw^Q$。換入 $dw^Q=dw^R+\\sigma\\,dt$：\n\n$$r\\,dt+\\sigma\\left(dw^R+\\sigma\\,dt\\right)=r\\,dt+\\sigma^2\\,dt+\\sigma\\,dw^R=(r+\\sigma^2)\\,dt+\\sigma\\,dw^R$$\n\n$dt$ 的係數合併成 $r+\\sigma^2$，是新式第 1 項，波動項 $\\sigma\\,dw^R$ 是第 2 項。$R$ 下漂移變大，是因為 $dw^Q$ 比 $dw^R$ 多了 $\\sigma\\,dt$ 的正漂移。" }
+        narration: "為了方便計算，再把測度從 Q 轉到 R。依 Girsanov 定理，Q 的布朗運動等於 R 的布朗運動加西格瑪 dt。代進股價，漂移變成 r 加西格瑪平方。"
+
+      - id: l2-2-b
+        title: 股價的解在三個測度下的樣子
+        from: '\fa{1}{S_t=S_0\,e^{(\mu-\frac12\sigma^2)t+\sigma w^{P}_t}},\quad \fa{2}{S_0\,e^{(r-\frac12\sigma^2)t+\sigma w^{Q}_t}}'
+        to: '\fb{1}{S_0\,e^{(r+\frac12\sigma^2)t+\sigma w^{R}_t}}'
+        terms:
+          - { from: [1, 2], to: [1], why: gbm-solution,
+              ask: "三個測度下的 $S_t$ 解，差別為什麼只在漂移？",
+              apply: "$\\frac{dS}{S}=a\\,dt+\\sigma\\,dw$ 的解：對 $\\ln S$ 用 Itô，$d\\ln S=\\left(a-\\frac12\\sigma^2\\right)dt+\\sigma\\,dw$，所以 $S_t=S_0e^{(a-\\frac12\\sigma^2)t+\\sigma w_t}$。三個測度只有 $a$ 不同：$P$ 下 $a=\\mu$，$Q$ 下 $a=r$，$R$ 下 $a=r+\\sigma^2$，所以 $R$ 下指數漂移是 $r+\\sigma^2-\\frac12\\sigma^2=r+\\frac12\\sigma^2$。與直接代 $w^Q=w^R+\\sigma t$ 的結果一致：$(r-\\frac12\\sigma^2)t+\\sigma(w^R+\\sigma t)=(r+\\frac12\\sigma^2)t+\\sigma w^R$。波動 $\\sigma$ 沒有變，因為換測度只改變漂移，不改變二次變差。" }
+        narration: "股價的解，P 下指數的漂移是繆減二分之一西格瑪平方，Q 下是 r 減二分之一西格瑪平方，R 下是 r 加二分之一西格瑪平方。差別只在漂移，波動沒有變。"
+        added: true   # 簡報 p.14 只列出結果，我補上漂移的比較
+
+  - id: l3
+    title: "3. Girsanov 定理"
+    source_pages: [15, 19]
+    steps:
+      - id: l3-a
+        title: Radon-Nikodym 導數
+        from: '\fa{1}{\text{由 }Q\text{ 轉換到 }\tilde Q}'
+        to: '\xi_t=\fb{1}{\dfrac{d\tilde Q}{dQ}\Big|_{\mathcal F_0}}=\fb{2}{e^{\int_0^T\beta_t\,dw^{Q}_t-\frac12\int_0^T\beta_t^2\,dt}}'
+        terms:
+          - { from: [1], to: [1], why: radon-nikodym,
+              ask: "$\\frac{d\\tilde Q}{dQ}$ 這個 Radon-Nikodym 導數到底是什麼？",
+              apply: "$\\xi=\\frac{d\\tilde Q}{dQ}$ 是兩個測度的密度比，定義為：對任何事件 $A$，$\\tilde Q(A)=E^Q[\\xi\\,1_A]$。例如離散情形，$\\xi(\\omega)=\\frac{\\tilde Q(\\omega)}{Q(\\omega)}$。$\\xi$ 大的結果，在 $\\tilde Q$ 下被賦予更大的機率。這是新式第 1 項。" }
+          - { from: [1], to: [2], why: girsanov-theorem,
+              ask: "Girsanov 給的 $\\xi$ 為什麼是這個指數形式？",
+              apply: "我們要 $\\tilde Q$ 下的布朗運動多出漂移 $\\beta\\,dt$（l3-b），需要一個把機率往某方向傾斜的密度。令 $\\xi_t=e^{\\int_0^t\\beta\\,dw-\\frac12\\int_0^t\\beta^2ds}$，Itô 給 $d\\xi=\\xi\\beta\\,dw$，$\\xi$ 是 $Q$ 下的 martingale，$E^Q[\\xi_T]=1$（在簡報的可積條件，例如 Novikov 下成立），所以 $\\tilde Q(\\Omega)=1$，確實是機率測度。$-\\frac12\\int\\beta^2$ 就是為了讓 $E^Q[\\xi]=1$ 而加的修正，這是新式第 2 項。" }
+        narration: "Girsanov 定理說，只要貝它滿足簡報上那個可積條件，就能定義一個新測度，它跟 Q 的密度比，也就是 Radon-Nikodym 導數，長這個樣子。密度大的地方，新測度認為更可能發生。"
+
+      - id: l3-b
+        title: 布朗運動的變化
+        from: '\fa{1}{\xi_t}'
+        to: '\fb{1}{dw^{Q}_t=dw^{\tilde Q}_t+\beta_t\,dt}'
+        terms:
+          - { from: [1], to: [1], why: girsanov-theorem,
+              ask: "為什麼換了測度之後，布朗運動會多出 $\\beta\\,dt$？是怎麼看出來的？",
+              apply: "關鍵是 $\\xi$ 的微分 $d\\xi_t=\\xi_t\\beta_t\\,dw^Q_t$。在 $\\tilde Q$ 下算 $dw^Q$ 的條件期望，用 $E^{\\tilde Q}[X]=E^Q\\!\\left[\\frac{\\xi_{t+dt}}{\\xi_t}X\\right]$（對 $[t,t+dt]$ 的增量）：\n\n$$E^{\\tilde Q}[dw^Q]=E^Q\\!\\left[(1+\\beta\\,dw^Q)\\,dw^Q\\right]=E^Q[dw^Q]+\\beta\\,E^Q[(dw^Q)^2]=0+\\beta\\,dt$$\n\n最後一步用 $E[dw]=0$ 與 $(dw)^2=dt$。所以在 $\\tilde Q$ 下 $dw^Q$ 的平均是 $\\beta\\,dt$，不再是 0。扣掉這個漂移的 $dw^{\\tilde Q}=dw^Q-\\beta\\,dt$ 才是 $\\tilde Q$ 下期望為 0 的布朗運動（Girsanov 定理正式說它確實是布朗運動），移項就是新式 $dw^Q=dw^{\\tilde Q}+\\beta\\,dt$。（簡報只給結論，這是啟發式推導，不是嚴格證明。）" }
+        narration: "用這個密度換測度以後，布朗運動只是多了一個貝它 dt 的漂移。習題 2 到 4 都在用這個關係。"
+
+      - id: l3-c
+        title: 密度乘指示函數，期望值變機率
+        from: '\fa{1}{E^{Q}\!\left[\dfrac{d\tilde Q}{dQ}\cdot 1_{\{A\}}\right]}=\fa{2}{\int_\Omega\dfrac{d\tilde Q}{dQ}\cdot 1_{\{A\}}\,dQ}'
+        to: '\fb{1}{\int_\Omega 1_{\{A\}}\,d\tilde Q}'
+        terms:
+          - { from: [1], to: [1], why: radon-nikodym,
+              ask: "期望值怎麼寫成積分？密度的出現有什麼用？",
+              apply: "$E^Q[\\cdot]$ 是對 $Q$ 的積分，把 $\\frac{d\\tilde Q}{dQ}1_{\\{A\\}}$ 當被積函數：$E^Q\\!\\left[\\frac{d\\tilde Q}{dQ}1_{\\{A\\}}\\right]=\\int_\\Omega\\frac{d\\tilde Q}{dQ}1_{\\{A\\}}\\,dQ$，這是新式前的第 2 項。把期望寫成積分，是為了看出 $dQ$ 在哪裡。" }
+          - { from: [2], to: [1], why: cancel-common-factor,
+              ask: "$dQ$ 怎麼約掉？約掉之後為什麼是對 $\\tilde Q$ 的積分？",
+              apply: "Radon-Nikodym 導數的定義就是 $\\frac{d\\tilde Q}{dQ}\\,dQ=d\\tilde Q$（密度乘上 $Q$ 測度等於 $\\tilde Q$ 測度），所以積分裡的 $\\frac{d\\tilde Q}{dQ}\\cdot dQ$ 直接換成 $d\\tilde Q$：\n\n$$\\int_\\Omega\\frac{d\\tilde Q}{dQ}1_{\\{A\\}}\\,dQ=\\int_\\Omega1_{\\{A\\}}\\,d\\tilde Q$$\n\n這是新式第 1 項。" }
+        narration: "Q 測度下，密度乘指示函數的期望值，寫成積分，密度裡的 dQ 跟後面的 dQ 約掉，剩下對新測度的積分。"
+
+      - id: l3-d
+        title: 指示函數的積分就是機率
+        from: '\fa{1}{\int_\Omega 1_{\{A\}}\,d\tilde Q}'
+        to: '\fb{1}{1\cdot\Pr{}^{\tilde Q}(A)}+\fb{2}{0\cdot\Pr{}^{\tilde Q}(A^C)}=\Pr{}^{\tilde Q}(A)'
+        terms:
+          - { from: [1], to: [1, 2], why: indicator-function,
+              ask: "指示函數對測度積分，為什麼就是機率？",
+              apply: "把 $\\Omega$ 分成互斥的 $A$ 和 $A^C$。$1_{\\{A\\}}$ 在 $A$ 上是 1，在 $A^C$ 上是 0：\n\n$$\\int_\\Omega1_{\\{A\\}}\\,d\\tilde Q=1\\cdot\\tilde Q(A)+0\\cdot\\tilde Q(A^C)=\\tilde Q(A)$$\n\n所以「$Q$ 下密度乘指示函數的期望」就等於「$\\tilde Q$ 下事件 $A$ 的機率」。這個結果把複雜的期望換成只需要算一個機率，是下面推導買權公式的核心技巧。" }
+        narration: "事件 A 發生，指示函數是一，沒發生是零。所以積分就是一乘 A 的機率，加零乘 A 以外的機率，結果就是 A 在新測度下的機率。計算因此簡化。"
+
+  - id: l4-1
+    title: "4.1 買權的現值是 martingale"
+    source_pages: [20]
+    steps:
+      - id: l4-1-a
+        title: 買權價格寫成期望值
+        from: '\fa{1}{\dfrac{C_t}{\beta_t}=E^{Q}\!\left[\dfrac{C_T}{\beta_T}\Big|\mathcal F_t\right]}'
+        to: 'C_t=E^{Q}\!\left[\fb{1}{e^{-\int_t^T r(u)du}}\,\fb{2}{(S_T-K)\cdot 1_{\{S_T>K\}}}\Big|\mathcal F_t\right]'
+        terms:
+          - { from: [1], to: [1], why: discount-factor,
+              ask: "折現因子是怎麼從 $\\frac{\\beta_t}{\\beta_T}$ 變成 $e^{-\\int_t^Tr}$ 的？",
+              apply: "$\\frac{C_t}{\\beta_t}=E^Q\\!\\left[\\frac{C_T}{\\beta_T}\\Big|\\mathcal F_t\\right]$ 兩邊乘 $\\beta_t$，$\\beta_t$ 在 $t$ 時已知，搬進期望（l1-3-c）：$C_t=E^Q\\!\\left[C_T\\cdot\\frac{\\beta_t}{\\beta_T}\\Big|\\mathcal F_t\\right]$。$\\frac{\\beta_t}{\\beta_T}=e^{\\int_0^tr-\\int_0^Tr}=e^{-\\int_t^Tr(u)du}$（l1-3-d），這是新式第 1 項。" }
+          - { from: [1], to: [2], why: call-option-payoff,
+              ask: "買權到期的 $C_T$ 為什麼是 $(S_T-K)\\cdot1_{\\{S_T>K\\}}$ 的一部分？",
+              apply: "買權到期，持有人可以用 $K$ 買股票。$S_T>K$ 就履約，賺 $S_T-K$；否則放棄，賺 0。所以 $C_T=\\max(S_T-K,0)=(S_T-K)^+$。這是新式第 2 項裡 $(S_T-K)$ 的來源。" }
+          - { from: [1], to: [2], why: indicator-function,
+              ask: "為什麼可以用指示函數把 $\\max$ 拿掉？",
+              apply: "$\\max(S_T-K,0)$ 在事件 $\\{S_T>K\\}$ 上等於 $S_T-K$，在補集上等於 0。指示函數 $1_{\\{S_T>K\\}}$ 在前者是 1、在後者是 0，所以 $\\max(S_T-K,0)=(S_T-K)\\cdot1_{\\{S_T>K\\}}$，兩邊逐點相等。好處是 $\\max$ 不能直接拆開，指示函數可以乘開，下一步就能拆成兩個期望。" }
+        narration: "買權的現值服從 martingale。兩邊乘貝它 t，貝它的比值換成折現因子，買權到期的報酬寫成 S T 減 K，乘上股價高過履約價的指示函數。這跟習題 1 是同一條。"
+
+      - id: l4-1-b
+        title: 利率固定，拆成兩項
+        from: 'C_t=E^{Q}\!\left[e^{-r(T-t)}\,\fa{1}{(S_T-K)\,1_{\{S_T>K\}}}\Big|\mathcal F_t\right]'
+        to: 'C_t=\fb{1}{e^{-r(T-t)}E^{Q}\!\left(S_T\,1_{\{S_T>K\}}\Big|\mathcal F_t\right)}-\fb{2}{Ke^{-r(T-t)}E^{Q}\!\left(1_{\{S_T>K\}}\Big|\mathcal F_t\right)}'
+        terms:
+          - { from: [1], to: [1, 2], why: expectation-linearity,
+              ask: "為什麼期望可以拆成「$S_T$ 的期望減 $K$ 乘機率」？",
+              apply: "報酬 $(S_T-K)\\,1_{\\{S_T>K\\}}$ 乘開：$S_T\\,1_{\\{S_T>K\\}}-K\\,1_{\\{S_T>K\\}}$。期望是線性的：$E[X-Y]=E[X]-E[Y]$、$E[cX]=cE[X]$（$c$ 為常數），所以\n\n$$E^Q\\!\\left[(S_T-K)1_{\\{S_T>K\\}}\\mid\\mathcal F_t\\right]=E^Q\\!\\left[S_T1_{\\{S_T>K\\}}\\mid\\mathcal F_t\\right]-K\\,E^Q\\!\\left[1_{\\{S_T>K\\}}\\mid\\mathcal F_t\\right]$$\n\n兩項各自成為新式第 1、2 項（後面記為 $E_1$、$E_2$）。" }
+          - { from: [1], to: [1, 2], why: known-factor-out,
+              ask: "折現因子為什麼可以提出期望外面？",
+              apply: "利率固定為 $r$，$e^{-\\int_t^Tr\\,du}=e^{-r(T-t)}$ 是確定的數字，不是隨機變數，也是 $\\mathcal F_t$-可測的，所以 $E[cY\\mid\\mathcal F_t]=c\\,E[Y\\mid\\mathcal F_t]$，可以提到期望外。$K$ 同樣是常數。這是新式兩項前面都有 $e^{-r(T-t)}$ 的原因。" }
+        narration: "利率固定，折現因子是確定的數字。期望值有線性性質，S T 減 K 的期望值，可以拆成 S T 的期望值減 K 乘上指示函數的期望值。我們把第一項叫 E 一，第二項叫 E 二。"
+
+  - id: l4-2
+    title: "4.2 E₁：S_T 的那一半"
+    source_pages: [21, 22]
+    steps:
+      - id: l4-2-a
+        title: 代入 S_T，整理指數
+        from: 'E_1=e^{-r\tau}\,E^{Q}\!\left(\fa{1}{S_t\,e^{(r-\frac12\sigma^2)\tau+\sigma\Delta w^{Q}_{T-t}}}\,1_{\{S_T>K\}}\Big|\mathcal F_t\right),\quad \tau=T-t'
+        to: 'E_1=\fb{1}{e^{-r\tau}\,e^{r\tau}}\,S_t\,E^{Q}\!\left(\fb{2}{e^{-\frac12\sigma^2\tau+\sigma\Delta w^{Q}_{T-t}}}\,1_{\{S_T>K\}}\Big|\mathcal F_t\right)'
+        terms:
+          - { from: [1], to: [1, 2], why: exponent-rules,
+              ask: "指數怎麼拆開，$e^{-r\\tau}e^{r\\tau}$ 又怎麼來的？",
+              apply: "代入 $S_T=S_te^{(r-\\frac12\\sigma^2)\\tau+\\sigma\\Delta w^Q}$。指數 $(r-\\frac12\\sigma^2)\\tau=r\\tau-\\frac12\\sigma^2\\tau$，同底相乘指數相加的反向：\n\n$$e^{(r-\\frac12\\sigma^2)\\tau+\\sigma\\Delta w}=e^{r\\tau}\\cdot e^{-\\frac12\\sigma^2\\tau+\\sigma\\Delta w}$$\n\n多出的 $e^{r\\tau}$ 與 $E_1$ 前面的折現 $e^{-r\\tau}$ 相乘：$e^{-r\\tau}e^{r\\tau}=e^0=1$。$S_t$ 在 $t$ 時已知，提到期望外。" }
+          - { from: [1], to: [2], why: gbm-solution,
+              ask: "為什麼要特地把剩下的 $e^{-\\frac12\\sigma^2\\tau+\\sigma\\Delta w}$ 留在期望裡？",
+              apply: "$S_T$ 的表達式是幾何布朗運動在 $Q$ 下（漂移 $r$）的解。拆出確定的 $e^{r\\tau}$ 之後，剩下的 $e^{-\\frac12\\sigma^2\\tau+\\sigma\\Delta w}$ 是 Girsanov 密度 $e^{\\beta w-\\frac12\\beta^2\\tau}$ 取 $\\beta=\\sigma$ 的形式。把它單獨留在期望中，下一步就能把它當密度吸收進測度。" }
+        narration: "把 S T 的解代進去。S t 已知，指數裡把 r 套次方分出來，它跟前面折現的 e 的負 r 套次方抵消。剩下的指數，就是習題 2 說的那個密度。"
+
+      - id: l4-2-b
+        title: 換成 R 測度，期望值變成機率
+        from: '\fa{1}{E^{Q}\!\left(e^{-\frac12\sigma^2\tau+\sigma\Delta w^{Q}_{T-t}}\,1_{\{S_T>K\}}\Big|\mathcal F_t\right)}'
+        to: '\fb{1}{\Pr{}^{R}\!\left(S_T>K\mid\mathcal F_t\right)}'
+        terms:
+          - { from: [1], to: [1], why: change-of-measure,
+              ask: "為什麼這個期望值可以變成 $R$ 下的機率？",
+              apply: "期望裡的 $e^{-\\frac12\\sigma^2\\tau+\\sigma\\Delta w^Q}$ 就是 $\\frac{dR}{dQ}$（Girsanov，$\\beta=\\sigma$）。l3-c、l3-d 證明了 $E^Q\\!\\left[\\frac{d\\tilde Q}{dQ}1_A\\right]=\\tilde Q(A)$。取 $\\tilde Q=R$、$A=\\{S_T>K\\}$：\n\n$$E^Q\\!\\left[e^{-\\frac12\\sigma^2\\tau+\\sigma\\Delta w^Q}1_{\\{S_T>K\\}}\\Big|\\mathcal F_t\\right]=\\Pr{}^R(S_T>K\\mid\\mathcal F_t)$$" }
+          - { from: [1], to: [1], why: numeraire,
+              ask: "為什麼這個密度對應「以股票為計價單位」的測度？",
+              apply: "密度可以改寫：$e^{-\\frac12\\sigma^2\\tau+\\sigma\\Delta w}=\\frac{S_T}{S_te^{r\\tau}}$（因為 $S_T=S_te^{r\\tau}\\cdot e^{-\\frac12\\sigma^2\\tau+\\sigma\\Delta w}$）。所以 $\\frac{dR}{dQ}$ 是股票價格對貨幣帳戶的相對價值。用股票當計價單位時，股票自己的價值是 1，沒有隨機性，這樣的測度叫 $R$。這是為什麼對 $E_1$ 這種含 $S_T$ 的期望，換成 $R$ 最方便。" }
+        narration: "這個指數剛好是從 Q 轉到 R 的密度，也就是貝它等於西格瑪的情形。所以 Q 下的期望值，變成 R 下 S T 高過 K 的機率。E 一等於 S t 乘這個機率。"
+
+      - id: l4-2-c
+        title: R 下的 S_T
+        from: '\fa{1}{S_t\,e^{(r-\frac12\sigma^2)\tau+\sigma\Delta w^{Q}_{T-t}}}'
+        to: '\fb{1}{S_t\,e^{(r+\frac12\sigma^2)\tau+\sigma\Delta w^{R}_{T-t}}}'
+        terms:
+          - { from: [1], to: [1], why: substitution,
+              ask: "$\\Delta w^Q$ 怎麼換成 $\\Delta w^R$？$\\sigma^2\\tau$ 從哪裡來？",
+              apply: "在 $R$ 下，布朗運動的關係是 $dw^Q=dw^R+\\sigma\\,dt$（l2-2-a）。從 $t$ 積到 $T$：\n\n$$\\Delta w^Q_{T-t}=\\Delta w^R_{T-t}+\\sigma\\tau$$\n\n代入指數的 $\\sigma\\Delta w^Q$：$\\sigma\\Delta w^Q=\\sigma\\Delta w^R+\\sigma^2\\tau$。多出的 $\\sigma^2\\tau$ 與指數裡原本的 $\\tau$ 項合併。" }
+          - { from: [1], to: [1], why: combine-terms,
+              ask: "合併後漂移為什麼是 $r+\\frac12\\sigma^2$？",
+              apply: "指數的 $\\tau$ 係數：$\\left(r-\\tfrac12\\sigma^2\\right)+\\sigma^2=r+\\tfrac12\\sigma^2$。所以 $S_T=S_te^{(r+\\frac12\\sigma^2)\\tau+\\sigma\\Delta w^R}$，與 l2-2-b 的 $R$ 下股價解一致。簡報這裡直接寫結果，所以這一步標 `added`。" }
+        narration: "要在 R 測度下算機率，股價要寫成 R 的布朗運動。Q 的布朗運動增量等於 R 的增量加西格瑪套，指數的漂移就變成 r 加二分之一西格瑪平方。"
+        added: true   # 簡報 p.22 直接寫出結果，沒寫替換的算式
+
+      - id: l4-2-d
+        title: 解不等式，轉成標準常態
+        from: '\fa{1}{S_t\,e^{(r+\frac12\sigma^2)\tau+\sigma\Delta w^{R}_{T-t}}>K}'
+        to: '\fb{1}{\dfrac{\Delta w^{R}_{T-t}}{\sqrt\tau}>\dfrac{\ln\frac{K}{S_t}-(r+\frac12\sigma^2)\tau}{\sigma\sqrt\tau}}'
+        terms:
+          - { from: [1], to: [1], why: inequality-rearrange,
+              ask: "解不等式時，不等號為什麼不用變向？每一步在做什麼？",
+              apply: "$S_te^{A+\\sigma\\Delta w}>K$，$A=(r+\\frac12\\sigma^2)\\tau$。\n\n(1) 兩邊除以 $S_t>0$：$e^{A+\\sigma\\Delta w}>\\frac{K}{S_t}$。\n\n(2) 取 $\\ln$：$A+\\sigma\\Delta w>\\ln\\frac{K}{S_t}$。\n\n(3) 移項：$\\sigma\\Delta w>\\ln\\frac K{S_t}-A$。\n\n(4) 除以 $\\sigma\\sqrt\\tau>0$：\n\n$$\\frac{\\Delta w}{\\sqrt\\tau}>\\frac{\\ln\\frac{K}{S_t}-(r+\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}$$\n\n(1)(4) 除以正數，(2) 取嚴格遞增的 $\\ln$，所以不等號方向都不變。" }
+          - { from: [1], to: [1], why: log-and-exp,
+              ask: "為什麼要除以 $\\sqrt\\tau$？",
+              apply: "$\\Delta w^R_{T-t}\\sim N(0,\\tau)$（布朗運動增量，變異數 $\\tau$），除以 $\\sqrt\\tau$ 後 $\\frac{\\Delta w}{\\sqrt\\tau}\\sim N(0,1)$，是標準常態，下一步才能用 $N(\\cdot)$。$\\ln$ 這一步用的是 $e^u>c\\iff u>\\ln c$（$c>0$，$\\ln$ 嚴格遞增），右邊分子的 $\\ln\\frac K{S_t}$ 就是這樣出現的。" }
+        narration: "兩邊除以 S t，取自然對數，再把 r 的項移到右邊，兩邊除以西格瑪乘根號套。左邊的增量除以根號套，是標準常態。"
+
+      - id: l4-2-e
+        title: 對稱，得到 N(d₁)
+        from: '\Pr{}^{R}\!\left(\fa{1}{\dfrac{\Delta w^{R}_{T-t}}{\sqrt\tau}>\dfrac{\ln\frac{K}{S_t}-(r+\frac12\sigma^2)\tau}{\sigma\sqrt\tau}}\right)'
+        to: '\Pr{}^{R}\!\left(\dfrac{\Delta w^{R}_{T-t}}{\sqrt\tau}<\fb{1}{d_1}\right)=\fb{2}{N(d_1)},\quad d_1=\dfrac{\ln\frac{S_t}{K}+(r+\frac12\sigma^2)\tau}{\sigma\sqrt\tau}'
+        terms:
+          - { from: [1], to: [1], why: normal-cdf,
+              ask: "為什麼 $\\Pr(Z>a)$ 變成 $\\Pr(Z<d_1)$？$d_1$ 的符號怎麼翻轉的？",
+              apply: "令 $Z=\\frac{\\Delta w^R}{\\sqrt\\tau}\\sim N(0,1)$，其分布關於 0 對稱，所以 $\\Pr(Z>a)=\\Pr(Z<-a)$。這裡 $a=\\frac{\\ln\\frac K{S_t}-(r+\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}$，翻轉符號：\n\n$$-a=\\frac{-\\ln\\frac K{S_t}+(r+\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}=\\frac{\\ln\\frac{S_t}{K}+(r+\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}=d_1$$\n\n用了 $-\\ln\\frac K{S_t}=\\ln\\frac{S_t}K$。所以事件變成 $Z<d_1$，$d_1$ 是新式第 1 項。" }
+          - { from: [1], to: [2], why: normal-cdf,
+              ask: "為什麼 $\\Pr(Z<d_1)$ 就是 $N(d_1)$？",
+              apply: "$N(u)$ 定義為標準常態的累積分布函數 $N(u)=\\Pr(Z<u)$。$R$ 下 $\\Delta w^R_{T-t}\\sim N(0,\\tau)$，所以 $Z\\sim N(0,1)$，直接 $\\Pr^R(Z<d_1)=N(d_1)$，這是新式第 2 項。" }
+        narration: "標準常態大於 a 的機率，等於小於負 a 的機率，因為鐘形曲線左右對稱。負的分子翻轉過來，就是 ln S t 除以 K 加 r 加二分之一西格瑪平方乘套，這個叫 d 一。機率就是 N d 一。"
+
+  - id: l4-3
+    title: "4.3 E₂：K 的那一半"
+    source_pages: [23, 24]
+    steps:
+      - id: l4-3-a
+        title: 指示函數的期望值是機率
+        from: 'E_2=Ke^{-r\tau}\,E^{Q}\!\left(\fa{1}{1_{\{S_T>K\}}}\Big|\mathcal F_t\right)'
+        to: 'E_2=Ke^{-r\tau}\,\fb{1}{\Pr{}^{Q}\!\left(S_T>K\mid\mathcal F_t\right)}'
+        terms:
+          - { from: [1], to: [1], why: indicator-function,
+              ask: "為什麼 $E_2$ 不用換測度，期望值直接變機率？",
+              apply: "指示函數只取 0 或 1，期望值是 $E[1_A]=1\\cdot\\Pr(A)+0\\cdot\\Pr(A^C)=\\Pr(A)$。$E_2$ 的期望裡只有 $1_{\\{S_T>K\\}}$，沒有 $S_T$ 的因子，所以不需要 Radon-Nikodym 密度來吸收，直接是 $Q$ 下事件 $\\{S_T>K\\}$ 的機率。這是 $E_1$ 和 $E_2$ 的差別：$E_1$ 有 $S_T$ 乘進來，才需要換測度。" }
+        narration: "E 二不用換測度。指示函數的期望值，直接就是 Q 測度下股價高過履約價的機率。"
+
+      - id: l4-3-b
+        title: 解不等式
+        from: 'Ke^{-r\tau}\Pr{}^{Q}\!\left(\fa{1}{S_t\,e^{(r-\frac12\sigma^2)\tau+\sigma\Delta w^{Q}_{T-t}}>K}\right)'
+        to: 'Ke^{-r\tau}\Pr{}^{Q}\!\left(\fb{1}{\dfrac{\Delta w^{Q}_{T-t}}{\sqrt\tau}>\dfrac{\ln\frac{K}{S_t}-(r-\frac12\sigma^2)\tau}{\sigma\sqrt\tau}}\right)'
+        terms:
+          - { from: [1], to: [1], why: inequality-rearrange,
+              ask: "這裡的不等式怎麼解？和 $E_1$ 差在哪？",
+              apply: "與 l4-2-d 的步驟相同，只是留在 $Q$ 下，指數漂移是 $r-\\frac12\\sigma^2$：\n\n$S_te^{(r-\\frac12\\sigma^2)\\tau+\\sigma\\Delta w^Q}>K$，除以 $S_t$、取 $\\ln$、移項、除以 $\\sigma\\sqrt\\tau>0$：\n\n$$\\frac{\\Delta w^Q}{\\sqrt\\tau}>\\frac{\\ln\\frac K{S_t}-(r-\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}$$\n\n唯一的差別是 $\\frac12\\sigma^2$ 的符號：$E_1$ 在 $R$ 下是 $+$，$E_2$ 在 $Q$ 下是 $-$。" }
+          - { from: [1], to: [1], why: log-and-exp,
+              ask: "取對數為什麼不用改不等號方向？",
+              apply: "$e^u>c$（$c=\\frac K{S_t}>0$）等價於 $u>\\ln c$，因為 $\\ln$ 是嚴格遞增函數，不改變大小順序。$\\ln\\frac K{S_t}$ 就是右邊分子裡那一項。" }
+        narration: "做法跟 E 一一樣，只是這裡留在 Q 測度，所以指數裡是 r 減二分之一西格瑪平方。"
+
+      - id: l4-3-c
+        title: 對稱，得到 N(d₂)
+        from: 'Ke^{-r\tau}\Pr{}^{Q}\!\left(\fa{1}{\dfrac{\Delta w^{Q}_{T-t}}{\sqrt\tau}>\dfrac{\ln\frac{K}{S_t}-(r-\frac12\sigma^2)\tau}{\sigma\sqrt\tau}}\right)'
+        to: 'Ke^{-r\tau}\Pr{}^{Q}\!\left(-\dfrac{\Delta w^{Q}_{T-t}}{\sqrt\tau}<\fb{1}{d_2}\right)=Ke^{-r\tau}\fb{2}{N(d_2)}'
+        terms:
+          - { from: [1], to: [1], why: inequality-rearrange,
+              ask: "為什麼要乘 $-1$？不等號反向後，右邊怎麼變成 $d_2$？",
+              apply: "目標是讓事件寫成「標準常態 $<$ 某個數」才能套 $N(\\cdot)$。兩邊乘 $-1$，不等號反向：\n\n$$-\\frac{\\Delta w^Q}{\\sqrt\\tau}<-\\frac{\\ln\\frac K{S_t}-(r-\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}=\\frac{\\ln\\frac{S_t}{K}+(r-\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}=d_2$$\n\n用了 $-\\ln\\frac K{S_t}=\\ln\\frac{S_t}K$。右邊就是 $d_2$（也等於 $d_1-\\sigma\\sqrt\\tau$）。" }
+          - { from: [1], to: [2], why: normal-cdf,
+              ask: "$-\\frac{\\Delta w^Q}{\\sqrt\\tau}$ 為什麼還是標準常態？機率為什麼是 $N(d_2)$？",
+              apply: "$Q$ 下 $\\Delta w^Q\\sim N(0,\\tau)$。標準常態乘 $-1$ 仍是標準常態（對稱分布，平均 0、變異數不變）。所以 $-\\frac{\\Delta w^Q}{\\sqrt\\tau}\\sim N(0,1)$，$\\Pr^Q(\\cdots<d_2)=N(d_2)$，整項是 $Ke^{-r\\tau}N(d_2)$。" }
+        narration: "兩邊同乘負一，不等號反向，右邊的分子變成 ln S t 除以 K 加 r 減二分之一西格瑪平方乘套。負的增量除以根號套，也是標準常態，所以機率是 N d 二。"
+
+  - id: l4-4
+    title: "4.4 Black-Scholes 公式"
+    source_pages: [25]
+    steps:
+      - id: l4-4-a
+        title: 合併 E₁ 和 E₂
+        from: 'C(S_t,t)=\fa{1}{E_1}-\fa{2}{E_2}'
+        to: 'C(S_t,t)=\fb{1}{S_t\,N(d_1)}-\fb{2}{Ke^{-r(T-t)}N(d_2)}'
+        terms:
+          - { from: [1], to: [1], why: black-scholes-formula,
+              ask: "$E_1$ 和 $E_2$ 怎麼對應到 $S_tN(d_1)$ 和 $Ke^{-r(T-t)}N(d_2)$？",
+              apply: "4.2 節：$E_1=S_t\\cdot\\Pr^R(S_T>K\\mid\\mathcal F_t)=S_t\\,N(d_1)$。這是新式第 1 項：$S_t$ 從期望外面保留，機率換成 $N(d_1)$。" }
+          - { from: [2], to: [2], why: black-scholes-formula,
+              ask: "第二項為什麼帶 $e^{-r(T-t)}$ 和 $N(d_2)$？買權公式怎麼合起來？",
+              apply: "4.3 節：$E_2=Ke^{-r(T-t)}\\Pr^Q(S_T>K\\mid\\mathcal F_t)=Ke^{-r(T-t)}N(d_2)$，這是新式第 2 項。回到 l4-1-b：$C_t=E_1-E_2$，所以 $C(S_t,t)=S_tN(d_1)-Ke^{-r(T-t)}N(d_2)$，與第六章用 PDE 解出的結果相同。" }
+        narration: "把 E 一和 E 二代回去，就得到買權的公式。d 一是 ln S t 除以 K，加 r 加二分之一西格瑪平方乘 T 減 t，除以西格瑪乘根號 T 減 t。d 二把加號換成減號。"

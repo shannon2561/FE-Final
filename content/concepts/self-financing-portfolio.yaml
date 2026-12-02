@@ -1,0 +1,22 @@
+id: self-financing-portfolio
+title: 自我融資投資組合
+level: 大學
+summary: 過程中不再投入或拿出資金，買進股票的錢由借款支應，賣出股票的錢用來還款。
+keywords:
+- self-financing portfolio
+- 自我融資
+- rebalancing
+body: '調整持股時，組合總價值只隨資產價格變動：
+
+
+  $$\text{新持股的價值} - \text{舊持股的價值（用新價格算）} = \text{借貸變化}$$
+
+
+  例：持有 0.5 股，股價漲到 22，想增加到 0.7 股，多買的 0.2 股花 $0.2\times22$ 元，這筆錢向銀行借，借款增加同樣金額，組合總價值不變。
+
+  二項樹的複製組合每期倒推出來的價值，和下一期的價值剛好接上，就是自我融資的結果。
+
+  '
+links:
+- replicating-portfolio
+- discount-factor

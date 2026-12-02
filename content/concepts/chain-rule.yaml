@@ -1,0 +1,13 @@
+id: chain-rule
+title: "連鎖律"
+level: 高中
+summary: "函數裡面還有函數，微分時外層微分乘上內層微分。"
+keywords: ["連鎖律", "chain rule", "composite function derivative"]
+body: |
+  $$\frac{d}{dx}f\big(g(x)\big) = f'\big(g(x)\big)\cdot g'(x)$$
+
+  例：$\dfrac{d}{dx}(3x+1)^2 = 2(3x+1)\cdot 3$。
+  偏微分一樣適用：$V$ 是 $x$ 的函數，$x$ 又是 $S$ 的函數，就有
+  $\dfrac{\partial V}{\partial S} = \dfrac{\partial V}{\partial x}\cdot\dfrac{\partial x}{\partial S}$。
+links:
+  - derivative

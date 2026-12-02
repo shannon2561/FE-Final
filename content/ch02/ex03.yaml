@@ -1,0 +1,80 @@
+id: ch02-ex03
+chapter: ch02
+source: 2 股價動態過程及Ito定理.pdf p.17 習題3
+title: Brownian 運動的二次變異等於 t
+problem: |
+  請證明 Brownian 運動在 $[0,t]$ 的二次變異為 $t$：
+
+  $$[B,B](t) = \lim \sum_{i=1}^{n}\big|B(t_i^n) - B(t_{i-1}^n)\big|^2 = t$$
+
+  其中 $\{t_i^n\}$ 是 $[0,t]$ 的切割，最長的一段 $\delta_n \to 0$。
+answer: '[B,B](t) = t'
+steps:
+- id: s1
+  title: 二次變異的期望值
+  from: \fa{1}{Q_n=\sum_{i=1}^{n}\big(B(t_i)-B(t_{i-1})\big)^2}
+  to: E(Q_n) = \fb{1}{\sum_{i=1}^{n}E\big[(\Delta B_i)^2\big]} = \fb{2}{\sum_{i=1}^{n}\Delta t_i} = \fb{3}{t}
+  terms:
+  - from:
+    - 1
+    to:
+    - 1
+    why: expectation-linearity
+    ask: "期望值為什麼可以搬進加總裡？"
+    apply: "期望值的線性性質：有限個隨機變數的和，期望值等於各自期望值的和，$E\\!\\left[\\sum X_i\\right]=\\sum E[X_i]$，不需要獨立。\n\n$Q_n=\\sum(\\Delta B_i)^2$ 是 $n$ 項的和，所以 $E(Q_n)=\\sum_{i=1}^nE\\big[(\\Delta B_i)^2\\big]$，對應新式第 1 項。"
+  - from:
+    - 1
+    to:
+    - 2
+    why: variance
+    ask: "為什麼 $E\\big[(\\Delta B_i)^2\\big]$ 剛好是 $\\Delta t_i$？"
+    apply: "變異數公式 $\\mathrm{Var}(X)=E[X^2]-(E X)^2$，移項得 $E[X^2]=\\mathrm{Var}(X)+(E X)^2$。\n\n$\\Delta B_i\\sim N(0,\\Delta t_i)$，平均 0，所以\n\n$$E\\big[(\\Delta B_i)^2\\big]=\\mathrm{Var}(\\Delta B_i)+0^2=\\Delta t_i$$\n\n這是新式第 2 項。"
+  - from:
+    - 1
+    to:
+    - 3
+    why: sum-of-pieces
+    ask: "$\\sum\\Delta t_i$ 為什麼是 $t$？"
+    apply: "每段長度 $\\Delta t_i=t_i-t_{i-1}$，加起來是望遠鏡級數：\n\n$$\\sum_{i=1}^n(t_i-t_{i-1})=t_n-t_0=t-0=t$$\n\n這是新式第 3 項，所以 $E(Q_n)=t$。"
+  narration: 每一段增量的平均是 0，所以增量平方的期望值就是變異數，等於這一段的長度。所有小段長度加起來是 t。
+- id: s2
+  title: 二次變異的變異數
+  from: \fa{1}{\mathrm{Var}(Q_n)} = \fa{2}{\sum_{i=1}^{n}\mathrm{Var}\big((\Delta B_i)^2\big)}
+  to: \fb{1}{\sum_{i=1}^{n}2(\Delta t_i)^2} \le \fb{2}{2\delta_n\sum_{i=1}^{n}\Delta t_i} = \fb{3}{2\delta_n t}
+  terms:
+  - from:
+    - 2
+    to:
+    - 1
+    why: normal-fourth-moment
+    ask: "$\\mathrm{Var}\\big((\\Delta B_i)^2\\big)$ 為什麼是 $2(\\Delta t_i)^2$？那個 2 哪來的？變異數為什麼可以直接加？"
+    apply: "加總：不同時段的增量獨立，所以 $(\\Delta B_i)^2$ 也獨立，變異數可以相加。\n\n單項：令 $X=\\Delta B_i\\sim N(0,\\sigma^2)$，$\\sigma^2=\\Delta t_i$。常態的四階動差是 $E[X^4]=3\\sigma^4$（由矩母函數或分部積分 $E[X^4]=3\\sigma^2E[X^2]$）。所以\n\n$$\\mathrm{Var}(X^2)=E[X^4]-\\big(E[X^2]\\big)^2=3\\sigma^4-\\sigma^4=2\\sigma^4=2(\\Delta t_i)^2$$\n\n2 是 $3-1$。這是新式第 1 項。"
+  - from:
+    - 2
+    to:
+    - 2
+    why: inequality-bounding
+    ask: "為什麼可以把一個 $\\Delta t_i$ 換成 $\\delta_n$ 提出來？"
+    apply: "$\\delta_n$ 定義為最長一段，所以每個 $\\Delta t_i\\le\\delta_n$。把 $(\\Delta t_i)^2$ 寫成 $\\Delta t_i\\cdot\\Delta t_i$，其中一個放大成 $\\delta_n$：\n\n$$2(\\Delta t_i)^2\\le2\\delta_n\\,\\Delta t_i$$\n\n各項都是正數，不等式相加仍成立。$\\delta_n$ 是常數，可以提到和外面：$\\sum2(\\Delta t_i)^2\\le2\\delta_n\\sum\\Delta t_i$。"
+  - from:
+    - 2
+    to:
+    - 3
+    why: sum-of-pieces
+    ask: "最後的 $2\\delta_nt$ 怎麼來的？"
+    apply: "上一步剩下 $\\sum\\Delta t_i$，各小段長度加起來是 $t$（見第 1 步）。所以\n\n$$2\\delta_n\\sum_{i=1}^n\\Delta t_i=2\\delta_n\\,t$$\n\n$t$ 固定，$\\delta_n\\to0$ 時整個上界趨近 0。"
+  narration: 不同時段獨立，變異數相加。每一項是增量平方的變異數，等於 2 乘 Δt 平方。再把其中一個 Δt 換成最長的那一段 δ，就能提出來，剩下的 Δt 加起來是 t。
+  added: true
+- id: s3
+  title: 趨近到 t
+  from: \fa{1}{\mathrm{Var}(Q_n)\le 2\delta_n t \to 0}
+  to: \fb{1}{Q_n \to t}
+  terms:
+  - from:
+    - 1
+    to:
+    - 1
+    why: variance-zero-converges
+    ask: "變異數趨近 0，為什麼就代表二次變異趨近 $t$？"
+    apply: "$E(Q_n)=t$（第 1 步）。對任何隨機變數 $Y$ 和常數 $c=E(Y)$，$E[(Y-c)^2]=\\mathrm{Var}(Y)$。所以\n\n$$E\\big[(Q_n-t)^2\\big]=\\mathrm{Var}(Q_n)\\le2\\delta_nt\\to0$$\n\n這就是 $Q_n\\to t$ 的 $L^2$ 收斂。由 Chebyshev 不等式 $P(|Q_n-t|>\\varepsilon)\\le\\frac{\\mathrm{Var}(Q_n)}{\\varepsilon^2}\\to0$，也有依機率收斂。\n\n極限是常數 $t$，不再有隨機性。這就是「$(dz)^2=dt$」的嚴格意義：無窮小的平方和，在極限下是確定值。"
+  narration: 切得越細，δ 趨近 0，二次變異的變異數就趨近 0。平均數固定是 t，所以二次變異就趨近 t。這就是 dz 的平方等於 dt 的來源。

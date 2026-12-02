@@ -1,0 +1,12 @@
+id: combine-terms
+title: "合併同類項與提出公因式"
+level: 國中
+summary: "文字部分相同的項可以加在一起；每一項都有的因數可以提到括號外。"
+keywords: ["合併同類項", "combine like terms", "factoring out a common factor", "提公因式"]
+body: |
+  - 同類項：$3x + 2x = 5x$
+  - 提公因式：$ab + ac = a(b + c)$
+  - 乘 1 可以省略：$1\cdot a = a$，乘 0 整項消失：$0\cdot a = 0$
+
+  例：$\mu SX + \mu_X SX = (\mu + \mu_X)SX$。
+links: []

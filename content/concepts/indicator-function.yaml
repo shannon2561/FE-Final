@@ -1,0 +1,17 @@
+id: indicator-function
+title: "指示函數"
+level: 高中
+summary: "事件 A 發生就等於 1，沒發生就等於 0；它的期望值就是 A 的機率。"
+keywords: ["指示函數", "indicator function", "characteristic function of a set"]
+body: |
+  $$1_{\{A\}} = \begin{cases} 1 & A\text{ 發生} \\ 0 & A\text{ 沒發生} \end{cases}$$
+
+  例：擲骰子，$A$ = 點數大於 4，$1_{\{A\}}$ 在 5、6 時是 1，其他是 0，平均起來是 $2/6$。
+  一般地，
+
+  $$E\big[1_{\{A\}}\big] = 1\cdot\Pr(A) + 0\cdot\Pr(A^C) = \Pr(A)$$
+
+  所以「期望值裡有指示函數」可以改寫成「算一個機率」。
+  買權到期報酬 $(S_T-K)^+ = (S_T-K)\,1_{\{S_T>K\}}$：只有股價高過履約價才有報酬。
+links:
+  - basic-probability

@@ -1,0 +1,23 @@
+id: exchange-option
+title: "互換選擇權"
+level: 研究所
+summary: "到期時可以把手上的資產 2 換成資產 1，收益是 max(S₁ − S₂, 0)；兩個資產的價格都會動。"
+keywords: ["exchange option", "互換選擇權", "Margrabe formula", "option to exchange one asset for another"]
+body: |
+  $$w(T) = \max\{S_{1,T} - S_{2,T},\ 0\}$$
+
+  一般買權的履約價 $K$ 是固定的數字；互換選擇權把 $K$ 換成另一個會動的資產價格 $S_2$。
+  換了有賺（$S_1 > S_2$）就換，賺 $S_1 - S_2$；不划算就不換，收益 0。
+
+  同一個收益有兩種讀法：
+
+  - 標的 $S_1$、履約價 $S_2$ 的買權
+  - 標的 $S_2$、履約價 $S_1$ 的賣權
+
+  價格公式和 Black-Scholes 同一個形狀，只是波動率換成兩個資產價差的波動：
+  $w = S_1N(d_1) - S_2N(d_2)$，$\sigma^2 = \sigma_1^2+\sigma_2^2-2\rho\sigma_1\sigma_2$。
+links:
+  - call-option-payoff
+  - put-option-payoff
+  - max-function
+  - option-contract

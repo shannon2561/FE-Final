@@ -1,0 +1,85 @@
+id: ch02-ex02
+chapter: ch02
+source: 2 股價動態過程及Ito定理.pdf p.16 習題2
+title: Wiener 過程的性質與條件分配
+problem: |
+  證明 Wiener 過程在隨機漫步下的性質：
+
+  - $E(\Delta z_t) = 0$，$\mathrm{Var}(\Delta z_t) = \Delta t$
+  - 設 $X$ 為標準 Brownian 運動，$t < s$，求 $E(X_t \mid X_s = B)$ 和 $\mathrm{Var}(X_t \mid X_s = B)$
+answer: E(X_t\mid X_s=B)=\frac{t}{s}B,\quad \mathrm{Var}(X_t\mid X_s=B)=\frac{t(s-t)}{s}
+steps:
+- id: s1
+  title: 增量的期望值和變異數
+  from: \fa{1}{\Delta z_t=\varepsilon_t\sqrt{\Delta t}}
+  to: \fb{1}{E(\Delta z_t)=\sqrt{\Delta t}\,E(\varepsilon_t)=0},\quad \fb{2}{\mathrm{Var}(\Delta z_t)=\Delta t\,\mathrm{Var}(\varepsilon_t)=\Delta t}
+  terms:
+  - from:
+    - 1
+    to:
+    - 1
+    why: expectation-linearity
+    ask: "為什麼 $\\sqrt{\\Delta t}$ 可以拉出期望值，結果是 0？"
+    apply: "期望值的線性性質：$E(cX)=cE(X)$，$c=\\sqrt{\\Delta t}$ 是常數。所以\n\n$$E(\\varepsilon_t\\sqrt{\\Delta t})=\\sqrt{\\Delta t}\\,E(\\varepsilon_t)=\\sqrt{\\Delta t}\\cdot0=0$$\n\n其中 $E(\\varepsilon_t)=0$ 是標準常態的平均數。"
+  - from:
+    - 1
+    to:
+    - 2
+    why: variance-properties
+    ask: "變異數為什麼是 $\\Delta t$，不是 $\\sqrt{\\Delta t}$？"
+    apply: "常數提出變異數要平方：$\\mathrm{Var}(cX)=c^2\\mathrm{Var}(X)$。$c=\\sqrt{\\Delta t}$，$c^2=\\Delta t$，再乘 $\\mathrm{Var}(\\varepsilon_t)=1$，得 $\\Delta t$。\n\n$\\sqrt{\\Delta t}$ 是標準差，不是變異數。標準差和變異數差一個平方。"
+  narration: ε 的平均是 0，變異數是 1。常數乘進去，平均還是 0，變異數多乘一個 Δt。
+- id: s2
+  title: X_t 和 X_s 的共變異數
+  from: \fa{1}{X_s = X_t + (X_s - X_t)}
+  to: \fb{1}{\mathrm{Cov}(X_t, X_s) = \mathrm{Var}(X_t) = t}
+  terms:
+  - from:
+    - 1
+    to:
+    - 1
+    why: covariance-correlation
+    ask: "為什麼 $\\mathrm{Cov}(X_t,X_s)$ 就是 $t$？後面那段增量去哪了？"
+    apply: "共變異數對兩個位置各自是線性的（雙線性）。把 $X_s=X_t+(X_s-X_t)$ 代入：\n\n$$\\mathrm{Cov}(X_t,X_s)=\\mathrm{Cov}(X_t,X_t)+\\mathrm{Cov}(X_t,\\,X_s-X_t)$$\n\n第一項是 $\\mathrm{Var}(X_t)=t$（$X_0=0$，$X_t-X_0\\sim N(0,t)$）。第二項：$X_t$ 看的是 $[0,t]$，$X_s-X_t$ 看的是 $[t,s]$，兩段不重疊，Brownian 運動的增量獨立，所以共變異數是 0。後面那段增量因此沒有貢獻，只剩 $t$。"
+  narration: X_s 等於 X_t 加上後面那一段增量。後面那段跟 X_t 獨立，共變異數是零，所以 X_t 和 X_s 的共變異數就是 X_t 自己的變異數，等於 t。
+  added: true
+- id: s3
+  title: 條件期望值
+  from: \fa{1}{E(X_t\mid X_s=B)} = \fa{2}{E(X_t)+\frac{\mathrm{Cov}(X_t,X_s)}{\mathrm{Var}(X_s)}\big(B-E(X_s)\big)}
+  to: \fb{1}{0 + \frac{t}{s}(B - 0)} = \fb{2}{\frac{t}{s}B}
+  terms:
+  - from:
+    - 2
+    to:
+    - 1
+    why: conditional-normal
+    ask: "條件期望值的公式是怎麼來的？為什麼是這個形式？"
+    apply: "$(X_t,X_s)$ 聯合常態。想法：把 $X_t$ 拆成「由 $X_s$ 決定的部分」加「和 $X_s$ 無關的部分」。令\n\n$$\\beta=\\frac{\\mathrm{Cov}(X_t,X_s)}{\\mathrm{Var}(X_s)},\\qquad R=X_t-\\beta X_s$$\n\n則 $\\mathrm{Cov}(R,X_s)=\\mathrm{Cov}(X_t,X_s)-\\beta\\,\\mathrm{Var}(X_s)=0$。聯合常態下不相關等於獨立，所以 $R$ 和 $X_s$ 獨立。取條件 $X_s=B$：\n\n$$E(X_t\\mid X_s=B)=\\beta B+E(R)=\\beta B+E(X_t)-\\beta E(X_s)=E(X_t)+\\beta\\big(B-E(X_s)\\big)$$\n\n這就是 $E(X_t)+\\frac{\\mathrm{Cov}}{\\mathrm{Var}(X_s)}(B-E(X_s))$。再代入 $E(X_t)=E(X_s)=0$、$\\mathrm{Cov}=t$、$\\mathrm{Var}(X_s)=s$，得新式第 1 項 $0+\\frac ts(B-0)$。"
+  - from:
+    - 2
+    to:
+    - 2
+    why: combine-terms
+    ask: "$0+\\frac ts(B-0)$ 怎麼寫成 $\\frac tsB$？"
+    apply: "$0+\\frac ts(B-0)$ 兩處化簡：加上 0 不變，$B-0=B$。剩 $\\frac ts\\cdot B=\\frac tsB$。\n\n意思是已知 $s$ 時刻的值是 $B$，$t$ 時刻的最佳預測是 $B$ 按時間比例 $t/s$ 縮回，對應直覺上布朗橋的直線路徑。"
+  narration: 兩個都是平均 0 的常態，共變異數 t，X_s 的變異數是 s。代進公式，條件期望值是 t 除以 s 乘 B。
+- id: s4
+  title: 條件變異數
+  from: \fa{1}{\mathrm{Var}(X_t\mid X_s=B)} = \fa{2}{\mathrm{Var}(X_t) - \frac{\mathrm{Cov}(X_t,X_s)^2}{\mathrm{Var}(X_s)}}
+  to: \fb{1}{t - \frac{t^2}{s}} = \fb{2}{\frac{t(s-t)}{s}}
+  terms:
+  - from:
+    - 2
+    to:
+    - 1
+    why: conditional-normal
+    ask: "條件變異數的公式為什麼是 $\\mathrm{Var}(X_t)-\\frac{\\mathrm{Cov}^2}{\\mathrm{Var}(X_s)}$？"
+    apply: "沿用上一步的分解 $X_t=\\beta X_s+R$，$R$ 和 $X_s$ 獨立。給定 $X_s=B$，$\\beta B$ 是常數，剩下的不確定性只來自 $R$：\n\n$$\\mathrm{Var}(X_t\\mid X_s=B)=\\mathrm{Var}(R)=\\mathrm{Var}(X_t)-2\\beta\\,\\mathrm{Cov}(X_t,X_s)+\\beta^2\\mathrm{Var}(X_s)$$\n\n代入 $\\beta=\\frac{\\mathrm{Cov}}{\\mathrm{Var}(X_s)}$，後兩項是 $-2\\frac{\\mathrm{Cov}^2}{\\mathrm{Var}(X_s)}+\\frac{\\mathrm{Cov}^2}{\\mathrm{Var}(X_s)}=-\\frac{\\mathrm{Cov}^2}{\\mathrm{Var}(X_s)}$。這個形式因此成立。\n\n再代入 $\\mathrm{Var}(X_t)=t$、$\\mathrm{Cov}=t$、$\\mathrm{Var}(X_s)=s$，得 $t-\\frac{t^2}{s}$（新式第 1 項）。"
+  - from:
+    - 2
+    to:
+    - 2
+    why: fraction-common-denominator
+    ask: "$t-\\frac{t^2}{s}$ 怎麼變成 $\\frac{t(s-t)}{s}$？"
+    apply: "通分。$t=\\frac{ts}{s}$：\n\n$$t-\\frac{t^2}{s}=\\frac{ts}{s}-\\frac{t^2}{s}=\\frac{ts-t^2}{s}=\\frac{t(s-t)}{s}$$\n\n最後一步把分子的 $t$ 提出來。檢查：$t=s$ 時變異數是 0，合理，因為 $X_s$ 已知就等於知道 $X_t$。"
+  narration: 條件變異數是 t 減掉 t 平方除以 s。通分以後是 t 乘 s 減 t，再除以 s。知道 s 時刻的值，t 時刻的不確定性就縮小了。

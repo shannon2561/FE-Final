@@ -1,0 +1,14 @@
+id: fraction-common-denominator
+title: 分數通分
+level: 國中
+summary: 分母不同的分數要先通分再加減。
+keywords:
+- 通分
+- common denominator
+- adding fractions
+body: |
+  $$t - \frac{t^2}{s} = \frac{ts}{s} - \frac{t^2}{s} = \frac{ts - t^2}{s} = \frac{t(s-t)}{s}$$
+
+          把整數 $t$ 寫成 $\frac{ts}{s}$，分母就跟 $\frac{t^2}{s}$ 一樣，分子再相減。最後把分子的公因數 $t$ 提出來。
+links:
+- combine-terms

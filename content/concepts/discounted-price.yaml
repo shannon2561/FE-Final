@@ -1,0 +1,13 @@
+id: discounted-price
+title: "相對價格（折現後的價格）"
+level: 大學
+summary: "資產價格除以貨幣帳戶 β(t)，扣掉利息成長以後的價格。"
+keywords: ["相對價格", "discounted price", "relative price", "price in units of the bank account"]
+body: |
+  $$\frac{H(t)}{\beta(t)}$$
+
+  股價漲了 5%，但利息本來就讓錢長 3%，比較時應該把利息的影響扣掉，只看多出來的部分。
+  相對價格就是用「銀行帳戶」當單位量出來的價格。無套利定價的核心主張，就是相對價格沒有可預期的漂移（martingale）。
+links:
+  - discount-factor
+  - money-market-account

@@ -1,0 +1,11 @@
+id: max-function
+title: "取較大值"
+level: 國中
+summary: "max(a, b) 就是 a 和 b 之中比較大的那一個。"
+keywords: ["取較大值", "max function", "maximum of two numbers"]
+body: |
+  $$\max(a, b) = \begin{cases} a & a \ge b \\ b & a < b \end{cases}$$
+
+  例：$\max(7, 3) = 7$，$\max(-2, 0) = 0$。
+  $\max(x, 0)$ 的意思是：$x$ 是正的就取 $x$，是負的就當作 0。
+links: []

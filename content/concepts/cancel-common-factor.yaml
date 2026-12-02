@@ -1,0 +1,12 @@
+id: cancel-common-factor
+title: "約分"
+level: 國中
+summary: "分子分母有一樣的因數，就可以同時拿掉。"
+keywords: ["約分", "cancel common factors", "simplify fractions"]
+body: |
+  $$\frac{1}{S}\cdot\mu S = \mu \qquad \frac{1}{S}\cdot\sigma S = \sigma \qquad \left(-\frac{1}{S^2}\right)\sigma^2S^2 = -\sigma^2$$
+
+  乘起來以後上面和下面各有一個 $S$，一個除一個，剩下 1。
+  兩個 $S$ 相乘寫成 $S^2$，也是同樣道理。
+links:
+  - exponent-rules

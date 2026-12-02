@@ -1,0 +1,18 @@
+id: separable-ode
+title: "一階線性常微分方程 F' = kF"
+level: 大學
+summary: "變化率和自己成正比的方程，解是指數函數 F(0)·e^(kt)。"
+keywords: ["分離變數法", "separable ODE", "first-order linear ODE", "exponential growth"]
+body: |
+  $$\frac{dF}{dt} = kF$$
+
+  兩邊除以 $F$，得到 $\dfrac{F'}{F} = k$，左邊是 $\ln F$ 的導數。從 $0$ 積到 $t$：
+
+  $$\ln\frac{F(t)}{F(0)} = kt \;\Longrightarrow\; F(t) = F(0)\,e^{kt}$$
+
+  例：存款 $k = 5\%$ 連續複利，$F(t) = F(0)e^{0.05t}$。
+  熱傳導方程轉成頻率域以後，每個 $\lambda$ 各有一條這樣的方程，$k = -c^2\lambda^2$，是負的，所以高頻成分會快速衰減。
+links:
+  - derivative-of-ln
+  - exp-derivative
+  - definite-integral

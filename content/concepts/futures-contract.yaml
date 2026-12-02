@@ -1,0 +1,19 @@
+id: futures-contract
+title: "期貨合約與每日結算"
+level: 大學
+summary: "期貨每天依價格變動結算損益，進場時價值是零、不用付錢；持有 1 單位期貨的價值變化就是 dF。"
+keywords: ["期貨", "futures contract", "marking to market", "每日結算", "daily settlement"]
+body: |
+  期貨跟遠期合約很像，差別是期貨在交易所交易，每天依收盤價結算：價格漲，多方帳戶收到差額；價格跌，多方付出差額。
+
+  所以持有期貨的人：
+
+  - 進場時合約價值是 $0$，不用付任何成本
+  - 一小段時間後，帳戶的損益正好是期貨價格的變動 $dF_t$
+
+  在選擇權的對沖裡，這個性質很重要：用期貨對沖不需要出錢買，投資組合的價值就只剩選擇權本身，不會多出一個 $\frac{\partial C}{\partial F}F$ 要融資。
+
+  利率固定時，期貨價格和遠期價格相同，都是 $F_t = S_te^{(r-q)(T-t)}$。
+links:
+  - forward-contract
+  - no-arbitrage

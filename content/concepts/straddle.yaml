@@ -1,0 +1,13 @@
+id: straddle
+title: "跨式組合（Straddle）"
+level: 大學
+summary: "同時買進同履約價的買權和賣權；股價漲跌幅度夠大就賺，代價是要付兩份權利金。"
+keywords: ["跨式", "straddle", "long straddle"]
+body: |
+  $$\text{到期報酬} = (S_T-K)^+ + (K-S_T)^+ = |S_T-K|$$
+
+  股價離履約價越遠報酬越高，不論往上或往下。因為預期會大漲或大跌、卻猜不準方向時可以用，但要付買權加賣權的權利金。
+  後定選擇權的出發點是想省下這筆錢：買進後等到某個時間點，再決定要當買權還是賣權。
+links:
+  - call-option-payoff
+  - put-option-payoff

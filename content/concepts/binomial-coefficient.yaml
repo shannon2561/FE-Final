@@ -1,0 +1,19 @@
+id: binomial-coefficient
+title: 組合數
+level: 高中
+summary: C(n, j) 是從 n 個裡面選 j 個的方法數，等於 n!/(j!(n−j)!)。
+keywords:
+- 組合數
+- binomial coefficient
+- n choose k
+- combination
+body: '$$\binom{n}{j} = \frac{n!}{j!\,(n-j)!}$$
+
+
+  例：4 期裡有 2 期上升，哪 2 期上升有 $\binom42 = 6$ 種挑法：（1,2）、（1,3）、（1,4）、（2,3）、（2,4）、（3,4）。
+
+  二項樹終點「上升 $j$ 次」有 $\binom Nj$ 條路徑，每條路徑的上升和下降次數都一樣，所以終點的股價相同（這就是樹會合併的原因）。
+
+  '
+links:
+- basic-probability

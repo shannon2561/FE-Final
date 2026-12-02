@@ -1,0 +1,11 @@
+id: area-of-rectangle
+title: "長方形面積"
+level: 國中
+summary: "長乘寬。"
+keywords: ["長方形面積", "area of a rectangle", "base times height"]
+body: |
+  $$\text{面積} = \text{長} \times \text{寬}$$
+
+  例：長 5、寬 2 的長方形，面積是 10。
+  速率固定時，走的距離就是「速率 × 時間」，在圖上正好是一個長方形的面積。
+links: []

@@ -1,0 +1,38 @@
+id: ch02-ex05
+chapter: ch02
+source: "2 股價動態過程及Ito定理.pdf p.33 習題5"
+title: 遠期價格的變動過程
+problem: |
+  假設股價的變動過程為 $dS_t = \mu S_t\,dt + \sigma S_t\,dz_t$，
+  且 $f_t = S_t - Ke^{-r\tau}$，其中 $\tau = T - t$。求 $f$ 的變動過程。
+answer: "df_t = \\left(\\mu S_t - rKe^{-r\\tau}\\right)dt + \\sigma S_t\\,dz_t"
+
+steps:
+  - id: s1
+    title: 套用 Itô 定理
+    from: "dS_t = \\fa{1}{\\mu S_t\\,dt} + \\fa{2}{\\sigma S_t\\,dz_t}"
+    to: "df = \\fb{1}{\\frac{\\partial f}{\\partial t}dt} + \\fb{2}{\\frac{\\partial f}{\\partial S}\\mu S_t\\,dt} + \\fb{3}{\\frac12\\frac{\\partial^2 f}{\\partial S^2}\\sigma^2S_t^2\\,dt} + \\fb{4}{\\frac{\\partial f}{\\partial S}\\sigma S_t\\,dz_t}"
+    terms:
+      - { from: [1], to: [2], why: ito-lemma, ask: "原式的 $\\mu S_t\\,dt$ 怎麼變成第 2 項？前面多的 $\\frac{\\partial f}{\\partial S}$ 是什麼？", apply: "泰勒展開的一階項是 $\\frac{\\partial f}{\\partial S}dS$，$f$ 對 $S$ 的斜率乘上 $S$ 的變動量。代入 $dS=\\mu S_t\\,dt+\\sigma S_t\\,dz_t$：\n\n$$\\frac{\\partial f}{\\partial S}dS=\\frac{\\partial f}{\\partial S}\\mu S_t\\,dt+\\frac{\\partial f}{\\partial S}\\sigma S_t\\,dz_t$$\n\n前一份是新式第 2 項，後一份是第 4 項。漂移 $\\mu S_t\\,dt$ 沒有改，只是整個被 $\\frac{\\partial f}{\\partial S}$ 乘上。" }
+      - { from: [2], to: [3, 4], why: ito-lemma, ask: "$\\sigma S_t\\,dz_t$ 為什麼分到第 3、4 兩項？第 3 項的 $\\sigma^2S_t^2$ 哪來的？", apply: "第 4 項來自一階項（見上一項）。第 3 項來自二階項：\n\n$$(dS)^2=\\sigma^2S_t^2(dz_t)^2+(\\text{高階})=\\sigma^2S_t^2\\,dt$$\n\n這裡用了 $(dz_t)^2\\to dt$，$\\mu S_t\\,dt$ 的平方和交叉項是高階小量，丟掉。再乘上二階泰勒的係數 $\\frac12\\frac{\\partial^2f}{\\partial S^2}$，得 $\\frac12\\frac{\\partial^2f}{\\partial S^2}\\sigma^2S_t^2\\,dt$，這是第 3 項。$\\sigma$ 被平方是因為 $dz_t$ 被平方。" }
+    narration: "f 是 S 和 t 的函數，漂移是 μ S，波動是 σ S，直接套 Itô 定理。"
+
+  - id: s2
+    title: 算出三個偏微分
+    from: "\\fa{1}{f(t,S)=S-Ke^{-r(T-t)}}"
+    to: "\\fb{1}{\\frac{\\partial f}{\\partial t}=-rKe^{-r(T-t)}},\\quad \\fb{2}{\\frac{\\partial f}{\\partial S}=1},\\quad \\fb{3}{\\frac{\\partial^2 f}{\\partial S^2}=0}"
+    terms:
+      - { from: [1], to: [1], why: exp-derivative, ask: "$\\frac{\\partial f}{\\partial t}$ 為什麼是 $-rKe^{-r\\tau}$？指數裡的 $t$ 微分後為什麼多一個 $r$，而且符號變正？", apply: "$f=S-Ke^{-r(T-t)}$ 對 $t$ 偏微分時 $S$ 當常數，只需要處理指數項。用鏈鎖律，令 $g(t)=-r(T-t)=-rT+rt$：\n\n$$g'(t)=r,\\qquad \\frac{d}{dt}e^{g(t)}=e^{g(t)}\\,g'(t)=r\\,e^{-r(T-t)}$$\n\n$g'(t)=+r$ 是因為 $T-t$ 對 $t$ 的導數是 $-1$，和前面的負號相乘變正。再乘上前面的 $-K$：\n\n$$\\frac{\\partial f}{\\partial t}=-K\\cdot r\\,e^{-r(T-t)}=-rKe^{-r\\tau}$$\n\n新式第 1 項。" }
+      - { from: [1], to: [2], why: power-rule, ask: "對 $S$ 微分為什麼是 1？$Ke^{-r\\tau}$ 呢？", apply: "$f$ 是兩項的差。第一項 $S$ 對 $S$ 的導數是 1。第二項 $Ke^{-r(T-t)}$ 只含 $K,r,T,t$，對 $S$ 來說是常數，導數 0。所以\n\n$$\\frac{\\partial f}{\\partial S}=1-0=1$$\n\n新式第 2 項。" }
+      - { from: [1], to: [3], why: constant-derivative-zero, ask: "二階偏微分為什麼是 0？", apply: "$\\frac{\\partial f}{\\partial S}=1$ 是常數，常數的導數是 0，所以 $\\frac{\\partial^2f}{\\partial S^2}=0$。\n\n意義：$f$ 對 $S$ 是一條直線，沒有曲率。Itô 定理多出的二階修正正比於曲率，所以這題沒有修正項。" }
+    narration: "對 t 微分時，S 當常數，只剩 K e 的負 r 乘 T 減 t 次方。指數裡 t 前面是負號，所以微分出來多一個 r，整體變成負的 r K e 的負 r τ 次方。對 S 微分是 1，再微分一次是 0。"
+
+  - id: s3
+    title: 代入並整理
+    from: "df = \\left(\\fa{1}{-rKe^{-r\\tau}} + \\fa{2}{1\\cdot\\mu S_t} + \\fa{3}{\\tfrac12\\cdot 0\\cdot\\sigma^2S_t^2}\\right)dt + \\fa{4}{1\\cdot\\sigma S_t\\,dz_t}"
+    to: "df = \\fb{1}{\\left(\\mu S_t - rKe^{-r\\tau}\\right)}dt + \\fb{2}{\\sigma S_t\\,dz_t}"
+    terms:
+      - { from: [1, 2], to: [1], why: combine-terms, ask: "漂移的 $-rKe^{-r\\tau}$ 和 $\\mu S_t$ 怎麼合成一個括號？", apply: "Itô 定理 $dt$ 的係數是三項之和：$\\frac{\\partial f}{\\partial t}+\\frac{\\partial f}{\\partial S}\\mu S_t+\\frac12\\frac{\\partial^2f}{\\partial S^2}\\sigma^2S_t^2$。代入上一步的偏微分：\n\n$$-rKe^{-r\\tau}+1\\cdot\\mu S_t+0$$\n\n第二項的 1 乘上去不變，第三項為 0。重新排列：$\\mu S_t-rKe^{-r\\tau}$，用括號圍起來就是新式第 1 項。" }
+      - { from: [3], to: [], why: constant-derivative-zero, ask: "二階那項為什麼可以直接不見？", apply: "第三項是 $\\frac12\\cdot0\\cdot\\sigma^2S_t^2$。任何數乘以 0 還是 0，整項等於 0。加 0 不改變式子，所以新式的括號裡沒有它。" }
+      - { from: [4], to: [2], why: combine-terms, ask: "$dz_t$ 前面的 1 去哪了？", apply: "波動項是 $\\frac{\\partial f}{\\partial S}\\sigma S_t\\,dz_t=1\\cdot\\sigma S_t\\,dz_t$。乘 1 不變，所以直接寫成 $\\sigma S_t\\,dz_t$。\n\n意思是 $f$ 的波動和 $S$ 完全一樣，因為 $f=S-(\\text{確定的數})$。" }
+    narration: "二階項乘上 0 就消失了。其他乘 1 的地方直接拿掉 1，剩下漂移 μ S 減 r K e 的負 r τ 次方，波動還是 σ S。"

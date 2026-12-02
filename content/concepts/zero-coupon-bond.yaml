@@ -1,0 +1,14 @@
+id: zero-coupon-bond
+title: "零息債券 P(t, T)"
+level: 高中
+summary: "到期日 T 才付 1 元、中間不付利息的債券；時間 t 的價格 P(t, T) 就是 1 元的折現值。"
+keywords: ["zero-coupon bond", "零息債券", "discount bond", "P(t,T)"]
+body: |
+  $$P(T, T) = 1,\qquad P(t, T) = e^{-\int_t^T r(s)\,ds}\ \ \text{（利率已知的情形）}$$
+
+  利率固定為 $r$ 時，$P(t, T) = e^{-r(T-t)}$，就是折現因子。
+  利率會隨機變動時，$P(t,T)$ 本身也是一個會動的價格，但越接近 $T$ 它越接近 1，所以波動會越來越小。
+  用貨幣帳戶 $B(t) = e^{\int_0^t r(s)ds}$ 寫成 $P(t,T) = B(t)/B(T)$ 只在利率是確定的函數時成立。
+links:
+  - discount-factor
+  - money-market-account

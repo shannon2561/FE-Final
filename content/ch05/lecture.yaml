@@ -1,0 +1,153 @@
+# 第 5 章課程講解（簡報 p.3–p.6；p.1 封面、p.2 大綱、p.7 參考文獻不做步驟）。簡報沒有習題。
+# 架構照簡報頁序；added: true 是簡報沒寫、我補的說明，請檢查
+# 記號：F 是期貨價格；τ = T - t；C 是期貨買權。
+# 簡報 p.3、p.4 的 Itô 展開和避險組合寫成 ∂C/∂S_t、∂C/∂S_t·F_t，但 C 是 F 的函數，
+#   p.4 後面幾行已改成 ∂C/∂F_t。這裡一律寫 ∂C/∂F，視為簡報筆誤。
+# 簡報 p.3 的 π = -C + (∂C/∂F)F = -C，意思是期貨部位價值是零（進場不用付錢）；這裡把「期貨部位價值 0」明講出來。
+# 公式的項標記方式同習題：\fa{n}{…} 原式、\fb{n}{…} 新式（from/to 用單引號，反斜線不用加倍）
+id: ch05-lecture
+chapter: ch05
+source: "5 期貨選擇權（Black模型）.pdf"
+title: 期貨選擇權（Black 模型）
+
+sections:
+  - id: l1
+    title: "1 期貨買權定價公式"
+    source_pages: [3, 4, 5, 6]
+    steps:
+      - id: l1-a
+        title: 期貨價格的過程和買權的變動
+        from: '\fa{1}{dF_t=\mu F_t\,dt+\sigma F_t\,dz_t},\quad \fa{2}{C_t=C(t,F_t)}'
+        to: 'dC_t=\Big(\fb{1}{\dfrac{\partial C}{\partial t}}+\fb{2}{\dfrac{\partial C}{\partial F}\mu F_t}+\fb{3}{\tfrac12\dfrac{\partial^2C}{\partial F^2}\sigma^2F_t^2}\Big)dt+\fb{4}{\dfrac{\partial C}{\partial F}\sigma F_t\,dz_t}'
+        terms:
+          - { from: [1, 2], to: [1, 2, 3, 4], why: ito-lemma,
+              ask: "dC 的四塊是怎麼從 Itô 定理出來的？C 為什麼是 F 的函數？",
+              apply: "買權的標的是期貨，價值取決於 $t$ 和 $F_t$，所以 $C=C(t,F_t)$。Itô 定理：$dC=C_t\\,dt+C_F\\,dF+\\tfrac12C_{FF}(dF)^2$。代入 $dF=\\mu F_t\\,dt+\\sigma F_t\\,dz_t$：$C_F\\,dF$ 給 $C_F\\mu F_t\\,dt$（新式第 2 項）和 $C_F\\sigma F_t\\,dz_t$（第 4 項）。二階項用乘法表 $(dt)^2=dt\\,dz=0$、$(dz)^2=dt$，$(dF)^2=\\sigma^2F_t^2\\,dt$，得第 3 項 $\\tfrac12C_{FF}\\sigma^2F_t^2$。$C_t\\,dt$ 是第 1 項。結構跟股票的版本一樣，只是 $S$ 換成 $F$。" }
+        narration: "這一章的標的是期貨價格 F。假設 F 跟股價一樣，是帶漂移的幾何布朗運動。買權價格 C 是時間和 F 的函數，用 Itô 定理，得到 C 怎麼動。簡報 p.3 把偏微分寫成對 S，應該是對 F，這裡改過來。"
+
+      - id: l1-b
+        title: 避險組合：期貨部位的價值是零
+        from: '\fa{1}{\text{賣出買權，買 }\dfrac{\partial C}{\partial F}\text{ 單位期貨}}'
+        to: '\pi_t=\fb{1}{-C_t}+\fb{2}{\dfrac{\partial C}{\partial F}\cdot0}=-C_t'
+        terms:
+          - { from: [1], to: [1], why: delta-hedging,
+              ask: "賣出買權這一塊的價值為什麼是 −C？",
+              apply: "賣出一份買權，等於持有一個價值 $-C_t$ 的負債部位。這是組合價值 $\\pi_t$ 的第一塊，對應新式第 1 項 $-C_t$。" }
+          - { from: [1], to: [2], why: futures-contract,
+              ask: "買 ∂C/∂F 單位期貨，為什麼這塊的價值是 0？",
+              apply: "期貨合約進場不用付錢，契約的初始價值是 $0$（價格 $F$ 是未來交割的約定價，不是現在要付的錢）。所以持有 $\\frac{\\partial C}{\\partial F}$ 單位的價值是 $\\frac{\\partial C}{\\partial F}\\cdot0=0$，是新式第 2 項。這和股票不同：買股票要付 $S_t$，買期貨不用。組合價值因此是 $\\pi_t=-C_t+0=-C_t$。" }
+        narration: "做法跟股票一樣，賣出買權，買 C 對 F 偏微分那麼多單位的期貨。差別在期貨進場不用付錢，部位的價值是零。所以組合的價值，就只剩負的 C。"
+        added: true   # 簡報 p.3 寫 ∂C/∂S F = 0，沒有展開成「期貨部位價值是零」
+
+      - id: l1-c
+        title: 組合的變動：期貨的損益就是 dF
+        from: '\pi_t=-C_t+\fa{1}{\dfrac{\partial C}{\partial F}\cdot0}'
+        to: 'd\pi_t=\fb{1}{-dC_t}+\fb{2}{\dfrac{\partial C}{\partial F}\,dF_t}'
+        terms:
+          - { from: [1], to: [1] , why: ito-lemma,
+              ask: "為什麼期貨那塊的價值是 0，dπ 裡還是要有選擇權的 −dC？",
+              apply: "組合價值是 $-C_t$，價值的變動就是 $-dC_t$（新式第 1 項）。期貨部位進場價值為 $0$，但它的損益要另外算（下一項）。$dC_t$ 用 l1-a 的 Itô 展開式展開。" }
+          - { from: [1], to: [2], why: futures-contract,
+              ask: "期貨部位的損益為什麼是 (∂C/∂F)dF？",
+              apply: "期貨每天結算，持有一單位期貨在 $dt$ 內的損益等於價格變動 $dF_t$（價格漲，多頭收到差額）。持有 $\\frac{\\partial C}{\\partial F}$ 單位，損益是 $\\frac{\\partial C}{\\partial F}dF_t$，是新式第 2 項。股票版本的 $d\\pi$ 還要加股息 $qS\\,dt$，期貨沒有持有現金流，所以沒有這項。" }
+        narration: "組合的變動，是選擇權的變動，加上期貨部位的損益。期貨每天結算，損益正好是 dF。股票的版本還要加股息 q S dt，期貨沒有這一項。"
+        added: true   # 簡報 p.4 直接寫 dπ，沒有說明為什麼只有 dF
+
+      - id: l1-d
+        title: 代入後隨機項和 μ 都消失
+        from: 'd\pi_t=-\Big(\fa{1}{\dfrac{\partial C}{\partial t}}+\fa{2}{\dfrac{\partial C}{\partial F}\mu F_t}+\fa{3}{\tfrac12\dfrac{\partial^2C}{\partial F^2}\sigma^2F_t^2}\Big)dt-\fa{4}{\dfrac{\partial C}{\partial F}\sigma F_t\,dz_t}+\dfrac{\partial C}{\partial F}\big(\fa{5}{\mu F_t\,dt}+\fa{6}{\sigma F_t\,dz_t}\big)'
+        to: 'd\pi_t=-\Big(\fb{1}{\dfrac{\partial C}{\partial t}}+\fb{2}{\tfrac12\dfrac{\partial^2C}{\partial F^2}\sigma^2F_t^2}\Big)dt'
+        terms:
+          - { from: [2, 5], to: [], why: combine-terms,
+              ask: "μ 的兩項怎麼抵消？",
+              apply: "$-dC$ 展開帶 $-\\frac{\\partial C}{\\partial F}\\mu F_t\\,dt$（原式第 2 項），期貨損益 $\\frac{\\partial C}{\\partial F}dF$ 展開帶 $+\\frac{\\partial C}{\\partial F}\\mu F_t\\,dt$（第 5 項）。大小相同、符號相反，加起來 $0$，$\\mu$ 消失。" }
+          - { from: [4, 6], to: [], why: combine-terms,
+              ask: "dz 的兩項怎麼抵消？",
+              apply: "$-dC$ 帶 $-\\frac{\\partial C}{\\partial F}\\sigma F_t\\,dz_t$（第 4 項），期貨損益帶 $+\\frac{\\partial C}{\\partial F}\\sigma F_t\\,dz_t$（第 6 項）。取 Delta $=\\frac{\\partial C}{\\partial F}$ 單位期貨，兩個 $dz$ 係數正好相反，相加 $0$。隨機項沒了，組合無風險。" }
+          - { from: [1], to: [1], why: combine-terms,
+              ask: "∂C/∂t 為什麼原樣留下？",
+              apply: "它只出現在 $-dC$ 的展開裡，期貨損益 $\\frac{\\partial C}{\\partial F}dF$ 沒有對應項可以抵消。所以保留，是新式第 1 項。" }
+          - { from: [3], to: [2], why: combine-terms,
+              ask: "二階項為什麼留下？",
+              apply: "$\\frac12\\frac{\\partial^2C}{\\partial F^2}\\sigma^2F_t^2$ 來自 $-dC$ 的 $(dF)^2=\\sigma^2F_t^2\\,dt$（$(dz)^2\\to dt$，是一階量）。期貨損益 $\\frac{\\partial C}{\\partial F}dF$ 是一階項，沒有二階項，所以無人抵消，保留為新式第 2 項。" }
+        narration: "把 dC 和 dF 代進去，含 μ 的兩項正負抵消，含 dz 的兩項也抵消。組合沒有風險，dt 的係數只剩 C 對時間的偏微分，和二階偏微分那一項。"
+
+      - id: l1-e
+        title: 報酬等於無風險利率，得到 PDE
+        from: '\fa{1}{-\Big(\dfrac{\partial C}{\partial t}+\tfrac12\dfrac{\partial^2C}{\partial F^2}\sigma^2F_t^2\Big)dt}=\fa{2}{r\pi_t\,dt}'
+        to: 'r\fb{1}{C_t}=\fb{2}{\dfrac{\partial C}{\partial t}}+\fb{3}{\tfrac12\dfrac{\partial^2C}{\partial F^2}\sigma^2F_t^2}'
+        terms:
+          - { from: [2], to: [1], why: no-arbitrage,
+              ask: "rπdt 裡的 π 為什麼換成 −C，右邊的結果怎麼變成 rC？",
+              apply: "無風險組合 $d\\pi_t=r\\pi_t\\,dt$，$\\pi_t=-C_t$，所以右邊是 $-rC_t\\,dt$。等式：\n\n$$-\\Big(\\frac{\\partial C}{\\partial t}+\\tfrac12\\frac{\\partial^2C}{\\partial F^2}\\sigma^2F_t^2\\Big)dt=-rC_t\\,dt$$\n\n約去 $dt$，兩邊乘 $-1$，得 $rC_t=\\cdots$，$C_t$ 是新式左邊。" }
+          - { from: [1], to: [2, 3], why: equation-both-sides,
+              ask: "左邊括號怎麼跑到等號右邊？",
+              apply: "上面兩邊乘 $-1$ 後，括號變成 $+\\Big(\\frac{\\partial C}{\\partial t}+\\tfrac12\\frac{\\partial^2C}{\\partial F^2}\\sigma^2F_t^2\\Big)=rC_t$。對調等號兩邊，括號落在右邊，拆成兩項：$\\frac{\\partial C}{\\partial t}$（新式第 2 項）和 $\\tfrac12\\frac{\\partial^2C}{\\partial F^2}\\sigma^2F_t^2$（第 3 項）。" }
+        narration: "沒有套利，無風險組合的報酬等於 r 乘 π 乘 dt。π 是負的 C，兩邊乘負一，得到 r C 等於 C 對 t 的偏微分，加二分之一 σ 平方 F 平方乘二階偏微分。跟股票的 PDE 比，少了一次微分那一項。"
+
+      - id: l1-f
+        title: 到期報酬
+        from: '\fa{1}{\text{到期日 }T\text{ 的買權}}'
+        to: '\fb{1}{C_T=(F_T-K)^+}'
+        terms:
+          - { from: [1], to: [1], why: call-option-payoff,
+              ask: "到期報酬 (F_T−K)^+ 為什麼是 PDE 的邊界條件？",
+              apply: "PDE 描述 $C(t,F)$ 對時間往回的演化，需要一個到期時的已知值當起點。到期日 $t=T$ 時，買權的價值就是履約的報酬：$F_T>K$ 時是 $F_T-K$，否則是 $0$，也就是 $(F_T-K)^+$。這是 PDE 的終端條件，同時決定哪一個 PDE 的解是要找的買權價格。" }
+        narration: "到期的時候，買權的報酬是 F T 減 K 取正的部分。這是 PDE 的邊界條件。"
+
+      - id: l1-g
+        title: Merton PDE 令 r = q 就是這條 PDE
+        from: '\fa{1}{rC=\dfrac{\partial C}{\partial t}+\dfrac{\partial C}{\partial S}(r-q)S+\tfrac12\dfrac{\partial^2C}{\partial S^2}\sigma^2S^2}'
+        to: 'rC=\dfrac{\partial C}{\partial t}+\fb{1}{\dfrac{\partial C}{\partial F}\cdot0\cdot F}+\fb{2}{\tfrac12\dfrac{\partial^2C}{\partial F^2}\sigma^2F^2}'
+        terms:
+          - { from: [1], to: [1], why: merton-dividend-model,
+              ask: "令 q=r，為什麼一次微分項會消失？",
+              apply: "Merton PDE 的一次項是 $\\frac{\\partial C}{\\partial S}(r-q)S$。令 $q=r$，$r-q=0$，整項為 $0$。把標的 $S$ 換成 $F$，寫成 $\\frac{\\partial C}{\\partial F}\\cdot0\\cdot F$，就是新式第 1 項。" }
+          - { from: [1], to: [2], why: merton-dividend-model,
+              ask: "二階項為什麼跟剛才推導的完全一樣？",
+              apply: "二階項 $\\frac12\\frac{\\partial^2C}{\\partial S^2}\\sigma^2S^2$ 不含 $q$，$S$ 換成 $F$ 後是 $\\frac12\\frac{\\partial^2C}{\\partial F^2}\\sigma^2F^2$，跟 l1-e 推出的 PDE 的二階項一樣，是新式第 2 項。兩個 PDE 都是 $rC=C_t+\\tfrac12\\sigma^2F^2C_{FF}$，所以期貨可以看成殖利率剛好是 $r$ 的標的。" }
+        narration: "回頭看上一章的 Merton PDE。把 S 換成 F，令 q 等於 r，r 減 q 就是零，一次微分項消失，剩下的跟剛剛推導的完全一樣。意思是，期貨可以看成殖利率剛好等於無風險利率的股票。"
+
+      - id: l1-h
+        title: 套用 Merton 公式，得到 Black 公式
+        from: '\fa{1}{C_t=S_te^{-q\tau}N(d_1)-Ke^{-r\tau}N(d_2)}'
+        to: 'C_t=\fb{1}{e^{-r\tau}\left[F_tN(d_1)-KN(d_2)\right]},\quad d_1=\dfrac{\ln\frac{F_t}{K}+\fb{2}{\frac12\sigma^2\tau}}{\sigma\sqrt\tau},\ d_2=d_1-\sigma\sqrt\tau'
+        terms:
+          - { from: [1], to: [1], why: black-model,
+              ask: "套用 Merton 公式，S_te^{−qτ} 怎麼變成 F_te^{−rτ}，還能提出 e^{−rτ}？",
+              apply: "把 $S_t\\to F_t$、$q=r$ 代入 $S_te^{-q\\tau}N(d_1)-Ke^{-r\\tau}N(d_2)$：\n\n$$F_te^{-r\\tau}N(d_1)-Ke^{-r\\tau}N(d_2)=e^{-r\\tau}\\big[F_tN(d_1)-KN(d_2)\\big]$$\n\n兩項的折現因子都是 $e^{-r\\tau}$，提到括號外，是新式第 1 項。" }
+          - { from: [1], to: [2], why: black-model,
+              ask: "d₁ 裡面為什麼只剩 ½σ²τ？",
+              apply: "Merton 的 $d_1=\\dfrac{\\ln\\frac SK+(r-q+\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}$。令 $q=r$，$(r-q)=0$，分子只剩 $\\tfrac12\\sigma^2\\tau$。再把 $S$ 換成 $F$：\n\n$$d_1=\\frac{\\ln\\frac{F_t}{K}+\\frac12\\sigma^2\\tau}{\\sigma\\sqrt\\tau}$$\n\n$\\tfrac12\\sigma^2\\tau$ 是新式第 2 項。$d_2=d_1-\\sigma\\sqrt\\tau$ 的定義不變。" }
+        narration: "Merton 的買權公式，把 S 換成 F，q 換成 r，S 乘 e 的負 q τ 變成 F 乘 e 的負 r τ。d 1 裡面 r 減 q 等於零，只剩二分之一 σ 平方 τ。把 e 的負 r τ 提出來，就是 Black 模型。"
+
+      - id: l1-i
+        title: 另一個角度：F 在 Q 下沒有漂移
+        from: '\fa{1}{r-q=0}'
+        to: '\fb{1}{dF_t=\sigma F_t\,dz_t^{Q}},\qquad \fb{2}{C_t=e^{-r\tau}E^{Q}\!\left[(F_T-K)^+\Big|\mathcal F_t\right]}'
+        terms:
+          - { from: [1], to: [1], why: risk-neutral-measure,
+              ask: "r−q=0 為什麼代表 F 在 Q 下沒有漂移？",
+              apply: "Q 下標的的漂移是 $(r-q)$，意思是總期望報酬 $r$ 減去持有的現金收益 $q$。期貨進場價值是 $0$，持有它的報酬只有價格變動，所以在 $Q$ 下的期望報酬是 $0$，也就是漂移 $r-q=0$（取 $q=r$）。因此 $dF_t=\\sigma F_t\\,dz^Q_t$，是新式第 1 項。" }
+          - { from: [1], to: [1], why: martingale,
+              ask: "沒有 dt 項，為什麼 F 就是 martingale？",
+              apply: "$dF_t=\\sigma F_t\\,dz^Q_t$ 沒有 $dt$ 項，$F_T=F_t+\\int_t^T\\sigma F_u\\,dz^Q_u$ 是 Itô 積分。Itô 積分的條件期望是 $0$（係數可積時，見 ch03 習題 1 的 s3），所以 $E^Q[F_T\\mid\\mathcal F_t]=F_t$。這是 martingale 的定義。對幾何布朗運動 $F$，$E[F^2]<\\infty$，可積條件滿足。" }
+          - { from: [1], to: [2], why: feynman-kac,
+              ask: "C 怎麼寫成折現期望值？",
+              apply: "Feynman-Kac：PDE $rC=C_t+\\tfrac12\\sigma^2F^2C_{FF}$（漂移是 $0$）、終端條件 $(F_T-K)^+$，解是在漂移為 $0$ 的 $Q$ 下取終端條件的期望再折現：\n\n$$C_t=e^{-r\\tau}E^Q\\!\\big[(F_T-K)^+\\mid\\mathcal F_t\\big]$$\n\n折現率是 PDE 裡 $C$ 的係數 $r$。這是新式第 2 項。" }
+        narration: "從折現期望值看也一樣。期貨進場不用付錢，所以它在 Q 測度下沒有漂移，F 本身就是 martingale。買權價值就是 e 的負 r τ 乘上 F T 減 K 取正的期望值。算出來就是 Black 公式。"
+        added: true   # 簡報沒有講這個角度，補上讓兩種推導對得起來
+
+      - id: l1-j
+        title: 跟現貨的關係
+        from: '\fa{1}{F_t=S_te^{(r-q)\tau}}'
+        to: '\fb{1}{F_te^{-r\tau}=S_te^{-q\tau}}'
+        terms:
+          - { from: [1], to: [1], why: forward-contract,
+              ask: "F_t=S_te^{(r−q)τ} 為什麼成立，又是什麼意思？",
+              apply: "殖利率 $q$ 的資產，持有成本是資金利息 $r$、持有收益是 $q$。遠期或期貨價是現貨價按淨持有成本 $r-q$ 累積到 $T$ 的值，所以 $F_t=S_te^{(r-q)\\tau}$。這是 cost-of-carry 關係，把期貨價連回現貨價。" }
+          - { from: [1], to: [1], why: exponent-rules,
+              ask: "兩邊乘 e^{−rτ}，為什麼就得到 S_te^{−qτ}？",
+              apply: "兩邊乘 $e^{-r\\tau}$：\n\n$$F_te^{-r\\tau}=S_te^{(r-q)\\tau}e^{-r\\tau}=S_te^{(r-q)\\tau-r\\tau}=S_te^{-q\\tau}$$\n\n指數相加，$+r\\tau$ 與 $-r\\tau$ 相消，剩 $-q\\tau$。所以 Black 公式的 $e^{-r\\tau}F_t$ 和 Merton 公式的 $S_te^{-q\\tau}$ 是同一個數。" }
+        narration: "期貨價格 F 等於現貨 S 乘 e 的 r 減 q 乘 τ。兩邊乘 e 的負 r τ，F 乘 e 的負 r τ 就等於 S 乘 e 的負 q τ。所以 Black 公式裡的 e 的負 r τ 乘 F，和 Merton 公式的 S 乘 e 的負 q τ 是同一個數，兩個公式算出來的價格相同。"
+        added: true   # 簡報沒有寫這個對照，補上說明兩個公式一致

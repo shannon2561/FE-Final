@@ -1,0 +1,13 @@
+id: complement-probability
+title: "反面的機率"
+level: 國中
+summary: "一件事發生的機率，加上它不發生的機率，一定是 1。"
+keywords: ["反面的機率", "complement rule", "complementary event", "probability of the complement"]
+body: |
+  $$\Pr(A) + \Pr(A\text{ 不發生}) = 1,\qquad \Pr(A\text{ 不發生}) = 1 - \Pr(A)$$
+
+  例：擲骰子點數大於 4 的機率是 $2/6$，那麼點數不大於 4 的機率是 $1 - 2/6 = 4/6$。
+  直接算某件事不好算時，常常先算它的反面再用 1 減。
+  選擇權裡，「到期股價高於 $K$」和「低於 $K$」互為反面（剛好等於 $K$ 的機率是 0），所以兩者機率相加是 1。
+links:
+  - basic-probability

@@ -1,0 +1,73 @@
+id: ch07-ex03
+chapter: ch07
+source: "07 Martingale定價理論.pdf p.17 習題3（配合 p.14、p.19）"
+title: 選擇 β = σ，從 Q 轉到 R
+problem: |
+  若選擇 $\beta_t = \sigma$，說明 $Q$ 測度與 $R$ 測度下的布朗運動關係為
+  $dw_t^Q = dw_t^R + \sigma\,dt$，並求 $R$ 測度下股價的變動過程。
+answer: 'dw^{Q}_t=dw^{R}_t+\sigma\,dt,\qquad \dfrac{dS_t}{S_t}=(r+\sigma^2)\,dt+\sigma\,dw^{R}_t'
+
+steps:
+  - id: s1
+    title: 套用 Girsanov 定理
+    from: '\fa{1}{dw^{Q}_t=dw^{\tilde Q}_t+\beta_t\,dt},\quad \fa{2}{\tilde Q=R,\ \ \beta_t=\sigma}'
+    to: '\fb{1}{dw^{Q}_t=dw^{R}_t+\sigma\,dt}'
+    terms:
+      - { from: [1], to: [1], why: girsanov-theorem,
+          ask: "Girsanov 定理的這個通式是在說什麼？",
+          apply: "Girsanov 定理說：$Q$ 換成新測度 $\\tilde Q$（由密度 $\\xi$ 定義，其中 $\\beta_t$ 控制偏移）後，原來的布朗運動 $w^Q$ 不再是布朗運動，而是 $w^{\\tilde Q}$ 加上漂移 $\\beta_t\\,dt$：$dw^Q_t=dw^{\\tilde Q}_t+\\beta_t\\,dt$。其中 $w^{\\tilde Q}$ 是 $\\tilde Q$ 下真正的布朗運動。" }
+      - { from: [2], to: [1], why: substitution,
+          ask: "把 $\\tilde Q=R$、$\\beta_t=\\sigma$ 代進去就是答案嗎？",
+          apply: "是。這是替換符號：新測度命名為 $R$，$\\beta_t$ 取常數 $\\sigma$。通式 $dw^Q=dw^{\\tilde Q}+\\beta_t\\,dt$ 逐項變成 $dw^Q_t=dw^R_t+\\sigma\\,dt$，正是題目要說明的關係式。" }
+    narration: "Girsanov 定理說，Q 的布朗運動等於新測度的布朗運動加上貝它 dt。把新測度叫 R，貝它換成西格瑪，就得到習題要的式子。"
+
+  - id: s2
+    title: 這時候的密度長什麼樣子
+    from: '\fa{1}{\xi_t=e^{\int_0^t\beta_s\,dw^{Q}_s-\frac12\int_0^t\beta_s^2\,ds}},\quad \beta_s=\sigma'
+    to: '\xi_t=e^{\fb{1}{\sigma\,w^{Q}_t}-\fb{2}{\frac12\sigma^2 t}}'
+    terms:
+      - { from: [1], to: [1, 2], why: integral-of-constant,
+          ask: "$\\beta$ 是常數，積分怎麼算出 $\\sigma w^Q_t$ 和 $\\frac12\\sigma^2t$？",
+          apply: "常數可以提出積分：\n\n$$\\int_0^t\\sigma\\,dw^Q_s=\\sigma\\int_0^tdw^Q_s=\\sigma\\,(w^Q_t-w^Q_0)=\\sigma\\,w^Q_t$$\n\n（$w_0=0$），這是新式第 1 項。$\\frac12\\int_0^t\\sigma^2ds=\\frac12\\sigma^2\\cdot t$，是第 2 項。所以密度 $\\xi_t=e^{\\sigma w^Q_t-\\frac12\\sigma^2t}$。簡報沒有把 $\\beta=\\sigma$ 代進密度，所以這一步標 `added`。" }
+    narration: "貝它是常數西格瑪，積分就簡單了。對布朗運動積分，得到西格瑪乘 w。對時間積分，得到西格瑪平方乘 t。"
+    added: true   # 簡報沒有把 β=σ 代進密度
+
+  - id: s3
+    title: 這個密度就是 S_t 的相對價格
+    from: '\fa{1}{S_t=S_0\,e^{(r-\frac12\sigma^2)t+\sigma w^{Q}_t}}'
+    to: '\fb{1}{\dfrac{S_t}{S_0\,e^{rt}}}=e^{\sigma w^{Q}_t-\frac12\sigma^2 t}=\xi_t'
+    terms:
+      - { from: [1], to: [1], why: gbm-solution,
+          ask: "為什麼把 $S_t$ 除以 $S_0e^{rt}$ 會得到 $\\xi_t$？",
+          apply: "$S_t=S_0e^{(r-\\frac12\\sigma^2)t+\\sigma w^Q_t}$。兩邊除以 $S_0e^{rt}$，同底相除指數相減：\n\n$$\\frac{S_t}{S_0e^{rt}}=e^{(r-\\frac12\\sigma^2)t+\\sigma w^Q_t-rt}=e^{\\sigma w^Q_t-\\frac12\\sigma^2t}$$\n\n$r\\,t$ 被消掉，結果與 s2 的 $\\xi_t$ 完全相同。" }
+      - { from: [1], to: [1], why: numeraire,
+          ask: "這個等式的意思是什麼？$R$ 為什麼叫以股票為計價單位？",
+          apply: "$\\frac{S_t}{S_0e^{rt}}$ 是股價除以起點為 $S_0$ 的貨幣帳戶，也就是以貨幣帳戶計價的相對價格（歸一化）。它等於 $\\xi_t=\\frac{dR}{dQ}$，所以 $R$ 的密度就是股票相對於貨幣帳戶的價值比。以股票為計價單位時，股票價值是 1，沒有隨機性，這個測度就叫 $R$。簡報沒有說明 $R$ 的意義，所以這一步標 `added`。" }
+    narration: "股價除以它起點乘 e 的 r t 次方，剛好等於上一步的密度。也就是說，R 測度是拿股票當計價單位的測度。"
+    added: true   # 簡報沒有說明 R 的意義
+
+  - id: s4
+    title: R 測度下的股價
+    from: 'dS_t/S_t=r\,dt+\sigma\,\fa{1}{dw^{Q}_t},\quad \fa{1}{dw^{Q}_t=dw^{R}_t+\sigma\,dt}'
+    to: '\dfrac{dS_t}{S_t}=\fb{1}{(r+\sigma^2)\,dt}+\fb{2}{\sigma\,dw^{R}_t}'
+    terms:
+      - { from: [1], to: [1, 2], why: substitution,
+          ask: "把 $dw^Q$ 換成 $dw^R+\\sigma\\,dt$ 之後，式子怎麼展開？",
+          apply: "在 $\\frac{dS}{S}=r\\,dt+\\sigma\\,dw^Q$ 中，$dw^Q=dw^R+\\sigma\\,dt$ 代入，$\\sigma$ 分配到括號內：\n\n$$r\\,dt+\\sigma\\left(dw^R+\\sigma\\,dt\\right)=r\\,dt+\\sigma\\,dw^R+\\sigma^2\\,dt$$\n\n$\\sigma\\,dw^R$ 是新式第 2 項。" }
+      - { from: [1], to: [1], why: combine-terms,
+          ask: "$dt$ 的係數怎麼合成 $r+\\sigma^2$？",
+          apply: "同是 $dt$ 的係數：$r\\,dt$ 與 $\\sigma^2\\,dt$ 直接相加，$(r+\\sigma^2)\\,dt$，是新式第 1 項。$R$ 下漂移比 $Q$ 下多 $\\sigma^2$，因為 $dw^Q$ 比 $dw^R$ 多了 $\\sigma\\,dt$ 的漂移，乘上波動 $\\sigma$。" }
+    narration: "把 Q 的布朗運動換成 R 的布朗運動加上西格瑪 dt。股價的漂移變成 r 加西格瑪平方，波動還是西格瑪。簡報 p.14 寫的就是這個結果。"
+
+  - id: s5
+    title: 解出 R 下的股價
+    from: 'S_t=S_0\,e^{\fa{1}{(r-\frac12\sigma^2)t}+\fa{2}{\sigma w^{Q}_t}},\quad w^{Q}_t=w^{R}_t+\sigma t'
+    to: 'S_t=S_0\,e^{\fb{1}{(r+\frac12\sigma^2)t}+\fb{2}{\sigma w^{R}_t}}'
+    terms:
+      - { from: [1, 2], to: [1, 2], why: substitution,
+          ask: "把 $w^Q_t=w^R_t+\\sigma t$ 代進指數，會多出什麼？",
+          apply: "指數是 $(r-\\frac12\\sigma^2)t+\\sigma w^Q_t$。代入 $w^Q_t=w^R_t+\\sigma t$：$\\sigma w^Q_t=\\sigma w^R_t+\\sigma^2t$。$\\sigma w^R_t$ 成為新式第 2 項，多出的 $\\sigma^2t$ 與第 1 項的 $t$ 係數合併。" }
+      - { from: [1, 2], to: [1], why: combine-terms,
+          ask: "$t$ 的係數怎麼從 $r-\\frac12\\sigma^2$ 變成 $r+\\frac12\\sigma^2$？",
+          apply: "$t$ 的係數相加：\n\n$$\\left(r-\\tfrac12\\sigma^2\\right)+\\sigma^2=r+\\tfrac12\\sigma^2$$\n\n所以指數是 $(r+\\frac12\\sigma^2)t+\\sigma w^R_t$，與 s4 的漂移 $r+\\sigma^2$ 對照：$r+\\sigma^2-\\frac12\\sigma^2=r+\\frac12\\sigma^2$，一致。" }
+    narration: "指數裡把 w Q 換掉，會多出西格瑪平方 t。它跟原來的負二分之一西格瑪平方 t 合併，變成正二分之一西格瑪平方 t。"

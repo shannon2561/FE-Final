@@ -1,0 +1,20 @@
+id: correlated-brownian
+title: "相關布朗運動的拆法"
+level: 研究所
+summary: "兩個相關係數為 ρ 的布朗運動，可以寫成一個獨立布朗運動和另一個的組合：B₂ = ρB₁ + √(1−ρ²)·B⊥。"
+keywords: ["correlated Brownian motions", "相關布朗運動", "Cholesky decomposition", "independent decomposition"]
+body: |
+  設 $B_1$、$B_\perp$ 是兩個獨立的布朗運動，令
+
+  $$B_2 = \rho B_1 + \sqrt{1-\rho^2}\,B_\perp$$
+
+  檢查：$\mathrm{Var}(B_2) = \rho^2 t + (1-\rho^2)t = t$，$\mathrm{Cov}(B_1, B_2) = \rho t$。
+  所以 $B_2$ 本身是布朗運動，而且和 $B_1$ 的相關係數是 $\rho$。
+
+  這樣拆的好處是只剩兩個獨立的變數，每一項各自算變異數、再相加就好。
+  $\rho = 0$ 時 $B_2 = B_\perp$，$\rho = 1$ 時 $B_2 = B_1$。
+links:
+  - wiener-process
+  - covariance-correlation
+  - variance-properties
+  - square-root

@@ -1,0 +1,50 @@
+# 公式裡的項用 \fa{n}{…}（原式第 n 項）和 \fb{n}{…}（新式第 n 項）標出來，
+# terms 的 from/to 對應這些編號；網頁滑過或點擊時同一組項會一起亮。
+id: ch02-ex04
+chapter: ch02
+source: "2 股價動態過程及Ito定理.pdf p.32 習題4"
+title: 股價取自然對數的變動過程
+problem: |
+  假設股價的變動過程為 $dS_t = \mu S_t\,dt + \sigma S_t\,dz_t$。
+  令 $f_t = \ln S_t$，推導 $\ln S_t$ 的變動過程。
+answer: "d\\ln S_t = \\left(\\mu - \\tfrac12\\sigma^2\\right)dt + \\sigma\\,dz_t"
+
+steps:
+  - id: s1
+    title: 寫出 Itô 定理
+    # 簡報 p.28 的一維 Itô 定理，X 換成 S
+    from: "dS_t = \\fa{1}{a\\,dt} + \\fa{2}{b\\,dz_t},\\quad a=\\mu S_t,\\; b=\\sigma S_t"
+    to: "df = \\fb{1}{\\frac{\\partial f}{\\partial t}dt} + \\fb{2}{\\frac{\\partial f}{\\partial S}a\\,dt} + \\fb{3}{\\frac12\\frac{\\partial^2 f}{\\partial S^2}b^2\\,dt} + \\fb{4}{\\frac{\\partial f}{\\partial S}b\\,dz_t}"
+    terms:
+      - { from: [1], to: [2], why: ito-lemma, ask: "原式的 $a\\,dt$ 怎麼跑進 $df$ 的第二項？前面為什麼多了 $\\frac{\\partial f}{\\partial S}$？", apply: "$f$ 是 $S$ 的函數。$S$ 動了 $dS$，$f$ 跟著動多少，要看 $f$ 在 $S$ 方向的斜率，這就是 $\\frac{\\partial f}{\\partial S}$。依據是泰勒展開的一階項：\n\n$$df=\\frac{\\partial f}{\\partial t}dt+\\frac{\\partial f}{\\partial S}\\,dS+\\cdots$$\n\n把 $dS=a\\,dt+b\\,dz_t$ 代進一階項，按 $dt$ 和 $dz_t$ 拆開：\n\n$$\\frac{\\partial f}{\\partial S}\\,dS=\\frac{\\partial f}{\\partial S}\\,a\\,dt+\\frac{\\partial f}{\\partial S}\\,b\\,dz_t$$\n\n$a\\,dt$ 那一份整個乘上斜率，就是新式第 2 項。這題 $a=\\mu S_t$，所以第 2 項是 $\\frac{\\partial f}{\\partial S}\\mu S_t\\,dt$。$a\\,dt$ 本身沒有改，只是被斜率乘進去。" }
+      - { from: [2], to: [3, 4], why: ito-lemma, ask: "同一個 $b\\,dz_t$ 為什麼在新式出現兩次？第 3 項的 $b^2$ 是哪裡來的？", apply: "第一次出現在一階項。上一式的第二部分 $\\frac{\\partial f}{\\partial S}b\\,dz_t$ 就是新式第 4 項。\n\n第二次出現在泰勒展開的二階項 $\\frac12\\frac{\\partial^2f}{\\partial S^2}(dS)^2$。把 $dS$ 代進去平方：\n\n$$(dS)^2=(a\\,dt+b\\,dz_t)^2=a^2(dt)^2+2ab\\,dt\\,dz_t+b^2(dz_t)^2$$\n\n前兩項比 $dt$ 高階，丟掉。第三項用 $(dz_t)^2\\to dt$（原因見本題第 4 步），得 $b^2\\,dt$。代回二階項：\n\n$$\\frac12\\frac{\\partial^2f}{\\partial S^2}\\,b^2\\,dt$$\n\n這就是新式第 3 項。普通連鎖律沒有這一項，因為普通的 $(dx)^2$ 比 $dx$ 小一階可以丟，這裡的 $(dz_t)^2$ 和 $dt$ 同階，丟不掉。" }
+    narration: "股價的漂移項 a 是 μ 乘 S，波動項 b 是 σ 乘 S。f 是 S 的函數，所以直接套 Itô 定理。"
+
+  - id: s2
+    title: 算出 f = ln S 的三個偏微分
+    from: "\\fa{1}{f(t,S)=\\ln S}"
+    to: "\\fb{1}{\\frac{\\partial f}{\\partial t}=0},\\quad \\fb{2}{\\frac{\\partial f}{\\partial S}=\\frac1S},\\quad \\fb{3}{\\frac{\\partial^2 f}{\\partial S^2}=-\\frac1{S^2}}"
+    terms:
+      - { from: [1], to: [1], why: partial-in-t, ask: "$f=\\ln S$ 為什麼對 $t$ 偏微分是 0？$S_t$ 不是會隨時間變嗎？", apply: "偏微分的意思是把其他變數固定，只讓 $t$ 動。$f(t,S)=\\ln S$ 的式子裡沒有 $t$：\n\n$$\\frac{\\partial f}{\\partial t}=\\lim_{h\\to0}\\frac{f(t+h,S)-f(t,S)}{h}=\\lim_{h\\to0}\\frac{\\ln S-\\ln S}{h}=0$$\n\n$S_t$ 確實隨時間變，但這個變動由 Itô 定理的 $dS$ 那幾項處理。偏微分只量「純粹時間流逝」的影響，$\\ln S$ 的值不受影響，所以是 0。這就是新式第 1 項。" }
+      - { from: [1], to: [2], why: derivative-of-ln, ask: "$\\ln S$ 對 $S$ 微分為什麼是 $\\frac1S$？", apply: "把 $\\ln$ 當成 $\\exp$ 的反函數來看。令 $y=\\ln S$，則 $S=e^{y}$，兩邊對 $y$ 微分得 $\\frac{dS}{dy}=e^{y}=S$。反函數的導數是倒數：\n\n$$\\frac{dy}{dS}=\\frac{1}{dS/dy}=\\frac1S$$\n\n所以 $\\frac{\\partial f}{\\partial S}=\\frac1S$。回到 Itô 定理，所有 $\\frac{\\partial f}{\\partial S}$ 的位置都換成 $\\frac1S$，包括下一步要用的 $\\frac1S\\cdot\\mu S$ 和 $\\frac1S\\cdot\\sigma S$。" }
+      - { from: [1], to: [3], why: power-rule, ask: "二階偏微分怎麼得到 $-\\frac1{S^2}$？負號代表什麼？", apply: "先把 $\\frac1S$ 寫成 $S^{-1}$，再用冪次法則 $\\frac{d}{dS}S^{n}=nS^{n-1}$，這裡 $n=-1$：\n\n$$\\frac{d}{dS}S^{-1}=(-1)\\,S^{-2}=-\\frac1{S^2}$$\n\n負號表示 $\\ln S$ 是凹函數：$S$ 越大，斜率 $\\frac1S$ 越小。這個負號會直接決定下一步漂移裡出現的是 $-\\frac12\\sigma^2$。" }
+    narration: "f 裡面沒有 t，對 t 偏微分是零。ln S 對 S 微分是一除以 S，再微分一次是負的一除以 S 平方。"
+
+  - id: s3
+    title: 代入 Itô 定理
+    from: "df = \\left(\\fa{1}{0} + \\fa{2}{\\frac1S\\,\\mu S} + \\fa{3}{\\frac12\\left(-\\frac1{S^2}\\right)\\sigma^2S^2}\\right)dt + \\fa{4}{\\frac1S\\,\\sigma S\\,dz_t}"
+    to: "df = \\left(\\fb{1}{\\mu} - \\fb{2}{\\tfrac12\\sigma^2}\\right)dt + \\fb{3}{\\sigma\\,dz_t}"
+    terms:
+      - { from: [1], to: [], why: partial-in-t, ask: "Itô 定理的第一項怎麼消失的？為什麼新式裡沒有它？", apply: "這一項是 $\\frac{\\partial f}{\\partial t}\\,dt$。上一步算出 $\\frac{\\partial f}{\\partial t}=0$，代入得 $0\\cdot dt=0$。\n\n加上 0 不改變式子，所以把它寫進括號和不寫是同一回事，新式的括號裡就不留位置給它。這也是新式只剩兩項漂移 $\\mu$ 和 $-\\frac12\\sigma^2$ 的原因之一。" }
+      - { from: [2], to: [1], why: cancel-common-factor, ask: "$\\frac1S\\cdot\\mu S$ 的 $S$ 是怎麼約掉的？為什麼剩 $\\mu$？", apply: "Itô 定理的第二項是 $\\frac{\\partial f}{\\partial S}\\,a$，代入 $\\frac{\\partial f}{\\partial S}=\\frac1S$ 和 $a=\\mu S$：\n\n$$\\frac1S\\cdot\\mu S=\\mu\\cdot\\frac{S}{S}=\\mu$$\n\n股價 $S>0$，所以分子分母可以約。$S$ 約掉以後只剩常數 $\\mu$，這是新式括號的第一項 $\\mu$。" }
+      - { from: [3], to: [2], why: cancel-common-factor, ask: "$-\\frac12\\sigma^2$ 是怎麼算出來的？$S^2$ 去哪了？", apply: "Itô 定理的第三項是 $\\frac12\\frac{\\partial^2f}{\\partial S^2}\\,b^2$。代入 $\\frac{\\partial^2f}{\\partial S^2}=-\\frac1{S^2}$ 和 $b^2=(\\sigma S)^2=\\sigma^2S^2$：\n\n$$\\frac12\\cdot\\left(-\\frac1{S^2}\\right)\\cdot\\sigma^2S^2=-\\frac12\\sigma^2\\cdot\\frac{S^2}{S^2}=-\\frac12\\sigma^2$$\n\n$S^2$ 上下抵銷，剩常數。這就是新式括號的 $-\\frac12\\sigma^2$。" }
+      - { from: [4], to: [3], why: cancel-common-factor, ask: "波動項為什麼只剩 $\\sigma\\,dz_t$？$S$ 去哪了？", apply: "波動項是 $\\frac{\\partial f}{\\partial S}\\,b\\,dz_t$，代入 $\\frac1S$ 和 $b=\\sigma S$：\n\n$$\\frac1S\\cdot\\sigma S\\,dz_t=\\sigma\\,dz_t$$\n\n$dz_t$ 的係數只有一次式的乘積，沒有二階修正（二階修正只進 $dt$ 的係數），所以 $S$ 約掉就是結果，對應新式的 $\\sigma\\,dz_t$。" }
+    narration: "代進去以後，每一項的 S 都會約掉。漂移項剩下 μ 減二分之一 σ 平方，波動項剩下 σ。"
+
+  - id: s4
+    title: 為什麼漂移多了一項負的二分之一 σ 平方
+    from: "\\fa{1}{(dz_t)^2 \\to dt}"
+    to: "\\fb{1}{\\frac12\\frac{\\partial^2 f}{\\partial S^2}b^2\\,dt \\ne 0}"
+    terms:
+      - { from: [1], to: [1], why: dz-squared-dt, ask: "普通微積分裡 $(dt)^2$ 可以丟，為什麼 $(dz_t)^2$ 不能丟，還能換成 $dt$？", apply: "看量級。$dz_t=\\varepsilon\\sqrt{dt}$，$\\varepsilon\\sim N(0,1)$，所以\n\n$$(dz_t)^2=\\varepsilon^2\\,dt,\\qquad (dt)^2=dt\\cdot dt$$\n\n$(dt)^2$ 比 $dt$ 小一階，可以丟。$(dz_t)^2$ 和 $dt$ 同階，因為 $E(\\varepsilon^2)=1$。\n\n單看一小段 $\\varepsilon^2$ 是隨機的，但把整段時間加起來，二次變異 $\\sum(\\Delta z_i)^2$ 的期望值是 $t$、變異數趨近 0（習題 3 證明），所以極限是確定值 $t$。這是把 $(dz_t)^2$ 寫成 $dt$ 的依據。\n\n回到本題，二階項是 $\\frac12\\frac{\\partial^2f}{\\partial S^2}b^2(dz_t)^2\\to\\frac12\\cdot\\left(-\\frac1{S^2}\\right)\\sigma^2S^2\\,dt=-\\frac12\\sigma^2\\,dt$，這就是漂移多出來的 $-\\frac12\\sigma^2$。" }
+    narration: "平常的微積分裡，dt 的平方可以忽略。但 dz 的平方等於 dt，所以二階項留了下來，這就是多出來的那一項。"

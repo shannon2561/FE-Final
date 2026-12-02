@@ -1,0 +1,31 @@
+id: feynman-kac
+title: Feynman-Kac 定理
+level: 研究所
+summary: 滿足某條 PDE 的函數，可以寫成隨機過程的條件期望值；反過來，這種期望值滿足那條 PDE。
+keywords:
+- Feynman-Kac theorem
+- Feynman-Kac formula
+- PDE and conditional expectation
+- probabilistic representation
+body: '在選擇權定價裡：若 $C(t,S)$ 滿足
+
+
+  $$\tfrac12\sigma^2S^2C_{SS}+rSC_S+C_t-rC=0,\qquad C(T,S)=g(S)$$
+
+
+  那麼
+
+
+  $$C(t,S_t) = e^{-r(T-t)}\,E^{Q}\big[g(S_T)\mid\mathcal F_t\big],\qquad dS=rS\,dt+\sigma S\,dz^Q$$
+
+
+  證明用 Itô 定理：$e^{-rt}C(t,S_t)$ 的 $dt$ 係數正好是 PDE 的左邊乘 $e^{-rt}$，PDE 成立就等於它是 martingale，今天的值就等於到期值的條件期望。
+
+  所以解 PDE 和算折現期望值是同一件事，兩種做法得到 Black-Scholes 公式。
+
+  '
+links:
+- black-scholes-pde
+- martingale
+- ito-lemma
+- conditional-expectation

@@ -1,0 +1,58 @@
+# 第 2 章課程講解（樣本，只寫 5.1–5.2 Itô 定理，簡報 p.28–30）
+# 架構照簡報頁序；added: true 是簡報沒寫、我補的說明，請檢查
+# 公式的項標記方式同習題：\fa{n}{…} 原式、\fb{n}{…} 新式
+id: ch02-lecture
+chapter: ch02
+source: "2 股價動態過程及Ito定理.pdf"
+title: 股價動態過程及 Itô 定理
+
+sections:
+  - id: l5-1
+    title: "5.1 Itô 定理要解決什麼問題"
+    source_pages: [27, 28]
+    steps:
+      - id: l5-1-a
+        title: 已知股價，想知道衍生性商品
+        from: "dX_t = \\fa{1}{a(X_t,t)\\,dt + b(X_t,t)\\,dz_t}"
+        to: "\\fb{1}{f = f(t, X_t)}"
+        terms:
+          - { from: [1], to: [1], why: ito-lemma, ask: "為什麼要把 $dX_t$ 的式子換成 $f(t,X_t)$？不能直接用微積分的連鎖律嗎？", apply: "我們要定價的是選擇權 $f$，它的值取決於時間 $t$ 和股價 $X_t$，所以寫成 $f(t,X_t)$。已知 $dX_t$ 的形式（$a$、$b$ 可以依賴 $X_t$ 和 $t$），目標是推出 $df$ 的形式。\n\n普通連鎖律會寫 $df=\\frac{\\partial f}{\\partial t}dt+\\frac{\\partial f}{\\partial X}dX$。這裡不能直接用，因為 $X_t$ 帶著 $dz_t$，布朗運動的路徑處處不可微，二階項不能丟（下一節看到原因）。需要的是把二階項保留下來的版本，就是 Itô 定理。" }
+        narration: "我們知道股價怎麼動。選擇權的價格是股價的函數，它又怎麼動？Itô 定理就是回答這個問題。"
+        added: true
+
+      - id: l5-1-b
+        title: Itô 定理
+        from: "\\fa{1}{f = f(t, X_t)}"
+        to: "df = \\left(\\fb{1}{\\frac{\\partial f}{\\partial t}} + \\fb{2}{\\frac{\\partial f}{\\partial X}a} + \\fb{3}{\\frac12\\frac{\\partial^2 f}{\\partial X^2}b^2}\\right)dt + \\fb{4}{\\frac{\\partial f}{\\partial X}b\\,dz_t}"
+        terms:
+          - { from: [1], to: [1, 2, 3, 4], why: ito-lemma, ask: "$df$ 的四項各從哪裡來？$dt$ 括號裡為什麼多一項 $\\frac12\\frac{\\partial^2f}{\\partial X^2}b^2$？", apply: "把二階泰勒展開（下一節證明）寫出來，再代入 $dX=a\\,dt+b\\,dz_t$：\n\n$$df=\\frac{\\partial f}{\\partial t}dt+\\frac{\\partial f}{\\partial X}dX+\\frac12\\frac{\\partial^2f}{\\partial X^2}(dX)^2$$\n\n一階項 $\\frac{\\partial f}{\\partial X}dX=\\frac{\\partial f}{\\partial X}a\\,dt+\\frac{\\partial f}{\\partial X}b\\,dz_t$，給出第 2 項和第 4 項。$\\frac{\\partial f}{\\partial t}dt$ 是第 1 項。\n\n二階項裡 $(dX)^2=b^2(dz_t)^2=b^2\\,dt$，給出第 3 項 $\\frac12\\frac{\\partial^2f}{\\partial X^2}b^2\\,dt$。把有 $dt$ 的三項放進括號，有 $dz_t$ 的第 4 項留在外面，就是新式。第 3 項是普通連鎖律沒有的修正。" }
+        narration: "結果長這樣。dt 的係數是漂移，dz 的係數是波動。比一般的連鎖律多了二分之一那一項。"
+
+  - id: l5-2
+    title: "5.2 Itô 定理 1 的證明"
+    source_pages: [29, 30]
+    steps:
+      - id: l5-2-a
+        title: 泰勒展開到二階
+        from: "\\fa{1}{f(t, X)}"
+        to: "df = \\fb{1}{\\frac{\\partial f}{\\partial t}dt} + \\fb{2}{\\frac{\\partial f}{\\partial X}dX} + \\frac12\\left(\\fb{3}{\\frac{\\partial^2 f}{\\partial t^2}(dt)^2} + \\fb{4}{2\\frac{\\partial^2 f}{\\partial t\\partial X}dt\\,dX} + \\fb{5}{\\frac{\\partial^2 f}{\\partial X^2}(dX)^2}\\right) + O(t^3, X^3)"
+        terms:
+          - { from: [1], to: [1, 2, 3, 4, 5], why: taylor-expansion, ask: "一般微積分只展開到一階，為什麼這裡要展開到二階？第 4 項那個 2 是怎麼來的？", apply: "普通微積分裡 $dx\\to0$，$(dx)^2$ 比 $dx$ 小一階，二階項可以丟。這裡 $dX$ 含 $b\\,dz_t$，$dz_t=\\varepsilon\\sqrt{dt}$ 的量級是 $\\sqrt{dt}$，所以 $(dX)^2$ 的量級是 $dt$，和一階的 $dt$ 項同階，二階必須保留。三階 $(dX)^3\\sim dt^{3/2}$ 比 $dt$ 小，才可以放進 $O(t^3,X^3)$。\n\n二階泰勒展開寫出來是：\n\n$$df=f_t\\,dt+f_X\\,dX+\\frac12\\left[f_{tt}(dt)^2+2f_{tX}\\,dt\\,dX+f_{XX}(dX)^2\\right]$$\n\n中括號是 $(dt\\,\\partial_t+dX\\,\\partial_X)^2f$ 展開：$(u+v)^2=u^2+2uv+v^2$ 的交叉項有 2，所以第 4 項是 $2\\frac{\\partial^2f}{\\partial t\\partial X}dt\\,dX$。五項依序對應新式的第 1 到 5 項。" }
+        narration: "第一步是把 df 用泰勒展開寫到二階。一般微積分只留一階，這裡二階要留著，後面會看到原因。"
+
+      - id: l5-2-b
+        title: 代入 dX
+        from: "\\fa{1}{dX = a\\,dt + b\\,dz_t}"
+        to: "(dX)^2 = \\fb{1}{a^2(dt)^2} + \\fb{2}{2ab\\,dt\\,dz_t} + \\fb{3}{b^2(dz_t)^2}"
+        terms:
+          - { from: [1], to: [1, 2, 3], why: expand-square, ask: "代入 $dX$ 之後平方，為什麼會有三項？各自是什麼？", apply: "用完全平方 $(u+v)^2=u^2+2uv+v^2$，$u=a\\,dt$，$v=b\\,dz_t$：\n\n$$(dX)^2=(a\\,dt+b\\,dz_t)^2=a^2(dt)^2+2ab\\,dt\\,dz_t+b^2(dz_t)^2$$\n\n三項依序是新式的第 1、2、3 項。它們的量級不同：$dz_t=\\varepsilon\\sqrt{dt}$，所以 $(dt)^2\\sim dt^2$，$dt\\,dz_t\\sim dt^{3/2}$，$(dz_t)^2\\sim dt$。下一步會看到只有第 3 項和 $dt$ 同階。" }
+        narration: "把 dX 換成 a dt 加 b dz，平方展開以後有三項。"
+        added: true   # 簡報 p.29 直接寫成代入後的結果，沒寫這個平方展開
+
+      - id: l5-2-c
+        title: 忽略高階小量
+        from: "\\fa{1}{(dt)^2,\\; dt\\,dz_t,\\; O(t^3,X^3) \\to 0},\\qquad \\fa{2}{(dz_t)^2 \\to dt}"
+        to: "df = \\left(\\frac{\\partial f}{\\partial t} + \\frac{\\partial f}{\\partial X}a + \\fb{1}{\\frac12\\frac{\\partial^2 f}{\\partial X^2}b^2}\\right)dt + \\frac{\\partial f}{\\partial X}b\\,dz_t"
+        terms:
+          - { from: [2], to: [1], why: dz-squared-dt, ask: "$(dt)^2$ 和 $dt\\,dz_t$ 為什麼可以丟？$(dz_t)^2$ 為什麼可以換成 $dt$？", apply: "丟東西的標準是：和 $dt$ 比，是不是高階小量。$dt\\to0$ 時：\n\n$$\\frac{(dt)^2}{dt}=dt\\to0,\\qquad \\frac{dt\\,dz_t}{dt}=dz_t\\sim\\varepsilon\\sqrt{dt}\\to0$$\n\n所以 $(dt)^2$、$dt\\,dz_t$ 以及三階以上的項，對 $dt$ 的係數沒有貢獻，丟掉。\n\n$(dz_t)^2=\\varepsilon^2\\,dt$ 和 $dt$ 同階，不能丟。它雖然隨機，但累加後的二次變異收斂到確定值（習題 3），所以可以直接換成 $dt$。\n\n換完以後，$\\frac12\\frac{\\partial^2f}{\\partial X^2}(dX)^2$ 只剩 $\\frac12\\frac{\\partial^2f}{\\partial X^2}b^2\\,dt$，併入 $dt$ 的係數，就是新式的第 1 項。" }
+        narration: "dt 的平方、dt 乘 dz 跟三階以上的項，都比 dt 小得多，可以丟掉。但 dz 的平方等於 dt，留下來的就是二分之一那一項。"

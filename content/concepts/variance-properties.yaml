@@ -1,0 +1,20 @@
+id: variance-properties
+title: 變異數的性質
+level: 大學
+summary: 常數乘進去要平方；互相獨立的變數，變異數可以直接相加。
+keywords:
+- properties of variance
+- variance of a sum
+- 變異數可加性
+- independent random variables
+body: |
+  $$\mathrm{Var}(cX) = c^2\,\mathrm{Var}(X)$$
+
+          若 $X_1, \dots, X_n$ 互相獨立：
+
+          $$\mathrm{Var}\Big(\sum_{i=1}^{n} X_i\Big) = \sum_{i=1}^{n}\mathrm{Var}(X_i)$$
+
+          不獨立時要多加共變異數的項。例：$\mathrm{Var}(\sqrt{\Delta t}\,\varepsilon) = \Delta t\,\mathrm{Var}(\varepsilon)$。
+links:
+- variance
+- covariance-correlation

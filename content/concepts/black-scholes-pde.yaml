@@ -1,0 +1,19 @@
+id: black-scholes-pde
+title: "Black-Scholes 偏微分方程"
+level: 研究所
+summary: "用股票和債券複製衍生商品，無套利要求它的價格滿足一條 PDE：½σ²S²C_SS + rSC_S + C_t − rC = 0。"
+keywords: ["Black-Scholes PDE", "Black-Scholes 偏微分方程", "delta hedging", "replicating portfolio", "terminal condition"]
+body: |
+  $$\tfrac12\sigma^2S^2C_{SS} + rS\,C_S + C_t - rC = 0$$
+
+  推導的想法：對 $C(S,t)$ 用 Itô 定理，再買 $C_S$ 股股票對沖掉隨機項，剩下的組合沒有風險，無套利要求它的報酬率是 $r$，整理後就是這條式子。
+  邊界（終端）條件由合約決定。歐式買權：
+
+  $$C(0,t) = 0,\qquad C(S_T,T) = (S_T-K)^+$$
+
+  這條 PDE 的解就是 Black-Scholes 公式。方程裡沒有 $\mu$，因為對沖已經把真實漂移消掉了。
+links:
+  - ito-lemma
+  - no-arbitrage
+  - partial-in-t
+  - delta-hedging

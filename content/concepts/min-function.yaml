@@ -1,0 +1,12 @@
+id: min-function
+title: "取較小值"
+level: 國中
+summary: "min(a, b) 就是 a 和 b 之中比較小的那一個。"
+keywords: ["取較小值", "min function", "minimum of two numbers"]
+body: |
+  $$\min(a, b) = \begin{cases} a & a \le b \\ b & a > b \end{cases}$$
+
+  例：$\min(7, 3) = 3$，$\min(-2, 0) = -2$。
+  $\min(S_1, S_2, S_3)$ 是三個數裡最小的那個。
+  每個數都減去同一個 $K$，最小的還是同一個：$\min(S_1 - K, S_2 - K) = \min(S_1, S_2) - K$。
+links: []

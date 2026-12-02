@@ -1,0 +1,18 @@
+id: normal-cdf
+title: "標準常態累積分配 N(d)"
+level: 高中
+summary: "N(d) 是標準常態變數小於 d 的機率；因為對稱，大於 d 的機率是 N(−d)。"
+keywords: ["累積分配函數", "normal CDF", "N(d)", "標準常態表", "symmetry of the normal distribution"]
+body: |
+  $$N(d) = \Pr(Z < d) = \int_{-\infty}^{d}\frac{1}{\sqrt{2\pi}}e^{-x^2/2}\,dx,\qquad Z\sim N(0,1)$$
+
+  鐘形曲線左右對稱，所以
+
+  $$\Pr(Z > a) = \Pr(Z < -a) = N(-a)$$
+
+  例：$N(0) = 0.5$；$N(1.96) \approx 0.975$。
+  選擇權公式裡的 $N(d_1)$、$N(d_2)$ 就是用這個表查出來的機率。
+links:
+  - standard-normal
+  - probability-density
+  - inequality-rearrange

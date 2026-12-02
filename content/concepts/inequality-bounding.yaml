@@ -1,0 +1,18 @@
+id: inequality-bounding
+title: 放大成最大值
+level: 國中
+summary: 每一項都不超過最大值，加起來就不超過「最大值乘項數」。
+keywords:
+- bounding a sum
+- 不等式放大
+- upper bound
+body: |
+  若每個 $a_i \le M$，則 $\sum a_i \le M \cdot n$。
+
+          本題：每一小段長度 $\Delta t_i \le \delta_n$（最長的那一段），所以
+
+          $$\sum_i (\Delta t_i)^2 = \sum_i \Delta t_i \cdot \Delta t_i \le \delta_n \sum_i \Delta t_i$$
+
+          例：$1^2 + 2^2 + 3^2 = 14 \le 3\times(1+2+3) = 18$。
+links:
+- sum-of-pieces

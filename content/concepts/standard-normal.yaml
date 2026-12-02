@@ -1,0 +1,19 @@
+id: standard-normal
+title: 標準常態分配
+level: 高中
+summary: 平均 0、變異數 1 的鐘形分配，記作 N(0,1)。
+keywords:
+- 標準常態分配
+- standard normal distribution
+- N(0,1)
+- z-score
+body: |
+  $\varepsilon \sim N(0,1)$ 表示：
+
+          - 平均數 $E(\varepsilon) = 0$
+          - 變異數 $\mathrm{Var}(\varepsilon) = 1$
+
+          一般常態分配 $N(\mu, \sigma^2)$ 的平均是 $\mu$、變異數是 $\sigma^2$。標準常態是 $\mu = 0$、$\sigma = 1$ 的特例。
+links:
+- arithmetic-mean
+- variance

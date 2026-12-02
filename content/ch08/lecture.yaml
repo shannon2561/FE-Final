@@ -1,0 +1,392 @@
+# 第 8 章課程講解（簡報 p.3–p.58 的主軸：每種權證的到期收益、無套利價值、證明主線和避險參數）
+# 習題頁（p.22、24、35–37、45、52、59）放在 ex01–ex07。
+# 取捨：簡報 1.4、2.4 的實際應用（現金增資、投資型保單、利率上限下限）只有文字和示意圖，沒有公式，不做成步驟；
+#       3.3、4.3、5.3、6.3 的避險參數只收 delta 的推導（證明最完整），Γ、ν 的長式子由習題 ρ、θ 的做法延伸，不重複。
+# 架構照簡報頁序；added: true 是簡報沒寫、我補的說明，請檢查
+# 記號：τ = T - t；d_{1,i}、d_{2,i} 是履約價 K_i 對應的 d_1、d_2（K_1 < K_2）；
+#       R 測度是以股票為計價單位的測度（第 7 章 p.19–20）；n 是標準常態密度。
+# 公式的項標記方式同習題：\fa{n}{…} 原式、\fb{n}{…} 新式（from/to 用單引號，反斜線不用加倍）
+id: ch08-lecture
+chapter: ch08
+source: "08 降低權利金之權證創新及評價.pdf"
+title: 降低權利金之權證創新及評價
+
+sections:
+  - id: l1
+    title: "1 減縮部份權利金買權"
+    source_pages: [3, 4, 5, 6]
+    steps:
+      - id: l1-1-a
+        title: 到期日收益
+        from: '\fa{1}{\text{參與率 }\alpha,\ 0<\alpha<1}'
+        to: '\fb{1}{C_T=\alpha\cdot\max\{S_T-K,\,0\}}'
+        terms:
+          - { from: [1], to: [1], why: participation-rate,
+              ask: "參與率 α 乘在報酬的哪個位置？為什麼報酬圖的斜率會變成 α？",
+              apply: "參與率的意思是只拿一般買權報酬的一部分，所以 $\\alpha$ 乘在整個報酬外面。\n\n一般買權在 $S_T>K$ 時報酬是 $S_T-K$，對 $S_T$ 的斜率是 1。乘上 $\\alpha$ 後：\n\n$$\\frac{d}{dS_T}\\,\\alpha(S_T-K)=\\alpha,$$\n\n斜率降到 $\\alpha<1$。$S_T\\le K$ 時報酬仍是 $\\alpha\\cdot0=0$。所以新式 $C_T=\\alpha\\cdot\\max\\{S_T-K,0\\}$ 的圖形，是一般買權的圖在縱向壓成 $\\alpha$ 倍，履約價的位置不動。" }
+          - { from: [1], to: [1], why: call-option-payoff,
+              ask: "max{S_T−K, 0} 這個式子是怎麼來的？",
+              apply: "買權持有人有權利用 $K$ 買股票，沒有義務。到期時有兩種情況：\n\n$S_T>K$：履約。用 $K$ 買進、以市價 $S_T$ 賣出，賺 $S_T-K$。\n\n$S_T\\le K$：不履約，報酬 0（買貴了就不買）。\n\n取兩者中較大的，就是\n\n$$\\max\\{S_T-K,0\\}=\\begin{cases}S_T-K&S_T>K\\\\0&S_T\\le K\\end{cases}$$\n\n新式把這個報酬整個乘 $\\alpha$，所以 $\\max\\{S_T-K,\\,0\\}$ 這一塊和一般買權完全相同。" }
+        narration: "減縮部分權利金買權，是只拿一般買權報酬的 α 倍。α 叫調降比率或參與率，介於零跟一之間。報酬圖的斜率從一降到 α，所以買的人付的權利金也比較少。"
+
+      - id: l1-2-a
+        title: 無套利價值：α 提出來
+        from: '\fa{1}{C_t=E^Q\!\left[e^{-r\tau}\,\alpha\,(S_T-K)\,1_{\{S_T>K\}}\Big|\mathcal F_t\right]}'
+        to: '\fb{1}{\alpha}\cdot\fb{2}{E^Q\!\left[e^{-r\tau}(S_T-K)\,1_{\{S_T>K\}}\Big|\mathcal F_t\right]}'
+        terms:
+          - { from: [1], to: [1], why: known-factor-out,
+              ask: "為什麼 α 可以直接搬到期望值外面？期望值裡面有 S_T，α 不會跟著它變嗎？",
+              apply: "判斷依據是 $\\alpha$ 是不是隨機變數。$\\alpha$ 是合約寫死的常數，不依賴 $S_T$ 也不依賴任何資訊，所以它對期望值而言就是一個係數。\n\n條件期望值滿足線性性質：\n\n$$E^Q[\\alpha X\\,|\\,\\mathcal F_t]=\\alpha\\,E^Q[X\\,|\\,\\mathcal F_t]$$\n\n這裡 $X=e^{-r\\tau}(S_T-K)1_{\\{S_T>K\\}}$，$S_T$ 的隨機性全在 $X$ 裡。$\\alpha$ 搬出去之後，留在外面成為新式的第 1 項 $\\alpha$。" }
+          - { from: [1], to: [2], why: call-option-payoff,
+              ask: "搬完 α 之後剩下的期望值，為什麼就是一般買權的價值？",
+              apply: "一般買權的價值，由無套利定價是它的報酬在 Q 測度下折現後的條件期望值。一般買權的報酬是\n\n$$(S_T-K)^+=(S_T-K)\\,1_{\\{S_T>K\\}}$$\n\n（$S_T>K$ 時指示函數為 1，給 $S_T-K$，否則給 0。）\n\n搬出 $\\alpha$ 之後，期望值裡剩下 $e^{-r\\tau}(S_T-K)1_{\\{S_T>K\\}}$，正好是這個報酬的折現。所以它就是一般買權在 $t$ 的價值，對應新式第 2 項。" }
+        narration: "價值是 Q 測度下折現的期望值。α 是常數，提到期望值外面。剩下的，就是一般買權的價值。"
+
+      - id: l1-2-b
+        title: 剩下的是 Black-Scholes 買權
+        from: '\fa{1}{E^Q\!\left[e^{-r\tau}(S_T-K)\,1_{\{S_T>K\}}\Big|\mathcal F_t\right]}'
+        to: '\fb{1}{S_tN(d_1)-Ke^{-r\tau}N(d_2)},\quad C_t=\alpha\left[S_tN(d_1)-Ke^{-r\tau}N(d_2)\right]'
+        terms:
+          - { from: [1], to: [1], why: black-scholes-formula,
+              ask: "S_tN(d_1)−Ke^{−rτ}N(d_2) 是怎麼從這個期望值算出來的？",
+              apply: "這個結果在第七章已經算過，簡報沒有重推。做法是把 $(S_T-K)1_{\\{S_T>K\\}}$ 乘開成兩塊：\n\n$$E^Q\\!\\left[e^{-r\\tau}S_T1_{\\{S_T>K\\}}\\Big|\\mathcal F_t\\right]-Ke^{-r\\tau}E^Q\\!\\left[1_{\\{S_T>K\\}}\\Big|\\mathcal F_t\\right]$$\n\n第二塊中 $K$ 與 $e^{-r\\tau}$ 是已知常數，剩 $\\Pr^Q(S_T>K)=N(d_2)$。第一塊用 R 測度（以 $e^{-r\\tau}S_T/S_t$ 為密度）換成 $S_t\\Pr^R(S_T>K)=S_tN(d_1)$。兩塊相減就是新式前半。再乘上 $\\alpha$ 得 $C_t=\\alpha[S_tN(d_1)-Ke^{-r\\tau}N(d_2)]$。" }
+        narration: "這一塊就是第七章算出來的結果，S 乘 N d 1，減 K 乘 e 的負 r 剩餘期限乘 N d 2。整個價值是它的 α 倍。"
+
+      - id: l1-3-a
+        title: δ：恆等式讓 d 的微分都消掉
+        from: '\fa{1}{C_t=\alpha\left[S_tN(d_1)-Ke^{-r\tau}N(d_2)\right]}'
+        to: '\delta=\alpha\Big[N(d_1)+\fb{1}{S_t\,n(d_1)\dfrac{1}{S_t\sigma\sqrt\tau}}-\fb{2}{Ke^{-r\tau}n(d_2)\dfrac{1}{S_t\sigma\sqrt\tau}}\Big]=\fb{3}{\alpha\,N(d_1)}'
+        terms:
+          - { from: [1], to: [1, 2], why: chain-rule,
+              ask: "S·N(d_1) 對 S 微分，為什麼除了 N(d_1) 還多出含 n(d_1) 的一項？d 對 S 的微分又是怎麼來的？",
+              apply: "$d_1$ 裡面含有 $S$，所以 $N(d_1)$ 也會隨 $S$ 變動。$S\\,N(d_1)$ 是兩個含 $S$ 的因子相乘，要用乘積法則：\n\n$$\\frac{\\partial}{\\partial S}\\big[S\\,N(d_1)\\big]=N(d_1)+S\\,N'(d_1)\\frac{\\partial d_1}{\\partial S}=N(d_1)+S\\,n(d_1)\\frac{\\partial d_1}{\\partial S}.$$\n\n其中 $N'=n$，因為 $N$ 是 $n$ 的累積積分。\n\n$d_1=\\dfrac{\\ln(S/K)+(r+\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}$ 裡只有 $\\ln S$ 含 $S$，$\\dfrac{\\partial\\ln S}{\\partial S}=\\dfrac1S$，所以 $\\dfrac{\\partial d_1}{\\partial S}=\\dfrac{1}{S\\sigma\\sqrt\\tau}$。$d_2=d_1-\\sigma\\sqrt\\tau$ 只差一個不含 $S$ 的常數，微分結果相同。\n\n第二項 $-Ke^{-r\\tau}N(d_2)$ 的 $Ke^{-r\\tau}$ 與 $S$ 無關，只用連鎖律，得 $-Ke^{-r\\tau}n(d_2)\\dfrac{1}{S\\sigma\\sqrt\\tau}$。這兩個 $n$ 項就是新式的第 1、2 項。" }
+          - { from: [1], to: [1, 2], why: option-greeks,
+              ask: "δ 是什麼？為什麼微分之後 α 還留在括號外面？",
+              apply: "$\\delta=\\partial C_t/\\partial S_t$，意思是股價變動一元，權證價值變動多少。發行人避險時，每發一張權證就持有 $\\delta$ 股股票。\n\n$C_t=\\alpha[\\,\\cdots\\,]$，$\\alpha$ 是常數，$\\dfrac{\\partial}{\\partial S}(\\alpha f)=\\alpha\\dfrac{\\partial f}{\\partial S}$。所以 $\\alpha$ 不參與微分，整個括號內的微分結果前面都帶 $\\alpha$。括號內單獨的 $N(d_1)$，是乘積法則中 $S$ 被微分、$N(d_1)$ 保持原狀的那一項。" }
+          - { from: [1], to: [3], why: bs-density-identity,
+              ask: "為什麼那兩個含 n 的項剛好抵消，只剩 αN(d_1)？",
+              apply: "把新式兩個含 $n$ 的項提出共同的 $\\dfrac{1}{S_t\\sigma\\sqrt\\tau}$：\n\n$$\\alpha\\cdot\\frac{1}{S_t\\sigma\\sqrt\\tau}\\Big[S_t\\,n(d_1)-Ke^{-r\\tau}n(d_2)\\Big]$$\n\n方括號用 Black-Scholes 的恆等式 $S_t\\,n(d_1)=Ke^{-r\\tau}n(d_2)$，括號內是 $0$。\n\n恆等式來自兩個常態密度的比值。因為 $d_1=d_2+\\sigma\\sqrt\\tau$，\n\n$$\\frac{n(d_1)}{n(d_2)}=e^{-\\frac12(d_1^2-d_2^2)},\\qquad d_1^2-d_2^2=(d_1-d_2)(d_1+d_2)=\\sigma\\sqrt\\tau\\cdot\\frac{2\\ln(S/K)+2r\\tau}{\\sigma\\sqrt\\tau}=2\\ln\\frac{S}{K}+2r\\tau$$\n\n代回去得 $\\dfrac{n(d_1)}{n(d_2)}=\\dfrac{K}{S}e^{-r\\tau}$，也就是 $S\\,n(d_1)=K\\,e^{-r\\tau}n(d_2)$。\n\n所以兩項消失，$\\delta=\\alpha N(d_1)$，對應新式第 3 項。" }
+        narration: "δ 是價值對股價的微分。S 乘 N d 1 用乘積法則，除了 N d 1，還有 S 乘 n d 1 乘 d 1 對 S 的微分。K 那一項有 n d 2 乘 d 2 對 S 的微分。d 對 S 的微分都是 S 乘西格瑪乘根號剩餘期限分之一。這兩項用恆等式，大小一樣方向相反，抵消，只剩 α 乘 N d 1。"
+        added: true   # 簡報 p.6 只列結果，沒有推導
+
+      - id: l1-3-b
+        title: Γ、ν
+        from: '\fa{1}{\delta=\alpha N(d_1)},\quad \fa{2}{\dfrac{\partial d_1}{\partial\sigma}=-\dfrac{d_2}{\sigma}}'
+        to: '\Gamma=\fb{1}{\dfrac{\alpha\,n(d_1)}{\sigma S_t\sqrt\tau}},\qquad \nu=\fb{2}{\alpha S_t\sqrt\tau\,n(d_1)}'
+        terms:
+          - { from: [1], to: [1], why: chain-rule,
+              ask: "Γ 是怎麼從 δ 來的？為什麼這次只有一項，不用乘積法則？",
+              apply: "$\\Gamma=\\dfrac{\\partial^2C_t}{\\partial S^2}=\\dfrac{\\partial\\delta}{\\partial S}$。上一步已經化簡成 $\\delta=\\alpha N(d_1)$，裡面只有 $N(d_1)$ 一個含 $S$ 的因子，$\\alpha$ 是常數，所以只需要連鎖律：\n\n$$\\Gamma=\\alpha\\,n(d_1)\\frac{\\partial d_1}{\\partial S}=\\alpha\\,n(d_1)\\cdot\\frac{1}{S_t\\sigma\\sqrt\\tau}=\\frac{\\alpha\\,n(d_1)}{\\sigma S_t\\sqrt\\tau}.$$\n\n如果上一步的 $n$ 項沒有抵消，這裡就要對那些項再微分一次，式子會長很多。" }
+          - { from: [1, 2], to: [2], why: bs-density-identity,
+              ask: "ν 是對 σ 微分，d_1、d_2 都含 σ，為什麼最後只剩 √τ？",
+              apply: "對 $\\sigma$ 微分 $C_t=\\alpha[S_tN(d_1)-Ke^{-r\\tau}N(d_2)]$，$S_t$ 與 $Ke^{-r\\tau}$ 都不含 $\\sigma$，只有 $N(d_i)$ 要連鎖律：\n\n$$\\nu=\\alpha\\Big[S_t\\,n(d_1)\\frac{\\partial d_1}{\\partial\\sigma}-Ke^{-r\\tau}n(d_2)\\frac{\\partial d_2}{\\partial\\sigma}\\Big]$$\n\n用恆等式 $S_tn(d_1)=Ke^{-r\\tau}n(d_2)$ 把 $Ke^{-r\\tau}n(d_2)$ 換成 $S_tn(d_1)$，提出公因式：\n\n$$\\nu=\\alpha S_t\\,n(d_1)\\Big(\\frac{\\partial d_1}{\\partial\\sigma}-\\frac{\\partial d_2}{\\partial\\sigma}\\Big)$$\n\n括號內的差不必分別算。$d_1-d_2=\\sigma\\sqrt\\tau$ 對 $\\sigma$ 微分，直接得 $\\sqrt\\tau$（也可以用原式的 $\\frac{\\partial d_1}{\\partial\\sigma}=-\\frac{d_2}{\\sigma}$、$\\frac{\\partial d_2}{\\partial\\sigma}=-\\frac{d_1}{\\sigma}$ 相減，結果一樣）。所以 $\\nu=\\alpha S_t\\sqrt\\tau\\,n(d_1)$。" }
+        narration: "Γ 是 δ 再對 S 微分一次，α 乘 n d 1 乘 d 1 對 S 的微分，得到 α 乘 n d 1，除以西格瑪 S 根號剩餘期限。ν 是對西格瑪微分，用恆等式以後，也只剩 d 1 減 d 2 的微分，那是根號剩餘期限，所以是 α S 乘根號剩餘期限乘 n d 1。"
+        added: true   # 簡報 p.6 只列結果
+
+  - id: l2
+    title: "2 上限型買權"
+    source_pages: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    steps:
+      - id: l2-1-a
+        title: 到期日收益：兩個買權相減
+        from: '\fa{1}{C_T=\begin{cases}0&S_T\le K_1\\S_T-K_1&K_1\le S_T\le K_2\\K_2-K_1&S_T\ge K_2\end{cases}}'
+        to: '\fb{1}{(S_T-K_1)^+}-\fb{2}{(S_T-K_2)^+}'
+        terms:
+          - { from: [1], to: [1, 2], why: bull-spread,
+              ask: "牛市價差是什麼？為什麼分段報酬就等於兩個買權相減？",
+              apply: "牛市價差是買進低履約價 $K_1$ 的買權、賣出高履約價 $K_2$ 的買權。判斷是否等於分段報酬，就是三個區域逐一代入：\n\n- $S_T\\le K_1$：$0+0=0$\n- $K_1<S_T\\le K_2$：$(S_T-K_1)+0=S_T-K_1$\n- $S_T>K_2$：$(S_T-K_1)-(S_T-K_2)=K_2-K_1$\n\n三個區域的合計和原式三段一致，所以新式第 1 項 $(S_T-K_1)^+$ 負責從 $K_1$ 起的上升部分。" }
+          - { from: [1], to: [1, 2], why: payoff-decomposition,
+              ask: "−(S_T−K_2)^+ 這一項為什麼能讓報酬在 K_2 以上變平？",
+              apply: "$S_T>K_2$ 時，第 1 項以斜率 1 繼續上升，第 2 項 $-(S_T-K_2)$ 以斜率 $-1$ 下降。兩個斜率相加為 0，所以合計是常數：\n\n$$(S_T-K_1)-(S_T-K_2)=K_2-K_1.$$\n\n$S_T$ 在相減時消掉，這就是封頂。$S_T\\le K_2$ 時第 2 項為 0，中間那段不受影響。" }
+        narration: "上限型買權的報酬，在 K 1 以下是零，K 1 到 K 2 之間斜率是一，超過 K 2 就停在 K 2 減 K 1。這是買進履約價 K 1 的買權，賣出履約價 K 2 的買權，叫牛市價差。股價超過 K 2，兩張買權一賺一賠剛好抵消，所以報酬封頂。"
+        added: true   # 簡報 p.11 用文字說明牛市價差，沒有把分段報酬拆成兩個買權
+
+      - id: l2-2-a
+        title: 價值：兩個買權的價值相減
+        from: '\fa{1}{(S_T-K_1)^+-(S_T-K_2)^+}'
+        to: '\fb{1}{C_t=\left[S_tN(d_{1,1})-K_1e^{-r\tau}N(d_{2,1})\right]-\left[S_tN(d_{1,2})-K_2e^{-r\tau}N(d_{2,2})\right]}'
+        terms:
+          - { from: [1], to: [1], why: black-scholes-formula,
+              ask: "為什麼可以直接把兩個 Black-Scholes 公式相減？",
+              apply: "因為報酬本身就是兩個一般買權的報酬相減，而每個一般買權的價值都有現成的 Black-Scholes 公式。\n\n履約價 $K_i$ 的買權價值是 $c(K_i)=S_tN(d_{1,i})-K_ie^{-r\\tau}N(d_{2,i})$，其中 $d_{1,i},d_{2,i}$ 是把 $K$ 換成 $K_i$ 的 $d_1,d_2$。\n\n$K_1$ 的買權是新式第 1 個中括號，$K_2$ 的買權是第 2 個中括號，中間的負號來自報酬裡的負號。" }
+          - { from: [1], to: [1], why: expectation-linearity,
+              ask: "為什麼報酬相減，價值就能相減？這和無套利有什麼關係？",
+              apply: "有兩個等價的看法。\n\n第一個是期望值線性。價值是 $E^Q[e^{-r\\tau}(\\cdot)|\\mathcal F_t]$，而 $E[X-Y]=E[X]-E[Y]$。\n\n第二個是無套利。買進一張 $K_1$ 買權、賣出一張 $K_2$ 買權的投資組合，到期報酬恆等於上限型買權的報酬。兩個到期報酬相同的東西，今天價格必須相同，否則可以買便宜的賣貴的，無風險獲利。所以 $C_t=c(K_1)-c(K_2)$。" }
+        narration: "無套利下，報酬相減價值也相減。把兩個買權的 Black-Scholes 價值相減，就是簡報 p.11 的公式。d 一之一是履約價 K 1 的 d 1，d 一之二是履約價 K 2 的 d 1，後面的 d 二之幾，是各自減掉西格瑪根號剩餘期限。簡報 p.11 的 d 二之二寫成 d 一之一減西格瑪根號剩餘期限，應該是 d 一之二減，這裡照正確的寫。"
+
+      - id: l2-2-b
+        title: 簡報的證明：用指示函數把期望值拆成兩段
+        from: '\fa{1}{C_T=(S_T-K_1)\,1_{\{K_1<S_T<K_2\}}+(K_2-K_1)\,1_{\{S_T>K_2\}}}'
+        to: 'C_t=\fb{1}{E_1}+\fb{2}{E_2},\quad E_1=E^Q\!\left[e^{-r\tau}(S_T-K_1)1_{\{K_1<S_T<K_2\}}\Big|\mathcal F_t\right],\ E_2=E^Q\!\left[e^{-r\tau}(K_2-K_1)1_{\{S_T>K_2\}}\Big|\mathcal F_t\right]'
+        terms:
+          - { from: [1], to: [1, 2], why: indicator-function,
+              ask: "報酬為什麼可以寫成兩個指示函數相加？每一段是怎麼挑出來的？",
+              apply: "逐區域代入檢查：\n\n$S_T\\le K_1$：兩個指示函數都是 0，報酬 0。\n\n$K_1<S_T<K_2$：第一個指示函數為 1，報酬 $S_T-K_1$。\n\n$S_T>K_2$：第二個指示函數為 1，報酬 $K_2-K_1$。\n\n和原式三段完全吻合（$S_T=K_1$ 或 $K_2$ 恰好成立的機率為 0，可以忽略）。指示函數的用途，就是讓每一段公式只在自己的區間出現。" }
+          - { from: [1], to: [1, 2], why: expectation-linearity,
+              ask: "取折現期望值，為什麼可以把兩段分開算？",
+              apply: "$C_t=E^Q\\big[e^{-r\\tau}C_T\\,\\big|\\,\\mathcal F_t\\big]$，$C_T$ 是兩段相加，$e^{-r\\tau}$ 分配進去，用期望值對和的線性性質：\n\n$$E[X+Y]=E[X]+E[Y]$$\n\n得到 $C_t=E_1+E_2$。拆開後每一段只有一個指示函數，各自處理比較容易：$E_1$ 要換測度，$E_2$ 只是機率。" }
+        narration: "簡報 p.12 另外用定義直接算一次。報酬寫成兩段加起來，K 1 到 K 2 中間是 S T 減 K 1，高過 K 2 是固定的 K 2 減 K 1。兩段分別取折現期望值，叫 E 1 跟 E 2。"
+
+      - id: l2-2-c
+        title: E₁：S_T 那一項換成 R 測度
+        from: '\fa{1}{E_1=E^Q\!\left[e^{-r\tau}(S_T-K_1)1_{\{K_1<S_T<K_2\}}\Big|\mathcal F_t\right]}'
+        to: '\fb{1}{S_tE^R\!\left[1_{\{K_1<S_T<K_2\}}\Big|\mathcal F_t\right]}-\fb{2}{K_1e^{-r\tau}E^Q\!\left[1_{\{K_1<S_T<K_2\}}\Big|\mathcal F_t\right]}'
+        terms:
+          - { from: [1], to: [1], why: change-of-measure,
+              ask: "S_T 那一項為什麼能換成 S_t 乘 R 測度下的機率？換測度的密度是哪來的？",
+              apply: "$E_1$ 乘開後的第一塊是 $E^Q[e^{-r\\tau}S_T1_A|\\mathcal F_t]$，$A=\\{K_1<S_T<K_2\\}$。直接算要處理 $S_T$ 與指示函數的聯合分布，換測度可以把 $S_T$ 吸收掉。\n\n換測度用的密度是 $Z_T=\\dfrac{e^{-r\\tau}S_T}{S_t}$。折現後的股價 $e^{-rt}S_t$ 在 Q 下是 martingale，所以 $E^Q[Z_T|\\mathcal F_t]=1$，$Z_T>0$，是合法的 Radon-Nikodym 密度，定義 $\\dfrac{dR}{dQ}\\Big|_{\\mathcal F_T}=Z_T$。\n\n由密度的定義，對任何事件 $A\\in\\mathcal F_T$：$E^R[1_A|\\mathcal F_t]=E^Q[Z_T1_A|\\mathcal F_t]$。\n\n取 $A$ 為上面的區間事件，並把 $S_t$ 移到左邊：\n\n$$E^Q\\big[e^{-r\\tau}S_T1_A\\big|\\mathcal F_t\\big]=S_t\\,E^Q[Z_T1_A|\\mathcal F_t]=S_t\\,E^R[1_A|\\mathcal F_t].$$\n\n這就是新式第 1 項。" }
+          - { from: [1], to: [1], why: numeraire,
+              ask: "為什麼說 R 是以股票為計價單位的測度？這跟上面的密度是同一回事嗎？",
+              apply: "是同一回事。以資產 $N$ 為計價單位的測度，要求「任何資產價格除以 $N$」都是 martingale。\n\nQ 以現金帳戶 $B_t=e^{rt}$ 為計價單位，條件是 $S_t/B_t$ 是 Q-martingale。改以 $S$ 為計價單位，從 Q 換到 R 的密度就是兩個計價單位的比值 $\\dfrac{S_T/B_T}{S_t/B_t}=\\dfrac{e^{-r\\tau}S_T}{S_t}$，正是上面的 $Z_T$。這樣換出來的 R 下，$B_t/S_t$ 是 martingale，也就是以股票衡量時現金沒有增值趨勢。" }
+          - { from: [1], to: [2], why: known-factor-out,
+              ask: "K_1 和 e^{−rτ} 為什麼能提出期望值？它們不是會變的嗎？",
+              apply: "判斷依據是「在時間 $t$ 已不確定嗎」。$K_1$ 是合約常數。$r$ 是模型中的常數，$\\tau=T-t$ 在 $t$ 時已知，所以 $e^{-r\\tau}$ 在 $t$ 時是確定的數。\n\n條件期望的性質是，$\\mathcal F_t$ 已知的量可以提到 $E[\\cdot|\\mathcal F_t]$ 外面。提出後剩\n\n$$-K_1e^{-r\\tau}\\,E^Q\\big[1_{\\{K_1<S_T<K_2\\}}\\big|\\mathcal F_t\\big].$$\n\n這一塊已經沒有 $S_T$ 的係數，不需要換測度，繼續留在 Q 下，就是新式第 2 項。" }
+        narration: "S T 減 K 1 乘開成兩項。K 1 是常數，連同折現因子提出來，剩 Q 測度下指示函數的期望值。S T 那一項，折現後的股價 S T 乘 e 的負 r 剩餘期限，是 Q 測度下的 martingale，用它當密度換成 R 測度，變成 S t 乘 R 測度下指示函數的期望值。這是第七章用過的辦法。"
+
+      - id: l2-2-d
+        title: 兩個期望值是機率，整理成標準常態的區間
+        from: '\fa{1}{\Pr{}^R(K_1<S_T<K_2)},\quad \fa{2}{\Pr{}^Q(K_1<S_T<K_2)}'
+        to: '\fb{1}{N(d_{1,1})-N(d_{1,2})},\quad \fb{2}{N(d_{2,1})-N(d_{2,2})}'
+        terms:
+          - { from: [1], to: [1], why: inequality-rearrange,
+              ask: "K_1<S_T<K_2 怎麼變成 Z 的區間？為什麼兩端出現負號？R 測度下 S_T 的樣子又是哪來的？",
+              apply: "R 下 $\\ln S_T$ 的漂移是 $r+\\frac12\\sigma^2$（Girsanov：$z^R_t=z^Q_t-\\sigma t$ 是 R 下的布朗運動，把 $dS/S=r\\,dt+\\sigma dz^Q$ 改寫成 R 下的形式，$\\ln S$ 的漂移多出 $\\sigma^2$，再扣掉 Itô 修正 $-\\frac12\\sigma^2$）。所以\n\n$$\\ln S_T=\\ln S_t+(r+\\tfrac12\\sigma^2)\\tau+\\sigma\\sqrt\\tau\\,Z,\\quad Z\\sim N(0,1).$$\n\n對不等式 $K_1<S_T<K_2$ 取對數（遞增函數，不等號方向不變）：\n\n$$\\ln\\frac{K_1}{S_t}-(r+\\tfrac12\\sigma^2)\\tau<\\sigma\\sqrt\\tau\\,Z<\\ln\\frac{K_2}{S_t}-(r+\\tfrac12\\sigma^2)\\tau$$\n\n除以 $\\sigma\\sqrt\\tau>0$，並用 $\\ln(K/S_t)=-\\ln(S_t/K)$，左端是 $-d_{1,1}$，右端是 $-d_{1,2}$。負號是 $\\ln(K/S_t)$ 翻成 $\\ln(S_t/K)$ 帶來的。" }
+          - { from: [2], to: [2], why: inequality-rearrange,
+              ask: "Q 測度下的區間為什麼用 d_2，不是 d_1？",
+              apply: "兩個測度只差 $\\ln S_T$ 的漂移。Q 下漂移是 $r-\\frac12\\sigma^2$：\n\n$$\\ln S_T=\\ln S_t+(r-\\tfrac12\\sigma^2)\\tau+\\sigma\\sqrt\\tau\\,Z.$$\n\n做和上一個 term 同樣的整理，$K_1<S_T<K_2$ 變成\n\n$$-d_{2,1}<Z<-d_{2,2},\\qquad d_{2,i}=\\frac{\\ln(S_t/K_i)+(r-\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}.$$\n\n$d_1$ 的定義用 $r+\\frac12\\sigma^2$，$d_2$ 用 $r-\\frac12\\sigma^2$。所以 R 對應 $d_1$，Q 對應 $d_2$。" }
+          - { from: [1, 2], to: [1, 2], why: normal-cdf,
+              ask: "區間兩端是 −d，為什麼答案卻是 N(d_{1,1})−N(d_{1,2})？",
+              apply: "標準常態的區間機率是 $\\Pr(a<Z<b)=N(b)-N(a)$。代入 R 下的 $a=-d_{1,1}$、$b=-d_{1,2}$：\n\n$$N(-d_{1,2})-N(-d_{1,1}).$$\n\n標準常態密度左右對稱，所以 $N(-x)=1-N(x)$。代入：\n\n$$\\big(1-N(d_{1,2})\\big)-\\big(1-N(d_{1,1})\\big)=N(d_{1,1})-N(d_{1,2}).$$\n\nQ 下同理得 $N(d_{2,1})-N(d_{2,2})$。因為 $K_1<K_2$ 所以 $d_{\\cdot,1}>d_{\\cdot,2}$，結果為正，符合機率。" }
+        narration: "R 測度下股價指數的漂移是 r 加二分之一西格瑪平方，Q 測度下是 r 減二分之一西格瑪平方。對 K 1 小於 S T 小於 K 2 整理成標準常態落在某個區間。區間兩端是負的 d 一之一到負的 d 一之二，利用對稱性，機率是 N d 一之一，減 N d 一之二。Q 測度下是 N d 二之一，減 N d 二之二。"
+
+      - id: l2-2-e
+        title: E₂：高過 K₂ 的機率
+        from: '\fa{1}{E_2=(K_2-K_1)e^{-r\tau}\Pr{}^Q(S_T>K_2\,|\,\mathcal F_t)}'
+        to: '\fb{1}{(K_2-K_1)e^{-r\tau}N(d_{2,2})}'
+        terms:
+          - { from: [1], to: [1], why: normal-cdf,
+              ask: "P(Z>−d_{2,2}) 為什麼是 N(d_{2,2})？",
+              apply: "$\\Pr(Z>-d_{2,2})=1-\\Pr(Z\\le-d_{2,2})=1-N(-d_{2,2})$。標準常態對稱，$N(-x)=1-N(x)$，所以\n\n$$1-N(-d_{2,2})=1-\\big(1-N(d_{2,2})\\big)=N(d_{2,2}).$$\n\n係數 $(K_2-K_1)e^{-r\\tau}$ 與 $S_T$ 無關，原樣保留，得新式 $(K_2-K_1)e^{-r\\tau}N(d_{2,2})$。" }
+          - { from: [1], to: [1], why: inequality-rearrange,
+              ask: "S_T>K_2 是怎麼一步步變成 Z>−d_{2,2} 的？",
+              apply: "Q 下 $S_T=S_t\\exp\\{(r-\\frac12\\sigma^2)\\tau+\\sigma\\sqrt\\tau Z\\}$。\n\n$$S_T>K_2\\iff(r-\\tfrac12\\sigma^2)\\tau+\\sigma\\sqrt\\tau Z>\\ln\\frac{K_2}{S_t}$$\n\n（取對數，遞增函數）。移項、除以 $\\sigma\\sqrt\\tau>0$：\n\n$$Z>\\frac{\\ln(K_2/S_t)-(r-\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}=-\\frac{\\ln(S_t/K_2)+(r-\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}=-d_{2,2}.$$" }
+        narration: "E 2 是固定金額乘折現因子乘股價高過 K 2 的機率。整理成標準常態大於負 d 二之二，等於 N d 二之二。"
+
+      - id: l2-2-f
+        title: 把 E₁、E₂ 加起來
+        from: '\fa{1}{E_1=S_t\left[N(d_{1,1})-N(d_{1,2})\right]-K_1e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]},\quad \fa{2}{E_2=(K_2-K_1)e^{-r\tau}N(d_{2,2})}'
+        to: '\fb{1}{C_t=\left[S_tN(d_{1,1})-K_1e^{-r\tau}N(d_{2,1})\right]-\left[S_tN(d_{1,2})-K_2e^{-r\tau}N(d_{2,2})\right]}'
+        terms:
+          - { from: [1, 2], to: [1], why: combine-terms,
+              ask: "N(d_{2,2}) 的係數是怎麼從兩項變成 K_2 的？分組的依據是什麼？",
+              apply: "依據是「每個 $N(\\cdot)$ 的係數有哪些來源」。把 $E_1+E_2$ 展開：\n\n$$S_tN(d_{1,1})-S_tN(d_{1,2})-K_1e^{-r\\tau}N(d_{2,1})+K_1e^{-r\\tau}N(d_{2,2})+(K_2-K_1)e^{-r\\tau}N(d_{2,2})$$\n\n四個不同的 $N$：\n\n$N(d_{1,1})$、$N(d_{1,2})$ 各只出現一次，係數 $S_t$ 與 $-S_t$。\n\n$N(d_{2,1})$ 只出現一次，係數 $-K_1e^{-r\\tau}$。\n\n$N(d_{2,2})$ 出現兩次，係數 $K_1e^{-r\\tau}+(K_2-K_1)e^{-r\\tau}=K_2e^{-r\\tau}$，$K_1$ 互相消掉。\n\n再把含 $K_1$ 的兩項和含 $K_2$ 的兩項各自放進中括號，就是兩個買權相減的形式。" }
+        narration: "E 1 加 E 2。N d 二之二的係數，是 K 1 加上 K 2 減 K 1，等於 K 2。把 S 的項跟 K 的項各自重新分組，就是兩個買權相減的形式，跟前面用牛市價差得到的一樣。"
+
+      - id: l2-3-a
+        title: 避險參數
+        from: '\fa{1}{C_t=c(K_1)-c(K_2)}'
+        to: '\fb{1}{\delta=N(d_{1,1})-N(d_{1,2})},\quad \fb{2}{\Gamma=\dfrac{n(d_{1,1})-n(d_{1,2})}{\sigma S_t\sqrt\tau}},\quad \fb{3}{\nu=S_t\sqrt\tau\left[n(d_{1,1})-n(d_{1,2})\right]}'
+        terms:
+          - { from: [1], to: [1, 2, 3], why: option-greeks,
+              ask: "為什麼不用重新微分，直接把兩個買權的參數相減就好？",
+              apply: "$\\delta,\\Gamma,\\nu$ 都是 $C_t$ 對 $S_t$ 或 $\\sigma$ 的偏微分，微分是線性運算：\n\n$$\\frac{\\partial}{\\partial x}\\big[c(K_1)-c(K_2)\\big]=\\frac{\\partial c(K_1)}{\\partial x}-\\frac{\\partial c(K_2)}{\\partial x}.$$\n\n所以只要有單一買權的參數，上限型買權的參數就是兩個買權的差。" }
+          - { from: [1], to: [1, 2, 3], why: bs-density-identity,
+              ask: "每個買權的參數裡 n(d_2) 那些項去哪了？Γ、ν 的式子怎麼來？",
+              apply: "單一買權的參數在 l1-3 已經算過。對 $S$ 微分時，$S\\,n(d_1)$ 與 $Ke^{-r\\tau}n(d_2)$ 兩項用恆等式抵消，所以\n\n$$\\delta_c=N(d_1),\\quad\\Gamma_c=\\frac{n(d_1)}{\\sigma S\\sqrt\\tau},\\quad\\nu_c=S\\sqrt\\tau\\,n(d_1).$$\n\n這裡的 $d_1$ 以各自的履約價計。$K_1$ 的減 $K_2$ 的，得 $\\delta=N(d_{1,1})-N(d_{1,2})$ 等新式三式。$S,\\sigma,\\tau$ 在兩個買權中相同，所以提出後只剩 $n(d_{1,1})-n(d_{1,2})$ 這種差。" }
+        narration: "避險參數直接從兩個買權相減得到。每個買權的 δ 是 N d 1，Γ 是 n d 1 除以西格瑪 S 根號剩餘期限，ν 是 S 根號剩餘期限乘 n d 1。履約價 K 1 的減履約價 K 2 的，就是簡報 p.20 的三個式子。ρ 跟 θ 留在習題一。"
+        added: true   # 簡報 p.20 只列結果
+
+  - id: l3
+    title: "3 局部支付型買權"
+    source_pages: [26, 27, 28, 29, 30, 31, 32, 33]
+    steps:
+      - id: l3-1-a
+        title: 到期日收益
+        from: '\fa{1}{C_T=\begin{cases}y+\alpha(S_T-K_1)&K_1<S_T<K_2\\0&\text{其他}\end{cases}}'
+        to: '\fb{1}{\left[y+\alpha(S_T-K_1)\right]}\cdot\fb{2}{1_{\{K_1<S_T<K_2\}}}'
+        terms:
+          - { from: [1], to: [1, 2], why: indicator-function,
+              ask: "分段報酬為什麼能寫成報酬公式乘上指示函數？",
+              apply: "指示函數 $1_{\\{K_1<S_T<K_2\\}}$ 在條件成立時是 1，否則是 0。把它乘上 $y+\\alpha(S_T-K_1)$：\n\n條件成立時：$[y+\\alpha(S_T-K_1)]\\cdot1=y+\\alpha(S_T-K_1)$。\n\n條件不成立時：$[y+\\alpha(S_T-K_1)]\\cdot0=0$。\n\n兩種情況正好對應原式兩段，所以可以合成一個式子。這樣寫的好處是後面取期望值時，整個報酬只剩一個式子，條件被收進指示函數，之後可以變成機率。" }
+        narration: "局部支付型買權，只有股價落在 K 1 跟 K 2 之間才有報酬，而且一開始就先給 y，再加 α 乘 S T 減 K 1。所以寫成一個報酬公式乘上區間的指示函數。"
+        added: true   # 簡報 p.26 用分段式和圖表示，沒有寫成指示函數乘積
+
+      - id: l3-2-a
+        title: 價值：拆成含 S_T 的和常數兩項
+        from: '\fa{1}{C_t=E^Q\!\left[e^{-r\tau}\left(y+\alpha(S_T-K_1)\right)1_{\{K_1<S_T<K_2\}}\Big|\mathcal F_t\right]}'
+        to: '\fb{1}{E_1=\alpha e^{-r\tau}E^Q\!\left[S_T1_{\{K_1<S_T<K_2\}}\Big|\mathcal F_t\right]}+\fb{2}{E_2=e^{-r\tau}(y-\alpha K_1)\Pr{}^Q(K_1<S_T<K_2\,|\,\mathcal F_t)}'
+        terms:
+          - { from: [1], to: [1] , why: known-factor-out,
+              ask: "α 和 e^{−rτ} 提出來之後，E_1 裡為什麼還留著 S_T？",
+              apply: "判斷依據是哪些量是常數。$\\alpha$ 和 $e^{-r\\tau}$ 都是已知常數，可以提出。$S_T$ 到期才知道，是隨機變數，不能提出。\n\n報酬括號重排：\n\n$$y+\\alpha(S_T-K_1)=\\alpha S_T+(y-\\alpha K_1).$$\n\n含 $S_T$ 的是 $\\alpha S_T$。提出 $\\alpha e^{-r\\tau}$ 後，$E_1=\\alpha e^{-r\\tau}E^Q[S_T1_{\\{K_1<S_T<K_2\\}}|\\mathcal F_t]$，裡面的 $S_T$ 下一步用換測度處理。" }
+          - { from: [1], to: [2], why: combine-terms,
+              ask: "y−αK_1 是怎麼湊出來的？",
+              apply: "把括號乘開：$y+\\alpha(S_T-K_1)=y+\\alpha S_T-\\alpha K_1$。依「含不含 $S_T$」分成兩組：\n\n含 $S_T$：$\\alpha S_T$。\n\n不含 $S_T$：$y-\\alpha K_1$（$y$ 和 $-\\alpha K_1$ 都是常數，合併成一個常數）。\n\n不含 $S_T$ 的那一組只剩一個常數乘指示函數，期望值很好算，記為 $E_2$ 的係數。" }
+          - { from: [1], to: [2], why: indicator-function,
+              ask: "常數乘指示函數的期望值，為什麼會變成機率？",
+              apply: "對事件 $A$，$1_A$ 只取 0 或 1，所以\n\n$$E[1_A]=1\\cdot\\Pr(A)+0\\cdot\\Pr(A^c)=\\Pr(A).$$\n\n常數 $c=y-\\alpha K_1$ 可以提出：$E[c\\,1_A|\\mathcal F_t]=c\\Pr(A|\\mathcal F_t)$。這裡 $A=\\{K_1<S_T<K_2\\}$，測度是 Q，所以 $E_2=e^{-r\\tau}(y-\\alpha K_1)\\Pr^Q(K_1<S_T<K_2|\\mathcal F_t)$。" }
+        narration: "括號裡 y 加 α 乘 S T 減 K 1，把含 S T 的 α S T 單獨拿出來，剩下常數 y 減 α K 1。含 S T 的叫 E 1，常數的叫 E 2。"
+
+      - id: l3-2-b
+        title: 換成機率，得到價值
+        from: '\fa{1}{E_1=\alpha S_t\Pr{}^R(K_1<S_T<K_2)},\quad \fa{2}{E_2=e^{-r\tau}(y-\alpha K_1)\Pr{}^Q(K_1<S_T<K_2)}'
+        to: '\fb{1}{C_t=\alpha S_t\left[N(d_{1,1})-N(d_{1,2})\right]}+\fb{2}{(y-\alpha K_1)e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]}'
+        terms:
+          - { from: [1], to: [1], why: change-of-measure,
+              ask: "E_1 為什麼能寫成 αS_t 乘 R 測度下的機率？",
+              apply: "上一步的 $E_1=\\alpha e^{-r\\tau}E^Q[S_T1_A|\\mathcal F_t]$，$A=\\{K_1<S_T<K_2\\}$。\n\n換測度用的密度是 $Z_T=\\dfrac{e^{-r\\tau}S_T}{S_t}$。折現後的股價 $e^{-rt}S_t$ 在 Q 下是 martingale，所以 $E^Q[Z_T|\\mathcal F_t]=1$，$Z_T>0$，是合法的 Radon-Nikodym 密度，定義 $\\dfrac{dR}{dQ}\\Big|_{\\mathcal F_T}=Z_T$。\n\n由密度的定義，對任何事件 $A\\in\\mathcal F_T$：$E^R[1_A|\\mathcal F_t]=E^Q[Z_T1_A|\\mathcal F_t]$。\n\n所以 $e^{-r\\tau}E^Q[S_T1_A|\\mathcal F_t]=S_t\\,E^Q[Z_T1_A|\\mathcal F_t]=S_t\\Pr^R(A|\\mathcal F_t)$，乘上 $\\alpha$ 得 $E_1=\\alpha S_t\\Pr^R(K_1<S_T<K_2)$，就是新式第 1 項。" }
+          - { from: [1], to: [1], why: normal-cdf,
+              ask: "這個 R 測度的機率為什麼是 N(d_{1,1})−N(d_{1,2})？",
+              apply: "R 下 $\\ln S_T=\\ln S_t+(r+\\frac12\\sigma^2)\\tau+\\sigma\\sqrt\\tau Z$，$Z\\sim N(0,1)$。\n\n$K_1<S_T<K_2$ 整理成 $-d_{1,1}<Z<-d_{1,2}$，機率是\n\n$$N(-d_{1,2})-N(-d_{1,1})=N(d_{1,1})-N(d_{1,2}).$$\n\n最後一步用 $N(-x)=1-N(x)$。推導細節與 l2-2-d 相同。乘上 $\\alpha S_t$ 就是新式第 1 項 $\\alpha S_t[N(d_{1,1})-N(d_{1,2})]$。" }
+          - { from: [2], to: [2], why: normal-cdf,
+              ask: "這裡的機率為什麼用 d_2（Q 測度）？",
+              apply: "$E_2$ 的係數 $(y-\\alpha K_1)$ 是常數，沒有 $S_T$，不需要換測度。折現與機率都留在 Q 下，而 Q 下 $\\ln S_T$ 的漂移是 $r-\\frac12\\sigma^2$，對應的 $d$ 是 $d_2$。\n\n整理出 $-d_{2,1}<Z<-d_{2,2}$，機率 $N(d_{2,1})-N(d_{2,2})$。再乘上 $e^{-r\\tau}(y-\\alpha K_1)$ 就是新式第 2 項。\n\n兩項加起來是 $C_t$。$\\alpha=0$ 時第 1 項消失，剩 $ye^{-r\\tau}[N(d_{2,1})-N(d_{2,2})]$，是複合數據選擇權。" }
+        narration: "E 1 把 S T 換成 R 測度，得到 α S t 乘 R 測度的機率，跟上限型買權一樣整理成 N d 一之一減 N d 一之二。E 2 是 Q 測度的機率，是 N d 二之一減 N d 二之二。加起來是簡報 p.27 的公式。α 等於零的時候，就是複合數據選擇權。"
+
+      - id: l3-3-a
+        title: δ
+        from: '\fa{1}{C_t=\alpha S_t\left[N(d_{1,1})-N(d_{1,2})\right]+(y-\alpha K_1)e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]}'
+        to: '\delta=\fb{1}{\alpha\left[N(d_{1,1})-N(d_{1,2})\right]}+\fb{2}{\alpha\dfrac{n(d_{1,1})-n(d_{1,2})}{\sigma\sqrt\tau}}+\fb{3}{e^{-r\tau}(y-\alpha K_1)\dfrac{n(d_{2,1})-n(d_{2,2})}{S_t\sigma\sqrt\tau}}'
+        terms:
+          - { from: [1], to: [1], why: option-greeks,
+              ask: "αS_t[N(d_{1,1})−N(d_{1,2})] 微分，為什麼會出現不含 n 的一項？",
+              apply: "$S_t$ 本身含 $S$，乘積法則：\n\n$$\\frac{\\partial}{\\partial S}\\Big(\\alpha S\\big[N(d_{1,1})-N(d_{1,2})\\big]\\Big)=\\alpha\\big[N(d_{1,1})-N(d_{1,2})\\big]+\\alpha S\\frac{\\partial}{\\partial S}\\big[N(d_{1,1})-N(d_{1,2})\\big].$$\n\n第一項是 $S$ 被微分（$\\partial S/\\partial S=1$）、$N$ 保持原狀，沒有 $n$，是新式第 1 項。第二項才需要連鎖律，下一個 term 處理。" }
+          - { from: [1], to: [2], why: chain-rule,
+              ask: "為什麼 S_t 會被約掉，只剩 1/(σ√τ)？",
+              apply: "乘積法則的第二項要對 $N(d_{1,i})$ 用連鎖律：\n\n$$\\alpha S\\Big[n(d_{1,1})\\frac{\\partial d_{1,1}}{\\partial S}-n(d_{1,2})\\frac{\\partial d_{1,2}}{\\partial S}\\Big].$$\n\n$d_{1,i}=\\dfrac{\\ln(S/K_i)+(r+\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}$，對 $S$ 微分是 $\\dfrac{1}{S\\sigma\\sqrt\\tau}$，分母的 $S$ 與外面的 $S$ 約掉：\n\n$$\\alpha\\frac{n(d_{1,1})-n(d_{1,2})}{\\sigma\\sqrt\\tau}.$$\n\n這裡不能用恆等式讓它抵消，因為兩項對應不同履約價 $K_1\\ne K_2$，$n(d_{1,1})$ 與 $n(d_{1,2})$ 是不同的數。" }
+          - { from: [1], to: [3], why: chain-rule,
+              ask: "常數那一項微分之後為什麼是 n(d_{2,1})−n(d_{2,2}) 除以 S_tσ√τ？",
+              apply: "$(y-\\alpha K_1)e^{-r\\tau}$ 與 $S$ 無關，微分時當常數，只剩 $N(d_{2,i})$ 需要連鎖律：\n\n$$\\frac{\\partial}{\\partial S}N(d_{2,i})=n(d_{2,i})\\frac{\\partial d_{2,i}}{\\partial S}=n(d_{2,i})\\frac{1}{S_t\\sigma\\sqrt\\tau}.$$\n\n$d_{2,i}$ 和 $d_{1,i}$ 只差常數 $\\sigma\\sqrt\\tau$，對 $S$ 的微分一樣。兩個 $i$ 相減再乘係數，得新式第 3 項。與第 2 項不同，這一項分母還留著 $S_t$，因為係數裡沒有 $S$ 來約。" }
+        narration: "對 S 微分。α S 乘 N，乘積法則，一項是 α 乘 N 的差，另一項是 α S 乘 n 乘 d 對 S 的微分，d 對 S 的微分是 S 西格瑪根號剩餘期限分之一，所以 S 約掉。常數那一項，n d 二之一減 n d 二之二，乘同樣的 d 對 S 的微分。三項正是簡報 p.33 的 δ。"
+
+  - id: l4
+    title: "4 抵付型買權"
+    source_pages: [39, 40, 41, 42]
+    steps:
+      - id: l4-1-a
+        title: 到期日收益
+        from: '\fa{1}{C_T=\begin{cases}0&S_T\le K\\0&K<S_T\le H\\S_T-K&S_T>H\end{cases}}'
+        to: '\fb{1}{(S_T-K)\,1_{\{S_T>H\}}},\qquad H>K'
+        terms:
+          - { from: [1], to: [1], why: indicator-function,
+              ask: "為什麼報酬是 S_T−K 乘上 1_{S_T>H}？明明已經高過 K 了，為什麼不給報酬？",
+              apply: "合約規定只有 $S_T>H$ 才給付，所以指示函數的門檻是 $H$。$K<S_T\\le H$ 這一段雖然高過履約價 $K$，合約把這一段「抵付」掉，報酬仍是 0。\n\n過了 $H$ 之後，報酬公式是 $S_T-K$，所以\n\n$$C_T=(S_T-K)\\,1_{\\{S_T>H\\}}.$$\n\n$S_T\\le K$ 和 $K<S_T\\le H$ 兩段都由指示函數為 0 涵蓋，原式三段合成一式。$H>K$ 的條件保證 $S_T>H$ 時 $S_T-K>0$。報酬在 $H$ 這一點從 0 跳到 $H-K$。" }
+        narration: "抵付型買權，股價沒高過 H 以前，就算已經超過履約價 K，也拿不到任何報酬，這一段叫抵付，投資人自己扛。股價一過 H，才拿到 S T 減 K。所以是 S T 減 K 乘上股價大於 H 的指示函數。報酬在 H 那一點會跳上去，高度是 H 減 K。"
+
+      - id: l4-2-a
+        title: 價值：拆成兩項換測度
+        from: '\fa{1}{C_t=E^Q\!\left[e^{-r\tau}(S_T-K)\,1_{\{S_T>H\}}\Big|\mathcal F_t\right]}'
+        to: '\fb{1}{S_tE^R\!\left[1_{\{S_T>H\}}\Big|\mathcal F_t\right]}-\fb{2}{Ke^{-r\tau}E^Q\!\left[1_{\{S_T>H\}}\Big|\mathcal F_t\right]}'
+        terms:
+          - { from: [1], to: [1], why: change-of-measure,
+              ask: "為什麼要把 S_T−K 乘開，股價那一項為什麼換成 R 測度？",
+              apply: "乘開後：\n\n$$E^Q\\big[e^{-r\\tau}S_T1_{\\{S_T>H\\}}\\big|\\mathcal F_t\\big]-Ke^{-r\\tau}E^Q\\big[1_{\\{S_T>H\\}}\\big|\\mathcal F_t\\big]$$\n\n第二塊只剩機率，容易算。第一塊 $S_T$ 與指示函數相乘，直接積分要用到 $S_T$ 的分布，換成 R 測度後 $S_T$ 就被吸收了。\n\n換測度用的密度是 $Z_T=\\dfrac{e^{-r\\tau}S_T}{S_t}$。折現後的股價 $e^{-rt}S_t$ 在 Q 下是 martingale，所以 $E^Q[Z_T|\\mathcal F_t]=1$，$Z_T>0$，是合法的 Radon-Nikodym 密度，定義 $\\dfrac{dR}{dQ}\\Big|_{\\mathcal F_T}=Z_T$。\n\n由密度的定義，對任何事件 $A\\in\\mathcal F_T$：$E^R[1_A|\\mathcal F_t]=E^Q[Z_T1_A|\\mathcal F_t]$。\n\n取 $A=\\{S_T>H\\}$：$E^Q[e^{-r\\tau}S_T1_A|\\mathcal F_t]=S_tE^R[1_A|\\mathcal F_t]$，就是新式第 1 項。" }
+          - { from: [1], to: [1], why: numeraire,
+              ask: "為什麼 e^{−rτ}S_T 可以當作密度？",
+              apply: "判斷依據有兩個。第一，必須是正的，$e^{-r\\tau}S_T>0$ 成立。第二，期望值必須是 1：\n\n$$E^Q\\Big[\\frac{e^{-r\\tau}S_T}{S_t}\\Big|\\mathcal F_t\\Big]=1$$\n\n這等價於折現股價 $e^{-rt}S_t$ 是 Q 下的 martingale，這正是 Q 的定義（以現金帳戶為計價單位，所有資產折現後無漂移）。兩個條件滿足，它就能定義出一個新的機率測度 R，也就是以股票為計價單位的測度。" }
+          - { from: [1], to: [2], why: known-factor-out,
+              ask: "K 那一項為什麼不用換測度？",
+              apply: "$-Ke^{-r\\tau}E^Q[1_{\\{S_T>H\\}}|\\mathcal F_t]$ 中，$K$ 與 $e^{-r\\tau}$ 在 $t$ 時已知，可以提到期望值外面（條件期望可提出 $\\mathcal F_t$ 已知的量）。剩 $E^Q[1_{\\{S_T>H\\}}|\\mathcal F_t]=\\Pr^Q(S_T>H|\\mathcal F_t)$，是機率，沒有 $S_T$ 的係數。\n\n這塊就在 Q 下直接算，帶上負號，是新式第 2 項。" }
+        narration: "跟前面一樣的辦法。股價那一項換成 R 測度，K 那一項留在 Q 測度，各自變成股價高過 H 的機率。"
+
+      - id: l4-2-b
+        title: 兩個機率
+        from: '\fa{1}{\Pr{}^R(S_T>H)},\quad \fa{2}{\Pr{}^Q(S_T>H)}'
+        to: '\fb{1}{N(d_{1,H})},\quad \fb{2}{N(d_{2,H})},\qquad C_t=S_tN(d_{1,H})-Ke^{-r\tau}N(d_{2,H})'
+        terms:
+          - { from: [1, 2], to: [1, 2], why: normal-cdf,
+              ask: "兩個機率為什麼分別是 N(d_{1,H}) 和 N(d_{2,H})？d 裡面為什麼用 H？",
+              apply: "事件是 $S_T>H$，所以要把 $S_T>H$ 整理成 $Z$ 的不等式，履約價的位置由 $H$ 取代。\n\nR 下：$\\ln S_T=\\ln S_t+(r+\\frac12\\sigma^2)\\tau+\\sigma\\sqrt\\tau Z$，$S_T>H$ 等價於\n\n$$Z>-\\frac{\\ln(S_t/H)+(r+\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}=-d_{1,H}.$$\n\n所以 $\\Pr^R(S_T>H)=\\Pr(Z>-d_{1,H})=1-N(-d_{1,H})=N(d_{1,H})$。\n\nQ 下漂移改成 $r-\\frac12\\sigma^2$，同理 $\\Pr^Q(S_T>H)=N(d_{2,H})$。\n\n$Ke^{-r\\tau}$ 裡的 $K$ 是報酬公式裡的常數，與事件無關，所以仍是 $K$。" }
+          - { from: [1, 2], to: [1, 2], why: inequality-rearrange,
+              ask: "為什麼價值的形狀和 Black-Scholes 一樣，卻不是 Black-Scholes？",
+              apply: "代入上一步的 $C_t=S_t\\Pr^R-Ke^{-r\\tau}\\Pr^Q$：\n\n$$C_t=S_tN(d_{1,H})-Ke^{-r\\tau}N(d_{2,H}).$$\n\n和 Black-Scholes 的差別只在 $d$ 裡的履約價。一般買權報酬是 $(S_T-K)1_{\\{S_T>K\\}}$，事件門檻與報酬公式中的 $K$ 相同，所以 $d$ 與係數都用 $K$。抵付型門檻是 $H$，報酬公式裡的常數仍是 $K$，所以 $d$ 用 $H$，$Ke^{-r\\tau}$ 用 $K$。$H=K$ 時兩者重合。" }
+        narration: "R 測度下，股價高過 H，整理成標準常態大於負 d 1 H，機率是 N d 1 H。Q 測度是 N d 2 H。價值形狀跟 Black-Scholes 公式一樣，只是 d 裡面的履約價換成 H，而 K 乘折現因子那一項裡的履約價還是 K。"
+
+      - id: l4-3-a
+        title: δ
+        from: '\fa{1}{C_t=S_tN(d_{1,H})-Ke^{-r\tau}N(d_{2,H})}'
+        to: '\delta=N(d_{1,H})+\fb{1}{S_t\,n(d_{1,H})\dfrac{\partial d_{1,H}}{\partial S}-Ke^{-r\tau}n(d_{2,H})\dfrac{\partial d_{2,H}}{\partial S}}=N(d_{1,H})+\fb{2}{(H-K)e^{-r\tau}\dfrac{n(d_{2,H})}{S_t\sigma\sqrt\tau}}'
+        terms:
+          - { from: [1], to: [1], why: chain-rule,
+              ask: "S_tN(d_{1,H}) 與 Ke^{−rτ}N(d_{2,H}) 微分，為什麼會多出兩個含 n 的項？",
+              apply: "$S_tN(d_{1,H})$ 對 $S$ 用乘積法則：$N(d_{1,H})+S_t\\,n(d_{1,H})\\dfrac{\\partial d_{1,H}}{\\partial S}$。\n\n$-Ke^{-r\\tau}N(d_{2,H})$ 的係數與 $S$ 無關，只用連鎖律：$-Ke^{-r\\tau}n(d_{2,H})\\dfrac{\\partial d_{2,H}}{\\partial S}$。\n\n兩個 $\\dfrac{\\partial d}{\\partial S}$ 都是 $\\dfrac{1}{S_t\\sigma\\sqrt\\tau}$（只有 $\\ln S$ 含 $S$）。後兩項合起來是新式第 1 項。多出的 $n$ 項，來自 $N(d)$ 內部的 $d$ 隨 $S$ 改變。" }
+          - { from: [1], to: [2], why: bs-density-identity,
+              ask: "為什麼這次兩個 n 項不會抵消，反而剩下 (H−K)？",
+              apply: "恆等式要看 $d$ 用哪個履約價。$d_{1,H},d_{2,H}$ 以 $H$ 計，所以恆等式是\n\n恆等式來自兩個常態密度的比值。因為 $d_{1,H}=d_{2,H}+\\sigma\\sqrt\\tau$，\n\n$$\\frac{n(d_{1,H})}{n(d_{2,H})}=e^{-\\frac12(d_{1,H}^2-d_{2,H}^2)},\\qquad d_{1,H}^2-d_{2,H}^2=(d_{1,H}-d_{2,H})(d_{1,H}+d_{2,H})=\\sigma\\sqrt\\tau\\cdot\\frac{2\\ln(S/H)+2r\\tau}{\\sigma\\sqrt\\tau}=2\\ln\\frac{S}{H}+2r\\tau$$\n\n代回去得 $\\dfrac{n(d_{1,H})}{n(d_{2,H})}=\\dfrac{H}{S}e^{-r\\tau}$，也就是 $S\\,n(d_{1,H})=H\\,e^{-r\\tau}n(d_{2,H})$。\n\n第一個 $n$ 項因此是 $He^{-r\\tau}n(d_{2,H})\\dfrac{1}{S_t\\sigma\\sqrt\\tau}$。第二個 $n$ 項的係數仍是 $K$：$-Ke^{-r\\tau}n(d_{2,H})\\dfrac{1}{S_t\\sigma\\sqrt\\tau}$。\n\n合併：\n\n$$(H-K)\\,e^{-r\\tau}\\frac{n(d_{2,H})}{S_t\\sigma\\sqrt\\tau}.$$\n\n$H\\ne K$，所以不抵消。一般買權的 $H=K$，這一項就是 0，與前面 $\\delta=N(d_1)$ 一致。" }
+        narration: "對 S 微分，除了 N d 1 H，還有兩項帶 n 的。d 對 S 的微分都是 S 西格瑪根號剩餘期限分之一。S 乘 n d 1 H，用恆等式換成 H 乘 e 乘 n d 2 H。這一次兩項不是完全抵消，因為前面乘的是 H，後面乘的是 K，剩下 H 減 K。"
+
+  - id: l5
+    title: "5 變化類型權證之一"
+    source_pages: [47, 48, 49, 50]
+    steps:
+      - id: l5-1-a
+        title: 報酬拆成買權減抵付型買權
+        from: '\fa{1}{C_T=\begin{cases}0&S_T\le K\\S_T-K&K<S_T\le H\\\alpha(S_T-K)&S_T>H\end{cases}}'
+        to: '\fb{1}{(S_T-K)^+}-\fb{2}{(1-\alpha)(S_T-K)\,1_{\{S_T>H\}}}'
+        terms:
+          - { from: [1], to: [1, 2], why: payoff-decomposition,
+              ask: "為什麼報酬能拆成一般買權減 (1−α) 倍的抵付型買權？怎麼看出來的？",
+              apply: "做法是逐區域比較。目標報酬在三個區域是 $0,\\ S_T-K,\\ \\alpha(S_T-K)$。\n\n一般買權 $(S_T-K)^+$ 在三個區域是 $0,\\ S_T-K,\\ S_T-K$。前兩段已經吻合，第三段多了 $(S_T-K)-\\alpha(S_T-K)=(1-\\alpha)(S_T-K)$。\n\n所以只要在 $S_T>H$ 時扣掉 $(1-\\alpha)(S_T-K)$，其他區域不動。「只在 $S_T>H$ 才有」的東西就是 $(1-\\alpha)(S_T-K)\\,1_{\\{S_T>H\\}}$，也就是 $(1-\\alpha)$ 倍的抵付型買權報酬。\n\n驗算第三段：$(S_T-K)-(1-\\alpha)(S_T-K)=\\alpha(S_T-K)$。" }
+        narration: "股價超過 H 以後，斜率從一變成 α。拆開來，是一個一般買權，減去 1 減 α 倍的抵付型買權。這個抵付型買權，剛好在 H 以上才出現，把斜率從一扣到 α，也解釋了報酬在 H 為什麼會往下跳。"
+        added: true   # 簡報 p.48 用文字說明這個分解，沒有寫出報酬的等式
+
+      - id: l5-2-a
+        title: 價值
+        from: '\fa{1}{(S_T-K)^+},\quad \fa{2}{(S_T-K)\,1_{\{S_T>H\}}}'
+        to: '\fb{1}{C_t=\left[S_tN(d_{1,K})-Ke^{-r\tau}N(d_{2,K})\right]-(1-\alpha)\left[S_tN(d_{1,H})-Ke^{-r\tau}N(d_{2,H})\right]}'
+        terms:
+          - { from: [1], to: [1], why: black-scholes-formula,
+              ask: "一般買權那一塊的價值為什麼可以直接用 Black-Scholes？",
+              apply: "$(S_T-K)^+$ 正是標準歐式買權的報酬，沒有任何額外條件，所以直接是 Black-Scholes 公式：\n\n$$c(K)=S_tN(d_{1,K})-Ke^{-r\\tau}N(d_{2,K}).$$\n\n$d_{1,K},d_{2,K}$ 都以 $K$ 計，係數是 $+1$，是新式第一個中括號。" }
+          - { from: [2], to: [1], why: black-scholes-formula,
+              ask: "抵付型那一塊為什麼是用 H 算的 d，前面還有 −(1−α)？",
+              apply: "$(S_T-K)1_{\\{S_T>H\\}}$ 是 l4 的抵付型買權，l4-2-b 已經推出價值：\n\n$$S_tN(d_{1,H})-Ke^{-r\\tau}N(d_{2,H}).$$\n\n$d$ 用 $H$ 是因為事件門檻是 $H$，$Ke^{-r\\tau}$ 用 $K$ 是因為報酬公式裡的常數是 $K$。\n\n報酬是 $(S_T-K)^+-(1-\\alpha)(S_T-K)1_{\\{S_T>H\\}}$，價值也是兩者相減，並乘上 $(1-\\alpha)$（常數，可提出期望值）。所以新式第二個中括號前面是 $-(1-\\alpha)$。" }
+        narration: "一般買權用 Black-Scholes 公式，抵付型買權用前一節的結果，各自乘上係數相減。這就是簡報 p.48 的價值。ρ 跟 θ 留在習題六。"
+
+  - id: l6
+    title: "6 變化類型權證之二"
+    source_pages: [54, 55, 56]
+    steps:
+      - id: l6-1-a
+        title: 報酬拆成現金或無償買權加 α 個買權
+        from: '\fa{1}{C_T=\begin{cases}0&S_T\le K_1\\y&K_1<S_T\le K_2\\\alpha(S_T-K_2)&S_T>K_2\end{cases}}'
+        to: '\fb{1}{y\,1_{\{K_1<S_T\le K_2\}}}+\fb{2}{\alpha(S_T-K_2)^+}'
+        terms:
+          - { from: [1], to: [1], why: digital-option,
+              ask: "為什麼中間那段的報酬是數據選擇權的形式？",
+              apply: "數據選擇權（二元選擇權）的特徵是報酬不隨 $S_T$ 變，只看有沒有落在區間內。\n\n$K_1<S_T\\le K_2$ 時報酬恆為 $y$，不論 $S_T$ 在區間裡是多少，所以寫成固定金額乘指示函數：$y\\,1_{\\{K_1<S_T\\le K_2\\}}$。這個報酬在區間邊界是跳躍的。" }
+          - { from: [1], to: [2], why: call-option-payoff,
+              ask: "S_T>K_2 之後的報酬為什麼是 α 張買權？",
+              apply: "$S_T>K_2$ 時報酬 $\\alpha(S_T-K_2)$，$S_T\\le K_2$ 時 0。\n\n$(S_T-K_2)^+$ 在 $S_T>K_2$ 時是 $S_T-K_2$，其餘是 0，所以\n\n$$\\alpha(S_T-K_2)^+=\\begin{cases}\\alpha(S_T-K_2)&S_T>K_2\\\\0&S_T\\le K_2\\end{cases}$$\n\n和原式第三段一致。這是 $\\alpha$ 張履約價 $K_2$ 的一般買權。" }
+          - { from: [1], to: [1, 2], why: payoff-decomposition,
+              ask: "兩塊加起來為什麼剛好等於原式三段？",
+              apply: "逐區域代入：\n\n- $S_T\\le K_1$：$0+0=0$\n- $K_1<S_T\\le K_2$：$y+0=y$\n- $S_T>K_2$：$0+\\alpha(S_T-K_2)$\n\n三個區域的合計與原式三段一致。兩塊的非零區域不重疊，所以相加不會互相干擾。" }
+        narration: "股價在 K 1 到 K 2 之間，給固定的 y，這是現金或無償選擇權的組合。超過 K 2 之後，給 α 乘 S T 減 K 2，是 α 張履約價 K 2 的買權。"
+        added: true   # 簡報 p.55 只用文字說明，沒有寫出報酬等式
+
+      - id: l6-2-a
+        title: 價值
+        from: '\fa{1}{y\,1_{\{K_1<S_T\le K_2\}}},\quad \fa{2}{\alpha(S_T-K_2)^+}'
+        to: '\fb{1}{C_t=ye^{-r\tau}\left[N(d_{2,K_1})-N(d_{2,K_2})\right]}+\fb{2}{\alpha\left[S_tN(d_{1,K_2})-K_2e^{-r\tau}N(d_{2,K_2})\right]}'
+        terms:
+          - { from: [1], to: [1], why: digital-option,
+              ask: "數據選擇權那一塊的價值為什麼是 ye^{−rτ}[N(d_{2,K_1})−N(d_{2,K_2})]？",
+              apply: "價值是折現後的期望報酬：\n\n$$E^Q\\big[e^{-r\\tau}y\\,1_{\\{K_1<S_T\\le K_2\\}}\\big|\\mathcal F_t\\big]=ye^{-r\\tau}\\Pr^Q(K_1<S_T\\le K_2|\\mathcal F_t).$$\n\n$y$ 與 $e^{-r\\tau}$ 是已知常數，指示函數的期望值是機率。Q 下區間機率與 l2-2-d 相同：$N(d_{2,K_1})-N(d_{2,K_2})$（$S_T=K_2$ 的機率為 0，$\\le$ 與 $<$ 無差別）。這是新式第 1 項。" }
+          - { from: [2], to: [2], why: black-scholes-formula,
+              ask: "買權那一塊為什麼是 α 乘以 Black-Scholes，d 用 K_2？",
+              apply: "$\\alpha(S_T-K_2)^+$ 的 $\\alpha$ 是常數，期望值線性，可搬出。剩 $(S_T-K_2)^+$ 就是履約價 $K_2$ 的一般買權，價值是 Black-Scholes 公式（$K\\to K_2$）。\n\n乘上 $\\alpha$：\n\n$$\\alpha\\big[S_tN(d_{1,K_2})-K_2e^{-r\\tau}N(d_{2,K_2})\\big].$$" }
+        narration: "第一塊是複合數據選擇權，價值是 y 乘折現因子乘兩個 N d 2 相減。第二塊是 α 張買權，用 Black-Scholes 公式，履約價 K 2。兩塊加起來，就是簡報 p.55 的價值。"
+
+      - id: l6-3-a
+        title: δ
+        from: '\fa{1}{C_t=ye^{-r\tau}\left[N(d_{2,K_1})-N(d_{2,K_2})\right]+\alpha c(K_2)}'
+        to: '\delta=\fb{1}{ye^{-r\tau}\dfrac{n(d_{2,K_1})-n(d_{2,K_2})}{S_t\sigma\sqrt\tau}}+\fb{2}{\alpha N(d_{1,K_2})}'
+        terms:
+          - { from: [1], to: [1], why: chain-rule,
+              ask: "數據選擇權那一塊對 S 微分，為什麼只剩 n 項？",
+              apply: "$ye^{-r\\tau}[N(d_{2,K_1})-N(d_{2,K_2})]$ 中，$ye^{-r\\tau}$ 與 $S$ 無關，唯一含 $S$ 的是 $N(d_{2,K_i})$，只需要連鎖律：\n\n$$\\frac{\\partial}{\\partial S}N(d_{2,K_i})=n(d_{2,K_i})\\frac{1}{S_t\\sigma\\sqrt\\tau}.$$\n\n沒有 $S$ 乘在 $N$ 外面，所以沒有乘積法則的另一項，也沒有可抵消的 $n$ 項。兩個履約價相減，提出共同的 $\\dfrac{ye^{-r\\tau}}{S_t\\sigma\\sqrt\\tau}$，得新式第 1 項。" }
+          - { from: [1], to: [2], why: option-greeks,
+              ask: "買權那一塊的 δ 為什麼直接就是 αN(d_{1,K_2})？",
+              apply: "$\\alpha c(K_2)$ 的 $\\delta$ 是 $\\alpha\\,\\dfrac{\\partial c}{\\partial S}$。單一買權的 $\\dfrac{\\partial c}{\\partial S}$ 在 l1-3-a 算過，乘積法則多出的兩個 $n$ 項用恆等式抵消，只剩 $N(d_1)$。這裡 $d_1$ 以 $K_2$ 計，所以是 $N(d_{1,K_2})$，乘上 $\\alpha$。" }
+        narration: "對 S 微分。數據選擇權那一塊，N d 2 的微分是 n d 2 乘 d 對 S 的微分，所以是 n 的差除以 S 西格瑪根號剩餘期限，再乘 y 跟折現因子。買權那一塊 δ 是 N d 1，乘 α。這是簡報 p.57 的 δ。"
+        added: true   # 簡報 p.57 的 δ 沒有推導

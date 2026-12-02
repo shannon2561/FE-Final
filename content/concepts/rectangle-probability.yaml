@@ -1,0 +1,16 @@
+id: rectangle-probability
+title: "長方形區域的機率：用累積分配加減"
+level: 高中
+summary: "兩個變數同時落在一個長方形裡的機率，可以用四個「左下角」累積機率相加減求出。"
+keywords: ["長方形區域機率", "rectangle probability from joint CDF", "inclusion-exclusion", "容斥原理"]
+body: |
+  設 $F(a,b) = \Pr(X<a,\,Y<b)$ 是兩個變數的聯合累積分配（兩個都小於某個值的機率）。
+  要算 $X$ 落在 $a_1$ 到 $a_2$ 之間、$Y$ 落在 $b_1$ 到 $b_2$ 之間的機率，
+
+  $$\Pr(a_1<X<a_2,\;b_1<Y<b_2) = F(a_2,b_2) - F(a_1,b_2) - F(a_2,b_1) + F(a_1,b_1)$$
+
+  想法和算長方形面積一樣：先取大的那塊 $F(a_2,b_2)$，左邊多的一條 $F(a_1,b_2)$ 和下面多的一條 $F(a_2,b_1)$ 各扣一次，
+  左下角那一小塊被扣了兩次，要加回來一次 $F(a_1,b_1)$。
+links:
+  - basic-probability
+  - area-of-rectangle

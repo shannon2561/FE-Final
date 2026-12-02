@@ -1,0 +1,13 @@
+id: integral-of-constant
+title: "常數的積分"
+level: 高中
+summary: "積分是曲線下的面積；高度固定時，面積就是高度乘寬度。"
+keywords: ["定積分", "definite integral", "integral of a constant", "area under a curve"]
+body: |
+  $$\int_t^T c\,du = c\,(T-t)$$
+
+  高度 $c$ 的一條水平線，從 $t$ 到 $T$ 圍成長方形，面積是 $c\,(T-t)$。
+  所以利率固定為 $r$ 時，$\int_t^T r\,du = r(T-t)$。
+  利率是 $r_0 + r_1 u$ 這種直線時，面積是梯形：$\int_t^T (r_0 + r_1 u)\,du = r_0(T-t) + \tfrac12 r_1(T^2-t^2)$。
+links:
+  - area-of-rectangle

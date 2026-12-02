@@ -1,0 +1,16 @@
+id: call-option-payoff
+title: "歐式買權的到期報酬"
+level: 大學
+summary: "到期時股價高過履約價 K 才有賺，報酬是 max(S_T − K, 0)。"
+keywords: ["買權", "European call option", "call payoff", "strike price"]
+body: |
+  買權讓持有人在到期日 $T$ 可以用履約價 $K$ 買進股票。
+
+  - $S_T > K$：用 $K$ 買、用 $S_T$ 賣，賺 $S_T - K$
+  - $S_T \le K$：不履約，報酬 0
+
+  $$H(T) = \max(S_T - K,\, 0)$$
+
+  例：$K = 100$，到期股價 130，報酬 30；股價 80，報酬 0。
+links:
+  - max-function

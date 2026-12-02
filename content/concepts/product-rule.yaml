@@ -1,0 +1,12 @@
+id: product-rule
+title: "乘積微分"
+level: 高中
+summary: "兩個函數相乘，微分時輪流微分其中一個。"
+keywords: ["乘積法則", "product rule", "Leibniz rule for products"]
+body: |
+  $$\big(u\,v\big)' = u'\,v + u\,v'$$
+
+  例：$(x\cdot e^{x})' = 1\cdot e^{x} + x\cdot e^{x}$。
+  它也是分部積分的來源：兩邊積分以後移項，就得到分部積分公式。
+links:
+  - derivative

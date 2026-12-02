@@ -1,0 +1,14 @@
+id: taylor-expansion
+title: "泰勒展開"
+level: 大學
+summary: "用一個點的各階導數，近似附近的函數值。"
+keywords: ["泰勒展開", "Taylor series", "Taylor expansion"]
+body: |
+  函數 $f$ 在 $x$ 附近，往 $x+h$ 移動一小段：
+
+  $$f(x+h) = f(x) + f'(x)\,h + \frac12 f''(x)\,h^2 + \cdots$$
+
+  第一項是原來的值，第二項用斜率估計變化，第三項再修正彎曲的程度。
+  $h$ 越小，後面的項消失得越快。
+links:
+  - derivative

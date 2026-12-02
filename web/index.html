@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>財務工程教室</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+</head>
+<body>
+<div id="stage">
+  <div id="plates">
+    <video id="vA" muted playsinline preload="auto"></video>
+    <video id="vB" muted playsinline preload="auto"></video>
+    <img id="still" alt="">
+  </div>
+
+  <!-- 貼在白板和投影幕上的內容：位置由 scene.json 的四個角決定 -->
+  <div id="ui">
+    <div id="boards" class="surface" hidden><div id="boards-in"></div></div>
+    <div id="screen" class="surface" hidden><div id="screen-in"></div></div>
+  </div>
+
+  <div id="modal" hidden>
+    <div id="modal-box"><div id="modal-in"></div></div>
+  </div>
+  <div id="caption" hidden></div>
+  <div id="hud" hidden>
+    <button id="h-prev">上一步</button>
+    <button id="h-play">暫停</button>
+    <button id="h-next">下一步</button>
+    <span id="h-count"></span>
+    <button id="h-menu">目錄</button>
+  </div>
+
+  <div id="intro">
+    <div class="intro-box">
+      <div class="intro-title">財務工程習題教室</div>
+      <div class="intro-press">按任意鍵進入</div>
+    </div>
+  </div>
+  <div id="fade"></div>
+  <div id="loading">載入教室…</div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

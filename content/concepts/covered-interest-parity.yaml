@@ -1,0 +1,20 @@
+id: covered-interest-parity
+title: "利率平價"
+level: 大學
+summary: "遠期匯率等於即期匯率乘上 e^((r−r_f)τ)：兩國利率的差距，等於匯率預先約定的升貼水。"
+keywords: ["利率平價", "covered interest rate parity", "forward exchange rate", "遠期匯率"]
+body: |
+  $$F(t,T) = S(t)\,e^{(r-r_f)(T-t)}$$
+
+  $S$ 是即期匯率，$F$ 是現在約定、$T$ 時交割的遠期匯率，$r$ 是本國利率，$r_f$ 是外國利率。
+
+  為什麼：現在有 1 單位外幣，有兩條路可以讓 $T$ 時拿到本國貨幣。
+
+  - 換成本國貨幣，價值 $S$，存本國銀行，到期 $Se^{r\tau}$
+  - 存外國銀行，到期 $e^{r_f\tau}$ 單位外幣，用遠期匯率鎖定換回，得到 $e^{r_f\tau}F$
+
+  兩條路都沒有風險，如果結果不同就有無套利機會，所以 $Se^{r\tau} = e^{r_f\tau}F$，整理得到上式。
+links:
+  - no-arbitrage
+  - continuous-compounding
+  - exchange-rate

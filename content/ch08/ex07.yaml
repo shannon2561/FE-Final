@@ -1,0 +1,116 @@
+# 公式裡的項用 \fa{n}{…}（原式第 n 項）和 \fb{n}{…}（新式第 n 項）標出來。
+# from/to 用單引號，反斜線不用加倍。
+# 記號：τ = T - t；e = e^{-rτ}；d_{1,K_i}、d_{2,K_i} 是履約價 K_i 對應的 d_1、d_2（K_1 < K_2）；n 是標準常態密度。
+# 簡報有兩頁都標「習題 6」（p.52 變化類型權證之一、p.59 之二），這裡編成 ex06 和 ex07。
+id: ch08-ex07
+chapter: ch08
+source: "08 降低權利金之權證創新及評價.pdf p.59 習題6（變化類型權證之二，配合 p.54、p.55）"
+title: 變化類型權證之二的 ρ 和 θ
+problem: |
+  到期收益為：$S_T\le K_1$ 時 $0$；$K_1<S_T\le K_2$ 時 $y$；$S_T>K_2$ 時 $\alpha(S_T-K_2)$。價值為
+  $C_t=ye^{-r\tau}\big[N(d_{2,K_1})-N(d_{2,K_2})\big]+\alpha\big[S_tN(d_{1,K_2})-K_2e^{-r\tau}N(d_{2,K_2})\big]$。
+  求 $\rho=\dfrac{\partial C_t}{\partial r}$ 和 $\theta=\dfrac{\partial C_t}{\partial t}$。
+answer: '\begin{aligned}\rho&=ye^{-r\tau}\left\{-\tau\left[N(d_{2,K_1})-N(d_{2,K_2})\right]+\tfrac{\sqrt\tau}{\sigma}\left[n(d_{2,K_1})-n(d_{2,K_2})\right]\right\}+\alpha K_2\tau e^{-r\tau}N(d_{2,K_2})\\[2pt]\theta&=ye^{-r\tau}\left\{r\left[N(d_{2,K_1})-N(d_{2,K_2})\right]+n(d_{2,K_1})m_1-n(d_{2,K_2})m_2\right\}+\alpha\left[-\tfrac{\sigma S_t}{2\sqrt\tau}n(d_{1,K_2})-rK_2e^{-r\tau}N(d_{2,K_2})\right]\end{aligned}'
+
+steps:
+  - id: s1
+    title: 報酬拆成數據買權加 α 個買權
+    from: '\fa{1}{C_T=\begin{cases}0&S_T\le K_1\\y&K_1<S_T\le K_2\\\alpha(S_T-K_2)&S_T>K_2\end{cases}}'
+    to: '\fb{1}{y\left(1_{\{S_T>K_1\}}-1_{\{S_T>K_2\}}\right)}+\fb{2}{\alpha(S_T-K_2)^+}'
+    terms:
+      - { from: [1], to: [1], why: digital-option,
+          ask: "為什麼 y(1_{S_T>K_1}−1_{S_T>K_2}) 就是中間那段的固定報酬？",
+          apply: "逐區域看這個指示函數的差：\n\n- $S_T\\le K_1$：$0-0=0$。\n- $K_1<S_T\\le K_2$：$1-0=1$。\n- $S_T>K_2$：$1-1=0$。\n\n只有中間區間是 1。乘上 $y$，報酬就是固定的 $y$，其他地方為 0。這是用兩個數據買權相減構成區間數據選擇權。" }
+      - { from: [1], to: [2], why: call-option-payoff,
+          ask: "S_T>K_2 之後的 α(S_T−K_2) 為什麼是 α 張買權？",
+          apply: "$(S_T-K_2)^+$ 在 $S_T>K_2$ 時是 $S_T-K_2$，其他為 0，所以 $\\alpha(S_T-K_2)^+$ 恰是原式第三段（$S_T\\le K_2$ 為 0）。這是 $\\alpha$ 張履約價 $K_2$ 的一般買權。" }
+      - { from: [1], to: [1, 2], why: payoff-decomposition,
+          ask: "兩塊加起來為什麼剛好是原式三段？",
+          apply: "逐區域代入 $y(1_{\\{S_T>K_1\\}}-1_{\\{S_T>K_2\\}})+\\alpha(S_T-K_2)^+$：\n\n- $S_T\\le K_1$：$y(0-0)+0=0$。\n- $K_1<S_T\\le K_2$：$y(1-0)+0=y$。\n- $S_T>K_2$：$y(1-1)+\\alpha(S_T-K_2)=\\alpha(S_T-K_2)$。\n\n第三段中數據那塊的兩個指示函數都是 1，互相抵消，只剩買權那塊。這就是 $K_2$ 處數據選擇權的收益從 $y$ 落到 0、買權從 0 開始的原因。" }
+    narration: "股價在 K 1 到 K 2 之間，給固定的 y，這是複合數據買權。股價超過 K 2，給 α 乘 S T 減 K 2，這是 α 張履約價 K 2 的買權。在 K 2 這一點，數據選擇權的收益從 y 掉到零，買權從零開始，所以兩塊接起來剛好是簡報的圖。"
+
+  - id: s2
+    title: 價值
+    from: '\fa{1}{y\left(1_{\{S_T>K_1\}}-1_{\{S_T>K_2\}}\right)},\quad \fa{2}{\alpha(S_T-K_2)^+}'
+    to: '\fb{1}{ye^{-r\tau}\left[N(d_{2,K_1})-N(d_{2,K_2})\right]}+\fb{2}{\alpha\left[S_tN(d_{1,K_2})-K_2e^{-r\tau}N(d_{2,K_2})\right]}'
+    terms:
+      - { from: [1], to: [1], why: digital-option,
+          ask: "數據選擇權那一塊為什麼是 ye^{−rτ}[N(d_{2,K_1})−N(d_{2,K_2})]？",
+          apply: "依 ex04，$y\\,1_{\\{S_T>K_i\\}}$ 的價值是 $ye^{-r\\tau}N(d_{2,K_i})$（折現、乘機率 $\\Pr^Q(S_T>K_i)=N(d_{2,K_i})$）。報酬是兩個相減，價值也相減：\n\n$$ye^{-r\\tau}\\big[N(d_{2,K_1})-N(d_{2,K_2})\\big].$$" }
+      - { from: [2], to: [2], why: black-scholes-formula,
+          ask: "買權那一塊為什麼是 α 乘以 Black-Scholes？",
+          apply: "$\\alpha$ 是常數，從期望值提出。$(S_T-K_2)^+$ 是履約價 $K_2$ 的一般買權，用 Black-Scholes 公式：\n\n$$\\alpha\\big[S_tN(d_{1,K_2})-K_2e^{-r\\tau}N(d_{2,K_2})\\big].$$\n\n$d$ 都以 $K_2$ 計，因為這張買權的履約價是 $K_2$。" }
+    narration: "數據選擇權的價值，是折現因子乘 y 乘機率，用習題四的結果。買權的價值用 Black-Scholes 公式，履約價是 K 2，再乘 α。"
+
+  - id: s3
+    title: ρ：數據選擇權那一塊
+    from: '\fa{1}{D_i=e^{-r\tau}N(d_{2,K_i})}'
+    to: '\dfrac{\partial D_i}{\partial r}=\fb{1}{-\tau D_i}+\fb{2}{e^{-r\tau}n(d_{2,K_i})\dfrac{\sqrt\tau}{\sigma}}'
+    terms:
+      - { from: [1], to: [1], why: exp-derivative,
+          ask: "D_i 對 r 微分，−τD_i 是怎麼出現的？",
+          apply: "$D_i=e^{-r\\tau}N(d_{2,K_i})$ 的乘積法則，微分 $e^{-r\\tau}$ 的那一項：\n\n$$\\frac{\\partial e^{-r\\tau}}{\\partial r}N(d_{2,K_i})=-\\tau e^{-r\\tau}N(d_{2,K_i})=-\\tau D_i.$$\n\n指數 $-r\\tau$ 對 $r$ 的導數是 $-\\tau$，乘回 $D_i$。這是新式第 1 項。" }
+      - { from: [1], to: [2], why: chain-rule,
+          ask: "第二項 e^{−rτ}n(d_{2,K_i})√τ/σ 是怎麼來的？",
+          apply: "乘積法則的另一項，$e^{-r\\tau}$ 不動，微分 $N(d_{2,K_i})$。連鎖律用 $N'=n$：\n\n$$e^{-r\\tau}n(d_{2,K_i})\\frac{\\partial d_{2,K_i}}{\\partial r}.$$\n\n$d_{2,K_i}$ 的分子含 $r\\tau$，除以 $\\sigma\\sqrt\\tau$，所以 $\\dfrac{\\partial d_{2,K_i}}{\\partial r}=\\dfrac{\\tau}{\\sigma\\sqrt\\tau}=\\dfrac{\\sqrt\\tau}{\\sigma}$。這是新式第 2 項。" }
+    narration: "數據選擇權的核心是 D，e 的負 r 剩餘期限乘 N d 2。對 r 微分，e 的指數那一塊多出負的剩餘期限乘 D。N d 2 對 r 微分，得到 n d 2 乘根號剩餘期限除以西格瑪。"
+
+  - id: s4
+    title: ρ：買權那一塊，用習題 1 的結果
+    from: '\fa{1}{\rho_c(K_2)=K_2\tau e^{-r\tau}N(d_{2,K_2})}'
+    to: '\fb{1}{\alpha K_2\tau e^{-r\tau}N(d_{2,K_2})}'
+    terms:
+      - { from: [1], to: [1], why: option-greeks,
+          ask: "買權那一塊的 ρ 為什麼可以直接引用習題 1？",
+          apply: "買權那一塊是 $\\alpha\\,c(K_2)$。$\\rho$ 對 $r$ 微分，$\\alpha$ 是常數可提出，$c(K_2)$ 是單一買權。ex01 s2 已推出單一買權的 $\\rho_c(L)=L\\tau e^{-r\\tau}N(d_2)$（兩個 $n$ 項用恆等式抵消）。這裡 $L=K_2$：\n\n$$\\alpha\\rho_c(K_2)=\\alpha K_2\\tau e^{-r\\tau}N(d_{2,K_2}).$$" }
+    narration: "買權的 柔，習題一算過，是履約價乘剩餘期限乘 e 乘 N d 2。乘上 α，就是買權這一塊對 柔 的貢獻。"
+
+  - id: s5
+    title: 合起來，得到 ρ
+    from: '\fa{1}{\rho=y\left(\dfrac{\partial D_1}{\partial r}-\dfrac{\partial D_2}{\partial r}\right)+\alpha\rho_c(K_2)}'
+    to: '\fb{1}{\rho=ye^{-r\tau}\left\{-\tau\left[N(d_{2,K_1})-N(d_{2,K_2})\right]+\dfrac{\sqrt\tau}{\sigma}\left[n(d_{2,K_1})-n(d_{2,K_2})\right]\right\}+\alpha K_2\tau e^{-r\tau}N(d_{2,K_2})}'
+    terms:
+      - { from: [1], to: [1], why: combine-terms,
+          ask: "為什麼要把 e^{−rτ} 提出來，再把 N 差和 n 差分開？",
+          apply: "$y(\\partial_rD_1-\\partial_rD_2)$，代入 s3 的 $\\partial_rD_i=-\\tau D_i+e^{-r\\tau}n(d_{2,K_i})\\dfrac{\\sqrt\\tau}{\\sigma}$。每一項都含 $e^{-r\\tau}$：\n\n$$\\partial_rD_i=e^{-r\\tau}\\Big[-\\tau N(d_{2,K_i})+\\frac{\\sqrt\\tau}{\\sigma}n(d_{2,K_i})\\Big].$$\n\n$i=1$ 減 $i=2$，提出 $ye^{-r\\tau}$，再把 $N$ 的差與 $n$ 的差各自放在一起。這裡沒有恆等式可用，因為兩個履約價各自的 $n$ 不抵消。再加上 $\\alpha\\rho_c(K_2)$，就是答案。" }
+    narration: "數據選擇權那塊乘 y，履約價 K 1 的減 K 2 的。買權那塊乘 α。兩塊加起來，就是答案。"
+
+  - id: s6
+    title: d₂ 對 t 微分
+    from: '\fa{1}{d_{2,K_i}=\dfrac{\ln(S_t/K_i)}{\sigma\sqrt\tau}+\dfrac{\left(r-\frac12\sigma^2\right)\sqrt\tau}{\sigma}}'
+    to: '\fb{1}{m_i=\dfrac{\partial d_{2,K_i}}{\partial t}=\dfrac{\ln(S_t/K_i)-\left(r-\frac12\sigma^2\right)\tau}{2\sigma\tau^{3/2}}}'
+    terms:
+      - { from: [1], to: [1], why: power-rule,
+          ask: "m_i 是怎麼算出來的？",
+          apply: "$d_{2,K_i}$ 寫成 $\\tau$ 的冪（把 $\\ln(S_t/K_i)$ 當常數）：\n\n$$d_{2,K_i}=\\frac{\\ln(S_t/K_i)}{\\sigma}\\tau^{-1/2}+\\frac{r-\\frac12\\sigma^2}{\\sigma}\\tau^{1/2}$$\n\n冪次法則，對 $\\tau$ 微分：\n\n$$\\frac{\\partial d_{2,K_i}}{\\partial\\tau}=-\\frac{\\ln(S_t/K_i)}{2\\sigma}\\tau^{-3/2}+\\frac{r-\\frac12\\sigma^2}{2\\sigma}\\tau^{-1/2}.$$\n\n$\\tau=T-t$，$\\dfrac{\\partial\\tau}{\\partial t}=-1$，所以對 $t$ 的微分是上式取負號。通分到分母 $2\\sigma\\tau^{3/2}$：\n\n$$m_i=\\frac{\\ln(S_t/K_i)-\\big(r-\\frac12\\sigma^2\\big)\\tau}{2\\sigma\\tau^{3/2}}.$$" }
+      - { from: [1], to: [1], why: chain-rule,
+          ask: "為什麼對 t 的微分要乘 −1？",
+          apply: "$d_{2,K_i}$ 是 $\\tau=T-t$ 的函數。$t$ 增加 1，$\\tau$ 減少 1，所以\n\n$$\\frac{\\partial d}{\\partial t}=\\frac{\\partial d}{\\partial\\tau}\\cdot\\frac{\\partial\\tau}{\\partial t}=-\\frac{\\partial d}{\\partial\\tau}.$$\n\n這是連鎖律。上一個 term 算的是 $\\dfrac{\\partial d}{\\partial\\tau}$，這裡乘 $-1$ 轉成對 $t$ 的偏微分，得 $m_i$。" }
+    narration: "對 t 微分等於對剩餘期限微分再變號，用冪次法則微分兩項，再通分，就是 m i。"
+    added: true   # 簡報沒有寫 θ，也沒有 d 對 t 的偏微分
+
+  - id: s7
+    title: θ：數據選擇權那一塊
+    from: '\fa{1}{D_i=e^{-r\tau}N(d_{2,K_i})}'
+    to: '\dfrac{\partial D_i}{\partial t}=\fb{1}{rD_i}+\fb{2}{e^{-r\tau}n(d_{2,K_i})\,m_i}'
+    terms:
+      - { from: [1], to: [1], why: exp-derivative,
+          ask: "D_i 對 t 微分，rD_i 這一項哪來的？",
+          apply: "乘積法則，微分 $e^{-r\\tau}$：$\\dfrac{\\partial\\tau}{\\partial t}=-1$，所以\n\n$$\\frac{\\partial e^{-r\\tau}}{\\partial t}=e^{-r\\tau}\\cdot(-r)(-1)=re^{-r\\tau}.$$\n\n乘 $N(d_{2,K_i})$ 得 $rD_i$。$t$ 增加使 $\\tau$ 縮短，折現因子變大，符號為正。" }
+      - { from: [1], to: [2], why: chain-rule,
+          ask: "第二項為什麼是 e^{−rτ}n(d_{2,K_i})m_i？",
+          apply: "乘積法則的另一項，$e^{-r\\tau}$ 不動，微分 $N(d_{2,K_i})$：\n\n$$e^{-r\\tau}n(d_{2,K_i})\\frac{\\partial d_{2,K_i}}{\\partial t}=e^{-r\\tau}n(d_{2,K_i})\\,m_i.$$\n\n$\\dfrac{\\partial d_{2,K_i}}{\\partial t}=m_i$ 由 s6 得到。" }
+    narration: "對 t 微分，t 增加剩餘期限變短，e 的指數項微分是正的 r 乘 D。N d 2 的微分是 n d 2 乘 m i。"
+
+  - id: s8
+    title: θ：合起來，買權那一塊用習題 1 的結果
+    from: '\fa{1}{\theta=y\left(\dfrac{\partial D_1}{\partial t}-\dfrac{\partial D_2}{\partial t}\right)}+\fa{2}{\alpha\,\theta_c(K_2)},\quad \theta_c(K_2)=-\dfrac{\sigma S_t}{2\sqrt\tau}n(d_{1,K_2})-rK_2e^{-r\tau}N(d_{2,K_2})'
+    to: '\fb{1}{\theta=ye^{-r\tau}\left\{r\left[N(d_{2,K_1})-N(d_{2,K_2})\right]+n(d_{2,K_1})m_1-n(d_{2,K_2})m_2\right\}}+\fb{2}{\alpha\left[-\dfrac{\sigma S_t}{2\sqrt\tau}n(d_{1,K_2})-rK_2e^{-r\tau}N(d_{2,K_2})\right]}'
+    terms:
+      - { from: [1], to: [1], why: combine-terms,
+          ask: "θ 的數據選擇權那一塊，為什麼可以把 e^{−rτ} 提出來？",
+          apply: "$y(\\partial_tD_1-\\partial_tD_2)$，代入 s7 的 $\\partial_tD_i=rD_i+e^{-r\\tau}n(d_{2,K_i})m_i$。兩項都含 $e^{-r\\tau}$，因為 $D_i=e^{-r\\tau}N(d_{2,K_i})$：\n\n$$\\partial_tD_i=e^{-r\\tau}\\big[rN(d_{2,K_i})+n(d_{2,K_i})m_i\\big].$$\n\n$i=1$ 減 $i=2$，提出 $ye^{-r\\tau}$，得 $ye^{-r\\tau}\\{r[N(d_{2,K_1})-N(d_{2,K_2})]+n(d_{2,K_1})m_1-n(d_{2,K_2})m_2\\}$。$m_i$ 隨履約價變，不能提出。" }
+      - { from: [2], to: [2], why: option-greeks,
+          ask: "買權那一塊的 θ 為什麼直接用習題 1？",
+          apply: "買權那一塊是 $\\alpha c(K_2)$，$\\alpha$ 是常數。單一買權的 $\\theta_c(L)=-\\dfrac{\\sigma S\\,n(d_1)}{2\\sqrt\\tau}-rLe^{-r\\tau}N(d_2)$ 在 ex01 s5 已推導（含 $\\partial d_2/\\partial t$ 的項已抵消）。取 $L=K_2$，乘 $\\alpha$：\n\n$$\\alpha\\Big[-\\frac{\\sigma S_t}{2\\sqrt\\tau}n(d_{1,K_2})-rK_2e^{-r\\tau}N(d_{2,K_2})\\Big].$$" }
+    narration: "數據選擇權那塊乘 y，履約價 K 1 的減 K 2 的。買權那塊直接用習題一算過的買權 西塔，乘 α。兩塊相加就是答案。"

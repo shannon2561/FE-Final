@@ -1,0 +1,21 @@
+id: bivariate-normal-cdf
+title: "二元常態累積分配 N₂(a, b, ρ)"
+level: 大學
+summary: "兩個相關的標準常態，同時小於 a 和 b 的機率；沒有公式解，查表或用程式算。"
+keywords: ["bivariate normal CDF", "N2(a,b,rho)", "二元常態累積分配", "joint cumulative distribution"]
+body: |
+  $$N_2(a,b,\rho)=\Pr(\varepsilon_1<a,\ \varepsilon_2<b)=\int_{-\infty}^{a}\int_{-\infty}^{b}f(\varepsilon_1,\varepsilon_2)\,d\varepsilon_2\,d\varepsilon_1$$
+
+  幾個常用性質：
+
+  - $\rho=0$：$N_2(a,b,0)=N(a)\,N(b)$
+  - 兩個都「大於」：$\Pr(\varepsilon_1>a,\varepsilon_2>b)=N_2(-a,-b,\rho)$（分配對 0 對稱）
+  - 一大一小：$\Pr(\varepsilon_1<a,\ \varepsilon_2>b)=N_2(a,-b,-\rho)$（把 $\varepsilon_2$ 換成 $-\varepsilon_2$，相關係數也變號）
+  - 對 $a$ 微分：$\dfrac{\partial N_2}{\partial a}=n(a)\,N\!\left(\dfrac{b-\rho a}{\sqrt{1-\rho^2}}\right)$，其中 $n$ 是標準常態密度
+
+  二元素選擇權的價值就是機率乘上固定的報酬，所以公式裡全是 $N_2$。
+links:
+  - bivariate-normal
+  - normal-cdf
+  - complement-probability
+  - conditional-normal

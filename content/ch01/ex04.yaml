@@ -1,0 +1,74 @@
+id: ch01-ex04
+chapter: ch01
+source: "01 financial engineering.pdf p.44 Exercise 4（提示：Cox, Ross and Rubinstein 1979）"
+title: 期數趨近無限時，二項樹買權趨近 Black-Scholes
+problem: |
+  當 $\Delta t\to0$（$N\to\infty$）時，習題 3 的歐式買權公式是否趨近 Black-Scholes 買權公式？
+  （簡報寫的是「習題 1 之歐式買權」，但習題 1 是賣權，買權公式在習題 3，這裡照習題 3 做。）
+answer: 'C_0^{(N)}\ \xrightarrow{N\to\infty}\ S_0N(d_1)-Ke^{-rT}N(d_2),\quad d_{1,2}=\dfrac{\ln(S_0/K)+(r\pm\frac12\sigma^2)T}{\sigma\sqrt T}'
+
+steps:
+  - id: s1
+    title: 選 u 和 d，讓波動度對上 σ
+    from: '\fa{1}{\Delta t=T/N\to0}'
+    to: '\fb{1}{u=e^{\sigma\sqrt{\Delta t}}},\quad \fb{2}{d=\dfrac1u=e^{-\sigma\sqrt{\Delta t}}}'
+    terms:
+      - { from: [1], to: [1, 2], why: limit-of-sequence, ask: "為什麼 $u$ 要取成 $e^{\\sigma\\sqrt{\\Delta t}}$？$d$ 為什麼是 $1/u$？", apply: "期數 $N\\to\\infty$ 時 $\\Delta t\\to0$。每期漲跌幅要隨 $\\Delta t$ 縮小，才能讓 $N$ 期累積的波動度有限。Wiener 過程的增量大小是 $\\sigma\\sqrt{\\Delta t}$ 這個量級，所以令每期的對數漲跌幅是 $\\pm\\sigma\\sqrt{\\Delta t}$：\n\n$$u=e^{\\sigma\\sqrt{\\Delta t}},\\qquad d=e^{-\\sigma\\sqrt{\\Delta t}}=\\frac1u$$\n\n$ud=1$ 讓先上後下回到原價，樹是重合的，終點只有 $N+1$ 個。這是 Cox、Ross、Rubinstein 的選法。" }
+    narration: "期數越來越多，每期時間越來越短。要讓每期的漲跌幅跟著縮小，漲跌的大小取成 e 的正負西格瑪根號 Δ t 次方，這是 Cox、Ross 和 Rubinstein 的選法。這樣累積起來的波動度才會剛好是 σ。"
+    added: true   # 簡報只給提示論文，u、d 的選法是 CRR 的設定
+
+  - id: s2
+    title: 到期股價的對數
+    from: '\fa{1}{S_T=S_0u^{J}d^{N-J}}'
+    to: '\fb{1}{\ln\dfrac{S_T}{S_0}=\sigma\sqrt{\Delta t}\,(2J-N)},\quad J\sim\mathrm{Bin}(N,q)'
+    terms:
+      - { from: [1], to: [1], why: log-and-exp, ask: "取對數怎麼得到 $\\sigma\\sqrt{\\Delta t}\\,(2J-N)$？", apply: "$S_T=S_0u^{J}d^{N-J}$，取對數：\n\n$$\\ln\\frac{S_T}{S_0}=J\\ln u+(N-J)\\ln d$$\n\n代入 $\\ln u=\\sigma\\sqrt{\\Delta t}$、$\\ln d=-\\sigma\\sqrt{\\Delta t}$：\n\n$$\\sigma\\sqrt{\\Delta t}\\left[J-(N-J)\\right]=\\sigma\\sqrt{\\Delta t}\\,(2J-N)$$\n\n取對數把連乘變成連加，後面才能用平均和變異數的性質。" }
+      - { from: [1], to: [1], why: binomial-distribution, ask: "為什麼 $J$ 服從二項分配？", apply: "$J$ 是 $N$ 期中上升的次數。每期獨立，在 $Q$ 之下上升機率是 $q$。$N$ 次獨立的二元試驗，成功次數就是 $\\mathrm{Bin}(N,q)$：\n\n$$E(J)=Nq,\\qquad \\mathrm{Var}(J)=Nq(1-q)$$\n\n對數報酬是 $J$ 的線性函數，所以平均和變異數都能由這兩個式子算出（s4、s5）。" }
+    narration: "取對數以後，乘法變加法。上升 J 次、下降 N 減 J 次，對數報酬是西格瑪根號 Δ t 乘 二 J 減 N。J 是上升的次數，服從二項分配。"
+
+  - id: s3
+    title: q 的展開
+    from: '\fa{1}{q=\dfrac{e^{r\Delta t}-d}{u-d}}'
+    to: '2q-1=\fb{1}{\dfrac{2e^{r\Delta t}-u-d}{u-d}}\approx\fb{2}{\dfrac{\left(r-\frac12\sigma^2\right)\sqrt{\Delta t}}{\sigma}}'
+    terms:
+      - { from: [1], to: [1], why: combine-terms, ask: "$2q-1$ 怎麼通分成 $\\dfrac{2e^{r\\Delta t}-u-d}{u-d}$？", apply: "代入 $q=\\dfrac{e^{r\\Delta t}-d}{u-d}$，$1=\\dfrac{u-d}{u-d}$：\n\n$$2q-1=\\frac{2(e^{r\\Delta t}-d)-(u-d)}{u-d}=\\frac{2e^{r\\Delta t}-2d-u+d}{u-d}=\\frac{2e^{r\\Delta t}-u-d}{u-d}$$\n\n$-2d+d=-d$，所以分子是 $2e^{r\\Delta t}-u-d$。" }
+      - { from: [1], to: [2], why: taylor-expansion, ask: "泰勒展開怎麼得到 $\\dfrac{(r-\\frac12\\sigma^2)\\sqrt{\\Delta t}}{\\sigma}$？", apply: "分子、分母分開展開到 $\\Delta t$ 的一次。\n\n$e^{r\\Delta t}\\approx1+r\\Delta t$。$u+d=2\\cosh(\\sigma\\sqrt{\\Delta t})\\approx2+\\sigma^2\\Delta t$（$\\cosh x\\approx1+x^2/2$，$x^2=\\sigma^2\\Delta t$）。分子：\n\n$$2(1+r\\Delta t)-(2+\\sigma^2\\Delta t)=(2r-\\sigma^2)\\Delta t$$\n\n$u-d=2\\sinh(\\sigma\\sqrt{\\Delta t})\\approx2\\sigma\\sqrt{\\Delta t}$。相除：\n\n$$\\frac{(2r-\\sigma^2)\\Delta t}{2\\sigma\\sqrt{\\Delta t}}=\\frac{(r-\\frac12\\sigma^2)\\sqrt{\\Delta t}}{\\sigma}$$" }
+    narration: "二 q 減一，通分以後分子是二倍的 e 的 r Δ t 次方減 u 減 d。把 e 的各次方用泰勒展開，到 Δ t 的一次方，u 加 d 是二加西格瑪平方 Δ t，u 減 d 是二西格瑪根號 Δ t，相除就得到 r 減二分之一西格瑪平方，乘根號 Δ t，除以西格瑪。"
+
+  - id: s4
+    title: 對數報酬的平均
+    from: '\fa{1}{E\!\left[\ln\tfrac{S_T}{S_0}\right]=N\,\sigma\sqrt{\Delta t}\,(2q-1)},\quad \fa{2}{N\Delta t=T}'
+    to: '\fb{1}{\left(r-\tfrac12\sigma^2\right)T}'
+    terms:
+      - { from: [1, 2], to: [1], why: substitution, ask: "代入以後，$\\sqrt{\\Delta t}\\cdot\\sqrt{\\Delta t}$ 和 $N$ 是怎麼變成 $T$ 的？", apply: "對數報酬的平均是 $E\\!\\left[\\sigma\\sqrt{\\Delta t}(2J-N)\\right]=\\sigma\\sqrt{\\Delta t}\\,(2Nq-N)=N\\sigma\\sqrt{\\Delta t}\\,(2q-1)$。代入 s3 的 $2q-1$：\n\n$$N\\sigma\\sqrt{\\Delta t}\\cdot\\frac{(r-\\frac12\\sigma^2)\\sqrt{\\Delta t}}{\\sigma}=N\\Delta t\\,\\left(r-\\tfrac12\\sigma^2\\right)$$\n\n$\\sigma$ 約掉，$\\sqrt{\\Delta t}\\cdot\\sqrt{\\Delta t}=\\Delta t$。再用 $N\\Delta t=T$，得 $\\left(r-\\frac12\\sigma^2\\right)T$。" }
+      - { from: [1], to: [1], why: limit-of-sequence, ask: "s3 的是近似，取 $\\Delta t\\to0$ 以後平均真的會收斂到這個值嗎？", apply: "s3 展開時省略的是高階項，$2q-1=\\frac{(r-\\frac12\\sigma^2)\\sqrt{\\Delta t}}{\\sigma}+O(\\Delta t^{3/2})$。乘上 $N\\sigma\\sqrt{\\Delta t}=\\sigma T/\\sqrt{\\Delta t}$：\n\n$$\\frac{\\sigma T}{\\sqrt{\\Delta t}}\\cdot O(\\Delta t^{3/2})=O(\\Delta t)\\to0$$\n\n誤差在 $\\Delta t\\to0$ 時消失，所以平均收斂到 $\\left(r-\\frac12\\sigma^2\\right)T$。" }
+    narration: "二項分配的平均是 N 乘 q。對數報酬的平均是 N 乘西格瑪根號 Δ t 乘二 q 減一。代入上一步，根號 Δ t 乘根號 Δ t 是 Δ t，再乘 N 就是 T。平均趨近 r 減二分之一西格瑪平方，乘 T。"
+
+  - id: s5
+    title: 對數報酬的變異數
+    from: '\fa{1}{\mathrm{Var}\!\left[\ln\tfrac{S_T}{S_0}\right]=4N\sigma^2\Delta t\;q(1-q)},\quad \fa{2}{q\to\tfrac12}'
+    to: '\fb{1}{\sigma^2T}'
+    terms:
+      - { from: [1, 2], to: [1], why: variance-properties, ask: "變異數為什麼是 $4N\\sigma^2\\Delta t\\,q(1-q)$？", apply: "$\\ln\\frac{S_T}{S_0}=\\sigma\\sqrt{\\Delta t}\\,(2J-N)$。$N$ 是常數，$\\mathrm{Var}(2J-N)=4\\mathrm{Var}(J)$，常數 $\\sigma\\sqrt{\\Delta t}$ 提出要平方：\n\n$$\\mathrm{Var}=\\sigma^2\\Delta t\\cdot4\\,\\mathrm{Var}(J)=\\sigma^2\\Delta t\\cdot4Nq(1-q)=4N\\sigma^2\\Delta t\\,q(1-q)$$\n\n$\\mathrm{Var}(J)=Nq(1-q)$ 是二項分配的變異數。" }
+      - { from: [2], to: [1], why: limit-of-sequence, ask: "為什麼 $q\\to\\frac12$ 以後變異數是 $\\sigma^2T$？", apply: "由 s3，$2q-1\\to0$（$\\sqrt{\\Delta t}\\to0$），所以 $q\\to\\frac12$，$q(1-q)\\to\\frac14$。代入：\n\n$$4N\\sigma^2\\Delta t\\cdot\\frac14=\\sigma^2N\\Delta t=\\sigma^2T$$\n\n$N\\Delta t=T$。這是 Wiener 過程在 $T$ 的變異數 $\\sigma^2T$。" }
+    narration: "變異數是 N 乘 q 乘一減 q，再乘 2σ 根號 Δ t 的平方，也就是四 N σ 平方 Δ t 乘 q 乘一減 q。上一步看到 q 趨近二分之一，q 乘一減 q 趨近四分之一，所以變異數趨近 σ 平方 T。"
+
+  - id: s6
+    title: 中央極限定理，到期股價趨近對數常態
+    from: '\fa{1}{\ln\dfrac{S_T}{S_0}:\ \text{平均 }\left(r-\tfrac12\sigma^2\right)T,\ \text{變異數 }\sigma^2T,\ N\to\infty}'
+    to: '\fb{1}{\ln\dfrac{S_T}{S_0}\ \to\ N\!\left(\left(r-\tfrac12\sigma^2\right)T,\ \sigma^2T\right)}'
+    terms:
+      - { from: [1], to: [1], why: central-limit-theorem, ask: "為什麼這時可以用中央極限定理？每期的大小隨 $N$ 變，也適用嗎？", apply: "對數報酬是 $N$ 個獨立項 $\\sigma\\sqrt{\\Delta t}\\,\\xi_i$ 之和，$\\xi_i=\\pm1$。每項的分佈隨 $N$ 改變（$\\Delta t=T/N$），這是三角陣列，要用 Lindeberg-Feller 版本的中央極限定理。\n\n條件：每項有界（$\\le\\sigma\\sqrt{\\Delta t}\\to0$），所以 Lindeberg 條件成立。結論：標準化後的和趨近常態，平均和變異數取 s4、s5 的極限，所以\n\n$$\\ln\\frac{S_T}{S_0}\\to N\\!\\left(\\left(r-\\tfrac12\\sigma^2\\right)T,\\ \\sigma^2T\\right)$$" }
+      - { from: [1], to: [1], why: lognormal-distribution, ask: "對數是常態，怎麼就是「股價是對數常態」？和 Black-Scholes 的假設一致嗎？", apply: "$S_T=S_0\\exp\\!\\left(\\ln\\frac{S_T}{S_0}\\right)$。指數裡是常態隨機變數，$S_T$ 就是對數常態（定義）。\n\nBlack-Scholes 模型假設 $dS=\\mu S\\,dt+\\sigma S\\,dz$。第 2 章習題 4 算出 $d\\ln S=\\left(\\mu-\\frac12\\sigma^2\\right)dt+\\sigma\\,dz$。在 $Q$ 下 $\\mu=r$，積分到 $T$，$\\ln\\frac{S_T}{S_0}\\sim N\\!\\left(\\left(r-\\frac12\\sigma^2\\right)T,\\ \\sigma^2T\\right)$。和這裡的極限一樣，所以二項樹的極限就是 Black-Scholes 的股價分配。" }
+    narration: "N 個獨立的漲跌加起來，平均和變異數都收斂，中央極限定理告訴我們它的分配趨近常態。到期股價取對數是常態，也就是股價是對數常態。這和 Black-Scholes 模型裡股價的分配一模一樣。"
+    added: true   # 簡報只給提示，這步把 CLT 的使用寫清楚
+
+  - id: s7
+    title: 買權價格趨近 Black-Scholes 公式
+    from: '\fa{1}{C_0^{(N)}=e^{-rT}E^{Q}\!\left[\max(S_T-K,0)\right]},\quad \fa{2}{S_T\ \text{對數常態}}'
+    to: '\fb{1}{S_0N(d_1)-Ke^{-rT}N(d_2)}'
+    terms:
+      - { from: [1, 2], to: [1], why: black-scholes-formula, ask: "對數常態下的 $E^Q[\\max(S_T-K,0)]$ 怎麼算成 $S_0N(d_1)-Ke^{-rT}N(d_2)$？", apply: "把期望值拆成兩塊：\n\n$$E^Q\\!\\left[\\max(S_T-K,0)\\right]=E^Q\\!\\left[S_T\\mathbf 1_{S_T>K}\\right]-K\\,Q(S_T>K)$$\n\n對數常態下，$Q(S_T>K)=N(d_2)$，$E^Q[S_T\\mathbf 1_{S_T>K}]=S_0e^{rT}N(d_1)$。乘上 $e^{-rT}$：\n\n$$S_0N(d_1)-Ke^{-rT}N(d_2)$$\n\n兩個積分的計算細節在第 3 章習題，這裡引用結果。" }
+      - { from: [1, 2], to: [1], why: feynman-kac, ask: "Feynman-Kac 在這裡扮演什麼角色？", apply: "Feynman-Kac 公式說：滿足 Black-Scholes 偏微分方程、終端條件是到期報酬的解，等於 $e^{-rT}E^Q[\\text{到期報酬}]$。\n\n這個公式把兩件事連起來：二項樹算出的 $C_0^{(N)}$ 是 $e^{-rT}$ 乘 $Q$ 下的期望，期數趨近無限時，期望值是在對數常態下算的，也就是 Black-Scholes 方程的解。所以不需要另外解 PDE，二項樹的極限已經是 Black-Scholes 價格。" }
+    narration: "習題 3 的價格就是折現後的期望報酬。期數趨近無限，股價趨近對數常態，期望值就是第三章用 Feynman-Kac 算的那個積分，結果是 S 乘 N d 一，減 K e 的負 r T 乘 N d 二。所以答案是會趨近。數值上也可以看到，五千期的二項樹和公式只差不到零點零零零二。"
+    added: true   # 這步的積分在第 3 章習題做，這裡引用結果

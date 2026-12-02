@@ -1,0 +1,18 @@
+id: expectation-linearity
+title: 期望值的線性性質
+level: 大學
+summary: 和的期望值等於期望值的和；常數可以提到期望值外面。
+keywords:
+- linearity of expectation
+- 期望值線性
+- expected value properties
+body: |
+  $$E(X + Y) = E(X) + E(Y), \qquad E(cX) = c\,E(X)$$
+
+          不需要 $X$、$Y$ 獨立。所以
+
+          $$E\Big(\sum_{i=1}^{n} c\,X_i\Big) = c\sum_{i=1}^{n} E(X_i)$$
+
+          期望值就是「平均數」的推廣，這兩條跟 $\frac{x_1 + x_2}{2}$ 的算法一致。
+links:
+- arithmetic-mean

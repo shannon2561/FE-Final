@@ -1,0 +1,128 @@
+# 公式裡的項用 \fa{n}{…}（原式第 n 項）和 \fb{n}{…}（新式第 n 項）標出來。
+# from/to 用單引號，反斜線不用加倍。
+# 記號：τ = T - t；e = e^{-rτ}；d_{1,i}、d_{2,i} 是履約價 K_i 對應的 d_1、d_2（K_1 < K_2）；n 是標準常態密度。
+id: ch08-ex03
+chapter: ch08
+source: "08 降低權利金之權證創新及評價.pdf p.35 習題3（配合 p.27、p.33）"
+title: 局部支付型買權的 ρ 和 θ
+problem: |
+  局部支付型買權到期的收益為 $C_T=y+\alpha(S_T-K_1)$（$K_1<S_T<K_2$），其他情況為 $0$。價值為
+  $C_t=\alpha S_t\left[N(d_{1,1})-N(d_{1,2})\right]+(y-\alpha K_1)e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]$。
+  求 $\rho=\dfrac{\partial C_t}{\partial r}$ 和 $\theta=\dfrac{\partial C_t}{\partial t}$。
+answer: '\begin{aligned}\rho&=-\tau\beta e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]+\dfrac{e^{-r\tau}\sqrt\tau}{\sigma}\left[y_1n(d_{2,1})-y_2n(d_{2,2})\right]\\[2pt]\theta&=r\beta e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]+e^{-r\tau}\left[y_1n(d_{2,1})m_1-y_2n(d_{2,2})m_2\right]-\dfrac{\alpha\sigma e^{-r\tau}}{2\sqrt\tau}\left[K_1n(d_{2,1})-K_2n(d_{2,2})\right]\\[2pt]&\text{其中 }\beta=y-\alpha K_1,\ y_1=y,\ y_2=y+\alpha(K_2-K_1),\ m_i=\dfrac{\ln(S_t/K_i)-(r-\frac12\sigma^2)\tau}{2\sigma\tau^{3/2}}\end{aligned}'
+
+steps:
+  - id: s1
+    title: 把價值寫成 A 和 D 兩種零件
+    from: '\fa{1}{C_t=\alpha S_t\left[N(d_{1,1})-N(d_{1,2})\right]}+\fa{2}{(y-\alpha K_1)e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]}'
+    to: 'C_t=\fb{1}{\alpha\left(A_1-A_2\right)}+\fb{2}{\beta\left(D_1-D_2\right)},\quad A_i=S_tN(d_{1,i}),\ D_i=e^{-r\tau}N(d_{2,i}),\ \beta=y-\alpha K_1'
+    terms:
+      - { from: [1], to: [1], why: substitution,
+          ask: "為什麼要把 N(d_1) 和 N(d_2) 的式子記成 A、D？",
+          apply: "原式有四個含 $N$ 的項，微分時每個都要處理。觀察結構：\n\n$$\\alpha S_t\\big[N(d_{1,1})-N(d_{1,2})\\big]=\\alpha(A_1-A_2),\\qquad A_i=S_tN(d_{1,i}).$$\n\n兩項的形式相同，只差履約價。先對一般的 $A_i$ 算一次，兩個履約價共用結果。" }
+      - { from: [2], to: [2], why: substitution,
+          ask: "係數 y−αK_1 為什麼可以當成常數？",
+          apply: "記 $\\beta=y-\\alpha K_1$。$y$（固定給付）、$\\alpha$（參與率）、$K_1$（履約價）都是合約條款，不隨 $r$ 或 $t$ 變。所以 $\\beta$ 對 $r$ 與 $t$ 的偏微分都是 0，可以提到微分外面。\n\n$$\\beta(D_1-D_2),\\quad D_i=e^{-r\\tau}N(d_{2,i}).$$\n\n要算的只剩 $A_i$ 與 $D_i$ 的偏微分。" }
+    narration: "價值有兩塊。一塊是 S 乘 N d 1 這種，叫它 A。另一塊是 e 的負 r 剩餘期限乘 N d 2，叫它 D。係數 y 減 α K 1 是常數，叫 貝它。這樣只要算 A 和 D 對 r 跟對 t 的微分。"
+
+  - id: s2
+    title: A 和 D 對 r 微分
+    from: '\fa{1}{A_i=S_tN(d_{1,i})},\quad \fa{2}{D_i=e^{-r\tau}N(d_{2,i})},\quad \fa{3}{\dfrac{\partial d_{1,i}}{\partial r}=\dfrac{\partial d_{2,i}}{\partial r}=\dfrac{\sqrt\tau}{\sigma}}'
+    to: '\dfrac{\partial A_i}{\partial r}=\fb{1}{S_t\,n(d_{1,i})\dfrac{\sqrt\tau}{\sigma}},\qquad \dfrac{\partial D_i}{\partial r}=\fb{2}{-\tau D_i}+\fb{3}{e^{-r\tau}n(d_{2,i})\dfrac{\sqrt\tau}{\sigma}}'
+    terms:
+      - { from: [1, 3], to: [1], why: chain-rule,
+          ask: "A_i 對 r 微分，為什麼只剩一項？",
+          apply: "$A_i=S_tN(d_{1,i})$ 中，$S_t$ 是當下股價，與 $r$ 無關，是常數。只有 $N(d_{1,i})$ 含 $r$（透過 $d_{1,i}$），連鎖律：\n\n$$\\frac{\\partial A_i}{\\partial r}=S_t\\,n(d_{1,i})\\frac{\\partial d_{1,i}}{\\partial r}=S_t\\,n(d_{1,i})\\frac{\\sqrt\\tau}{\\sigma}.$$\n\n$\\dfrac{\\partial d_{1,i}}{\\partial r}=\\dfrac{\\sqrt\\tau}{\\sigma}$ 是因為 $d_{1,i}$ 的分子有 $r\\tau$，除以 $\\sigma\\sqrt\\tau$。" }
+      - { from: [2], to: [2], why: exp-derivative,
+          ask: "D_i 的第一項 −τD_i 是怎麼來的？",
+          apply: "$D_i=e^{-r\\tau}N(d_{2,i})$ 是兩個含 $r$ 的因子相乘，乘積法則會產生兩項。第一項是只微分 $e^{-r\\tau}$：\n\n$$\\frac{\\partial e^{-r\\tau}}{\\partial r}\\cdot N(d_{2,i})=-\\tau e^{-r\\tau}N(d_{2,i})=-\\tau D_i.$$\n\n指數的導數 $-\\tau$ 乘回原來的 $D_i$，這是新式第 2 項。" }
+      - { from: [2, 3], to: [3], why: chain-rule,
+          ask: "D_i 的第二項為什麼是 n(d_{2,i}) 乘 √τ/σ？",
+          apply: "乘積法則的另一項是 $e^{-r\\tau}$ 保持原狀，微分 $N(d_{2,i})$：\n\n$$e^{-r\\tau}\\,n(d_{2,i})\\frac{\\partial d_{2,i}}{\\partial r}=e^{-r\\tau}n(d_{2,i})\\frac{\\sqrt\\tau}{\\sigma}.$$\n\n$\\dfrac{\\partial d_{2,i}}{\\partial r}=\\dfrac{\\sqrt\\tau}{\\sigma}$，與 $d_{1,i}$ 相同（它們只差不含 $r$ 的常數 $\\sigma\\sqrt\\tau$）。這是新式第 3 項。" }
+    narration: "A 裡面只有 N d 1 跟 r 有關，連鎖律，得到 S 乘 n d 1 乘根號剩餘期限除以西格瑪。D 有兩個地方跟 r 有關，一個是 e 的指數，微分以後多負的剩餘期限乘 D 本身，另一個是 N d 2，微分得到 n d 2 乘根號剩餘期限除以西格瑪。"
+
+  - id: s3
+    title: 用恆等式，把 S·n(d₁) 換成 K·e·n(d₂)，合併
+    from: '\fa{1}{\alpha S_t\,n(d_{1,i})\dfrac{\sqrt\tau}{\sigma}}+\fa{2}{\beta\,e^{-r\tau}n(d_{2,i})\dfrac{\sqrt\tau}{\sigma}}'
+    to: '\fb{1}{(\alpha K_i+\beta)}\,e^{-r\tau}n(d_{2,i})\dfrac{\sqrt\tau}{\sigma},\qquad \fb{2}{\alpha K_1+\beta=y_1,\ \ \alpha K_2+\beta=y_2}'
+    terms:
+      - { from: [1], to: [1], why: bs-density-identity,
+          ask: "S_t n(d_{1,i}) 為什麼能換成含 n(d_{2,i}) 的東西？",
+          apply: "目標是把兩個含 $n$ 的項變成同一個函數，才能合併係數。第 1 項含 $S_tn(d_{1,i})$，第 2 項含 $n(d_{2,i})$。\n\n恆等式來自兩個常態密度的比值。因為 $d_{1,i}=d_{2,i}+\\sigma\\sqrt\\tau$，\n\n$$\\frac{n(d_{1,i})}{n(d_{2,i})}=e^{-\\frac12(d_{1,i}^2-d_{2,i}^2)},\\qquad d_{1,i}^2-d_{2,i}^2=(d_{1,i}-d_{2,i})(d_{1,i}+d_{2,i})=\\sigma\\sqrt\\tau\\cdot\\frac{2\\ln(S/K_i)+2r\\tau}{\\sigma\\sqrt\\tau}=2\\ln\\frac{S}{K_i}+2r\\tau$$\n\n代回去得 $\\dfrac{n(d_{1,i})}{n(d_{2,i})}=\\dfrac{K_i}{S}e^{-r\\tau}$，也就是 $S\\,n(d_{1,i})=K_i\\,e^{-r\\tau}n(d_{2,i})$。\n\n第 1 項因此變成 $\\alpha K_ie^{-r\\tau}n(d_{2,i})\\dfrac{\\sqrt\\tau}{\\sigma}$。" }
+      - { from: [1, 2], to: [1], why: combine-terms,
+          ask: "兩項合併時，係數為什麼是 αK_i+β？",
+          apply: "換完之後兩項都有相同的因子 $e^{-r\\tau}n(d_{2,i})\\dfrac{\\sqrt\\tau}{\\sigma}$：\n\n$$\\alpha K_i\\cdot[\\,\\cdots\\,]+\\beta\\cdot[\\,\\cdots\\,]=(\\alpha K_i+\\beta)\\,e^{-r\\tau}n(d_{2,i})\\frac{\\sqrt\\tau}{\\sigma}.$$\n\n提出共同因子後，括號內是兩個係數相加，也就是分配律的反向。這是新式第 1 項。" }
+      - { from: [1, 2], to: [2], why: combine-terms,
+          ask: "αK_1+β 為什麼剛好是 y，αK_2+β 是 y_2？",
+          apply: "代入 $\\beta=y-\\alpha K_1$：\n\n$$\\alpha K_1+\\beta=\\alpha K_1+y-\\alpha K_1=y=:y_1,$$\n\n$$\\alpha K_2+\\beta=\\alpha K_2+y-\\alpha K_1=y+\\alpha(K_2-K_1)=:y_2.$$\n\n$y_1$ 是 $S_T$ 剛超過 $K_1$ 時的報酬（$y+\\alpha\\cdot0$），$y_2$ 是 $S_T$ 到 $K_2$ 時的報酬。也就是區間兩端的報酬，所以可以用兩端報酬來命名。" }
+    narration: "A 的那一項有 S 乘 n d 1，用恆等式換成 K i 乘 e 的負 r 剩餘期限乘 n d 2。這樣兩項都有 e 乘 n d 2 乘根號剩餘期限除以西格瑪，係數合併成 α K i 加 貝它。履約價是 K 1 的時候，這個係數剛好是 y。履約價是 K 2 的時候，是 y 加 α 乘 K 2 減 K 1，也就是區間上端的收益。"
+
+  - id: s4
+    title: 組合出 ρ
+    from: '\fa{1}{\rho=\alpha\left(\dfrac{\partial A_1}{\partial r}-\dfrac{\partial A_2}{\partial r}\right)+\beta\left(\dfrac{\partial D_1}{\partial r}-\dfrac{\partial D_2}{\partial r}\right)}'
+    to: '\fb{1}{-\tau\beta e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]}+\fb{2}{\dfrac{e^{-r\tau}\sqrt\tau}{\sigma}\left[y_1n(d_{2,1})-y_2n(d_{2,2})\right]}'
+    terms:
+      - { from: [1], to: [1], why: option-greeks,
+          ask: "ρ 裡 −τβ 那一項是怎麼來的？",
+          apply: "$\\rho=\\alpha\\big(\\partial_rA_1-\\partial_rA_2\\big)+\\beta\\big(\\partial_rD_1-\\partial_rD_2\\big)$。$\\partial_rD_i$ 中含 $-\\tau D_i$ 的部分，乘上係數 $\\beta$ 並相減：\n\n$$\\beta\\big(-\\tau D_1+\\tau D_2\\big)=-\\tau\\beta e^{-r\\tau}\\big[N(d_{2,1})-N(d_{2,2})\\big].$$\n\n這一項來自折現因子對 $r$ 的微分，與 $A_i$ 無關，所以沒有和別的項合併。這是新式第 1 項。" }
+      - { from: [1], to: [2], why: combine-terms,
+          ask: "其他含 n 的項怎麼合併成 y_i？",
+          apply: "剩下含 $n(d_2)$ 的項：$A_i$ 的貢獻 $\\alpha S_t n(d_{1,i})\\dfrac{\\sqrt\\tau}{\\sigma}$ 與 $D_i$ 的貢獻 $\\beta e^{-r\\tau}n(d_{2,i})\\dfrac{\\sqrt\\tau}{\\sigma}$。上一步已合併成\n\n$$y_i\\,e^{-r\\tau}n(d_{2,i})\\frac{\\sqrt\\tau}{\\sigma}.$$\n\n$i=1$ 減 $i=2$（履約價的差），提出與 $i$ 無關的 $\\dfrac{e^{-r\\tau}\\sqrt\\tau}{\\sigma}$，得\n\n$$\\frac{e^{-r\\tau}\\sqrt\\tau}{\\sigma}\\big[y_1n(d_{2,1})-y_2n(d_{2,2})\\big].$$\n\n注意 $y_1\\ne y_2$（$\\alpha\\ne0$），所以係數不能提到括號外。" }
+    narration: "把 i 等於 1 的減去 i 等於 2 的。負的剩餘期限乘 D 那一塊，只剩 貝它 乘 N d 2 1 減 N d 2 2。其餘的合併成 e 乘根號剩餘期限除以西格瑪，乘 y 1 乘 n d 2 1 減 y 2 乘 n d 2 2。這是 柔。"
+
+  - id: s5
+    title: d₂ 對 t 微分
+    from: '\fa{1}{d_{2,i}=\dfrac{\ln(S_t/K_i)}{\sigma\sqrt\tau}+\dfrac{\left(r-\frac12\sigma^2\right)\sqrt\tau}{\sigma}}'
+    to: '\fb{1}{m_i=\dfrac{\partial d_{2,i}}{\partial t}=\dfrac{\ln(S_t/K_i)-\left(r-\frac12\sigma^2\right)\tau}{2\sigma\tau^{3/2}}},\qquad \dfrac{\partial d_{1,i}}{\partial t}=m_i-\dfrac{\sigma}{2\sqrt\tau}'
+    terms:
+      - { from: [1], to: [1], why: power-rule,
+          ask: "d_{2,i} 對 t 的微分是怎麼算出來的？",
+          apply: "$d_{2,i}$ 寫成 $\\tau$ 的冪（把 $\\ln(S_t/K_i)$ 當常數）：\n\n$$d_{2,i}=\\frac{\\ln(S_t/K_i)}{\\sigma}\\tau^{-1/2}+\\frac{r-\\frac12\\sigma^2}{\\sigma}\\tau^{1/2}$$\n\n冪次法則，對 $\\tau$ 微分：\n\n$$\\frac{\\partial d_{2,i}}{\\partial\\tau}=-\\frac{\\ln(S_t/K_i)}{2\\sigma}\\tau^{-3/2}+\\frac{r-\\frac12\\sigma^2}{2\\sigma}\\tau^{-1/2}.$$\n\n$\\tau=T-t$，$\\dfrac{\\partial\\tau}{\\partial t}=-1$，所以對 $t$ 的微分是上式取負號。通分到分母 $2\\sigma\\tau^{3/2}$（第二項分子乘 $\\tau$）：\n\n$$m_i=\\frac{\\partial d_{2,i}}{\\partial t}=\\frac{\\ln(S_t/K_i)-\\big(r-\\frac12\\sigma^2\\big)\\tau}{2\\sigma\\tau^{3/2}}.$$\n\n$d_1=d_2+\\sigma\\sqrt\\tau$，多出的 $\\sigma\\sqrt\\tau$ 對 $t$ 微分是 $\\sigma\\cdot\\dfrac{-1}{2\\sqrt\\tau}$，所以 $\\dfrac{\\partial d_1}{\\partial t}=m_i-\\dfrac{\\sigma}{2\\sqrt\\tau}$。" }
+      - { from: [1], to: [1], why: chain-rule,
+          ask: "為什麼對 t 微分要乘 −1，d_{1,i} 又為什麼多一項？",
+          apply: "$t$ 增加一點，剩餘期限 $\\tau=T-t$ 就減少同樣多，所以 $\\dfrac{\\partial}{\\partial t}=-\\dfrac{\\partial}{\\partial\\tau}$。直覺上，$d$ 對剩餘期限的微分，要乘 $-1$ 才是隨日曆時間的變化。\n\n$d_{1,i}=d_{2,i}+\\sigma\\sqrt\\tau$，多出的 $\\sigma\\sqrt\\tau$ 對 $t$ 微分：\n\n$$\\frac{\\partial}{\\partial t}\\sigma\\sqrt\\tau=\\sigma\\cdot\\frac{1}{2\\sqrt\\tau}\\cdot(-1)=-\\frac{\\sigma}{2\\sqrt\\tau}.$$\n\n所以 $\\dfrac{\\partial d_{1,i}}{\\partial t}=m_i-\\dfrac{\\sigma}{2\\sqrt\\tau}$。" }
+    narration: "對 t 微分，其實是對剩餘期限微分再變號。第一項是剩餘期限的負二分之一次方，微分得到負二分之一乘剩餘期限的負二分之三次方，第二項是剩餘期限的二分之一次方。合起來通分，就是這個式子，我叫它 m i。d 1 比 d 2 多一個西格瑪根號剩餘期限，所以 d 1 的微分比 m i 再少西格瑪除以 2 倍根號剩餘期限。"
+    added: true   # 簡報 p.33–34 沒有寫 θ，也沒有 d 對 t 的偏微分
+
+  - id: s6
+    title: A 和 D 對 t 微分
+    from: '\fa{1}{A_i=S_tN(d_{1,i})},\quad \fa{2}{D_i=e^{-r\tau}N(d_{2,i})}'
+    to: '\dfrac{\partial A_i}{\partial t}=\fb{1}{S_t\,n(d_{1,i})\left(m_i-\dfrac{\sigma}{2\sqrt\tau}\right)},\qquad \dfrac{\partial D_i}{\partial t}=\fb{2}{rD_i}+\fb{3}{e^{-r\tau}n(d_{2,i})\,m_i}'
+    terms:
+      - { from: [1], to: [1], why: chain-rule,
+          ask: "A_i 對 t 微分為什麼只有一項？",
+          apply: "偏微分是固定 $S_t$ 對 $t$ 微分，所以 $S_t$ 當常數，只有 $N(d_{1,i})$ 含 $t$（透過 $d_{1,i}$，因為 $\\tau=T-t$）。連鎖律：\n\n$$\\frac{\\partial A_i}{\\partial t}=S_t\\,n(d_{1,i})\\frac{\\partial d_{1,i}}{\\partial t}=S_t\\,n(d_{1,i})\\Big(m_i-\\frac{\\sigma}{2\\sqrt\\tau}\\Big),$$\n\n代入上一步的 $\\dfrac{\\partial d_{1,i}}{\\partial t}$。這是新式第 1 項。" }
+      - { from: [2], to: [2], why: exp-derivative,
+          ask: "D_i 對 t 微分，rD_i 這一項哪來的？",
+          apply: "$D_i=e^{-r\\tau}N(d_{2,i})$ 乘積法則，第一項微分 $e^{-r\\tau}$，$\\dfrac{\\partial\\tau}{\\partial t}=-1$：\n\n$$\\frac{\\partial e^{-r\\tau}}{\\partial t}=e^{-r\\tau}\\cdot(-r)\\cdot(-1)=re^{-r\\tau}.$$\n\n乘上 $N(d_{2,i})$ 得 $rD_i$。與對 $r$ 微分時的 $-\\tau D_i$ 相比，這裡符號為正，因為 $t$ 增加使 $\\tau$ 減小。" }
+      - { from: [2], to: [3], why: chain-rule,
+          ask: "D_i 第二項為什麼是 e^{−rτ}n(d_{2,i})m_i？",
+          apply: "乘積法則的另一項：$e^{-r\\tau}$ 不動，微分 $N(d_{2,i})$，連鎖律：\n\n$$e^{-r\\tau}\\,n(d_{2,i})\\,\\frac{\\partial d_{2,i}}{\\partial t}=e^{-r\\tau}n(d_{2,i})\\,m_i.$$\n\n$\\dfrac{\\partial d_{2,i}}{\\partial t}=m_i$ 是前一步的定義。這一項保留 $m_i$ 的符號，不展開，因為最後答案也以 $m_i$ 表示。" }
+    narration: "A 對 t 微分，是 S 乘 n d 1，乘上 d 1 對 t 的微分。D 對 t 微分，e 的指數那一項，因為 t 增加剩餘期限變短，是正的 r 乘 D，另一項是 e 乘 n d 2 乘 m i。"
+
+  - id: s7
+    title: 再用恆等式，組合出 θ
+    from: '\fa{1}{\theta=\alpha\sum_i\pm S_t\,n(d_{1,i})\left(m_i-\dfrac{\sigma}{2\sqrt\tau}\right)}+\fa{2}{\beta\sum_i\pm\left[rD_i+e^{-r\tau}n(d_{2,i})m_i\right]}'
+    to: '\fb{1}{r\beta e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]}+\fb{2}{e^{-r\tau}\left[y_1n(d_{2,1})m_1-y_2n(d_{2,2})m_2\right]}\ \fb{3}{-\dfrac{\alpha\sigma e^{-r\tau}}{2\sqrt\tau}\left[K_1n(d_{2,1})-K_2n(d_{2,2})\right]}'
+    terms:
+      - { from: [2], to: [1], why: combine-terms,
+          ask: "rβ 那一項為什麼沒有被合併進別的項？",
+          apply: "來自 $\\beta\\sum_i\\pm rD_i$：\n\n$$\\beta r\\big(D_1-D_2\\big)=r\\beta e^{-r\\tau}\\big[N(d_{2,1})-N(d_{2,2})\\big].$$\n\n這一項含 $N(d_2)$，其他項都含 $n(d_{\\cdot})$，函數不同，沒有恆等式能合併它們。所以直接成為答案的第一項。" }
+      - { from: [1, 2], to: [2], why: bs-density-identity,
+          ask: "含 m_i 的項怎麼合成 y_1、y_2？",
+          apply: "第 1 項的 $\\alpha S_tn(d_{1,i})m_i$ 用恆等式 $S_tn(d_{1,i})=K_ie^{-r\\tau}n(d_{2,i})$ 換成 $\\alpha K_ie^{-r\\tau}n(d_{2,i})m_i$，與 $\\beta$ 那一塊的 $\\beta e^{-r\\tau}n(d_{2,i})m_i$ 有相同因子。合併：\n\n$$(\\alpha K_i+\\beta)\\,e^{-r\\tau}n(d_{2,i})\\,m_i=y_i\\,e^{-r\\tau}n(d_{2,i})\\,m_i.$$\n\n$i=1$ 減 $i=2$：$e^{-r\\tau}\\big[y_1n(d_{2,1})m_1-y_2n(d_{2,2})m_2\\big]$。$m_i$ 隨履約價變，不能提出。" }
+      - { from: [1], to: [3], why: bs-density-identity,
+          ask: "−σ/(2√τ) 那一半為什麼單獨留下，係數是 αK_i？",
+          apply: "第 1 項 $\\alpha S_tn(d_{1,i})\\Big(m_i-\\dfrac{\\sigma}{2\\sqrt\\tau}\\Big)$ 乘開，$m_i$ 的那一半已用掉。另一半 $-\\alpha S_tn(d_{1,i})\\dfrac{\\sigma}{2\\sqrt\\tau}$ 只出現在 $A_i$ 這一塊，$\\beta$ 那一塊沒有對應的項，所以沒有東西可以合併。\n\n用恆等式 $S_tn(d_{1,i})=K_ie^{-r\\tau}n(d_{2,i})$：\n\n$$-\\alpha K_ie^{-r\\tau}n(d_{2,i})\\frac{\\sigma}{2\\sqrt\\tau}.$$\n\n$i=1$ 減 $i=2$，提出 $-\\dfrac{\\alpha\\sigma e^{-r\\tau}}{2\\sqrt\\tau}$，得 $\\big[K_1n(d_{2,1})-K_2n(d_{2,2})\\big]$。係數是 $\\alpha K_i$，不是 $y_i$。" }
+    narration: "S 乘 n d 1 換成 K i 乘 e 乘 n d 2。m i 的係數是 α K i 加 貝它，一樣是 y 1 跟 y 2。西格瑪除以 2 倍根號剩餘期限那一塊，係數是 α K i，單獨留下。D 裡面的 r 乘 D，乘 貝它，得到第一項。這是 西塔。"
+
+  - id: s8
+    title: α = 0 時退化成複合數據買權
+    from: '\fa{1}{\alpha=0:\quad y_1=y_2=y,\ \beta=y}'
+    to: '\fb{1}{\rho=-\tau ye^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]+\dfrac{ye^{-r\tau}\sqrt\tau}{\sigma}\left[n(d_{2,1})-n(d_{2,2})\right]}'
+    terms:
+      - { from: [1], to: [1], why: digital-option,
+          ask: "α=0 時，ρ 的式子怎麼變成複合數據買權的形式？",
+          apply: "$\\alpha=0$ 代入各個定義：\n\n$$\\beta=y-0\\cdot K_1=y,\\quad y_1=y,\\quad y_2=y+0\\cdot(K_2-K_1)=y.$$\n\n$y_1=y_2=y$，所以 $\\rho$ 第 2 項的 $y_1n(d_{2,1})-y_2n(d_{2,2})=y\\big[n(d_{2,1})-n(d_{2,2})\\big]$，$y$ 可以提出。第 1 項的 $\\beta=y$。\n\n$$\\rho=-\\tau ye^{-r\\tau}\\big[N(d_{2,1})-N(d_{2,2})\\big]+\\frac{ye^{-r\\tau}\\sqrt\\tau}{\\sigma}\\big[n(d_{2,1})-n(d_{2,2})\\big].$$\n\n也就是複合數據選擇權 $ye^{-r\\tau}[N(d_{2,1})-N(d_{2,2})]$ 直接對 $r$ 微分的結果。" }
+    narration: "簡報 p.27 說 α 等於 0 的時候，局部支付型買權變成複合數據買權。代進去，y 1 跟 y 2 都是 y，這個式子就是複合數據買權的 柔。"
+    added: true   # 簡報只提到 α=0 時是複合數據選擇權，沒有代入習題的答案

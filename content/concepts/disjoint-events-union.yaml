@@ -1,0 +1,17 @@
+id: disjoint-events-union
+title: "互斥事件的聯集"
+level: 高中
+summary: "幾個事件不會同時發生，機率就可以直接相加，加起來是「至少有一個發生」的機率。"
+keywords: ["mutually exclusive events", "互斥事件", "addition rule", "union of disjoint events", "機率加法"]
+body: |
+  若 $A_1, \dots, A_n$ 兩兩不會同時發生，
+
+  $$\Pr(A_1\cup\cdots\cup A_n) = \Pr(A_1) + \cdots + \Pr(A_n)$$
+
+  例：三個資產裡「恰好是最小的那個超過 $K$」，每一次只有一個資產是最小，所以這三個事件互斥。
+  它們的聯集是「最小的那個超過 $K$」，也就是「三個都超過 $K$」。
+
+  指示函數寫法：$1_{A_1} + \cdots + 1_{A_n} = 1_{A_1\cup\cdots\cup A_n}$。
+links:
+  - basic-probability
+  - indicator-function

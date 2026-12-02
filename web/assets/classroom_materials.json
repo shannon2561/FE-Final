@@ -1,0 +1,107 @@
+{
+ "back_wall": {
+  "color": "#8a7a6c",
+  "emissive": false,
+  "rough": 0.9
+ },
+ "blind": {
+  "color": "#d9dce0",
+  "emissive": false,
+  "rough": 0.9
+ },
+ "ceiling": {
+  "color": "#ece8dc",
+  "emissive": false,
+  "rough": 0.9
+ },
+ "chair": {
+  "color": "#211e20",
+  "emissive": false,
+  "rough": 0.8
+ },
+ "chrome": {
+  "color": "#9a9a9e",
+  "emissive": false,
+  "rough": 0.3
+ },
+ "cove_light": {
+  "color": "#ffa550",
+  "emissive": true,
+  "rough": 0.5
+ },
+ "dark_corridor": {
+  "color": "#2c3a3c",
+  "emissive": false,
+  "rough": 0.9
+ },
+ "desk_front": {
+  "color": "#b18e52",
+  "emissive": false,
+  "rough": 0.6
+ },
+ "desk_top": {
+  "color": "#e3b76a",
+  "emissive": false,
+  "rough": 0.45
+ },
+ "door": {
+  "color": "#d09130",
+  "emissive": false,
+  "rough": 0.6
+ },
+ "downlight": {
+  "color": "#fff2d8",
+  "emissive": true,
+  "rough": 0.5
+ },
+ "floor": {
+  "color": "#85705a",
+  "emissive": false,
+  "rough": 0.55
+ },
+ "glass_board": {
+  "color": "#dfe3dc",
+  "emissive": false,
+  "rough": 0.12
+ },
+ "grey": {
+  "color": "#5a5a60",
+  "emissive": false,
+  "rough": 0.6
+ },
+ "ledge": {
+  "color": "#c7822a",
+  "emissive": false,
+  "rough": 0.5
+ },
+ "screen": {
+  "color": "#f1f1ec",
+  "emissive": false,
+  "rough": 0.9
+ },
+ "slot": {
+  "color": "#15181c",
+  "emissive": false,
+  "rough": 0.4
+ },
+ "slot_edge": {
+  "color": "#fff4e0",
+  "emissive": true,
+  "rough": 0.5
+ },
+ "wall": {
+  "color": "#e6dfc8",
+  "emissive": false,
+  "rough": 0.9
+ },
+ "white_plastic": {
+  "color": "#e8e8e4",
+  "emissive": false,
+  "rough": 0.5
+ },
+ "wood_dark": {
+  "color": "#784e17",
+  "emissive": false,
+  "rough": 0.55
+ }
+}

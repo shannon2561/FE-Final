@@ -1,0 +1,21 @@
+id: normal-mean-shift
+title: "常態密度配方：平均數平移"
+level: 大學
+summary: "e^(aε) 乘上標準常態密度，配方後變成 e^(a²/2) 乘上「平均數移到 a」的常態密度。"
+keywords: ["exponential tilting", "Esscher transform", "常態配方", "shifting the mean of a normal"]
+body: |
+  標準常態密度 $\varphi(\varepsilon) = \frac{1}{\sqrt{2\pi}}e^{-\varepsilon^2/2}$。乘上 $e^{a\varepsilon}$，指數合併後配方：
+
+  $$a\varepsilon - \frac{\varepsilon^2}{2} = -\frac{(\varepsilon-a)^2}{2} + \frac{a^2}{2}$$
+
+  所以
+
+  $$e^{a\varepsilon}\,\varphi(\varepsilon) = e^{a^2/2}\,\varphi(\varepsilon - a)$$
+
+  右邊是平均數為 $a$ 的常態密度，乘上一個固定常數 $e^{a^2/2}$。
+
+  在選擇權公式裡 $a = \sigma\sqrt{\tau}$。積分之後，常數 $e^{\sigma^2\tau/2}$ 正好抵消股價公式裡的 $e^{-\sigma^2\tau/2}$，剩下的是一個機率。
+links:
+  - complete-the-square
+  - normal-density
+  - exponent-rules

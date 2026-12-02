@@ -1,0 +1,16 @@
+id: exp-derivative
+title: "指數函數微分"
+level: 高中
+summary: "e 的 ax 次方微分，結果是 a 乘上原來的函數。"
+keywords: ["指數函數微分", "derivative of exponential function", "d/dx e^(ax)", "chain rule"]
+body: |
+  $$\frac{d}{dx}e^{ax} = a\,e^{ax}$$
+
+  指數裡面 $x$ 前面的係數 $a$ 會跑到外面。例：$\frac{d}{dx}e^{3x} = 3e^{3x}$。
+
+  本題指數是 $-r(T-t) = -rT + rt$，對 $t$ 微分時 $t$ 的係數是 $r$，所以
+
+  $$\frac{\partial}{\partial t}e^{-r(T-t)} = r\,e^{-r(T-t)}$$
+links:
+  - derivative
+  - exponent-rules

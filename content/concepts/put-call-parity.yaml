@@ -1,0 +1,18 @@
+id: put-call-parity
+title: "買賣權平價"
+level: 大學
+summary: "同履約價、同到期日的買權和賣權，價格差等於股價減去履約價的現值。"
+keywords: ["買賣權平價", "put-call parity", "put call parity relation"]
+body: |
+  買一個買權、賣一個賣權，到期時的報酬是 $(S_T-K)^+ - (K-S_T)^+ = S_T - K$，不論股價漲跌都一樣。
+  沒有套利，所以現在的價格差也要等於 $S_T - K$ 的現值：
+
+  $$C_t - P_t = S_t - Ke^{-r(T-t)} \quad\Longleftrightarrow\quad P_t = C_t + Ke^{-r(T-t)} - S_t$$
+
+  這個關係不需要任何股價模型，只要沒有套利就成立。
+  後定選擇權用它把賣權換成買權，再把兩個式子合併。
+links:
+  - call-option-payoff
+  - put-option-payoff
+  - no-arbitrage
+  - discount-factor

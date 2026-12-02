@@ -1,0 +1,18 @@
+id: gaussian-integral
+title: "高斯積分"
+level: 大學
+summary: "e 的 −x² 次方在整條線上的面積是 √π；用配方把任何指數是二次式的積分換成它。"
+keywords: ["Gaussian integral", "高斯積分", "Euler-Poisson integral", "normalization of the normal density"]
+body: |
+  $$\int_{-\infty}^{\infty}e^{-x^2}dx = \sqrt{\pi}$$
+
+  標準常態密度的總面積是 1，這件事等價於 $\int e^{-x^2/2}dx = \sqrt{2\pi}$。更一般：
+
+  $$\int_{-\infty}^{\infty}e^{-a(x+b)^2}dx = \sqrt{\frac{\pi}{a}}\qquad(a>0)$$
+
+  平移 $b$ 不改變面積。$b$ 是虛數時（例如 $b = i\,\dfrac{x-y}{2c^2t}$）結果仍然成立，這一步用複變的圍道積分證明，本課直接引用。
+  遇到指數是 $-a\lambda^2 + (\text{一次項})\lambda$ 的積分，先配方，再套這條。
+links:
+  - normal-density
+  - definite-integral
+  - complete-the-square

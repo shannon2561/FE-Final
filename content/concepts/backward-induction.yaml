@@ -1,0 +1,24 @@
+id: backward-induction
+title: 倒推
+level: 高中
+summary: 從終點開始，用下一期的價值算出前一期的價值，一路往回算到起點。
+keywords:
+- backward induction
+- 倒推法
+- dynamic programming
+- recursion
+body: '二項樹的終點價值由合約規定（例如買權是 $\max(S_T-K,0)$）。往前一期的每個節點，都等於它的兩個後繼節點的加權平均再折現：
+
+
+  $$f = e^{-r\Delta t}\big[q\,f_u + (1-q)\,f_d\big]$$
+
+
+  所以從最右邊一排開始，一排一排往左算，最後得到起點的價格。
+
+  美式選擇權每個節點還要和「立刻履約」比，取比較大的那個。
+
+  '
+links:
+- binomial-tree
+- discount-factor
+- arithmetic-mean

@@ -1,0 +1,11 @@
+id: basic-probability
+title: "機率"
+level: 國中
+summary: "一件事發生的可能性，用 0 到 1 之間的數字表示。"
+keywords: ["機率", "probability", "sample space", "event"]
+body: |
+  $$\Pr(\text{事件}) = \frac{\text{符合的結果數}}{\text{全部的結果數}}$$
+
+  例：擲一顆公平的骰子，點數大於 4 的結果有 5、6 兩種，全部 6 種，機率是 $2/6 = 1/3$。
+  不可能發生的事機率是 0，一定發生的事機率是 1。互斥的事件（不會同時發生）機率可以直接相加。
+links: []

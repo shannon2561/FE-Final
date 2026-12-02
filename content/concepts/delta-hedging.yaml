@@ -1,0 +1,27 @@
+id: delta-hedging
+title: Delta 避險
+level: 大學
+summary: Δ 是選擇權價格對股價的變化率；持有 Δ 股股票可以抵消選擇權價格的波動，Δ 隨股價改變，要持續調整。
+keywords:
+- delta hedging
+- Delta 避險
+- hedge ratio
+- dynamic hedging
+- self-financing
+body: '二項樹的 Delta：
+
+
+  $$\Delta = \frac{f_u - f_d}{S_u - S_d}$$
+
+
+  分子是選擇權價格的上下差距，分母是股價的上下差距，所以 $\Delta$ 就是「股價動一單位，選擇權動幾單位」。買權的 $\Delta$ 在 0 到 1 之間，賣權在 −1 到 0 之間。
+
+  股價走到不同節點，$\Delta$ 也不同，因此每一期都要重新調整持股，這叫動態避險。
+
+  調整的錢來自銀行借貸，不需要外加資金，這個性質叫自我融資。
+
+  '
+links:
+- replicating-portfolio
+- derivative
+- self-financing-portfolio

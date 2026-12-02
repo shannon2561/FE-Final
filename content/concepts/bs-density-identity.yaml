@@ -1,0 +1,18 @@
+id: bs-density-identity
+title: "S·n(d₁) = K·e^(−rτ)·n(d₂) 恆等式"
+level: 研究所
+summary: "d₁² − d₂² = 2ln(S/K) + 2rτ，使兩個常態密度只差一個固定倍數，微分 Black-Scholes 公式時會大量簡化。"
+keywords: ["Black-Scholes identity", "S n(d1) = K e^{-r tau} n(d2)", "標準常態密度恆等式", "Greeks derivation"]
+body: |
+  $$S\,n(d_1) = K e^{-r\tau}\,n(d_2)$$
+
+  證明：$d_1 = d_2 + \sigma\sqrt\tau$，所以
+
+  $$d_1^2 - d_2^2 = (d_1-d_2)(d_1+d_2) = \sigma\sqrt\tau\cdot\frac{2\ln(S/K)+2r\tau}{\sigma\sqrt\tau} = 2\ln\frac SK + 2r\tau$$
+
+  密度 $n(d)=\frac{1}{\sqrt{2\pi}}e^{-d^2/2}$，所以 $\dfrac{n(d_2)}{n(d_1)} = e^{(d_1^2-d_2^2)/2} = \dfrac SK e^{r\tau}$，移項即得。
+  把 $K$ 換成任何水準 $L$（例如 $H$、$K_2$）也成立，各水準有各自的 $d_1(L),d_2(L)$。
+links:
+  - normal-density
+  - exponent-rules
+  - expand-square

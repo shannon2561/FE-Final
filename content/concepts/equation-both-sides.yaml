@@ -1,0 +1,11 @@
+id: equation-both-sides
+title: "等式兩邊同乘"
+level: 國中
+summary: "等式兩邊同時乘（或除）同一個不是 0 的數，等式仍然成立。"
+keywords: ["等量公理", "multiply both sides of an equation", "properties of equality"]
+body: |
+  $$\frac{a}{b} = c \;\Rightarrow\; a = b\,c$$
+
+  例：$\dfrac{x}{4} = 3$，兩邊乘 4 得到 $x = 12$。
+  定價公式裡 $\dfrac{H(t)}{\beta(t)} = \cdots$ 兩邊乘 $\beta(t)$，左邊就剩 $H(t)$。
+links: []

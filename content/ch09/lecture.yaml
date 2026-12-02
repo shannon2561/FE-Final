@@ -1,0 +1,592 @@
+# 第 9 章課程講解（簡報 p.2–p.85 的主軸）；簡報沒有習題，所以只有這份。
+# 取捨：
+#  - 每種合約只收「到期收益、價值（推導主線）、delta、漸近性」，Gamma 和 vega 的長式子不做成步驟
+#    （單一標的的 Gamma、vega 在 verify/ch09_lecture.py 逐項用 sympy 對過簡報）。
+#  - 價值證明裡「積分上下限寫成一長串」的頁面（p.21、27、33、39、46–48、56、62、68、74、81–83）合併成一步，
+#    只留「機率 -> N2」這條主線；賣權、混合型 I、II 與買權的證明同一套，用「符號翻轉」一步帶過。
+#  - 賣權型、混合型的 delta、漸近性只收買權（p.22、23）和需要更正的幾個；其餘全部在 verify 裡用有限差分對過。
+#  - 簡報 p.1（課程大綱）、各節的目錄頁（p.2、17、50）和 Hull 風格的 3D 圖都不收。
+# 簡報與正確結果不符的地方，照正確的做並標 added: true，記錄在 verify/ch09_lecture.py：
+#  p.14 CNP 的 delta、vega 符號；p.28 BCNP 的 delta1 少負號；p.57 BANC 的 delta2；
+#  p.67–68、73–74 證明裡 d 寫 r−σ1²/2（應為 r+σ1²/2）；p.85 A-Brick 的 delta2。
+# 記號：τ = T−t；d_{2,K_i} = [ln(S_{i,t}/K_i)+(r−σ_i²/2)τ]/(σ_i√τ)；n 是標準常態密度；
+#       f_{1,K_1}=[ln(S_{1,t}/K_1)+(r+σ_1²/2)τ]/(σ_1√τ)，g_{1,K_2}=[ln(S_{2,t}/K_2)+(r−σ_2²/2+ρσ_1σ_2)τ]/(σ_2√τ)；
+#       Δw_i = w_{i,T}−w_{i,t}；R 測度是以標的 1 當計價單位的測度。
+# 公式的項標記方式同習題：\fa{n}{…} 原式、\fb{n}{…} 新式（from/to 用單引號，反斜線不用加倍）
+id: ch09-lecture
+chapter: ch09
+source: "09 二元素選擇權.pdf"
+title: 二元素選擇權
+
+sections:
+  # ---------------------------------------------------------------- 1 單一標的型
+  - id: l1
+    title: "1 單一標的型：資產或無償、現金或無償"
+    source_pages: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    steps:
+      - id: l1-1-a
+        title: 資產或無償買權的到期收益
+        from: '\fa{1}{S_T>K}'
+        to: 'ANC_T=\fb{1}{S_T\cdot 1_{\{S_T>K\}}}'
+        terms:
+          - { from: [1], to: [1], why: indicator-function,
+              ask: "為什麼條件 S_T>K 可以放進指示函數的下標？",
+              apply: "指示函數 $1_{\\{A\\}}$ 的定義是：事件 $A$ 發生時為 1，否則為 0。這裡 $A=\\{S_T>K\\}$，所以 $1_{\\{S_T>K\\}}$ 就是「到期時股價高過履約價」的開關。\n\n原式的條件只是把這個開關的觸發條件寫成文字，搬進下標以後才能拿來做乘法和取期望值。" }
+          - { from: [1], to: [1], why: asset-or-nothing-option,
+              ask: "為什麼報酬是 S_T 乘指示函數？",
+              apply: "資產或無償買權的定義：條件成立時給一份股票（價值 $S_T$），不成立給 0。\n\n$$S_T\\cdot 1_{\\{S_T>K\\}}=\\begin{cases}S_T\\cdot1=S_T,&S_T>K\\\\ S_T\\cdot0=0,&S_T\\le K\\end{cases}$$\n\n兩種情形剛好對應定義，所以新式 $ANC_T=S_T\\cdot1_{\\{S_T>K\\}}$ 就是這個報酬的寫法，不需要再分情況討論。" }
+        narration: "資產或無償買權，到期時股價高過履約價 K，就直接拿到一份股票，不然什麼都沒有。報酬圖在 K 以上是一條 45 度的斜線，K 以下貼著零。"
+
+      - id: l1-1-b
+        title: 價值：把股票當計價單位
+        from: 'ANC_t=\fa{1}{e^{-r\tau}E^Q\!\left[S_T\,1_{\{S_T>K\}}\Big|\mathcal F_t\right]}'
+        to: 'ANC_t=\fb{1}{S_t}\cdot\fb{2}{\Pr{}^R\!\left(S_T>K\Big|\mathcal F_t\right)}'
+        terms:
+          - { from: [1], to: [1, 2], why: numeraire,
+              ask: "為什麼期望值裡的 S_T 可以消失，換成 S_t 乘機率？",
+              apply: "做法是換計價單位（換測度）。定義新測度 $R$ 對 $Q$ 的密度\n\n$$\\frac{dR}{dQ}\\Big|_{\\mathcal F_T}=\\frac{e^{-r\\tau}S_T}{S_t}$$\n\n這個隨機變數正、期望值為 1（因為 $e^{-rt}S_t$ 在 $Q$ 下是鞅，所以 $E^Q[e^{-r\\tau}S_T/S_t\\mid\\mathcal F_t]=1$），符合密度的條件。\n\n於是原式\n\n$$e^{-r\\tau}E^Q[S_T1_{\\{\\cdot\\}}\\mid\\mathcal F_t]=S_t\\,E^Q\\!\\Big[\\tfrac{e^{-r\\tau}S_T}{S_t}1_{\\{\\cdot\\}}\\Big|\\mathcal F_t\\Big]=S_t\\,E^R[1_{\\{\\cdot\\}}\\mid\\mathcal F_t]$$\n\n$S_T$ 和折現因子被密度整個吃掉。$S_t$ 在 $t$ 時已知，提到期望值外面，就是新式第 1 項。" }
+          - { from: [1], to: [2], why: change-of-measure,
+              ask: "為什麼指示函數的期望值是機率？",
+              apply: "承上一步，$E^R[1_{\\{S_T>K\\}}\\mid\\mathcal F_t]$ 的指示函數只取 0 和 1，所以\n\n$$E^R[1_{\\{S_T>K\\}}]=1\\cdot R(S_T>K)+0\\cdot R(S_T\\le K)=\\Pr{}^R(S_T>K)$$\n\n這是任何事件的指示函數的共通性質，與測度無關。所以期望值變成新式第 2 項 $\\Pr^R(S_T>K\\mid\\mathcal F_t)$。" }
+        narration: "價值是 Q 測度下折現的期望值，裡面乘了一個 S T。e 的負 r 剩餘期限乘 S T 再除以 S t，剛好是從 Q 換到 R 測度的密度。換過去以後，期望值裡只剩指示函數，就是一個機率，S t 提到外面。"
+        added: true   # 簡報 p.4 直接給 S_t N(d_1)，沒寫這一步
+
+      - id: l1-1-c
+        title: 股價高過 K 的機率是 N(d₁)
+        from: '\fa{1}{S_t}\cdot\fa{2}{\Pr{}^R\!\left(S_T>K\right)}'
+        to: 'ANC_t=\fb{1}{S_t}\cdot\fb{2}{N(d_1)},\quad d_1=\dfrac{\ln\frac{S_t}{K}+\left(r+\frac12\sigma^2\right)\tau}{\sigma\sqrt\tau}'
+        terms:
+          - { from: [1], to: [1], why: known-factor-out,
+              ask: "為什麼 S_t 可以直接留在前面，不跟著機率一起算？",
+              apply: "$S_t$ 是 $t$ 時已知的數，對條件期望（也就是對 $R$ 機率）而言是常數。條件期望有「把已知量提出來」的性質：\n\n$$E[Y\\,X\\mid\\mathcal F_t]=Y\\,E[X\\mid\\mathcal F_t],\\quad Y\\ \\text{是}\\ \\mathcal F_t\\text{-可測}$$\n\n這裡 $Y=S_t$，所以 $S_t$ 原封不動站在機率前面，成為新式第 1 項。機率才需要進一步算。" }
+          - { from: [2], to: [2], why: normal-cdf,
+              ask: "為什麼機率剛好是標準常態的 N(·)？",
+              apply: "要有分配才能算機率。$R$ 下 $dS/S=(r+\\sigma^2)dt+\\sigma\\,dw^R$，取對數（Itô 公式多出 $-\\tfrac12\\sigma^2$）：\n\n$$\\ln S_T=\\ln S_t+\\big(r+\\tfrac12\\sigma^2\\big)\\tau+\\sigma\\sqrt\\tau\\,\\varepsilon,\\quad\\varepsilon\\sim N(0,1)$$\n\n$\\ln S_T$ 在 $R$ 下是常態，這是因為它是布朗運動的線性函數。常態變數的機率就用標準常態的累積分配 $N(\\cdot)$ 表示，下一項再把 $S_T>K$ 變成對 $\\varepsilon$ 的條件。" }
+          - { from: [2], to: [2], why: inequality-rearrange,
+              ask: "S_T>K 怎麼一步步變成 −ε<d₁？",
+              apply: "從事件出發，兩邊取對數（對數嚴格遞增，不等號方向不變）：\n\n$$S_T>K\\iff\\ln S_t+(r+\\tfrac12\\sigma^2)\\tau+\\sigma\\sqrt\\tau\\,\\varepsilon>\\ln K$$\n\n把含 $\\varepsilon$ 的項留在左邊，其餘移到右邊：\n\n$$\\sigma\\sqrt\\tau\\,\\varepsilon>-\\Big[\\ln\\frac{S_t}{K}+(r+\\tfrac12\\sigma^2)\\tau\\Big]$$\n\n除以 $\\sigma\\sqrt\\tau>0$（不等號方向不變），再兩邊乘 $-1$（不等號方向反過來）：\n\n$$-\\varepsilon<\\frac{\\ln(S_t/K)+(r+\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}=d_1$$\n\n$-\\varepsilon$ 與 $\\varepsilon$ 同為標準常態，所以 $\\Pr(-\\varepsilon<d_1)=N(d_1)$。" }
+        narration: "R 測度下，股價取對數以後的平均是 r 加二分之一西格瑪平方，乘剩餘期限。把 S T 大於 K 整理成標準常態小於某個數，那個數就是 d 1，機率是 N d 1。所以價值是 S t 乘 N d 1。"
+        added: true   # 簡報只列結果
+
+      - id: l1-1-d
+        title: δ：多出一項
+        from: 'ANC_t=\fa{1}{S_t}\cdot\fa{2}{N(d_1)}'
+        to: '\delta=\fb{1}{N(d_1)}+\fb{2}{S_t\,n(d_1)\dfrac{1}{S_t\sigma\sqrt\tau}}=N(d_1)+\dfrac{n(d_1)}{\sigma\sqrt\tau}'
+        terms:
+          - { from: [1, 2], to: [1], why: product-rule,
+              ask: "為什麼會多出一項，而不是只有 N(d₁)？",
+              apply: "因為 $S_t$ 在價值 $S_tN(d_1)$ 裡出現兩次：一次是前面的係數，一次藏在 $d_1$ 裡。乘積的微分要兩邊都微：\n\n$$\\frac{\\partial}{\\partial S_t}\\big[S_t\\,N(d_1)\\big]=\\underbrace{1\\cdot N(d_1)}_{\\text{微分前一個因子}}+\\underbrace{S_t\\cdot\\frac{\\partial N(d_1)}{\\partial S_t}}_{\\text{微分後一個因子}}$$\n\n第一項就是新式 $\\delta$ 的第 1 項 $N(d_1)$。普通買權的 $\\delta$ 也是 $N(d_1)$，是因為那裡的額外項會互相抵銷；資產或無償沒有抵銷，第二項留下來。" }
+          - { from: [2], to: [2], why: chain-rule,
+              ask: "N(d₁) 的微分怎麼算出 n(d₁)/(S_tσ√τ)？",
+              apply: "$N(x)=\\int_{-\\infty}^xn(u)du$，所以 $N'(x)=n(x)$。連鎖律：\n\n$$\\frac{\\partial N(d_1)}{\\partial S_t}=n(d_1)\\cdot\\frac{\\partial d_1}{\\partial S_t}$$\n\n$d_1=\\dfrac{\\ln S_t-\\ln K+(r+\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}$，只有 $\\ln S_t$ 隨 $S_t$ 變，微分得 $\\dfrac1{S_t}\\cdot\\dfrac1{\\sigma\\sqrt\\tau}$。\n\n乘上前面的 $S_t$：\n\n$$S_t\\cdot n(d_1)\\cdot\\frac1{S_t\\sigma\\sqrt\\tau}=\\frac{n(d_1)}{\\sigma\\sqrt\\tau}$$\n\n$S_t$ 上下約掉。這就是新式第 2 項，$\\delta=N(d_1)+\\dfrac{n(d_1)}{\\sigma\\sqrt\\tau}$。" }
+        narration: "S t 和 N d 1 都跟 S t 有關，所以用乘法的微分。第一項是 N d 1，第二項是 S t 乘 N 的微分，也就是 n d 1，再乘 d 1 對 S t 的微分，一除以 S t 西格瑪根號剩餘期限。S t 約掉，留下 n d 1 除以西格瑪根號剩餘期限。比普通買權的 delta 多這一項。Gamma 和 vega 簡報也有，推法一樣，這裡不再展開。"
+
+      - id: l1-2-a
+        title: 買權加賣權剛好是一份股票
+        from: 'ANC_T=\fa{1}{S_T\,1_{\{S_T>K\}}},\quad ANP_T=\fa{2}{S_T\,1_{\{S_T<K\}}}'
+        to: 'ANC_T+ANP_T=\fb{1}{S_T}'
+        terms:
+          - { from: [1, 2], to: [1], why: complement-probability,
+              ask: "為什麼兩個指示函數加起來是 1？",
+              apply: "$S_T$ 與 $K$ 只有三種關係：大於、小於、等於。等於的機率是 0（連續分配取到單一點的機率為 0），可以忽略。其餘兩種，$\\{S_T>K\\}$ 和 $\\{S_T<K\\}$ 互不重疊，聯集是整個樣本空間（幾乎必然），所以\n\n$$1_{\\{S_T>K\\}}+1_{\\{S_T<K\\}}=1\\quad\\text{a.s.}$$\n\n在任何一個結果下，兩個指示函數剛好一個是 1、一個是 0，加起來都是 1。" }
+          - { from: [1, 2], to: [1], why: indicator-function,
+              ask: "兩個報酬怎麼合成一份 S_T？",
+              apply: "兩個報酬都有因子 $S_T$，提出來：\n\n$$ANC_T+ANP_T=S_T\\,1_{\\{S_T>K\\}}+S_T\\,1_{\\{S_T<K\\}}=S_T\\big(1_{\\{S_T>K\\}}+1_{\\{S_T<K\\}}\\big)=S_T\\cdot1=S_T$$\n\n這和 $K$ 是多少無關。意思是：一邊買一個資產或無償買權、一邊買一個賣權，無論股價怎麼走，到期都剛好拿到一份股票。新式 $S_T$ 就是這個結果。" }
+        narration: "資產或無償賣權，到期股價低於 K 才拿到股票。股價不是高於 K 就是低於 K，兩個條件剛好互補，所以買權加賣權，不管股價多少，都剛好拿到一份股票。"
+        added: true
+
+      - id: l1-2-b
+        title: 賣權價值：用 1 減
+        from: 'ANP_t=\fa{1}{S_t}-\fa{2}{S_tN(d_1)}'
+        to: 'ANP_t=\fb{1}{S_t\,\big(1-N(d_1)\big)}=\fb{2}{S_t\,N(-d_1)}'
+        terms:
+          - { from: [1, 2], to: [1], why: combine-terms,
+              ask: "S_t 是怎麼從兩項裡提出來的？",
+              apply: "兩項有共同因子 $S_t$：\n\n$$S_t-S_tN(d_1)=S_t\\cdot1-S_t\\cdot N(d_1)=S_t\\big(1-N(d_1)\\big)$$\n\n第一項的 $S_t$ 是 $S_t\\cdot1$，提出後括號裡留 1；第二項提出後留 $N(d_1)$，保留原來的減號。這是 ANC + ANP 現值等於 $S_t$ 的結果：賣權價值等於 $S_t$ 減買權價值。" }
+          - { from: [1, 2], to: [2], why: normal-cdf,
+              ask: "為什麼 1−N(d₁) 等於 N(−d₁)？",
+              apply: "標準常態密度 $n$ 是偶函數，$n(u)=n(-u)$，所以\n\n$$1-N(x)=\\int_x^\\infty n(u)du\\overset{u=-v}{=}\\int_{-\\infty}^{-x}n(v)dv=N(-x)$$\n\n令 $x=d_1$，得 $1-N(d_1)=N(-d_1)$。代回 $S_t(1-N(d_1))=S_tN(-d_1)$，就是新式第 2 項。" }
+        narration: "兩邊都折現以後，買權加賣權的價值就是 S t。賣權等於 S t 減買權，把 S t 提出來，括號裡是一減 N d 1。標準常態對稱，一減 N d 1 就是 N 負 d 1，這就是簡報第 7 頁 的結果。"
+        added: true   # 簡報只給結果
+
+      - id: l1-3-a
+        title: 現金或無償買權的到期收益
+        from: '\fa{1}{S_T>K}'
+        to: 'CNC_T=\fb{1}{X\cdot 1_{\{S_T>K\}}}'
+        terms:
+          - { from: [1], to: [1], why: digital-option,
+              ask: "條件為什麼可以寫進指示函數？",
+              apply: "$S_T>K$ 是一個事件。指示函數 $1_{\\{S_T>K\\}}$ 在事件發生時等於 1，否則等於 0。把條件放進下標，是為了讓這個「是否給錢」的開關可以和 $X$ 相乘、也可以對它取期望值。" }
+          - { from: [1], to: [1], why: indicator-function,
+              ask: "報酬為什麼是 X 乘指示函數？",
+              apply: "現金或無償買權的定義：條件成立時給固定金額 $X$，不管 $S_T$ 超過 $K$ 多少。\n\n$$X\\cdot1_{\\{S_T>K\\}}=\\begin{cases}X,&S_T>K\\\\0,&S_T\\le K\\end{cases}$$\n\n和資產或無償的差別只在這裡：資產或無償乘的是 $S_T$（隨股價增加），現金或無償乘的是固定的 $X$。所以報酬圖在 $K$ 處跳一格，上面是平的。" }
+        narration: "現金或無償買權，到期股價高過 K 就給固定金額 X，不管股價高多少。報酬圖在 K 的地方有一個跳躍，上面是平的。"
+
+      - id: l1-3-b
+        title: 價值：X 乘折現因子乘機率
+        from: 'CNC_t=\fa{1}{e^{-r\tau}}\cdot\fa{2}{X}\cdot\fa{3}{E^Q\!\left[1_{\{S_T>K\}}\Big|\mathcal F_t\right]}'
+        to: 'CNC_t=\fb{1}{Xe^{-r\tau}}\cdot\fb{2}{N(d_2)},\quad d_2=\dfrac{\ln\frac{S_t}{K}+\left(r-\frac12\sigma^2\right)\tau}{\sigma\sqrt\tau}'
+        terms:
+          - { from: [1, 2], to: [1], why: known-factor-out,
+              ask: "X 和折現因子為什麼可以拿到期望值外面？",
+              apply: "期望值是對隨機變數的運算，常數可以直接提出（線性性）：\n\n$$E^Q\\big[\\,c\\cdot Y\\,\\big]=c\\,E^Q[Y],\\quad c\\ \\text{是常數}$$\n\n$X$ 是合約約定的金額，$e^{-r\\tau}$ 是固定利率下的折現，兩個都不是隨機的。所以原式 $e^{-r\\tau}\\cdot X\\cdot E^Q[1]$ 相乘，成為新式的 $Xe^{-r\\tau}$，只有指示函數留在期望值裡。" }
+          - { from: [3], to: [2], why: indicator-function,
+              ask: "指示函數的期望值怎麼變成 N(d₂)？",
+              apply: "先換成機率：$E^Q[1_{\\{S_T>K\\}}]=Q(S_T>K)$。\n\n再算機率。$Q$ 下 $\\ln S_T=\\ln S_t+(r-\\tfrac12\\sigma^2)\\tau+\\sigma\\sqrt\\tau\\,\\varepsilon$。同資產或無償那一節的推法：\n\n$$S_T>K\\iff\\sigma\\sqrt\\tau\\,\\varepsilon>-\\Big[\\ln\\tfrac{S_t}{K}+(r-\\tfrac12\\sigma^2)\\tau\\Big]\\iff-\\varepsilon<d_2$$\n\n$\\Pr(-\\varepsilon<d_2)=N(d_2)$，$d_2=\\dfrac{\\ln(S_t/K)+(r-\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}$。" }
+          - { from: [3], to: [2], why: normal-cdf,
+              ask: "為什麼這裡是 d₂，資產或無償是 d₁？",
+              apply: "差在漂移。現金或無償的期望值是在 $Q$ 下取，$\\ln S_T$ 的漂移是 $r-\\tfrac12\\sigma^2$，所以得到 $d_2$。資產或無償先把測度換成 $R$（以股票為計價單位），$\\ln S_T$ 的漂移變成 $r+\\tfrac12\\sigma^2$，所以得到 $d_1$。\n\n兩者的分子相差 $\\sigma^2\\tau$：\n\n$$d_1-d_2=\\frac{\\sigma^2\\tau}{\\sigma\\sqrt\\tau}=\\sigma\\sqrt\\tau$$\n\n這就是 $d_2=d_1-\\sigma\\sqrt\\tau$ 的來源。" }
+        narration: "X 和折現因子都是常數，提到期望值外面。指示函數的期望值就是機率。在 Q 測度下，股價取對數的平均是 r 減二分之一西格瑪平方，所以機率是 N d 2。注意這裡是 d 2，資產或無償用的是 d 1，兩個差一個西格瑪根號剩餘期限。"
+        added: true
+
+      - id: l1-3-c
+        title: δ：只有密度一項
+        from: 'CNC_t=\fa{1}{Xe^{-r\tau}}\cdot\fa{2}{N(d_2)}'
+        to: '\delta=\fb{1}{Xe^{-r\tau}}\cdot\fb{2}{n(d_2)}\cdot\fb{3}{\dfrac{1}{S_t\sigma\sqrt\tau}}'
+        terms:
+          - { from: [1], to: [1], why: known-factor-out,
+              ask: "為什麼 Xe^{-rτ} 不用微分？",
+              apply: "微分的變數是 $S_t$。$X$ 是約定金額，$r$ 是利率，$\\tau=T-t$ 是剩餘期限，這三個都和 $S_t$ 無關，微分時當常數：\n\n$$\\frac{\\partial}{\\partial S_t}\\big[c\\,f(S_t)\\big]=c\\,\\frac{\\partial f}{\\partial S_t}$$\n\n所以 $Xe^{-r\\tau}$ 原封不動站在新式第 1 項，只需要處理 $N(d_2)$。" }
+          - { from: [2], to: [2, 3], why: chain-rule,
+              ask: "N(d₂) 對 S_t 微分，為什麼出現 n(d₂) 和 1/(S_tσ√τ) 兩個因子？",
+              apply: "$N(d_2)$ 是兩層函數：外層 $N(\\cdot)$，內層 $d_2(S_t)$。連鎖律先微外層、再乘內層的微分：\n\n$$\\frac{\\partial N(d_2)}{\\partial S_t}=N'(d_2)\\cdot\\frac{\\partial d_2}{\\partial S_t}$$\n\n外層：$N'(x)=n(x)$，所以是新式第 2 項 $n(d_2)$。\n\n內層：$d_2=\\dfrac{\\ln S_t-\\ln K+(r-\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}$，只有 $\\ln S_t$ 含 $S_t$，微分得 $\\dfrac{1}{S_t\\sigma\\sqrt\\tau}$，是新式第 3 項。\n\n兩個因子相乘，沒有別的項。因此 $\\delta=Xe^{-r\\tau}\\,n(d_2)\\,\\dfrac1{S_t\\sigma\\sqrt\\tau}$，恆正。" }
+        narration: "Xe 的負 r 剩餘期限和股價無關，留著。N d 2 對 S t 微分，用連鎖律：N 的微分是 n，d 2 對 S t 微分是一除以 S t 西格瑪根號剩餘期限。delta 是正的，但在 K 附近特別大，剩餘期限越短越誇張，這是二元選擇權難避險的原因。"
+
+      - id: l1-4-a
+        title: 現金或無償賣權：1 減買權
+        from: 'CNC_t+CNP_t=\fa{1}{Xe^{-r\tau}}'
+        to: 'CNP_t=\fb{1}{Xe^{-r\tau}\big(1-N(d_2)\big)}=\fb{2}{Xe^{-r\tau}N(-d_2)}'
+        terms:
+          - { from: [1], to: [1], why: complement-probability,
+              ask: "為什麼買權加賣權的價值剛好是 Xe^{-rτ}？",
+              apply: "到期報酬：$X\\cdot1_{\\{S_T>K\\}}+X\\cdot1_{\\{S_T<K\\}}=X\\big(1_{\\{S_T>K\\}}+1_{\\{S_T<K\\}}\\big)=X$，因為兩個事件互補（同資產或無償）。\n\n到期一定收到 $X$，沒有風險，無套利價值是它的折現 $Xe^{-r\\tau}$。所以 $CNC_t+CNP_t=Xe^{-r\\tau}$。\n\n移項：$CNP_t=Xe^{-r\\tau}-CNC_t$，後面兩步把 $CNC_t$ 代入。" }
+          - { from: [1], to: [2], why: normal-cdf,
+              ask: "1−N(d₂) 怎麼變成 N(−d₂)？",
+              apply: "代入 $CNC_t=Xe^{-r\\tau}N(d_2)$：\n\n$$CNP_t=Xe^{-r\\tau}-Xe^{-r\\tau}N(d_2)=Xe^{-r\\tau}\\big(1-N(d_2)\\big)$$\n\n標準常態密度是偶函數，累積分配滿足 $1-N(x)=N(-x)$（同資產或無償那一節的證明）。令 $x=d_2$：\n\n$$CNP_t=Xe^{-r\\tau}N(-d_2)$$\n\n這是新式第 2 項。直觀上，賣權給錢的條件 $S_T<K$ 對應 $\\varepsilon<-d_2$，機率就是 $N(-d_2)$。" }
+        narration: "股價不是高於 K 就是低於 K，所以買權和賣權合起來，不管股價多少都剛好收到 X，現值是 X 乘折現因子。賣權就是這個現值減買權，一減 N d 2 等於 N 負 d 2。"
+        added: true   # 簡報 p.13 只列結果
+
+      - id: l1-4-b
+        title: 賣權的 δ 是負的
+        from: 'CNP_t=\fa{1}{Xe^{-r\tau}}\cdot\fa{2}{N(-d_2)}'
+        to: '\delta=\fb{1}{-Xe^{-r\tau}}\cdot\fb{2}{n(d_2)}\cdot\fb{3}{\dfrac{1}{S_t\sigma\sqrt\tau}}'
+        terms:
+          - { from: [1], to: [1], why: known-factor-out,
+              ask: "Xe^{-rτ} 微分時為什麼不變，但前面卻多了負號？",
+              apply: "$Xe^{-r\\tau}$ 與 $S_t$ 無關，微分時是常數，保持原樣。\n\n負號有另一個來源：價值是 $N(-d_2)$，裡面的宗量是 $-d_2$，隨 $S_t$ 上升而下降。連鎖律會乘上 $\\dfrac{\\partial(-d_2)}{\\partial S_t}=-\\dfrac{\\partial d_2}{\\partial S_t}$，所以微分結果整個是負的。\n\n為了讓新式裡每個因子都好讀，把這個負號寫在最前面的 $-Xe^{-r\\tau}$，其餘兩個因子 $n(d_2)$ 和 $\\dfrac1{S_t\\sigma\\sqrt\\tau}$ 都是正的。" }
+          - { from: [2], to: [2, 3], why: chain-rule,
+              ask: "N(−d₂) 的微分為什麼是 −n(d₂)/(S_tσ√τ)？",
+              apply: "連鎖律，外層 $N$，內層 $u=-d_2$：\n\n$$\\frac{\\partial N(-d_2)}{\\partial S_t}=n(-d_2)\\cdot\\frac{\\partial(-d_2)}{\\partial S_t}=n(-d_2)\\cdot\\Big(-\\frac1{S_t\\sigma\\sqrt\\tau}\\Big)$$\n\n$n$ 是偶函數，$n(-d_2)=n(d_2)$，所以\n\n$$\\frac{\\partial N(-d_2)}{\\partial S_t}=-\\,n(d_2)\\cdot\\frac1{S_t\\sigma\\sqrt\\tau}$$\n\n三個因子依序是新式的負號（第 1 項）、$n(d_2)$（第 2 項）、$\\dfrac{1}{S_t\\sigma\\sqrt\\tau}$（第 3 項）。股價上升，$S_T<K$ 的機率下降，所以 $\\delta<0$。" }
+        narration: "N 負 d 2 對 S t 微分，多一個負號，因為負 d 2 隨 S t 上升而下降。股價漲，賣權型的收益機率下降，所以 delta 是負的。簡報第 14 頁 這裡的 delta 少了負號，vega 的符號也反了，我們核對以後照正確的寫。"
+        added: true   # 簡報 p.14 符號有誤（見 verify/ch09_lecture.py）
+
+  # ---------------------------------------------------------------- 2 多元常態分配
+  - id: l2
+    title: "2 多元常態分配"
+    source_pages: [15, 16]
+    steps:
+      - id: l2-a
+        title: 二元常態的累積分配 N₂
+        from: '\fa{1}{\varepsilon_1,\varepsilon_2\sim N(0,1),\ \mathrm{Cov}(\varepsilon_1,\varepsilon_2)=\rho}'
+        to: 'N_2(c_1,c_2,\rho)=\fb{1}{\int_{-\infty}^{c_1}\int_{-\infty}^{c_2}}\fb{2}{\dfrac{1}{2\pi\sqrt{1-\rho^2}}\,e^{-\frac{\varepsilon_1^2-2\rho\varepsilon_1\varepsilon_2+\varepsilon_2^2}{2(1-\rho^2)}}}\,d\varepsilon_2\,d\varepsilon_1'
+        terms:
+          - { from: [1], to: [2], why: bivariate-normal,
+              ask: "二元常態的密度為什麼長這樣？",
+              apply: "$\\varepsilon_1,\\varepsilon_2$ 是標準常態，相關係數 $\\rho$。二維常態密度的一般式是\n\n$$f(x)=\\frac{1}{2\\pi\\sqrt{\\det\\Sigma}}\\exp\\!\\Big(-\\tfrac12x^\\top\\Sigma^{-1}x\\Big),\\quad\\Sigma=\\begin{pmatrix}1&\\rho\\\\\\rho&1\\end{pmatrix}$$\n\n$\\det\\Sigma=1-\\rho^2$，$\\Sigma^{-1}=\\dfrac1{1-\\rho^2}\\begin{pmatrix}1&-\\rho\\\\-\\rho&1\\end{pmatrix}$，所以\n\n$$x^\\top\\Sigma^{-1}x=\\frac{\\varepsilon_1^2-2\\rho\\varepsilon_1\\varepsilon_2+\\varepsilon_2^2}{1-\\rho^2}$$\n\n代入得新式第 2 項。檢查：$\\rho=0$ 時指數退化成 $-\\tfrac12(\\varepsilon_1^2+\\varepsilon_2^2)$，係數是 $\\tfrac1{2\\pi}$，是兩個獨立標準常態密度的乘積。" }
+          - { from: [1], to: [1], why: bivariate-normal-cdf,
+              ask: "N₂ 為什麼是這個二重積分？",
+              apply: "$N_2(c_1,c_2,\\rho)$ 定義為 $\\Pr(\\varepsilon_1<c_1,\\ \\varepsilon_2<c_2)$。聯合機率等於聯合密度在對應區域上的積分，這個區域是 $\\varepsilon_1\\in(-\\infty,c_1)$、$\\varepsilon_2\\in(-\\infty,c_2)$：\n\n$$N_2=\\int_{-\\infty}^{c_1}\\!\\int_{-\\infty}^{c_2}f(\\varepsilon_1,\\varepsilon_2)\\,d\\varepsilon_2\\,d\\varepsilon_1$$\n\n這就是新式第 1 項的積分限，被積函數是第 2 項。後面所有二元素公式裡的 $N_2$，都是某個聯合事件的機率寫成這種積分。" }
+        narration: "二元素選擇權要同時看兩個標的，所以要用到二元常態。兩個標準常態，相關係數是 ρ，聯合密度長這樣。N 二 c 1 c 2 ρ，就是兩個變數同時小於 c 1 和 c 2 的機率，把密度在左下角那一塊積分。簡報第 15 頁 先寫了 k 維的一般式，用平均向量和共變異數矩陣表示，我們只用到兩維。"
+
+  # ---------------------------------------------------------------- 3 二元素現金或無償
+  - id: l3
+    title: "3 二元素現金或無償選擇權"
+    source_pages: [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]
+    steps:
+      - id: l3-1-a
+        title: BCNC 的到期收益
+        from: '\fa{1}{S_{1,T}>K_1\ \text{且}\ S_{2,T}>K_2}'
+        to: 'BCNC_T=\fb{1}{X\cdot 1_{\{S_{1,T}>K_1,\ S_{2,T}>K_2\}}}'
+        terms:
+          - { from: [1], to: [1], why: indicator-function,
+              ask: "兩個條件為什麼並列在同一個指示函數裡？",
+              apply: "二元素合約要求兩個條件同時成立才給錢，也就是兩個事件的交集 $\\{S_{1,T}>K_1\\}\\cap\\{S_{2,T}>K_2\\}$。\n\n交集的指示函數是兩個指示函數的乘積：$1_{A\\cap B}=1_A\\cdot1_B$。只要有一個條件不成立，乘積就是 0。把兩個條件並列寫進下標，是這個乘積的縮寫。" }
+          - { from: [1], to: [1], why: digital-option,
+              ask: "為什麼報酬是 X 乘這個指示函數？",
+              apply: "現金或無償：條件成立給固定金額 $X$，不成立給 0。\n\n$$X\\cdot1_{\\{S_{1,T}>K_1,\\,S_{2,T}>K_2\\}}=\\begin{cases}X,&\\text{兩個條件都成立}\\\\0,&\\text{其他}\\end{cases}$$\n\n單一標的的情形是這個式子少一個條件。報酬圖的形狀，是在 $(K_1,K_2)$ 之外的一個角落抬起一層高度 $X$ 的台階。" }
+        narration: "二元素現金或無償買權，兩個標的都要高過各自的履約價，才給 X。報酬圖是一個在兩個方向都長到無限遠的台階。"
+
+      - id: l3-1-b
+        title: 價值化成一個聯合機率
+        from: 'BCNC_t=\fa{1}{Xe^{-r\tau}}\cdot E^Q\!\left[1_{\{S_{1,T}>K_1,\ S_{2,T}>K_2\}}\Big|\mathcal F_t\right]'
+        to: 'BCNC_t=\fb{1}{Xe^{-r\tau}}\cdot\Pr{}^Q\!\left(\fb{2}{-\dfrac{\Delta w^Q_{1}}{\sqrt\tau}<d_{2,K_1}}\ \text{且}\ \fb{3}{-\dfrac{\Delta w^Q_{2}}{\sqrt\tau}<d_{2,K_2}}\right)'
+        terms:
+          - { from: [1], to: [1], why: known-factor-out,
+              ask: "Xe^{-rτ} 為什麼不進期望值？",
+              apply: "$X$ 和 $e^{-r\\tau}$ 都不是隨機的，常數可以提到期望值外（期望值的線性性），所以\n\n$$e^{-r\\tau}\\cdot E^Q\\big[X\\cdot1_{\\{\\cdot\\}}\\big]=Xe^{-r\\tau}\\cdot E^Q\\big[1_{\\{\\cdot\\}}\\big]$$\n\n剩下的期望值是指示函數的期望值，下面一步換成機率。新式第 1 項 $Xe^{-r\\tau}$ 就是提出來的係數。" }
+          - { from: [1], to: [2, 3], why: inequality-rearrange,
+              ask: "兩個事件怎麼變成兩個不等式 −Δw/√τ<d₂？",
+              apply: "$Q$ 下每個標的 $\\ln S_{i,T}=\\ln S_{i,t}+(r-\\tfrac12\\sigma_i^2)\\tau+\\sigma_i\\Delta w^Q_i$，$\\Delta w^Q_i=w^Q_{i,T}-w^Q_{i,t}$。\n\n對標的 $i$ 做：\n\n$$S_{i,T}>K_i\\iff\\sigma_i\\Delta w^Q_i>-\\Big[\\ln\\tfrac{S_{i,t}}{K_i}+(r-\\tfrac12\\sigma_i^2)\\tau\\Big]$$\n\n兩邊除以 $\\sigma_i\\sqrt\\tau>0$，再乘 $-1$（不等號反向）：\n\n$$-\\frac{\\Delta w^Q_i}{\\sqrt\\tau}<d_{2,K_i}$$\n\n標的 1 得新式第 2 項，標的 2 得第 3 項。$\\Delta w_i/\\sqrt\\tau$ 是標準常態，所以兩個不等式左邊是標準常態變數，而且它們的相關係數是 $\\rho$（由兩個布朗運動的相關係數決定）。" }
+          - { from: [1], to: [2, 3], why: log-and-exp,
+              ask: "取對數為什麼可以保持不等號？",
+              apply: "$\\ln$ 是嚴格遞增函數，$a>b>0\\iff\\ln a>\\ln b$。$S_{i,T}$ 和 $K_i$ 都是正數，所以 $S_{i,T}>K_i$ 與 $\\ln S_{i,T}>\\ln K_i$ 是同一個事件。\n\n取對數的目的，是把乘法形式的股價（幾何布朗運動）變成加法形式，讓 $\\ln S_{i,T}$ 成為布朗運動的線性函數，才能整理成標準常態的不等式。$d_{2,K_i}$ 裡的 $\\ln(S_{i,t}/K_i)$ 就是從這一步來的。" }
+        narration: "和單一標的一樣，折現因子和 X 提出來，指示函數的期望值變成機率。兩個條件各自整理：股價高過履約價，取對數、移項，就變成標準常態變數小於 d 2。兩個標的的標準常態之間，相關係數是 ρ。"
+
+      - id: l3-1-c
+        title: 機率就是 N₂
+        from: 'Xe^{-r\tau}\cdot\fa{1}{\Pr\!\left(\varepsilon_1<d_{2,K_1},\ \varepsilon_2<d_{2,K_2}\right)}'
+        to: 'BCNC_t=Xe^{-r\tau}\cdot\fb{1}{N_2\!\left(d_{2,K_1},\,d_{2,K_2},\,\rho\right)}'
+        terms:
+          - { from: [1], to: [1], why: bivariate-normal-cdf,
+              ask: "為什麼這個聯合機率剛好是 N₂？",
+              apply: "令 $\\varepsilon_i=-\\Delta w^Q_i/\\sqrt\\tau$。它們是標準常態，$\\mathrm{Corr}(\\varepsilon_1,\\varepsilon_2)=\\rho$（兩個布朗運動的增量，相關係數同瞬時相關係數）。\n\n$$\\Pr(\\varepsilon_1<d_{2,K_1},\\ \\varepsilon_2<d_{2,K_2})=N_2(d_{2,K_1},d_{2,K_2},\\rho)$$\n\n這是 $N_2$ 的定義（上一節：兩個標準常態同時小於兩個數的機率）。所以不需要再積分，直接換成 $N_2$ 的記號。" }
+        narration: "同時小於兩個數的機率，剛好是二元常態的累積分配。價值是 X 乘折現因子乘 N 二 d 2 K 1，d 2 K 2，ρ。"
+
+      - id: l3-1-d
+        title: δ₁
+        from: 'BCNC_t=\fa{1}{Xe^{-r\tau}}\cdot\fa{2}{N_2(d_{2,K_1},d_{2,K_2},\rho)}'
+        to: '\delta_1=\fb{1}{Xe^{-r\tau}\dfrac{n(d_{2,K_1})}{S_{1,t}\sigma_1\sqrt\tau}}\cdot\fb{2}{N\!\left(\dfrac{d_{2,K_2}-\rho d_{2,K_1}}{\sqrt{1-\rho^2}}\right)}'
+        terms:
+          - { from: [1], to: [1], why: known-factor-out,
+              ask: "為什麼 Xe^{-rτ} 不隨 S₁ 微分？",
+              apply: "$\\delta_1$ 是對 $S_{1,t}$ 微分。$X$、$r$、$\\tau$ 都與 $S_{1,t}$ 無關，是常數，直接提出，不參與微分：\n\n$$\\frac{\\partial}{\\partial S_{1,t}}\\big[Xe^{-r\\tau}N_2(\\cdots)\\big]=Xe^{-r\\tau}\\,\\frac{\\partial N_2}{\\partial S_{1,t}}$$\n\n它留在新式第 1 項，和後面要算的 $n(d_{2,K_1})/(S_{1,t}\\sigma_1\\sqrt\\tau)$ 乘在一起。" }
+          - { from: [2], to: [1, 2], why: chain-rule,
+              ask: "連鎖律怎麼讓 d₂ 的微分長出 1/(S₁σ₁√τ)？",
+              apply: "$N_2(d_{2,K_1},d_{2,K_2},\\rho)$ 的三個宗量裡，$d_{2,K_2}$ 只含 $S_{2,t}$，$\\rho$ 是常數，所以對 $S_{1,t}$ 微分時只有第一個宗量動：\n\n$$\\frac{\\partial N_2}{\\partial S_{1,t}}=\\frac{\\partial N_2}{\\partial d_{2,K_1}}\\cdot\\frac{\\partial d_{2,K_1}}{\\partial S_{1,t}}$$\n\n$d_{2,K_1}=\\dfrac{\\ln S_{1,t}-\\ln K_1+(r-\\frac12\\sigma_1^2)\\tau}{\\sigma_1\\sqrt\\tau}$，對 $S_{1,t}$ 微分只剩 $\\ln S_{1,t}$，得 $\\dfrac1{S_{1,t}\\sigma_1\\sqrt\\tau}$。\n\n和 $\\dfrac{\\partial N_2}{\\partial d_{2,K_1}}$ 中的 $n(d_{2,K_1})$ 相乘，就是新式第 1 項的分式。第 2 項（條件機率 $N(\\cdot)$）見下一個 term。" }
+          - { from: [2], to: [2], why: bivariate-normal-cdf,
+              ask: "N₂ 對第一個引數微分，為什麼是 n(a)·N(條件)？",
+              apply: "把二重積分拆成條件分配。$\\varepsilon_2\\mid\\varepsilon_1=x\\sim N(\\rho x,\\,1-\\rho^2)$，所以\n\n$$N_2(a,b,\\rho)=\\int_{-\\infty}^an(x)\\,\\Pr(\\varepsilon_2<b\\mid\\varepsilon_1=x)\\,dx=\\int_{-\\infty}^an(x)\\,N\\!\\Big(\\frac{b-\\rho x}{\\sqrt{1-\\rho^2}}\\Big)dx$$\n\n對上限 $a$ 微分（微積分基本定理）：\n\n$$\\frac{\\partial N_2}{\\partial a}=n(a)\\,N\\!\\Big(\\frac{b-\\rho a}{\\sqrt{1-\\rho^2}}\\Big)$$\n\n代入 $a=d_{2,K_1},\\ b=d_{2,K_2}$，這個 $N(\\cdot)$ 就是新式第 2 項：已知 $\\varepsilon_1$ 剛好落在 $d_{2,K_1}$ 時，$\\varepsilon_2<d_{2,K_2}$ 的機率。" }
+        narration: "對 S 1 微分，只有第一個引數 d 2 K 1 跟 S 1 有關，連鎖律乘上它對 S 1 的微分。N 二 對第一個引數微分，是 n d 2 K 1，乘上一個條件機率：已知第一個變數剛好等於 d 2 K 1，第二個變數小於 d 2 K 2 的機率，也就是括號裡的 N。S 2 的 delta 對稱，兩個下標互換。"
+
+      - id: l3-1-e
+        title: 漸近性：履約價推到 0 或無窮大
+        from: '\fa{1}{K_1\to0},\qquad\fa{2}{K_1\to\infty}'
+        to: '\fb{1}{BCNC_t\to Xe^{-r\tau}N(d_{2,K_2})},\qquad\fb{2}{BCNC_t\to0}'
+        terms:
+          - { from: [1], to: [1], why: limit-of-sequence,
+              ask: "K₁→0 時，為什麼 d₂ 跑到 +∞？",
+              apply: "$d_{2,K_1}=\\dfrac{\\ln(S_{1,t}/K_1)+(r-\\frac12\\sigma_1^2)\\tau}{\\sigma_1\\sqrt\\tau}$。$K_1\\to0^+$ 時 $S_{1,t}/K_1\\to\\infty$，$\\ln\\to+\\infty$，分母是固定的正數，其他項固定，所以 $d_{2,K_1}\\to+\\infty$。\n\n意義：履約價趨近 0，標的 1 幾乎一定高於履約價，第一個條件「幾乎一定成立」。" }
+          - { from: [1], to: [1], why: bivariate-normal-cdf,
+              ask: "N₂(+∞, b, ρ) 為什麼等於 N(b)？",
+              apply: "$N_2(a,b,\\rho)=\\Pr(\\varepsilon_1<a,\\ \\varepsilon_2<b)$。$a\\to+\\infty$ 時事件 $\\{\\varepsilon_1<a\\}$ 的機率趨近 1（幾乎必然），聯合事件的機率趨近單獨事件：\n\n$$\\lim_{a\\to\\infty}\\Pr(\\varepsilon_1<a,\\ \\varepsilon_2<b)=\\Pr(\\varepsilon_2<b)=N(b)$$\n\n$\\rho$ 隨之不影響結果。所以 $BCNC_t\\to Xe^{-r\\tau}N(d_{2,K_2})$：只剩單一標的 2 的現金或無償買權。" }
+          - { from: [2], to: [2], why: limit-of-sequence,
+              ask: "K₁→∞ 時為什麼價值是 0？",
+              apply: "$K_1\\to\\infty$ 時 $\\ln(S_{1,t}/K_1)\\to-\\infty$，所以 $d_{2,K_1}\\to-\\infty$。\n\n$N_2(-\\infty,b,\\rho)=\\Pr(\\varepsilon_1<-\\infty,\\ \\varepsilon_2<b)\\le\\Pr(\\varepsilon_1<-\\infty)=0$（聯合機率不超過單一事件的機率）。所以 $BCNC_t\\to0$。\n\n意義：履約價大到標的 1 永遠達不到，兩個條件不可能同時成立，這份合約不會給任何錢。" }
+        narration: "K 1 趨近零，標的 1 一定高於履約價，第一個條件白白成立，只剩第二個，變成單一標的 2 的現金或無償買權。K 1 趨近無窮大，標的 1 永遠達不到，價值是零。K 2 的情形對稱。"
+
+      - id: l3-2-a
+        title: BCNP：兩個都低於履約價
+        from: '\fa{1}{S_{1,T}<K_1\ \text{且}\ S_{2,T}<K_2}'
+        to: 'BCNP_t=Xe^{-r\tau}\cdot N_2\!\big(\fb{1}{-d_{2,K_1}},\,\fb{2}{-d_{2,K_2}},\,\rho\big)'
+        terms:
+          - { from: [1], to: [1, 2], why: bivariate-normal-cdf,
+              ask: "S<K 為什麼對應 ε<−d₂，引數就變號？",
+              apply: "用買權型相同的推法，把不等號反向：\n\n$$S_{i,T}<K_i\\iff\\sigma_i\\sqrt\\tau\\,\\varepsilon_i<-\\Big[\\ln\\tfrac{S_{i,t}}{K_i}+(r-\\tfrac12\\sigma_i^2)\\tau\\Big]\\iff\\varepsilon_i<-d_{2,K_i}$$\n\n這裡 $\\varepsilon_i=\\Delta w^Q_i/\\sqrt\\tau$ 直接取原符號（買權型要乘 $-1$ 才變成 $-\\varepsilon<d_2$，賣權型不需要）。\n\n所以 $\\Pr(\\varepsilon_1<-d_{2,K_1},\\ \\varepsilon_2<-d_{2,K_2})=N_2(-d_{2,K_1},-d_{2,K_2},\\rho)$。$\\rho$ 沒變，因為 $\\varepsilon_1,\\varepsilon_2$ 本身的相關係數就是 $\\rho$，這裡兩個都沒有被翻轉。" }
+          - { from: [1], to: [1, 2], why: complement-probability,
+              ask: "買權型的機率跟賣權型的關係，為什麼是兩個引數同時變號？",
+              apply: "買權型事件是 $\\{\\varepsilon_1>d_1,\\ \\varepsilon_2>d_2\\}$（把 $-\\varepsilon<d$ 還原）。$(-\\varepsilon_1,-\\varepsilon_2)$ 與 $(\\varepsilon_1,\\varepsilon_2)$ 的聯合分配相同（零均值常態、共變異數矩陣不變），所以\n\n$$\\Pr(\\varepsilon_1>d_1,\\ \\varepsilon_2>d_2)=\\Pr(-\\varepsilon_1<-d_1,\\ -\\varepsilon_2<-d_2)=N_2(-d_1,-d_2,\\rho)$$\n\n兩個變數同時翻轉，相關係數不變：$\\mathrm{Cov}(-\\varepsilon_1,-\\varepsilon_2)=\\mathrm{Cov}(\\varepsilon_1,\\varepsilon_2)=\\rho$。這是「兩個引數都變號、$\\rho$ 不變」的由來。" }
+        narration: "賣權型，兩個標的都要低於履約價。不等號反過來，整理出來的標準常態要大於 d 2。分配對稱，大於 d 2 的機率等於小於負 d 2 的機率，兩個引數都變號，ρ 不變，因為兩個同時翻轉，相關性不受影響。"
+
+      - id: l3-2-b
+        title: BCNP 的 δ₁ 是負的
+        from: 'BCNP_t=\fa{1}{Xe^{-r\tau}}\cdot\fa{2}{N_2(-d_{2,K_1},-d_{2,K_2},\rho)}'
+        to: '\delta_1=\fb{1}{-Xe^{-r\tau}\dfrac{n(d_{2,K_1})}{S_{1,t}\sigma_1\sqrt\tau}}\cdot\fb{2}{N\!\left(-\dfrac{d_{2,K_2}-\rho d_{2,K_1}}{\sqrt{1-\rho^2}}\right)}'
+        terms:
+          - { from: [1], to: [1], why: known-factor-out,
+              ask: "Xe^{-rτ} 為什麼還是留在前面？",
+              apply: "和買權型一樣，$Xe^{-r\\tau}$ 與 $S_{1,t}$ 無關，對 $S_{1,t}$ 微分時當常數。賣權型的差別是 $N_2$ 的第一個引數是 $-d_{2,K_1}$，這會在連鎖律那一步帶出負號，這個負號寫在新式第 1 項的 $-Xe^{-r\\tau}$ 前面，$Xe^{-r\\tau}$ 的大小沒有變。" }
+          - { from: [2], to: [1, 2], why: chain-rule,
+              ask: "為什麼 δ₁ 一定是負的，括號裡的 N 怎麼寫成負號？",
+              apply: "$N_2$ 對第一個引數 $a$ 微分：$\\dfrac{\\partial N_2}{\\partial a}=n(a)N\\!\\Big(\\dfrac{b-\\rho a}{\\sqrt{1-\\rho^2}}\\Big)$。這裡 $a=-d_{2,K_1}$，$b=-d_{2,K_2}$：\n\n$$n(-d_{2,K_1})\\,N\\!\\Big(\\frac{-d_{2,K_2}+\\rho d_{2,K_1}}{\\sqrt{1-\\rho^2}}\\Big)=n(d_{2,K_1})\\,N\\!\\Big(-\\frac{d_{2,K_2}-\\rho d_{2,K_1}}{\\sqrt{1-\\rho^2}}\\Big)$$\n\n用了 $n$ 的偶函數性質，並把分子提出負號。這是新式第 2 項。\n\n再乘 $\\dfrac{\\partial(-d_{2,K_1})}{\\partial S_{1,t}}=-\\dfrac{1}{S_{1,t}\\sigma_1\\sqrt\\tau}$，負號歸入新式第 1 項。其餘因子（$n$、$N$、$Xe^{-r\\tau}$、$\\frac1{S\\sigma\\sqrt\\tau}$）都是正的，所以 $\\delta_1<0$。標的 1 上漲，兩個都低於履約價的機率下降，與直覺一致。" }
+        narration: "第一個引數是負 d 2 K 1，它對 S 1 的微分多一個負號。標的 1 上漲，兩個都低於履約價的機率只會下降，所以 delta 一定是負的。簡報第 28 頁 的 delta 1 少了這個負號，delta 2 是對的。"
+        added: true   # 簡報 p.28 符號有誤
+
+      - id: l3-3-a
+        title: BCN(I)：一高一低
+        from: '\fa{1}{S_{1,T}>K_1}\ \text{且}\ \fa{2}{S_{2,T}<K_2}'
+        to: 'BCN(I)_t=Xe^{-r\tau}\cdot N_2\!\big(\fb{1}{d_{2,K_1}},\,\fb{2}{-d_{2,K_2}},\,\fb{3}{-\rho}\big)'
+        terms:
+          - { from: [1], to: [1], why: bivariate-normal-cdf,
+              ask: "標的 1 要高，第一個引數為什麼是 d₂ 不變號？",
+              apply: "標的 1 的條件和買權一樣：$S_{1,T}>K_1\\iff-\\varepsilon_1<d_{2,K_1}$，宗量就是 $d_{2,K_1}$，不變號。\n\n$N_2$ 裡每個引數寫的是「該變數小於某個數」，所以要把每個條件整理成「某個標準常態變數 $<$ 某個數」的形式，再讀出這個數。" }
+          - { from: [2], to: [2, 3], why: bivariate-normal-cdf,
+              ask: "標的 2 要低，為什麼第二個引數是 −d₂？",
+              apply: "$S_{2,T}<K_2\\iff\\varepsilon_2<-d_{2,K_2}$（賣權型，前面已推導）。所以變數 $\\varepsilon_2$ 要小於 $-d_{2,K_2}$，$N_2$ 的第二個引數就是 $-d_{2,K_2}$。" }
+          - { from: [2], to: [3], why: covariance-correlation,
+              ask: "為什麼相關係數變成 −ρ？",
+              apply: "整理完以後，兩個條件裡出現的標準常態變數是 $-\\varepsilon_1$（來自標的 1）和 $\\varepsilon_2$（來自標的 2）：\n\n$$\\Pr(-\\varepsilon_1<d_{2,K_1},\\ \\varepsilon_2<-d_{2,K_2})$$\n\n$N_2$ 的第三個引數是這兩個變數的相關係數：\n\n$$\\mathrm{Corr}(-\\varepsilon_1,\\varepsilon_2)=-\\mathrm{Corr}(\\varepsilon_1,\\varepsilon_2)=-\\rho$$\n\n只有一個變數被翻轉，符號改變一次。所以 $BCN(I)=Xe^{-r\\tau}N_2(d_{2,K_1},-d_{2,K_2},-\\rho)$。" }
+        narration: "標的 1 要高、標的 2 要低。標的 1 的條件和買權一樣，標的 2 的條件和賣權一樣，所以第二個引數變成負 d 2 K 2。把第二個標準常態整個翻成相反數，它和第一個的相關係數就變成負 ρ。"
+
+      - id: l3-4-a
+        title: BCN(II)：一低一高
+        from: '\fa{1}{S_{1,T}<K_1}\ \text{且}\ \fa{2}{S_{2,T}>K_2}'
+        to: 'BCN(II)_t=Xe^{-r\tau}\cdot N_2\!\big(\fb{1}{-d_{2,K_1}},\,\fb{2}{d_{2,K_2}},\,\fb{3}{-\rho}\big)'
+        terms:
+          - { from: [1], to: [1, 3], why: bivariate-normal-cdf,
+              ask: "標的 1 要低，第一個引數為什麼是 −d₂？",
+              apply: "$S_{1,T}<K_1\\iff\\varepsilon_1<-d_{2,K_1}$，變數是 $\\varepsilon_1$（沒有翻轉），要小於 $-d_{2,K_1}$，所以 $N_2$ 的第一個引數是 $-d_{2,K_1}$。" }
+          - { from: [2], to: [2], why: bivariate-normal-cdf,
+              ask: "標的 2 要高，第二個引數為什麼是 d₂？",
+              apply: "$S_{2,T}>K_2\\iff-\\varepsilon_2<d_{2,K_2}$。這裡的變數是 $-\\varepsilon_2$，要小於 $d_{2,K_2}$，所以第二個引數是 $d_{2,K_2}$。" }
+          - { from: [1], to: [3], why: covariance-correlation,
+              ask: "這裡相關係數為什麼也是 −ρ？",
+              apply: "兩個變數是 $\\varepsilon_1$ 和 $-\\varepsilon_2$：\n\n$$\\mathrm{Corr}(\\varepsilon_1,-\\varepsilon_2)=-\\rho$$\n\n和 BCN(I) 是鏡像情形：那邊翻轉的是標的 1，這邊翻轉的是標的 2，兩者都只翻轉一個變數，相關係數都是 $-\\rho$。" }
+        narration: "反過來，標的 1 低、標的 2 高。第一個引數是負 d 2 K 1，第二個是 d 2 K 2，相關係數一樣是負 ρ。"
+
+      - id: l3-5-a
+        title: 摘要：四種合起來是整份現金
+        from: '\fa{1}{BCNC_t+BCNP_t+BCN(I)_t+BCN(II)_t}'
+        to: '\fb{1}{Xe^{-r\tau}}'
+        terms:
+          - { from: [1], to: [1], why: complement-probability,
+              ask: "為什麼四個機率加起來是 1？",
+              apply: "兩個標的各有「高於履約價」和「低於履約價」兩種狀態，共四種組合：(高,高)、(低,低)、(高,低)、(低,高)。這四個事件兩兩不相交，聯集是整個樣本空間，所以機率相加為 1：\n\n$$\\Pr(\\text{高高})+\\Pr(\\text{低低})+\\Pr(\\text{高低})+\\Pr(\\text{低高})=1$$\n\n四個合約各是 $Xe^{-r\\tau}$ 乘以其中一個事件的機率（機率用 $N_2$ 表示），所以相加得 $Xe^{-r\\tau}\\cdot1$。這也可以當成檢查公式有沒有抄錯：四個 $N_2$ 的和必須等於 1。" }
+          - { from: [1], to: [1], why: discount-factor,
+              ask: "Xe^{-rτ} 為什麼是整份合約的現值？",
+              apply: "四個合約的報酬相加：$X\\cdot(1_{\\text{高高}}+1_{\\text{低低}}+1_{\\text{高低}}+1_{\\text{低高}})=X$，不論標的怎麼走，到期都收到 $X$。確定收到的 $X$ 的現值是折現後的 $Xe^{-r\\tau}$。\n\n這和「價值相加」的結果一致，就是新式 $Xe^{-r\\tau}$。" }
+        narration: "兩個標的各自不是高就是低，四種組合互斥，也湊滿所有情形，所以四個價值加起來，就是一定收到 X 的現值。這是檢查公式有沒有抄錯的好方法，我們在驗算裡也用它對過。"
+        added: true   # 簡報 p.42 只有摘要表，沒有這條關係
+
+  # ---------------------------------------------------------------- 4 C-Brick
+  - id: l4
+    title: "4 C-Brick 選擇權"
+    source_pages: [43, 44, 45, 46, 47, 48, 49]
+    steps:
+      - id: l4-a
+        title: 收益是一塊磚
+        from: '\fa{1}{K_1<S_{1,T}<K_2}\ \text{且}\ \fa{2}{K_3<S_{2,T}<K_4}'
+        to: 'C\text{-}Brick_T=\fb{1}{X\cdot 1_{\{K_1<S_{1,T}<K_2,\ K_3<S_{2,T}<K_4\}}}'
+        terms:
+          - { from: [1, 2], to: [1], why: brick-option,
+              ask: "為什麼兩個區間合起來是一個長方形？",
+              apply: "把 $(S_{1,T},S_{2,T})$ 當成平面上的一個點。$K_1<S_{1,T}<K_2$ 是水平軸上的一段，$K_3<S_{2,T}<K_4$ 是垂直軸上的一段。兩個條件同時成立的點集合，是這兩段的乘積，也就是一個長方形：\n\n$$[K_1,K_2]\\times[K_3,K_4]$$\n\n指示函數的下標寫的就是點落在這個長方形裡。" }
+          - { from: [1, 2], to: [1], why: indicator-function,
+              ask: "為什麼報酬是 X 乘指示函數？",
+              apply: "條件成立（點在長方形內）給 $X$，否則為 0：\n\n$$X\\cdot1_{\\{K_1<S_{1,T}<K_2,\\ K_3<S_{2,T}<K_4\\}}=\\begin{cases}X,&\\text{在長方形內}\\\\0,&\\text{其他}\\end{cases}$$\n\n報酬圖是一塊高度 $X$ 的磚，形狀就是 C-Brick 的名字由來。" }
+        narration: "C-Brick 要兩個標的都落在自己的區間裡，才給 X，報酬圖像一塊磚。"
+
+      - id: l4-b
+        title: 長方形的機率：四個角加減
+        from: 'C\text{-}Brick_t=Xe^{-r\tau}\cdot\fa{1}{\Pr\!\left(K_1<S_{1,T}<K_2,\ K_3<S_{2,T}<K_4\right)}'
+        to: 'C\text{-}Brick_t=Xe^{-r\tau}\Big[\fb{1}{N_2(d^1_{K_1},d^2_{K_3},\rho)}-\fb{2}{N_2(d^1_{K_1},d^2_{K_4},\rho)}-\fb{3}{N_2(d^1_{K_2},d^2_{K_3},\rho)}+\fb{4}{N_2(d^1_{K_2},d^2_{K_4},\rho)}\Big]'
+        terms:
+          - { from: [1], to: [1, 2, 3, 4], why: rectangle-probability,
+              ask: "長方形的機率為什麼要拆成四個角加減，正負號怎麼來的？",
+              apply: "$N_2(c_1,c_2,\\rho)$ 的積分區域是一個象限 $(-\\infty,c_1)\\times(-\\infty,c_2)$，只能表示一個角落。長方形四邊都有限，要用多個象限的機率加減湊出來。\n\n令 $A_{ij}=\\Pr(S_{1,T}>K_i,\\ S_{2,T}>K_j)$。從左下角的象限出發：\n\n$$\\Pr(S_1>K_1,\\ K_3<S_2<K_4)=A_{13}-A_{14}$$\n\n（$S_2>K_3$ 的部分扣掉 $S_2>K_4$ 的部分，剩下 $K_3<S_2<K_4$。）\n\n同樣地 $\\Pr(S_1>K_2,\\ K_3<S_2<K_4)=A_{23}-A_{24}$。再把 $S_1>K_1$ 扣掉 $S_1>K_2$，留下 $K_1<S_1<K_2$：\n\n$$\\text{長方形}=(A_{13}-A_{14})-(A_{23}-A_{24})=A_{13}-A_{14}-A_{23}+A_{24}$$\n\n正負號是 $+,-,-,+$，對應新式第 1 至 4 項。" }
+          - { from: [1], to: [1, 2, 3, 4], why: bivariate-normal-cdf,
+              ask: "每個 A 為什麼換成 N₂(d, d, ρ)？",
+              apply: "每個 $A_{ij}=\\Pr(S_{1,T}>K_i,\\ S_{2,T}>K_j)$ 就是 BCNC 的機率部分（上一節）：\n\n$$A_{ij}=N_2(d^1_{K_i},\\ d^2_{K_j},\\ \\rho)$$\n\n$d^1_{K_i}$ 是標的 1 的 $d_2$（履約價 $K_i$），$d^2_{K_j}$ 是標的 2 的 $d_2$（履約價 $K_j$）。把四個 $A_{ij}$ 各自換成 $N_2$，再乘上 $Xe^{-r\\tau}$，就是新式。" }
+        narration: "區間機率不能直接寫成一個 N 二。簡報第 46 到 48 頁 把積分上下限拆成四塊。想法和算長方形面積一樣：先取最大的那塊，扣掉兩條多算的邊，左下角被扣了兩次，要加回來一次。每一塊都是 N 二，所以價值是四項加減。這裡 d 上標 1 和 2 表示用的是標的 1 或標的 2 的 d 2。"
+
+      - id: l4-c
+        title: 用買賣 BCNC 複製
+        from: '\fa{1}{N_2(d^1_{K_1},d^2_{K_3})}-\fa{2}{N_2(d^1_{K_1},d^2_{K_4})}-\fa{3}{N_2(d^1_{K_2},d^2_{K_3})}+\fa{4}{N_2(d^1_{K_2},d^2_{K_4})}'
+        to: '\fb{1}{+BCNC(K_1,K_3)}\ \fb{2}{-BCNC(K_1,K_4)}\ \fb{3}{-BCNC(K_2,K_3)}\ \fb{4}{+BCNC(K_2,K_4)}'
+        terms:
+          - { from: [1], to: [1], why: brick-option,
+              ask: "第 1 項為什麼是 +BCNC(K₁,K₃)？",
+              apply: "$Xe^{-r\\tau}N_2(d^1_{K_1},d^2_{K_3},\\rho)$ 和 BCNC 的價值公式 $Xe^{-r\\tau}N_2(d_{2,K_1},d_{2,K_2},\\rho)$ 完全相同形式，只是履約價是 $(K_1,K_3)$。所以這一項就是履約價 $(K_1,K_3)$ 的 BCNC，符號維持 $+$。" }
+          - { from: [2], to: [2], why: brick-option,
+              ask: "第 2 項的負號怎麼對應？",
+              apply: "$-Xe^{-r\\tau}N_2(d^1_{K_1},d^2_{K_4},\\rho)$ 是履約價 $(K_1,K_4)$ 的 BCNC 乘上 $-1$，即賣出一份履約價 $(K_1,K_4)$ 的 BCNC。複製部位裡，負號代表賣空這一份。" }
+          - { from: [3], to: [3], why: brick-option,
+              ask: "第 3 項為什麼也是賣空？",
+              apply: "$-Xe^{-r\\tau}N_2(d^1_{K_2},d^2_{K_3},\\rho)$ 是履約價 $(K_2,K_3)$ 的 BCNC，符號 $-$，所以賣出一份。它對應包含排除裡「扣掉 $S_1>K_2$ 的那一半」。" }
+          - { from: [4], to: [4], why: brick-option,
+              ask: "第 4 項為什麼是買進？",
+              apply: "$+Xe^{-r\\tau}N_2(d^1_{K_2},d^2_{K_4},\\rho)$ 是履約價 $(K_2,K_4)$ 的 BCNC，符號 $+$，買進一份。它補回前兩次扣除時多扣了一次的右上角（兩個都高於 $K_2,K_4$ 的區域被扣了兩次，要加回一次）。\n\n所以 C-Brick $=BCNC(K_1,K_3)-BCNC(K_1,K_4)-BCNC(K_2,K_3)+BCNC(K_2,K_4)$，買兩個、賣兩個。" }
+        narration: "每一項乘上 X 和折現因子，剛好是一個二元素現金或無償買權，履約價是括號裡那兩個。所以 C-Brick 就是買兩個、賣兩個 BCNC，簡報第 44 頁 最後一行寫的是這件事。"
+
+      - id: l4-d
+        title: δ₁
+        from: 'C\text{-}Brick_t=Xe^{-r\tau}\Big[\fa{1}{N_2(d^1_{K_1},d^2_{K_3})}-\fa{2}{N_2(d^1_{K_1},d^2_{K_4})}-\fa{3}{N_2(d^1_{K_2},d^2_{K_3})}+\fa{4}{N_2(d^1_{K_2},d^2_{K_4})}\Big]'
+        to: '\delta_1=\dfrac{Xe^{-r\tau}}{S_{1,t}\sigma_1\sqrt\tau}\Big[\fb{1}{n(d^1_{K_1})N\!\left(\tfrac{d^2_{K_3}-\rho d^1_{K_1}}{\sqrt{1-\rho^2}}\right)}-\fb{2}{n(d^1_{K_1})N\!\left(\tfrac{d^2_{K_4}-\rho d^1_{K_1}}{\sqrt{1-\rho^2}}\right)}-\fb{3}{n(d^1_{K_2})N\!\left(\tfrac{d^2_{K_3}-\rho d^1_{K_2}}{\sqrt{1-\rho^2}}\right)}+\fb{4}{n(d^1_{K_2})N\!\left(\tfrac{d^2_{K_4}-\rho d^1_{K_2}}{\sqrt{1-\rho^2}}\right)}\Big]'
+        terms:
+          - { from: [1], to: [1], why: chain-rule,
+              ask: "第 1 項的 n·N 是怎麼來的？",
+              apply: "價值裡的 $Xe^{-r\\tau}N_2(d^1_{K_1},d^2_{K_3},\\rho)$ 對 $S_{1,t}$ 微分，正好是 BCNC 的 $\\delta_1$（把 $K_2\\to K_3$ 換成對應履約價）：\n\n$$Xe^{-r\\tau}\\frac{n(d^1_{K_1})}{S_{1,t}\\sigma_1\\sqrt\\tau}N\\!\\Big(\\frac{d^2_{K_3}-\\rho\\,d^1_{K_1}}{\\sqrt{1-\\rho^2}}\\Big)$$\n\n微分只觸及第一個引數 $d^1_{K_1}$（含 $S_{1,t}$），推導見 BCNC 的 $\\delta_1$。把共同係數 $\\dfrac{Xe^{-r\\tau}}{S_{1,t}\\sigma_1\\sqrt\\tau}$ 提到括號外，剩下 $n\\cdot N$ 就是新式第 1 項。" }
+          - { from: [2], to: [2], why: chain-rule,
+              ask: "第 2 項為什麼只是換 K₄ 並帶負號？",
+              apply: "微分是線性運算，原式第 2 項 $-N_2(d^1_{K_1},d^2_{K_4})$ 的微分就是 $-1$ 乘「$d^2_{K_3}$ 換成 $d^2_{K_4}$ 的第 1 項」：\n\n$$-\\,n(d^1_{K_1})\\,N\\!\\Big(\\frac{d^2_{K_4}-\\rho d^1_{K_1}}{\\sqrt{1-\\rho^2}}\\Big)$$\n\n第一個引數仍是 $d^1_{K_1}$，所以 $n(d^1_{K_1})$ 不變，只有條件機率裡的 $d^2$ 換成 $K_4$ 的。" }
+          - { from: [3], to: [3], why: chain-rule,
+              ask: "第 3 項是什麼對應？",
+              apply: "原式第 3 項是 $-N_2(d^1_{K_2},d^2_{K_3})$，第一個引數是 $d^1_{K_2}$，微分得\n\n$$-\\,n(d^1_{K_2})\\,N\\!\\Big(\\frac{d^2_{K_3}-\\rho d^1_{K_2}}{\\sqrt{1-\\rho^2}}\\Big)$$\n\n和第 1 項比，是把 $K_1\\to K_2$、並加上原式的負號。" }
+          - { from: [4], to: [4], why: chain-rule,
+              ask: "第 4 項為什麼是正號？",
+              apply: "原式第 4 項是 $+N_2(d^1_{K_2},d^2_{K_4})$，微分後保留正號：\n\n$$+\\,n(d^1_{K_2})\\,N\\!\\Big(\\frac{d^2_{K_4}-\\rho d^1_{K_2}}{\\sqrt{1-\\rho^2}}\\Big)$$\n\n四項的正負號 $+,-,-,+$ 與原式一致，因為微分不改變係數的正負號。" }
+        narration: "四項各自對 S 1 微分，用的就是 BCNC 那個 delta 的結果，加減號照搬。S 2 的 delta 對稱。簡報第 49 頁 第二個 delta 的分母寫成對 S 1 微分，應該是對 S 2，式子本身是對的。"
+
+  # ---------------------------------------------------------------- 5 二元素資產或無償
+  - id: l5
+    title: "5 二元素資產或無償選擇權"
+    source_pages: [50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77]
+    steps:
+      - id: l5-0-a
+        title: 測度轉換：Q 換成 R
+        from: '\fa{1}{dw^Q_{1}=dw^R_{1}+\sigma_1\,dt},\qquad\fa{2}{dw^Q_{2}=dw^R_{2}+\rho\sigma_1\,dt}'
+        to: '\dfrac{dS_1}{S_1}=\fb{1}{(r+\sigma_1^2)}\,dt+\sigma_1\,dw^R_{1},\qquad\dfrac{dS_2}{S_2}=\fb{2}{(r+\rho\sigma_1\sigma_2)}\,dt+\sigma_2\,dw^R_{2}'
+        terms:
+          - { from: [1], to: [1], why: girsanov-theorem,
+              ask: "換測度為什麼讓 dw₁ 多出 σ₁dt 的漂移？",
+              apply: "換測度用 Girsanov 定理。$Q\\to R$ 的密度過程是\n\n$$Z_t=E^Q\\!\\Big[\\frac{e^{-rT}S_{1,T}}{S_{1,0}}\\Big|\\mathcal F_t\\Big]=\\frac{e^{-rt}S_{1,t}}{S_{1,0}}$$\n\n($e^{-rt}S_{1,t}$ 在 $Q$ 下是鞅)。$Q$ 下 $\\dfrac{dS_1}{S_1}=r\\,dt+\\sigma_1dw^Q_1$，所以 $\\dfrac{dZ}{Z}=\\sigma_1\\,dw^Q_1$。\n\nGirsanov：若 $\\dfrac{dZ}{Z}=\\theta\\,dw^Q$，則 $dw^R=dw^Q-\\theta\\,dt$ 是 $R$ 下的布朗運動。這裡 $\\theta=\\sigma_1$：\n\n$$dw^R_1=dw^Q_1-\\sigma_1dt\\iff dw^Q_1=dw^R_1+\\sigma_1dt$$\n\n代入股價：\n\n$$\\frac{dS_1}{S_1}=r\\,dt+\\sigma_1(dw^R_1+\\sigma_1dt)=(r+\\sigma_1^2)\\,dt+\\sigma_1dw^R_1$$\n\n漂移多出的 $\\sigma_1^2$，就是新式第 1 項括號裡 $r+\\sigma_1^2$ 的來源。" }
+          - { from: [2], to: [2], why: girsanov-theorem,
+              ask: "標的 2 的漂移為什麼是 r+ρσ₁σ₂？",
+              apply: "同一個密度過程。標的 2 的布朗運動 $w_2$ 也要換成 $R$ 下的，漂移修正量是 $w_2$ 與 $\\ln Z$ 的共變異數，共變異數為 $d\\langle w_2,\\ \\sigma_1w_1\\rangle=\\sigma_1\\rho\\,dt$。所以\n\n$$dw^R_2=dw^Q_2-\\rho\\sigma_1dt\\iff dw^Q_2=dw^R_2+\\rho\\sigma_1dt$$\n\n代入 $Q$ 下的標的 2：\n\n$$\\frac{dS_2}{S_2}=r\\,dt+\\sigma_2(dw^R_2+\\rho\\sigma_1dt)=(r+\\rho\\sigma_1\\sigma_2)\\,dt+\\sigma_2dw^R_2$$\n\n這就是新式第 2 項括號的 $r+\\rho\\sigma_1\\sigma_2$。" }
+          - { from: [2], to: [2], why: covariance-correlation,
+              ask: "為什麼 dw₂ 的漂移修正只和 ρσ₁ 有關？",
+              apply: "Girsanov 的漂移修正，等於該布朗運動與密度過程對數的瞬時共變異數。密度過程只由 $w_1$ 驅動：$d\\ln Z\\approx\\sigma_1dw_1$。\n\n把 $w_2$ 拆成與 $w_1$ 相關的部分和獨立部分：$dw_2=\\rho\\,dw_1+\\sqrt{1-\\rho^2}\\,dw_\\perp$，$w_\\perp$ 與 $w_1$ 獨立。獨立部分和密度過程沒有共變異數，不被修正；與 $w_1$ 相關的部分按比例 $\\rho$ 被修正：\n\n$$dw_2\\,dw_1=\\rho\\,dt\\ \\Rightarrow\\ \\text{修正量}=\\sigma_1\\cdot\\rho\\,dt$$\n\n檢查兩個極端：$\\rho=0$ 時 $w_2$ 與標的 1 無關，漂移不變；$\\rho=1$ 時 $w_2=w_1$，修正量就是 $\\sigma_1$，與標的 1 一致。" }
+        narration: "資產或無償的價值，期望值裡多乘了標的 1 的股價，所以要把計價單位換成標的 1，也就是 R 測度。換測度以後，布朗運動多了一個漂移。標的 1 自己的漂移多了西格瑪 1 平方，標的 2 因為跟標的 1 的相關係數是 ρ，多了 ρ 西格瑪 1 西格瑪 2。簡報第 51 頁 的圖把標的 2 的漂移寫成 r 減二分之一西格瑪 2 平方加 ρ 西格瑪 1 西格瑪 2，那是取對數以後的漂移，股價本身的漂移是 r 加 ρ 西格瑪 1 西格瑪 2，這裡照這個寫。"
+        added: true   # 簡報 p.51–52 的 dS_2/S_2 與自己的指數式不一致
+
+      - id: l5-1-a
+        title: BANC 的價值化成 R 測度下的機率
+        from: 'BANC_t=\fa{1}{e^{-r\tau}E^Q\!\left[S_{1,T}\,1_{\{S_{1,T}>K_1,\ S_{2,T}>K_2\}}\Big|\mathcal F_t\right]}'
+        to: 'BANC_t=\fb{1}{S_{1,t}}\cdot\fb{2}{\Pr{}^R\!\left(S_{1,T}>K_1,\ S_{2,T}>K_2\Big|\mathcal F_t\right)}'
+        terms:
+          - { from: [1], to: [1, 2], why: numeraire,
+              ask: "為什麼以標的 1 為單位，期望值裡就只剩指示函數？",
+              apply: "計價單位定價定理：以 $S_1$ 為計價單位，任何可交易資產 $V$ 的比值 $V_t/S_{1,t}$ 在對應測度 $R$ 下是鞅：\n\n$$\\frac{V_t}{S_{1,t}}=E^R\\!\\Big[\\frac{V_T}{S_{1,T}}\\Big|\\mathcal F_t\\Big]$$\n\nBANC 到期報酬 $V_T=S_{1,T}\\cdot1_{\\{\\cdot\\}}$，所以 $\\dfrac{V_T}{S_{1,T}}=1_{\\{\\cdot\\}}$，$S_{1,T}$ 和 $S_{1,t}$ 的比值把股價本身吃掉，不必再算 $S_{1,T}$ 的分配。於是 $V_t=S_{1,t}\\,E^R[1_{\\{\\cdot\\}}\\mid\\mathcal F_t]$。$S_{1,t}$ 是新式第 1 項，$E^R[\\cdot]$ 是第 2 項（寫成機率）。" }
+          - { from: [1], to: [2], why: change-of-measure,
+              ask: "換測度時，那個密度是怎麼把 S₁,T 消掉的？",
+              apply: "用同一件事的 Radon-Nikodym 寫法。定義 $\\dfrac{dR}{dQ}=\\dfrac{e^{-r\\tau}S_{1,T}}{S_{1,t}}$（$\\mathcal F_t$ 條件下期望值為 1）。對任意隨機變數 $Y$，$E^R[Y]=E^Q\\big[\\tfrac{dR}{dQ}Y\\big]$，所以\n\n$$e^{-r\\tau}E^Q\\big[S_{1,T}\\,1_{\\{\\cdot\\}}\\big]=S_{1,t}\\,E^Q\\!\\Big[\\frac{e^{-r\\tau}S_{1,T}}{S_{1,t}}\\,1_{\\{\\cdot\\}}\\Big]=S_{1,t}\\,E^R\\big[1_{\\{\\cdot\\}}\\big]$$\n\n左邊 $S_{1,T}$ 乘折現因子，正好等於 $S_{1,t}$ 乘密度，密度吸收了這兩個因子。右邊的期望值換成 $R$ 測度，指示函數的期望值是機率 $\\Pr^R(S_{1,T}>K_1,S_{2,T}>K_2)$。" }
+        narration: "二元素資產或無償買權，兩個標的都要超過履約價，才給一份標的 1。和單一標的一樣，把 S 1 T 乘折現因子除以 S 1 t 當密度，換到 R 測度，S 1 t 提出來，剩下 R 測度下的聯合機率。"
+
+      - id: l5-1-b
+        title: 價值：N₂ 的引數換成 f 和 g
+        from: '\fa{1}{\ln S_{1,T}\ \text{在 R 下的漂移 }\left(r+\tfrac12\sigma_1^2\right)\tau},\quad\fa{2}{\ln S_{2,T}\ \text{在 R 下的漂移 }\left(r-\tfrac12\sigma_2^2+\rho\sigma_1\sigma_2\right)\tau}'
+        to: 'BANC_t=S_{1,t}\cdot N_2\!\big(\fb{1}{f_{1,K_1}},\,\fb{2}{g_{1,K_2}},\,\rho\big)'
+        terms:
+          - { from: [1], to: [1], why: bivariate-normal-cdf,
+              ask: "引數 f 是怎麼整理出來的？",
+              apply: "$R$ 下 $\\dfrac{dS_1}{S_1}=(r+\\sigma_1^2)dt+\\sigma_1dw^R_1$。Itô 公式對 $\\ln S_1$ 多出 $-\\tfrac12\\sigma_1^2$：\n\n$$\\ln S_{1,T}=\\ln S_{1,t}+\\big(r+\\sigma_1^2-\\tfrac12\\sigma_1^2\\big)\\tau+\\sigma_1\\sqrt\\tau\\,\\varepsilon_1=\\ln S_{1,t}+\\big(r+\\tfrac12\\sigma_1^2\\big)\\tau+\\sigma_1\\sqrt\\tau\\,\\varepsilon_1$$\n\n事件 $S_{1,T}>K_1$ 取對數、移項、除以 $\\sigma_1\\sqrt\\tau$ 並乘 $-1$（與前面的現金或無償相同）：\n\n$$-\\varepsilon_1<\\frac{\\ln(S_{1,t}/K_1)+(r+\\frac12\\sigma_1^2)\\tau}{\\sigma_1\\sqrt\\tau}=f_{1,K_1}$$\n\n這就是 $N_2$ 的第一個引數。與現金或無償的 $d_2$ 的差別，只在漂移，這裡是 $r+\\tfrac12\\sigma_1^2$，現金或無償是 $r-\\tfrac12\\sigma_1^2$。" }
+          - { from: [2], to: [2], why: bivariate-normal-cdf,
+              ask: "引數 g 的漂移裡為什麼有 ρσ₁σ₂，最後怎麼合成 N₂？",
+              apply: "標的 2 在 $R$ 下 $\\dfrac{dS_2}{S_2}=(r+\\rho\\sigma_1\\sigma_2)dt+\\sigma_2dw^R_2$，取對數：\n\n$$\\ln S_{2,T}=\\ln S_{2,t}+\\big(r+\\rho\\sigma_1\\sigma_2-\\tfrac12\\sigma_2^2\\big)\\tau+\\sigma_2\\sqrt\\tau\\,\\varepsilon_2$$\n\n同樣整理 $S_{2,T}>K_2$：\n\n$$-\\varepsilon_2<\\frac{\\ln(S_{2,t}/K_2)+(r-\\frac12\\sigma_2^2+\\rho\\sigma_1\\sigma_2)\\tau}{\\sigma_2\\sqrt\\tau}=g_{1,K_2}$$\n\n兩個條件變成 $\\Pr(-\\varepsilon_1<f,\\ -\\varepsilon_2<g)$。$(-\\varepsilon_1,-\\varepsilon_2)$ 的相關係數仍是 $\\rho$（兩個變數同時翻轉），所以機率是 $N_2(f_{1,K_1},g_{1,K_2},\\rho)$。價值為 $S_{1,t}\\cdot N_2(f,g,\\rho)$。" }
+        narration: "和現金或無償買權同樣的步驟，只是用 R 測度下對數股價的平均。標的 1 的平均是 r 加二分之一西格瑪 1 平方，這樣整理出 f。標的 2 的平均是 r 減二分之一西格瑪 2 平方加 ρ 西格瑪 1 西格瑪 2，整理出 g。價值是 S 1 t 乘 N 二 f，g，ρ。"
+
+      - id: l5-1-c
+        title: δ₁ 和 δ₂
+        from: 'BANC_t=\fa{1}{S_{1,t}}\cdot\fa{2}{N_2(f_{1,K_1},g_{1,K_2},\rho)}'
+        to: '\delta_1=\fb{1}{N_2(f_{1,K_1},g_{1,K_2},\rho)}+\fb{2}{\dfrac{n(f_{1,K_1})}{\sigma_1\sqrt\tau}N\!\left(\dfrac{g_{1,K_2}-\rho f_{1,K_1}}{\sqrt{1-\rho^2}}\right)},\quad\delta_2=\fb{3}{\dfrac{S_{1,t}}{S_{2,t}}\dfrac{n(g_{1,K_2})}{\sigma_2\sqrt\tau}N\!\left(\dfrac{f_{1,K_1}-\rho g_{1,K_2}}{\sqrt{1-\rho^2}}\right)}'
+        terms:
+          - { from: [1, 2], to: [1, 2], why: product-rule,
+              ask: "為什麼 δ₁ 用乘法微分，δ₂ 卻不需要？",
+              apply: "價值 $S_{1,t}\\,N_2(f_{1,K_1},g_{1,K_2},\\rho)$ 中，$S_{1,t}$ 出現兩次：前面的係數，以及 $f_{1,K_1}$ 裡的 $\\ln S_{1,t}$。所以 $\\delta_1$ 要兩個地方都微分：\n\n$$\\delta_1=\\underbrace{1\\cdot N_2(f,g,\\rho)}_{\\text{第 1 項}}+S_{1,t}\\,\\frac{\\partial N_2}{\\partial S_{1,t}}\\ \\ (\\text{第 2 項})$$\n\n$\\delta_2$ 對 $S_{2,t}$ 微分，$S_{1,t}$ 與 $S_{2,t}$ 無關，是常數，沒有「微分前一個因子」這一塊，只有 $S_{1,t}\\,\\dfrac{\\partial N_2}{\\partial S_{2,t}}$，這就是新式第 3 項的來源。" }
+          - { from: [2], to: [2, 3], why: chain-rule,
+              ask: "S₁ 在 δ₁ 裡被約掉，在 δ₂ 裡為什麼留下變成 S₁/S₂？",
+              apply: "連鎖律。$\\delta_1$：\n\n$$S_{1,t}\\cdot n(f)\\,N(\\cdot)\\cdot\\frac{\\partial f}{\\partial S_{1,t}}=S_{1,t}\\,n(f)N(\\cdot)\\cdot\\frac1{S_{1,t}\\sigma_1\\sqrt\\tau}=\\frac{n(f)}{\\sigma_1\\sqrt\\tau}N\\!\\Big(\\frac{g-\\rho f}{\\sqrt{1-\\rho^2}}\\Big)$$\n\n微分的是 $S_{1,t}$ 自己，$\\dfrac{\\partial f}{\\partial S_{1,t}}=\\dfrac1{S_{1,t}\\sigma_1\\sqrt\\tau}$ 帶了分母 $S_{1,t}$，與前面的 $S_{1,t}$ 約掉。\n\n$\\delta_2$：微分對象是 $S_{2,t}$，$\\dfrac{\\partial g}{\\partial S_{2,t}}=\\dfrac1{S_{2,t}\\sigma_2\\sqrt\\tau}$，分母是 $S_{2,t}$，與前面的 $S_{1,t}$ 不同，約不掉：\n\n$$S_{1,t}\\,n(g)N\\!\\Big(\\frac{f-\\rho g}{\\sqrt{1-\\rho^2}}\\Big)\\cdot\\frac1{S_{2,t}\\sigma_2\\sqrt\\tau}=\\frac{S_{1,t}}{S_{2,t}}\\frac{n(g)}{\\sigma_2\\sqrt\\tau}N(\\cdot)$$\n\n其中 $N_2$ 對某個引數的偏導是 $n(\\text{該引數})\\cdot N(\\text{另一引數的條件})$，推導見現金或無償那一節。" }
+        narration: "S 1 本身在前面，又出現在 f 裡，所以 delta 1 用乘法微分：第一項是 N 二，第二項是 S 1 乘 N 二 對 f 的微分。S 1 約掉以後，只剩 n f 除以西格瑪 1 根號剩餘期限。delta 2 只有 g 跟 S 2 有關，但 S 1 t 還留在前面，要除以 S 2 t。簡報第 57 頁 的 delta 2 少了 S 1 比 S 2，分母也寫成西格瑪 1，這是印錯，我們照正確的寫，並用有限差分核對過。"
+        added: true   # δ_2 簡報 p.57 有誤（見 verify/ch09_lecture.py）
+
+      - id: l5-1-d
+        title: 漸近性
+        from: '\fa{1}{K_1\to0},\qquad\fa{2}{K_1\to\infty}'
+        to: '\fb{1}{BANC_t\to S_{1,t}N(g_{1,K_2})},\qquad\fb{2}{BANC_t\to0}'
+        terms:
+          - { from: [1], to: [1], why: limit-of-sequence,
+              ask: "K₁→0 時為什麼只剩單一標的 2 的公式？",
+              apply: "$K_1\\to0$ 時 $f_{1,K_1}=\\dfrac{\\ln(S_{1,t}/K_1)+\\cdots}{\\sigma_1\\sqrt\\tau}\\to+\\infty$。聯合機率 $N_2(f,g,\\rho)=\\Pr(-\\varepsilon_1<f,\\ -\\varepsilon_2<g)$，第一個事件的機率趨近 1，所以\n\n$$N_2(+\\infty,g,\\rho)=\\Pr(-\\varepsilon_2<g)=N(g)$$\n\n價值趨近 $S_{1,t}N(g_{1,K_2})$。意義：標的 1 的條件恆成立，剩下單一標的 2 的條件，但拿到的仍是一份標的 1，所以係數保留 $S_{1,t}$。" }
+          - { from: [2], to: [2], why: limit-of-sequence,
+              ask: "K₁→∞ 時為什麼價值是 0？",
+              apply: "$K_1\\to\\infty$ 時 $f_{1,K_1}\\to-\\infty$，$N_2(-\\infty,g,\\rho)=\\Pr(-\\varepsilon_1<-\\infty,\\cdots)=0$，所以 $BANC_t\\to S_{1,t}\\cdot0=0$。標的 1 永遠達不到 $K_1$，條件不可能成立，合約不給任何東西。" }
+        narration: "和現金或無償買權的道理相同：K 1 趨近零，第一個條件一定成立，剩下單一標的 2 的條件，價值是 S 1 乘 N g。K 1 趨近無窮大，價值是零。"
+
+      - id: l5-2-a
+        title: BANP：兩個引數變號
+        from: '\fa{1}{S_{1,T}<K_1\ \text{且}\ S_{2,T}<K_2}'
+        to: 'BANP_t=S_{1,t}\cdot N_2\!\big(\fb{1}{-f_{1,K_1}},\,\fb{2}{-g_{1,K_2}},\,\rho\big)'
+        terms:
+          - { from: [1], to: [1, 2], why: bivariate-normal-cdf,
+              ask: "S<K 為什麼讓兩個引數都變號，ρ 卻不變？",
+              apply: "與現金或無償賣權同一套：\n\n$$S_{1,T}<K_1\\iff\\varepsilon_1<-f_{1,K_1},\\qquad S_{2,T}<K_2\\iff\\varepsilon_2<-g_{1,K_2}$$\n\n這裡變數是 $\\varepsilon_i$ 本身（沒有乘 $-1$），所以 $N_2$ 的引數直接讀成 $-f$ 和 $-g$。\n\n相關係數：$\\mathrm{Corr}(\\varepsilon_1,\\varepsilon_2)=\\rho$，兩個變數都沒有被翻轉，所以 $\\rho$ 保持。\n\n也可以從買權型推：$\\Pr(\\varepsilon_1>f,\\varepsilon_2>g)=\\Pr(-\\varepsilon_1<-f,\\ -\\varepsilon_2<-g)=N_2(-f,-g,\\rho)$，$(-\\varepsilon_1,-\\varepsilon_2)$ 同時翻轉，$\\rho$ 也不變。兩種推法結果一樣。價值是 $S_{1,t}\\cdot N_2(-f,-g,\\rho)$。" }
+        narration: "賣權型，不等號反過來，N 二 的兩個引數都變號，ρ 不變。這和現金或無償賣權一樣。"
+
+      - id: l5-3-a
+        title: BAN(I)：一高一低
+        from: '\fa{1}{S_{1,T}>K_1}\ \text{且}\ \fa{2}{S_{2,T}<K_2}'
+        to: 'BAN(I)_t=S_{1,t}\cdot N_2\!\big(\fb{1}{f_{1,K_1}},\,\fb{2}{-g_{1,K_2}},\,\fb{3}{-\rho}\big)'
+        terms:
+          - { from: [1], to: [1], why: bivariate-normal-cdf,
+              ask: "標的 1 要高，第一個引數為什麼不變號？",
+              apply: "$S_{1,T}>K_1\\iff-\\varepsilon_1<f_{1,K_1}$，聯合機率裡的第一個變數是 $-\\varepsilon_1$，要小於 $f_{1,K_1}$，所以 $N_2$ 的第一個引數是 $f_{1,K_1}$，不用變號。" }
+          - { from: [2], to: [2, 3], why: bivariate-normal-cdf,
+              ask: "標的 2 要低，為什麼引數變成 −g，ρ 變成 −ρ？",
+              apply: "$S_{2,T}<K_2\\iff\\varepsilon_2<-g_{1,K_2}$，第二個變數是 $\\varepsilon_2$，要小於 $-g_{1,K_2}$，所以第二個引數是 $-g_{1,K_2}$。\n\n兩個變數是 $-\\varepsilon_1$ 和 $\\varepsilon_2$：\n\n$$\\mathrm{Corr}(-\\varepsilon_1,\\varepsilon_2)=-\\rho$$\n\n只翻轉一個，相關係數變號。所以 $BAN(I)_t=S_{1,t}\\,N_2(f_{1,K_1},-g_{1,K_2},-\\rho)$。這裡的 $f$ 要用 $r+\\tfrac12\\sigma_1^2$ 的版本（簡報證明裡寫成減號是印錯）。" }
+        narration: "標的 1 要高、標的 2 要低，第二個引數變號，相關係數變成負 ρ。簡報第 66 頁 的結果是對的，但 第 67 和 68 頁 的證明，f 裡面寫成 r 減二分之一西格瑪 1 平方，應該是加。用證明裡的寫法算，結果和蒙地卡羅差很多，我們在驗算裡看過了。"
+        added: true   # 簡報 p.67–68 證明中 f 的符號有誤
+
+      - id: l5-4-a
+        title: BAN(II)：一低一高
+        from: '\fa{1}{S_{1,T}<K_1}\ \text{且}\ \fa{2}{S_{2,T}>K_2}'
+        to: 'BAN(II)_t=S_{1,t}\cdot N_2\!\big(\fb{1}{-f_{1,K_1}},\,\fb{2}{g_{1,K_2}},\,\fb{3}{-\rho}\big)'
+        terms:
+          - { from: [1], to: [1, 3], why: bivariate-normal-cdf,
+              ask: "標的 1 要低，第一個引數為什麼是 −f，相關係數怎麼變？",
+              apply: "$S_{1,T}<K_1\\iff\\varepsilon_1<-f_{1,K_1}$，變數是 $\\varepsilon_1$，要小於 $-f_{1,K_1}$，所以第一個引數是 $-f_{1,K_1}$。\n\n這一題的另一個變數是 $-\\varepsilon_2$（標的 2 要高），所以兩個變數是 $\\varepsilon_1$ 和 $-\\varepsilon_2$，$\\mathrm{Corr}(\\varepsilon_1,-\\varepsilon_2)=-\\rho$，這就是新式第 3 項的 $-\\rho$。" }
+          - { from: [2], to: [2], why: bivariate-normal-cdf,
+              ask: "標的 2 要高，第二個引數為什麼是 g？",
+              apply: "$S_{2,T}>K_2\\iff-\\varepsilon_2<g_{1,K_2}$，變數是 $-\\varepsilon_2$，要小於 $g_{1,K_2}$，所以第二個引數是 $g_{1,K_2}$，不變號。" }
+        narration: "標的 1 低、標的 2 高。第一個引數負 f，第二個 g，相關係數一樣是負 ρ。第 73、74 頁 的證明有同樣的符號錯誤，結果 第 72 頁 是對的。"
+        added: true
+
+      - id: l5-5-a
+        title: 摘要：四種合起來是一份標的 1
+        from: '\fa{1}{BANC_t+BANP_t+BAN(I)_t+BAN(II)_t}'
+        to: '\fb{1}{S_{1,t}}'
+        terms:
+          - { from: [1], to: [1], why: complement-probability,
+              ask: "為什麼四個機率加起來是 1，價值加起來是 S₁？",
+              apply: "四種組合 (高高)、(低低)、(高低)、(低高) 互斥且涵蓋所有情形，機率相加為 1。每個價值是 $S_{1,t}$ 乘對應機率（在 $R$ 下），所以\n\n$$BANC+BANP+BAN(I)+BAN(II)=S_{1,t}\\big[\\Pr(\\text{高高})+\\Pr(\\text{低低})+\\Pr(\\text{高低})+\\Pr(\\text{低高})\\big]=S_{1,t}$$\n\n四個機率相加是同一個測度 $R$ 下的總機率，所以必為 1。" }
+          - { from: [1], to: [1], why: asset-or-nothing-option,
+              ask: "為什麼這等於「一份標的 1」的現值？",
+              apply: "四個合約的到期報酬都是 $S_{1,T}\\cdot1_{\\text{某事件}}$，四個指示函數相加為 1：\n\n$$S_{1,T}(1_{\\text{高高}}+1_{\\text{低低}}+1_{\\text{高低}}+1_{\\text{低高}})=S_{1,T}$$\n\n不管兩個標的怎麼走，到期都拿到一份標的 1。一份標的 1 在 $t$ 時的價格就是 $S_{1,t}$，與上一個 term 的價值相加一致。" }
+        narration: "四種組合互斥又湊滿所有情形，所以不管兩個標的怎麼走，加起來都是拿到一份標的 1，現值是 S 1 t。簡報第 77 頁 的摘要表有各種履約價推到極端時的結果，都和單一標的的 N g、N 負 f 這些相符。"
+        added: true
+
+  # ---------------------------------------------------------------- 6 A-Brick
+  - id: l6
+    title: "6 A-Brick 選擇權"
+    source_pages: [78, 79, 80, 81, 82, 83, 84, 85]
+    steps:
+      - id: l6-a
+        title: 價值：四項 N₂，前面乘 S₁
+        from: 'A\text{-}Brick_t=\fa{1}{e^{-r\tau}E^Q\!\left[S_{1,T}\,1_{\{K_1<S_{1,T}<K_2,\ K_3<S_{2,T}<K_4\}}\Big|\mathcal F_t\right]}'
+        to: 'A\text{-}Brick_t=S_{1,t}\Big[\fb{1}{N_2(f_{K_1},g_{K_3},\rho)}-\fb{2}{N_2(f_{K_1},g_{K_4},\rho)}-\fb{3}{N_2(f_{K_2},g_{K_3},\rho)}+\fb{4}{N_2(f_{K_2},g_{K_4},\rho)}\Big]'
+        terms:
+          - { from: [1], to: [1, 2, 3, 4], why: numeraire,
+              ask: "為什麼四項前面共用 S₁,t？",
+              apply: "A-Brick 的報酬含 $S_{1,T}$，和資產或無償一樣，以標的 1 為計價單位：\n\n$$e^{-r\\tau}E^Q\\big[S_{1,T}1_{\\{\\cdot\\}}\\big]=S_{1,t}\\,E^R\\big[1_{\\{\\cdot\\}}\\big]=S_{1,t}\\,\\Pr{}^R(\\text{長方形})$$\n\n換測度（上一節）把 $S_{1,T}$ 和折現因子吃掉，$S_{1,t}$ 是 $t$ 時已知量，提到最前面，與長方形機率相乘。所以新式的 $S_{1,t}$ 對整個括號共用。" }
+          - { from: [1], to: [1, 2, 3, 4], why: rectangle-probability,
+              ask: "長方形機率怎麼拆成四個 N₂？",
+              apply: "和 C-Brick 一樣用包含排除。令 $B_{ij}=\\Pr^R(S_{1,T}>K_i,\\ S_{2,T}>K_j)=N_2(f_{K_i},g_{K_j},\\rho)$：\n\n$$\\Pr{}^R(K_1<S_1<K_2,\\ K_3<S_2<K_4)=B_{13}-B_{14}-B_{23}+B_{24}$$\n\n推導：$K_3<S_2<K_4$ 的機率是 $S_2>K_3$ 扣掉 $S_2>K_4$，對 $S_1$ 同理。這與 C-Brick 的結構完全相同，只是 $N_2$ 的引數從 $d_2$ 換成 $R$ 下的 $f,g$。" }
+          - { from: [1], to: [1, 2, 3, 4], why: brick-option,
+              ask: "這個合約的形狀和 brick-option 的定義怎麼對上？",
+              apply: "brick 選擇權的報酬是長方形區域內給一個量、區域外為 0。A-Brick 給的量是標的 1 的價值 $S_{1,T}$（C-Brick 給固定現金 $X$）。\n\n所以 $A\\text{-}Brick_T=S_{1,T}\\cdot1_{\\{K_1<S_{1,T}<K_2,\\ K_3<S_{2,T}<K_4\\}}$，區域和 C-Brick 相同。長方形的四個角 $(K_1,K_3),(K_1,K_4),(K_2,K_3),(K_2,K_4)$ 各自對應一個 $N_2$，正負號 $+,-,-,+$ 同上。" }
+        narration: "A-Brick 給的是標的 1，所以和資產或無償一樣，換到 R 測度，S 1 t 提到前面。剩下的是長方形區域的機率，和 C-Brick 同樣拆成四塊，只是 d 換成 f 和 g。簡報的 第 80 到 83 頁 就是這件事。"
+
+      - id: l6-b
+        title: δ₁
+        from: 'A\text{-}Brick_t=\fa{1}{S_{1,t}}\cdot\fa{2}{\big[N_2(f_{K_1},g_{K_3})-N_2(f_{K_1},g_{K_4})-N_2(f_{K_2},g_{K_3})+N_2(f_{K_2},g_{K_4})\big]}'
+        to: '\delta_1=\fb{1}{\big[N_2(f_{K_1},g_{K_3})-N_2(f_{K_1},g_{K_4})-N_2(f_{K_2},g_{K_3})+N_2(f_{K_2},g_{K_4})\big]}+\fb{2}{\dfrac{1}{\sigma_1\sqrt\tau}\Big[n(f_{K_1})\big(N_{K_1,K_3}-N_{K_1,K_4}\big)-n(f_{K_2})\big(N_{K_2,K_3}-N_{K_2,K_4}\big)\Big]}'
+        terms:
+          - { from: [1, 2], to: [1, 2], why: product-rule,
+              ask: "括號本身為什麼成了 δ₁ 的第一項？",
+              apply: "價值是 $S_{1,t}\\cdot[\\cdots]$，$S_{1,t}$ 和括號（含 $f_{K_i}$，$f$ 含 $\\ln S_{1,t}$）都隨 $S_{1,t}$ 變。乘法微分 $(uv)'=u'v+uv'$，$u=S_{1,t}$，$u'=1$：\n\n$$\\delta_1=\\underbrace{1\\cdot[\\cdots]}_{\\text{新式第 1 項}}+S_{1,t}\\cdot\\frac{\\partial[\\cdots]}{\\partial S_{1,t}}$$\n\n第一項就是括號原樣，沒有任何微分。這和 BANC 的 $\\delta_1$ 同一個形式。" }
+          - { from: [2], to: [2], why: chain-rule,
+              ask: "括號裡四項對 S₁ 微分，怎麼合成 n(f_{K₁})(N−N)−n(f_{K₂})(N−N)？",
+              apply: "四項裡，只有 $f_{K_i}$ 含 $S_{1,t}$，$\\dfrac{\\partial f_{K_i}}{\\partial S_{1,t}}=\\dfrac1{S_{1,t}\\sigma_1\\sqrt\\tau}$，乘上前面的 $S_{1,t}$ 約掉。每一項微分後是 $\\dfrac{n(f)}{\\sigma_1\\sqrt\\tau}N(\\text{條件})$，正負號照搬：\n\n$$\\frac1{\\sigma_1\\sqrt\\tau}\\Big[n(f_{K_1})N_{K_1,K_3}-n(f_{K_1})N_{K_1,K_4}-n(f_{K_2})N_{K_2,K_3}+n(f_{K_2})N_{K_2,K_4}\\Big]$$\n\n共用 $n(f_{K_1})$ 的第 1、2 項，與共用 $n(f_{K_2})$ 的第 3、4 項分別合併：\n\n$$\\frac1{\\sigma_1\\sqrt\\tau}\\Big[n(f_{K_1})(N_{K_1,K_3}-N_{K_1,K_4})-n(f_{K_2})(N_{K_2,K_3}-N_{K_2,K_4})\\Big]$$\n\n這就是新式第 2 項。" }
+        narration: "和 BANC 的 delta 1 同一個做法：S 1 在前面的微分，就是括號本身；括號裡四項各自對 S 1 微分，S 1 約掉後，每一項是 n f 除以西格瑪 1 根號剩餘期限，乘上條件機率 N。這裡 N 下標 K 一 K 三，是 g K 三 減 ρ f K 一 除以根號一減 ρ 平方 的簡寫，其餘類推。"
+
+      - id: l6-c
+        title: δ₂：簡報印錯，照正確的
+        from: 'A\text{-}Brick_t=\fa{1}{S_{1,t}}\cdot\fa{2}{\big[N_2(f_{K_1},g_{K_3})-N_2(f_{K_1},g_{K_4})-N_2(f_{K_2},g_{K_3})+N_2(f_{K_2},g_{K_4})\big]}'
+        to: '\delta_2=\fb{1}{\dfrac{S_{1,t}}{S_{2,t}}\dfrac{1}{\sigma_2\sqrt\tau}}\Big[\fb{2}{n(g_{K_3})\big(N^{f_1}_{g_3}-N^{f_2}_{g_3}\big)}-\fb{3}{n(g_{K_4})\big(N^{f_1}_{g_4}-N^{f_2}_{g_4}\big)}\Big]'
+        terms:
+          - { from: [1], to: [1], why: known-factor-out,
+              ask: "S₁,t/S₂,t 為什麼出現，S₁ 沒被約掉？",
+              apply: "$\\delta_2$ 是對 $S_{2,t}$ 微分，而 $S_{1,t}$ 與 $S_{2,t}$ 無關，是常數，留在前面。$g_{K_j}$ 對 $S_{2,t}$ 微分得 $\\dfrac1{S_{2,t}\\sigma_2\\sqrt\\tau}$，分母是 $S_{2,t}$，與前面的 $S_{1,t}$ 約不掉：\n\n$$S_{1,t}\\cdot\\frac1{S_{2,t}\\sigma_2\\sqrt\\tau}=\\frac{S_{1,t}}{S_{2,t}}\\cdot\\frac1{\\sigma_2\\sqrt\\tau}$$\n\n這就是新式第 1 項的係數。（與 $\\delta_1$ 比較：那裡微分的是 $S_{1,t}$，分母和前面的 $S_{1,t}$ 一樣，才會約掉。）" }
+          - { from: [2], to: [2, 3], why: chain-rule,
+              ask: "括號內 n(g_{K₃})(N−N) 與 −n(g_{K₄})(N−N) 怎麼得到？",
+              apply: "$N_2(a,b,\\rho)$ 對第二個引數 $b$ 微分，由對稱性是 $n(b)\\,N\\!\\Big(\\dfrac{a-\\rho b}{\\sqrt{1-\\rho^2}}\\Big)$。記 $N^{f_i}_{g_j}=N\\!\\Big(\\dfrac{f_{K_i}-\\rho g_{K_j}}{\\sqrt{1-\\rho^2}}\\Big)$。\n\n原式四項：$+N_2(f_{K_1},g_{K_3})-N_2(f_{K_1},g_{K_4})-N_2(f_{K_2},g_{K_3})+N_2(f_{K_2},g_{K_4})$。含 $g_{K_3}$ 的是第 1、3 項（符號 $+,-$），含 $g_{K_4}$ 的是第 2、4 項（符號 $-,+$）：\n\n$$n(g_{K_3})\\big(N^{f_1}_{g_3}-N^{f_2}_{g_3}\\big)-n(g_{K_4})\\big(N^{f_1}_{g_4}-N^{f_2}_{g_4}\\big)$$\n\n第一組是新式第 2 項，第二組是第 3 項。" }
+        narration: "S 2 只出現在 g 裡。四項對 S 2 微分，得到 n g 乘條件機率，再除以 S 2 西格瑪 2 根號剩餘期限，前面的 S 1 t 沒有消掉，要保留。N 上標下標的意思是：N 上標 f 一 下標 g 三，是 f K 一 減 ρ g K 三 除以根號一減 ρ 平方 的簡寫，其餘類推。簡報第 85 頁 的 delta 2 少了 S 1 比 S 2，分母也寫成西格瑪 1，括號裡的下標看起來也和這個推導對不上，我們以有限差分核對過的式子為準。"
+        added: true   # 簡報 p.85 有誤（見 verify/ch09_lecture.py）

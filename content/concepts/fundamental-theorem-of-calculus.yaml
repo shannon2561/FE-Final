@@ -1,0 +1,14 @@
+id: fundamental-theorem-of-calculus
+title: "微積分基本定理"
+level: 高中
+summary: "對積分的上限微分，得到被積函數本身；微分和積分互為反運算。"
+keywords: ["微積分基本定理", "fundamental theorem of calculus", "derivative of an integral"]
+body: |
+  $$\frac{d}{dd}\int_{-\infty}^{d} f(x)\,dx = f(d)$$
+
+  上限多走一小段 $\Delta d$，面積多出來的是一個高度 $f(d)$、寬 $\Delta d$ 的細長條。
+  所以標準常態的累積分配 $N(d)$ 對 $d$ 微分，就是密度 $n(d)$。
+  上限是 $d$ 的函數時，再乘上連鎖律：$\dfrac{d}{ds}N(d(s)) = n(d(s))\,\dfrac{\partial d}{\partial s}$。
+links:
+  - derivative
+  - definite-integral

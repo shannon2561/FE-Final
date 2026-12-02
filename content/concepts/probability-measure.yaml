@@ -1,0 +1,13 @@
+id: probability-measure
+title: "機率測度"
+level: 大學
+summary: "給每個事件指定一個 0 到 1 的機率的規則；同一批事件可以有不同的規則。"
+keywords: ["機率測度", "probability measure", "probability space", "sample space"]
+body: |
+  機率空間 $(\Omega, \mathcal F, P)$：$\Omega$ 是所有可能結果的集合，$\mathcal F$ 是我們會問機率的事件，$P$ 是給每個事件打分數的規則。
+
+  同樣一枚硬幣，$P$ 可以是「正反各 0.5」，另一個測度 $Q$ 可以是「正面 0.7、反面 0.3」。事件一樣，機率不同。
+  金融裡 $P$ 是真實世界的機率，$Q$ 是為了定價而挑的另一套機率。
+links:
+  - basic-probability
+  - probability-density

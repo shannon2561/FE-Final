@@ -1,0 +1,18 @@
+id: change-of-measure
+title: "測度轉換"
+level: 研究所
+summary: "換一套機率規則來算期望值，讓難算的式子變簡單；結果用 Radon-Nikodym 導數補回來。"
+keywords: ["change of measure", "測度轉換", "importance sampling", "equivalent measures"]
+body: |
+  同一個隨機變數 $X$，兩個測度下的期望值關係：
+
+  $$E^{\tilde Q}[X] = E^{Q}\!\left[\frac{d\tilde Q}{dQ}\,X\right]$$
+
+  不是改變世界，是換一個視角來算。常見用途：
+
+  - 讓某個資產的漂移變成想要的樣子（例如變成 $r$，期望值就好算）
+  - 把「期望值裡乘了一個隨機因子」吸收進測度，只剩下算機率
+  - 換不同的 numeraire（計價單位）
+links:
+  - probability-measure
+  - radon-nikodym

@@ -1,0 +1,15 @@
+id: known-factor-out
+title: "已知的量可以提出條件期望值"
+level: 大學
+summary: "t 時刻已經確定的量，在 t 時刻的條件期望值裡可以當常數搬進搬出。"
+keywords: ["taking out what is known", "條件期望值性質", "measurable factor", "pull-out property"]
+body: |
+  若 $Y$ 在 $t$ 時刻已經知道（是 $\mathcal F_t$ 可測的），則
+
+  $$E[\,Y\,X \mid \mathcal F_t] = Y\,E[\,X \mid \mathcal F_t]$$
+
+  這跟 $E(cX) = c\,E(X)$ 同一個想法，只是這裡的「常數」是 $t$ 時刻已經確定的隨機變數。
+  例：$\beta(t)$ 是 $t$ 時刻貨幣帳戶的值，已經知道，所以 $\beta(t)\,E^Q\!\left[\frac{H(T)}{\beta(T)}\Big|\mathcal F_t\right] = E^Q\!\left[H(T)\frac{\beta(t)}{\beta(T)}\Big|\mathcal F_t\right]$。
+links:
+  - expectation-linearity
+  - conditional-expectation

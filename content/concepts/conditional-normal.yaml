@@ -1,0 +1,21 @@
+id: conditional-normal
+title: 聯合常態的條件期望與變異數
+level: 研究所
+summary: 兩個一起服從常態的變數，知道其中一個的值，另一個的平均和變異數有固定公式。
+keywords:
+- conditional distribution of multivariate normal
+- conditional expectation
+- 條件期望值
+- Brownian bridge
+body: |
+  若 $(X, Y)$ 聯合常態，則在 $Y = y$ 的條件下，
+
+          $$E(X \mid Y = y) = E(X) + \frac{\mathrm{Cov}(X,Y)}{\mathrm{Var}(Y)}\big(y - E(Y)\big)$$
+
+          $$\mathrm{Var}(X \mid Y = y) = \mathrm{Var}(X) - \frac{\mathrm{Cov}(X,Y)^2}{\mathrm{Var}(Y)}$$
+
+          直觀：相關越高，知道 $Y$ 就能多猜準 $X$，剩下的不確定（變異數）就越小。
+links:
+- covariance-correlation
+- variance
+- arithmetic-mean

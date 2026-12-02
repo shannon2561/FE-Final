@@ -1,0 +1,9 @@
+id: substitution
+title: "代入"
+level: 國中
+summary: "知道 A 等於 B，就可以把式子裡的 A 換成 B。"
+keywords: ["代入法", "substitution", "plug in"]
+body: |
+  已知 $y = 2x$，要算 $y + 3$，把 $y$ 換成 $2x$ 就得到 $2x + 3$。
+  換進去的式子如果有加減，要用括號包起來：$5y = 5(2x) = 10x$，$3 - y = 3 - (2x)$。
+links: []

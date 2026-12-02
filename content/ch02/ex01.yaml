@@ -1,0 +1,79 @@
+id: ch02-ex01
+chapter: ch02
+source: 2 股價動態過程及Ito定理.pdf p.15 習題1
+title: Wiener 過程在 [0,T] 的期望值與變異數
+problem: |
+  在 $[0,T]$ 時間下，令 $\Delta z_T = z_T - z_0$，證明
+
+  - $E(\Delta z_T) = 0$
+  - $\mathrm{Var}(\Delta z_T) = T$
+answer: E(\Delta z_T)=0,\quad \mathrm{Var}(\Delta z_T)=T
+steps:
+- id: s1
+  title: 把 [0,T] 切成 n 小段
+  from: \fa{1}{\Delta z_T = z_T - z_0}
+  to: \fb{1}{\sum_{i=1}^{n}\Delta z_i},\quad \fb{2}{\Delta z_i=\varepsilon_i\sqrt{\Delta t}},\quad n\Delta t = T
+  terms:
+  - from:
+    - 1
+    to:
+    - 1
+    why: sum-of-pieces
+    ask: "為什麼 $z_T-z_0$ 等於各小段增量加起來？"
+    apply: "把 $[0,T]$ 切成 $t_0=0<t_1<\\cdots<t_n=T$，每段增量 $\\Delta z_i=z_{t_i}-z_{t_{i-1}}$。加起來寫開：\n\n$$\\sum_{i=1}^n\\Delta z_i=(z_{t_1}-z_0)+(z_{t_2}-z_{t_1})+\\cdots+(z_T-z_{t_{n-1}})$$\n\n每個中間的 $z_{t_k}$ 一次帶正號、一次帶負號，互相抵消（望遠鏡級數），只剩 $z_T-z_0$。所以 $\\Delta z_T=\\sum\\Delta z_i$。"
+  - from:
+    - 1
+    to:
+    - 2
+    why: wiener-process
+    ask: "每一段的增量為什麼可以寫成 $\\varepsilon_i\\sqrt{\\Delta t}$？"
+    apply: "Wiener 過程的定義：增量 $\\Delta z_i\\sim N(0,\\Delta t)$，不重疊時段的增量互相獨立。把它標準化：\n\n$$\\varepsilon_i=\\frac{\\Delta z_i}{\\sqrt{\\Delta t}}\\sim N(0,1)$$\n\n反過來就是 $\\Delta z_i=\\varepsilon_i\\sqrt{\\Delta t}$。各段不重疊，所以 $\\varepsilon_1,\\dots,\\varepsilon_n$ 互相獨立。等長切割，$\\Delta t=T/n$，即 $n\\Delta t=T$。"
+  narration: 把 0 到 T 切成 n 段，每段長 Δt。總增量就是每一段的增量相加，每一段的增量是 ε 乘根號 Δt。
+  added: true
+- id: s2
+  title: 期望值
+  from: \fa{1}{E(\Delta z_T)} = \fa{2}{E\Big(\sum_{i=1}^{n}\varepsilon_i\sqrt{\Delta t}\Big)}
+  to: \fb{1}{\sqrt{\Delta t}\sum_{i=1}^{n}E(\varepsilon_i)} = \fb{2}{0}
+  terms:
+  - from:
+    - 2
+    to:
+    - 1
+    why: expectation-linearity
+    ask: "為什麼 $\\sqrt{\\Delta t}$ 可以提到期望值外面，加總也可以換到外面？"
+    apply: "期望值是線性運算：$E(cX+dY)=cE(X)+dE(Y)$，$c,d$ 是常數。對有限個項也成立，而且不需要 $X,Y$ 獨立。\n\n$\\sqrt{\\Delta t}$ 是常數，所以 $E\\!\\left(\\sum_{i=1}^n\\varepsilon_i\\sqrt{\\Delta t}\\right)=\\sqrt{\\Delta t}\\sum_{i=1}^nE(\\varepsilon_i)$。有限和和期望值的順序可以交換，這就是新式第 1 項。"
+  - from:
+    - 2
+    to:
+    - 2
+    why: standard-normal
+    ask: "為什麼整個和就是 0？"
+    apply: "每個 $\\varepsilon_i$ 是標準常態，平均數是 0，$E(\\varepsilon_i)=0$。$n$ 項各是 0：\n\n$$\\sqrt{\\Delta t}\\,\\big[E(\\varepsilon_1)+\\cdots+E(\\varepsilon_n)\\big]=\\sqrt{\\Delta t}\\cdot0=0$$\n\n所以 $E(\\Delta z_T)=0$，對應新式第 2 項。"
+  narration: 期望值可以把根號 Δt 提出來，再逐項取期望值。每個 ε 的平均是 0，所以全部加起來也是 0。
+- id: s3
+  title: 變異數
+  from: \fa{1}{\mathrm{Var}(\Delta z_T)} = \fa{2}{\mathrm{Var}\Big(\sum_{i=1}^{n}\varepsilon_i\sqrt{\Delta t}\Big)}
+  to: \fb{1}{\sum_{i=1}^{n}\Delta t\,\mathrm{Var}(\varepsilon_i)} = \fb{2}{n\,\Delta t} = \fb{3}{T}
+  terms:
+  - from:
+    - 2
+    to:
+    - 1
+    why: variance-properties
+    ask: "變異數為什麼可以直接加？$\\sqrt{\\Delta t}$ 提出來為什麼要平方？"
+    apply: "兩個性質。\n\n1. 和的變異數：$\\mathrm{Var}\\!\\left(\\sum X_i\\right)=\\sum\\mathrm{Var}(X_i)+2\\sum_{i<j}\\mathrm{Cov}(X_i,X_j)$。各段 $\\varepsilon_i$ 獨立，共變異數全是 0，所以只剩變異數相加。不獨立就不能直接加。\n2. 常數提出：$\\mathrm{Var}(cX)=E\\big[(cX-cE X)^2\\big]=c^2\\mathrm{Var}(X)$。$c=\\sqrt{\\Delta t}$，所以提出來是 $(\\sqrt{\\Delta t})^2=\\Delta t$。\n\n合起來是 $\\sum_{i=1}^n\\Delta t\\,\\mathrm{Var}(\\varepsilon_i)$，對應新式第 1 項。"
+  - from:
+    - 2
+    to:
+    - 2
+    why: standard-normal
+    ask: "$\\mathrm{Var}(\\varepsilon_i)$ 為什麼可以直接換成 1？"
+    apply: "$\\varepsilon_i$ 是標準常態 $N(0,1)$，定義上變異數就是 1。每一項變成 $\\Delta t\\cdot1=\\Delta t$，$n$ 項加起來：\n\n$$\\sum_{i=1}^n\\Delta t=n\\,\\Delta t$$\n\n這是新式第 2 項。"
+  - from:
+    - 2
+    to:
+    - 3
+    why: combine-terms
+    ask: "$n\\,\\Delta t$ 為什麼等於 $T$？不需要讓 $n\\to\\infty$ 嗎？"
+    apply: "切割時 $\\Delta t=T/n$，所以 $n\\Delta t=n\\cdot\\frac Tn=T$。這是切法本身的恆等式，$n$ 不論多大或多小都成立，不需要取極限。\n\n所以 $\\mathrm{Var}(\\Delta z_T)=T$ 對任何 $n$ 都精確成立，對應新式第 3 項。"
+  narration: 每一段互相獨立，所以變異數可以直接相加；根號 Δt 提出來要平方，變成 Δt。每個 ε 的變異數是 1，n 乘 Δt 就是 T。

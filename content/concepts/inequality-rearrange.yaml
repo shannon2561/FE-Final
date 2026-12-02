@@ -1,0 +1,12 @@
+id: inequality-rearrange
+title: "不等式移項"
+level: 國中
+summary: "不等式兩邊加減同一個數方向不變；乘除負數，方向要反過來。"
+keywords: ["不等式", "inequality", "solving inequalities", "reverse inequality sign"]
+body: |
+  - 兩邊加（減）同一個數：$x - 3 > 5 \Rightarrow x > 8$
+  - 兩邊乘（除）正數：$2x > 6 \Rightarrow x > 3$
+  - 兩邊乘（除）負數，不等號反向：$-2x > 6 \Rightarrow x < -3$
+
+  例：$S e^{a} > K$ 兩邊同除以正數 $S$，再取 $\ln$（$\ln$ 越大越大，方向不變），得到 $a > \ln(K/S)$。
+links: []

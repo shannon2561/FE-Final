@@ -1,0 +1,365 @@
+# 第 4 章課程講解（簡報 p.3–p.19；p.1 封面、p.2 大綱不做步驟）。簡報沒有習題。
+# 架構照簡報頁序；added: true 是簡報沒寫、我補的說明，請檢查
+# 記號：τ = T - t；q 是股息殖利率；ε 是標準常態；φ 是標準常態密度；N 是標準常態累積分配；R、Q 的測度細節見第 7 章。
+# 簡報 p.3 把外匯選擇權寫成「第三章」、期貨選擇權寫成「第四章」，是簡報原本的章號；本專案分別是 ch04 和 ch05。
+# 簡報 p.12、p.14 把 ε' 的機率寫成 Pr^Q；E1 換變數後的 ε' 其實是另一個測度（以股票為計價單位）下的標準常態，
+#   這裡照積分的寫法（標準常態密度積到 d1）講，不細分測度。
+# 簡報 p.17 的文字方塊疊在一起（r_f、r、S_t 三行的說明錯位）；從公式判斷：r 是本國利率，r_f 是外國利率，S_t 是匯率。
+# 公式的項標記方式同習題：\fa{n}{…} 原式、\fb{n}{…} 新式（from/to 用單引號，反斜線不用加倍）
+id: ch04-lecture
+chapter: ch04
+source: "04 考量股息之Merton模型.pdf"
+title: 考量股息之 Merton 模型
+
+sections:
+  - id: l0
+    title: "0 這章在做什麼"
+    source_pages: [3]
+    steps:
+      - id: l0-a
+        title: 一條母公式，兩個特例
+        from: '\fa{1}{C_t=S_te^{-q\tau}N(d_1)-Ke^{-r\tau}N(d_2)}'
+        to: '\fb{1}{q=r_f\ \Rightarrow\ \text{外匯選擇權}},\qquad \fb{2}{q=r\ \Rightarrow\ C_t=e^{-r\tau}\left[S_tN(d_1)-KN(d_2)\right]\ \text{（期貨、遠期選擇權）}}'
+        terms:
+          - { from: [1], to: [1], why: foreign-currency-option,
+              ask: "令 q=r_f，公式到底哪些地方變了？",
+              apply: "母公式 $S_te^{-q\\tau}N(d_1)-Ke^{-r\\tau}N(d_2)$ 裡，$q$ 只出現在兩處：$S_t$ 前面的 $e^{-q\\tau}$，和 $d_1$ 裡的 $(r-q)$。令 $q=r_f$：$e^{-q\\tau}\\to e^{-r_f\\tau}$，$(r-q)\\to(r-r_f)$。履約價那一項的折現因子 $e^{-r\\tau}$ 是本國利率，不含 $q$，不變。$S_t$ 這時讀成匯率。" }
+          - { from: [1], to: [2], why: black-model,
+              ask: "令 q=r，為什麼兩項能合併成 e^{−rτ}[…]？S 又該讀成什麼？",
+              apply: "令 $q=r$：\n\n$$S_te^{-r\\tau}N(d_1)-Ke^{-r\\tau}N(d_2)=e^{-r\\tau}\\big[S_tN(d_1)-KN(d_2)\\big]$$\n\n兩項的折現因子相同，可以提出。$d_1$ 裡的 $(r-q)=0$。這個 $S_t$ 要讀成期貨（或遠期）價格 $F_t$：把期貨看成殖利率剛好等於 $r$ 的標的（ch05 會說明原因），Black 模型就是這個特例。" }
+          - { from: [1], to: [1, 2], why: merton-dividend-model,
+              ask: "兩個應用為什麼能共用同一條公式？",
+              apply: "這一章的推導只用到「標的資產每單位時間產生連續收益率 $q$」這個性質：公式的推導（PDE、折現期望值）都不管這個收益率是股息、外國利率還是別的東西。所以只要標的有連續收益率，就套同一條公式。外匯的收益是外幣存款利息 $r_f$，期貨的情況對應 $q=r$，各自在後面的小節驗證。" }
+        narration: "這一章先把會配息的股票做出一條公式，叫 Merton 模型。公式裡多一個 q，是股息殖利率。後面兩個應用都是它的特例，外匯選擇權把 q 換成外國利率，期貨選擇權把 q 換成本國利率。簡報 p.3 的地圖就是這件事。"
+
+  - id: l1
+    title: "1 前提假設"
+    source_pages: [4]
+    steps:
+      - id: l1-a
+        title: 跟 Black-Scholes 一樣的假設
+        from: '\fa{1}{\text{股價服從 Itô 過程}}'
+        to: '\fb{1}{dS_t=\mu S_t\,dt+\sigma S_t\,dz_t}'
+        terms:
+          - { from: [1], to: [1], why: wiener-process,
+              ask: "「股價服從 Itô 過程」寫成這條式子是什麼意思？",
+              apply: "Itô 過程的一般形式是 $dX=a\\,dt+b\\,dz$，$a$ 是漂移，$b$ 是波動，兩者都可以隨狀態變。這裡取 $a=\\mu S_t$、$b=\\sigma S_t$，兩者都跟 $S_t$ 成正比，$\\mu,\\sigma$ 是常數，就是幾何布朗運動 $dS_t=\\mu S_t\\,dt+\\sigma S_t\\,dz_t$。$dz_t\\sim N(0,dt)$ 是 Wiener 增量，提供隨機性。" }
+        narration: "前五個假設跟 Black-Scholes 一樣。股價服從 Itô 過程，漂移是 μ，波動是 σ。交易連續進行、沒有費用和稅、可以無限放空、有無風險利率。這些都不變。"
+
+      - id: l1-b
+        title: 新增的一條：連續配息
+        from: '\fa{1}{\text{標的資產連續支付股息，殖利率 }q}'
+        to: '\fb{1}{\text{持有一股，在 }dt\text{ 內多領現金 }qS_t\,dt}'
+        terms:
+          - { from: [1], to: [1], why: dividend-yield,
+              ask: "「每股在 dt 內領 qS dt」這個現金流是怎麼定義出來的？",
+              apply: "殖利率 $q$ 是每單位時間的配息占股價的比例。價格是 $S_t$ 時，每單位時間配息是 $q\\cdot S_t$。在很短的 $dt$ 內，每股領到 $q\\,S_t\\,dt$。例如 $S_t=100$、$q=3\\%$、$dt$ 取一年，約領 $3$。這筆現金在股價以外，是持有人的額外收益，後面組合的 $d\\pi$ 要把它算進去。" }
+        narration: "新增的假設是連續配息。殖利率是 q，意思是股價一百塊、q 是百分之三，一年大約領三塊。把它想成連續發生，在很短的 dt 裡，每持有一股，就多領 q 乘 S 乘 dt 的現金。"
+        added: true   # 簡報 p.4 只寫「q 為股息殖利率」，沒寫每股現金流
+
+  - id: l2
+    title: "2 考量股息下的定價 PDE"
+    source_pages: [5, 6, 7]
+    steps:
+      - id: l2-a
+        title: 選擇權價格的變動
+        from: '\fa{1}{f_t=f(t,S_t)},\quad \fa{2}{dS_t=\mu S_t\,dt+\sigma S_t\,dz_t}'
+        to: 'df_t=\Big(\fb{1}{\dfrac{\partial f}{\partial t}}+\fb{2}{\dfrac{\partial f}{\partial S}\mu S_t}+\fb{3}{\tfrac12\dfrac{\partial^2f}{\partial S^2}\sigma^2S_t^2}\Big)dt+\fb{4}{\dfrac{\partial f}{\partial S}\sigma S_t\,dz_t}'
+        terms:
+          - { from: [1, 2], to: [1, 2, 3, 4], why: ito-lemma,
+              ask: "df 的 dt 係數怎麼來的？為什麼二階項只剩 σ²S²dt？",
+              apply: "Itô 定理：$df=f_t\\,dt+f_S\\,dS+\\tfrac12f_{SS}(dS)^2$。$f_S\\,dS$ 帶來 $f_S\\mu S_t\\,dt$（新式第 2 項）和 $f_S\\sigma S_t\\,dz_t$（第 4 項）。二階項 $(dS)^2=\\mu^2S_t^2(dt)^2+2\\mu\\sigma S_t^2\\,dt\\,dz_t+\\sigma^2S_t^2(dz_t)^2$。前兩塊的量級是 $dt^2$、$dt^{3/2}$，比 $dt$ 小，視為 $0$；$(dz_t)^2\\to dt$。剩 $\\sigma^2S_t^2\\,dt$，乘 $\\tfrac12f_{SS}$ 是第 3 項。$f_t\\,dt$ 是第 1 項。這些跟沒有股息時完全一樣，股息還沒出現。" }
+        narration: "選擇權價格 f 是時間和股價的函數，用 Itô 定理就得到它怎麼動。這跟 Black-Scholes 的第一步一模一樣，股息還沒有出現。"
+
+      - id: l2-b
+        title: 建構避險組合
+        from: '\fa{1}{\text{賣出一份選擇權，買 }\dfrac{\partial f}{\partial S}\text{ 股股票}}'
+        to: '\pi_t=\fb{1}{-f_t}+\fb{2}{\dfrac{\partial f}{\partial S}S_t}'
+        terms:
+          - { from: [1], to: [1, 2], why: delta-hedging,
+              ask: "為什麼是賣一份、買 ∂f/∂S 股？",
+              apply: "要讓組合對 $dS$ 不敏感。選擇權價值變動約 $f_S\\,dS$，買 $\\Delta$ 股的變動是 $\\Delta\\,dS$。賣出選擇權、買 $\\Delta$ 股，$dS$ 的係數是 $\\Delta-f_S$，取 $\\Delta=f_S=\\frac{\\partial f}{\\partial S}$ 就是 $0$。組合價值 $\\pi_t=-f_t+\\frac{\\partial f}{\\partial S}S_t$，賣出選擇權是新式第 1 項，持股市值是第 2 項。" }
+        narration: "發行商賣出選擇權，同時買 f 對 S 的偏微分那麼多股股票。這個比例就是 Delta。組合的價值 π 等於負的 f 加上持股的市值。"
+
+      - id: l2-c
+        title: 組合的變動要把股息算進去
+        from: '\pi_t=-f_t+\fa{1}{\dfrac{\partial f}{\partial S}S_t}'
+        to: 'd\pi_t=\fb{1}{-df_t}+\fb{2}{\dfrac{\partial f}{\partial S}\,dS_t}+\fb{3}{\dfrac{\partial f}{\partial S}\,qS_t\,dt}'
+        terms:
+          - { from: [1], to: [1, 2], why: delta-hedging,
+              ask: "為什麼 dπ 只有 −df 和 (∂f/∂S)dS？持股數不用微分嗎？",
+              apply: "持股數 $\\frac{\\partial f}{\\partial S}$ 在 $dt$ 內視為固定。若把 $\\Delta S$ 當乘積微分會多出 $S\\,d\\Delta$，但那是調整持股的買賣，資金由組合內部收支，不改變價值變動。所以價值的變動只來自價格：$-df$（新式第 1 項）和 $\\frac{\\partial f}{\\partial S}dS$（第 2 項）。" }
+          - { from: [1], to: [3], why: dividend-yield,
+              ask: "股息為什麼要放進組合的變動？",
+              apply: "$d\\pi$ 要衡量的是持有這個組合在 $dt$ 內的總損益。持股期間會收到現金股息，是組合的收益，要算進去。每股收到 $qS_t\\,dt$，持有 $\\frac{\\partial f}{\\partial S}$ 股，總共 $\\frac{\\partial f}{\\partial S}qS_t\\,dt$，這是新式第 3 項。賣出選擇權的一方不用付股息（選擇權本身沒有配息），所以只有股票那一側有這一項。" }
+        narration: "組合在 dt 內的變動，有選擇權價格的變動、股價的變動，這兩項跟以前一樣。差別是持有的股票會配息，每股多領 q S dt，所以多了第三項。Black-Scholes 沒有這一項。"
+        added: true   # 簡報 p.6 第一行直接寫出 dπ，沒說明 qS dt 是持股領到的股息
+
+      - id: l2-d
+        title: 代入後隨機項和 μ 都消失
+        from: 'd\pi_t=-\Big(\fa{1}{\dfrac{\partial f}{\partial t}}+\fa{2}{\dfrac{\partial f}{\partial S}\mu S_t}+\fa{3}{\tfrac12\dfrac{\partial^2f}{\partial S^2}\sigma^2S_t^2}\Big)dt-\fa{4}{\dfrac{\partial f}{\partial S}\sigma S_t\,dz_t}+\dfrac{\partial f}{\partial S}\big(\fa{5}{\mu S_t\,dt}+\fa{6}{\sigma S_t\,dz_t}+\fa{7}{qS_t\,dt}\big)'
+        to: 'd\pi_t=-\Big(\fb{1}{\dfrac{\partial f}{\partial t}}+\fb{2}{\tfrac12\dfrac{\partial^2f}{\partial S^2}\sigma^2S_t^2}-\fb{3}{\dfrac{\partial f}{\partial S}qS_t}\Big)dt'
+        terms:
+          - { from: [2, 5], to: [], why: combine-terms,
+              ask: "μ 的兩項怎麼抵消？",
+              apply: "$-df$ 展開後帶 $-\\frac{\\partial f}{\\partial S}\\mu S_t\\,dt$（原式第 2 項），持股變動帶 $+\\frac{\\partial f}{\\partial S}\\mu S_t\\,dt$（第 5 項）。兩項大小相同、符號相反，加起來 $0$。原因是 $f$ 的漂移裡 $\\frac{\\partial f}{\\partial S}$ 乘 $\\mu S_t$ 的結構，跟持股的漂移（股數 $\\frac{\\partial f}{\\partial S}$ 乘 $\\mu S_t$）一樣。$\\mu$ 因此從 $d\\pi$ 消失。" }
+          - { from: [4, 6], to: [], why: combine-terms,
+              ask: "dz 的兩項怎麼抵消？這為什麼代表無風險？",
+              apply: "$-df$ 帶 $-\\frac{\\partial f}{\\partial S}\\sigma S_t\\,dz_t$（第 4 項），持股變動帶 $+\\frac{\\partial f}{\\partial S}\\sigma S_t\\,dz_t$（第 6 項），係數相消。$d\\pi$ 裡所有隨機項都沒了，只剩 $dt$ 的項。$dt$ 的係數在 $t$ 時刻已知，所以 $d\\pi_t$ 是事先確定的，就是無風險。" }
+          - { from: [1], to: [1], why: combine-terms,
+              ask: "∂f/∂t 這項為什麼原樣留下？",
+              apply: "它只出現在 $-df$ 的展開裡（第 1 項），持股的 $dS$ 裡沒有對應的 $\\partial f/\\partial t$ 可以抵消。所以它保留在括號裡，是新式第 1 項。" }
+          - { from: [3], to: [2], why: combine-terms,
+              ask: "二階項怎麼從 (dS)² 變成 σ²S²dt，又為什麼留下來？",
+              apply: "$(dS_t)^2=\\sigma^2S_t^2(dz_t)^2=\\sigma^2S_t^2\\,dt$，$(dz)^2\\to dt$ 是一階量不能忽略。二階項只出現在 $-df$ 裡（第 3 項，帶 $\\frac12\\frac{\\partial^2f}{\\partial S^2}$）；持股的變動 $\\frac{\\partial f}{\\partial S}dS$ 是一階項，沒有對應的二階項抵消。所以保留為新式第 2 項。" }
+          - { from: [7], to: [3], why: dividend-yield,
+              ask: "股息項的正負號怎麼處理？為什麼括號裡變成負的？",
+              apply: "第 7 項 $+\\frac{\\partial f}{\\partial S}qS_t\\,dt$ 是正的現金流。新式把整個 $dt$ 係數寫成 $-\\big(\\cdots\\big)dt$，括號前有負號，所以括號裡要放相反數：\n\n$$+\\frac{\\partial f}{\\partial S}qS_t\\,dt=-\\Big(-\\frac{\\partial f}{\\partial S}qS_t\\Big)dt$$\n\n這就是新式括號裡的第 3 項 $-\\frac{\\partial f}{\\partial S}qS_t$。" }
+        narration: "把前面的式子代進去。含 μ 的兩項，一個在選擇權那邊，一個在股票那邊，正負抵消。含 dz 的兩項也抵消。組合沒有隨機項，所以無風險。剩下的就是 dt 的係數，最後多出來的那項是股息。"
+
+      - id: l2-e
+        title: 無風險組合的報酬等於無風險利率
+        from: 'd\pi_t=\fa{1}{-\Big(\dfrac{\partial f}{\partial t}+\tfrac12\dfrac{\partial^2f}{\partial S^2}\sigma^2S_t^2-\dfrac{\partial f}{\partial S}qS_t\Big)dt}'
+        to: '\fb{1}{-\Big(\dfrac{\partial f}{\partial t}+\tfrac12\dfrac{\partial^2f}{\partial S^2}\sigma^2S_t^2-\dfrac{\partial f}{\partial S}qS_t\Big)dt}=\fb{2}{r\pi_t\,dt}'
+        terms:
+          - { from: [1], to: [1], why: no-arbitrage,
+              ask: "怎麼確定這個組合真的沒有風險？",
+              apply: "上一步 $d\\pi_t$ 只剩 $-\\big(\\cdots\\big)dt$，沒有 $dz_t$。括號裡只含 $f$ 的偏導數、$S_t$ 和常數，這些在 $t$ 時刻都已知。所以 $dt$ 內的損益是事先確定的，無風險。原式的整個式子原樣放到新式左邊。" }
+          - { from: [1], to: [2], why: no-arbitrage,
+              ask: "為什麼 dπ 要等於 rπdt？股息有算進去嗎？",
+              apply: "無風險組合的報酬若高於 $r$，借錢買進就能無成本獲利；低於 $r$，反向操作也能套利。沒有套利時 $d\\pi_t=r\\pi_t\\,dt$。股息已經在 $d\\pi_t$ 裡（上一步的第 7 項），所以 $d\\pi_t$ 是含現金股息的總損益，跟 $\\pi_t$ 存銀行的利息 $r\\pi_t\\,dt$ 比，用的是同一個口徑。" }
+        narration: "組合沒有風險，沒有套利的話，它的報酬一定等於把同樣的錢存銀行。所以 dπ 等於 r 乘 π 乘 dt。"
+
+      - id: l2-f
+        title: 整理成 PDE
+        from: '-\Big(\fa{1}{\dfrac{\partial f}{\partial t}}+\fa{2}{\tfrac12\dfrac{\partial^2f}{\partial S^2}\sigma^2S_t^2}-\fa{3}{\dfrac{\partial f}{\partial S}qS_t}\Big)=r\Big(-\fa{4}{f_t}+\fa{5}{\dfrac{\partial f}{\partial S}S_t}\Big)'
+        to: 'r\fb{1}{f_t}=\fb{2}{\dfrac{\partial f}{\partial t}}+\fb{3}{\dfrac{\partial f}{\partial S}(r-q)S_t}+\fb{4}{\tfrac12\dfrac{\partial^2f}{\partial S^2}\sigma^2S_t^2}'
+        terms:
+          - { from: [4], to: [1], why: equation-both-sides,
+              ask: "r f_t 怎麼跑到等號左邊？",
+              apply: "原式右邊是 $r\\Big(-f_t+\\frac{\\partial f}{\\partial S}S_t\\Big)$。兩邊同乘 $-1$ 後，右邊的 $-rf_t$ 變成 $+rf_t$。再把等號兩邊對調，$rf_t$ 就成為新式的左邊。" }
+          - { from: [1], to: [2], why: equation-both-sides,
+              ask: "∂f/∂t 原來帶負號，為什麼最後在右邊是正的？",
+              apply: "原式左邊 $-\\big(\\frac{\\partial f}{\\partial t}+\\cdots\\big)$。兩邊同乘 $-1$ 後，左邊括號變成 $+\\frac{\\partial f}{\\partial t}+\\cdots$。對調等號兩邊，它到了右邊，符號維持正，是新式第 2 項。" }
+          - { from: [2], to: [4], why: equation-both-sides,
+              ask: "二階項的符號怎麼處理？",
+              apply: "跟 $\\frac{\\partial f}{\\partial t}$ 在同一個括號裡，處理方式一樣：兩邊乘 $-1$ 後變正，對調後落在右邊，仍是 $+\\frac12\\frac{\\partial^2f}{\\partial S^2}\\sigma^2S_t^2$，是新式第 4 項。" }
+          - { from: [3, 5], to: [3], why: combine-terms,
+              ask: "r−q 是怎麼合併出來的？",
+              apply: "原式第 3 項在括號裡是 $-\\frac{\\partial f}{\\partial S}qS_t$，括號前的負號和乘 $-1$ 互相抵消，仍是 $-\\frac{\\partial f}{\\partial S}qS_t$。第 5 項 $r\\frac{\\partial f}{\\partial S}S_t$ 在右邊，乘 $-1$ 得 $-r\\frac{\\partial f}{\\partial S}S_t$，對調兩邊後變成 $+r\\frac{\\partial f}{\\partial S}S_t$。兩項合併：\n\n$$r\\frac{\\partial f}{\\partial S}S_t-q\\frac{\\partial f}{\\partial S}S_t=\\frac{\\partial f}{\\partial S}(r-q)S_t$$" }
+        narration: "兩邊同乘負一，把 r f 移到左邊，其他移到右邊。含 S 的兩項，一個是 r 乘 S，一個是 q 乘 S，合併成 r 減 q 乘 S。這就是考量股息的 PDE，跟 Black-Scholes 只差在那個 r 變成 r 減 q。"
+
+  - id: l3
+    title: "3 考量股息下的歐式買權公式"
+    source_pages: [8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - id: l3-a
+        title: PDE 加上邊界條件，用 Feynman-Kac 解
+        from: '\fa{1}{r C_t=\dfrac{\partial C}{\partial t}+\dfrac{\partial C}{\partial S}(r-q)S_t+\tfrac12\dfrac{\partial^2C}{\partial S^2}\sigma^2S_t^2},\quad \fa{2}{C(S_T,T)=(S_T-K)^+}'
+        to: 'C_t=\fb{1}{e^{-r\tau}E^{Q}\!\left[(S_T-K)^+\,\Big|\,\mathcal F_t\right]}'
+        terms:
+          - { from: [1, 2], to: [1], why: feynman-kac,
+              ask: "PDE 加終端條件，為什麼能寫成折現期望值？每個係數對應期望值裡的什麼？",
+              apply: "Feynman-Kac 定理：對 $dX=a\\,dt+b\\,dz$，折現率 $r$，$u=E[e^{-r\\tau}h(X_T)\\mid X_t]$ 滿足 $u_t+a\\,u_x+\\tfrac12b^2u_{xx}=ru$，$u(T,x)=h(x)$。對照這裡的 PDE：$C_S$ 前的係數 $(r-q)S_t$ 是漂移 $a$，$\\tfrac12\\sigma^2S_t^2$ 對應 $b^2=\\sigma^2S_t^2$，$rC$ 的 $r$ 是折現率，$h(S)=(S-K)^+$。所以 $C_t=e^{-r\\tau}E^Q\\!\\big[(S_T-K)^+\\mid\\mathcal F_t\\big]$，其中 $Q$ 下 $S$ 的漂移是 $(r-q)S$。" }
+        narration: "買權的 PDE 再加上到期價值是 S T 減 K 取正的部分，這是 Feynman-Kac 公式的特例，解就是折現後的期望值。我們不去解 PDE，直接算這個期望值。"
+
+      - id: l3-b
+        title: Q 測度下的股價
+        from: '\fa{1}{\dfrac{\partial C}{\partial S}(r-q)S_t}'
+        to: '\fb{1}{dS_t=(r-q)S_t\,dt+\sigma S_t\,dz_t^{Q}},\qquad \fb{2}{S_T=S_te^{(r-q-\frac12\sigma^2)\tau+\sigma\sqrt\tau\,\varepsilon}},\ \ \varepsilon\sim N(0,1)'
+        terms:
+          - { from: [1], to: [1], why: feynman-kac,
+              ask: "為什麼 S 的漂移是 (r−q)S？",
+              apply: "Feynman-Kac 裡，PDE 中一階偏導數 $\\frac{\\partial C}{\\partial S}$ 的係數就是過程的漂移項。這裡是 $(r-q)S_t$，所以過程是 $dS_t=(r-q)S_t\\,dt+\\sigma S_t\\,dz^Q_t$（波動項由二階項的係數 $\\sigma^2S_t^2$ 確定）。" }
+          - { from: [1], to: [1], why: risk-neutral-measure,
+              ask: "Q 下的漂移為什麼要扣掉 q？",
+              apply: "在風險中立測度下，持有股票的總期望報酬（價格增值加股息）要等於無風險利率 $r$。股息每單位時間給 $q$，所以價格自己只需要增值 $r-q$：\n\n$$\\underbrace{(r-q)}_{\\text{價格增值}}+\\underbrace{q}_{\\text{股息}}=r$$\n\n這是新式第 1 項。" }
+          - { from: [1], to: [2], why: lognormal-distribution,
+              ask: "S_T 的式子怎麼解出來？−σ²/2 哪來的？",
+              apply: "對 $\\ln S$ 套 Itô 定理，$f_S=1/S$、$f_{SS}=-1/S^2$：\n\n$$d\\ln S_t=\\frac{dS_t}{S_t}-\\tfrac12\\frac{(dS_t)^2}{S_t^2}=(r-q)\\,dt+\\sigma\\,dz^Q_t-\\tfrac12\\sigma^2\\,dt$$\n\n從 $t$ 積分到 $T$：$\\ln S_T=\\ln S_t+(r-q-\\tfrac12\\sigma^2)\\tau+\\sigma(z_T-z_t)$。$z_T-z_t\\sim N(0,\\tau)$ 寫成 $\\sqrt\\tau\\,\\varepsilon$，$\\varepsilon\\sim N(0,1)$，取指數得新式第 2 項。$-\\tfrac12\\sigma^2$ 是 Itô 二階項的修正。" }
+        narration: "Feynman-Kac 要用的過程，漂移就是 PDE 裡 S 前面的係數，也就是 r 減 q。Q 測度下股價的平均成長率是 r 減 q，因為股息拿走了一部分報酬。解這條隨機微分方程，S T 就是對數常態，ε 是標準常態。"
+        added: true   # 簡報 p.10 直接寫出 S_T 的式子
+
+      - id: l3-c
+        title: 買權報酬改寫成指示函數
+        from: '\fa{1}{(S_T-K)^+}'
+        to: '\fb{1}{(S_T-K)}\cdot\fb{2}{1_{\{S_T>K\}}}'
+        terms:
+          - { from: [1], to: [1, 2], why: call-option-payoff,
+              ask: "(S_T−K)^+ 為什麼等於 (S_T−K) 乘指示函數？",
+              apply: "逐情況比對。$S_T>K$：$(S_T-K)^+=S_T-K$，指示函數是 $1$，右邊也是 $S_T-K$。$S_T\\le K$：左邊是 $0$，指示函數是 $0$，右邊是 $0$。兩種情況一致，所以是恆等式。" }
+          - { from: [1], to: [2], why: indicator-function,
+              ask: "寫成指示函數，對後面的計算有什麼用？",
+              apply: "「只在 $S_T>K$ 時拿到」這個分段條件被收進一個因子 $1_{\\{S_T>K\\}}$。之後可以把它單獨轉成機率（$E_2$），或轉成積分範圍（$E_1$）。這是新式第 2 項的作用。" }
+        narration: "買權的報酬，只有股價高過履約價才拿得到，所以寫成 S T 減 K，乘上一個指示函數。履約價以上它是一，其他時候是零。"
+
+      - id: l3-d
+        title: 拆成 E1 和 E2
+        from: 'C_t=e^{-r\tau}E^{Q}\Big[\fa{1}{(S_T-K)}\fa{2}{1_{\{S_T>K\}}}\Big|\mathcal F_t\Big]'
+        to: 'C_t=\fb{1}{e^{-r\tau}E^{Q}\!\left[S_T\,1_{\{S_T>K\}}\big|\mathcal F_t\right]}-\fb{2}{Ke^{-r\tau}E^{Q}\!\left[1_{\{S_T>K\}}\big|\mathcal F_t\right]}'
+        terms:
+          - { from: [1, 2], to: [1, 2], why: expectation-linearity,
+              ask: "期望值怎麼拆成兩塊？K 為什麼能拿出去？",
+              apply: "先把乘積乘開：$(S_T-K)1_{\\{S_T>K\\}}=S_T1_{\\{S_T>K\\}}-K1_{\\{S_T>K\\}}$。期望值是線性的，拆成兩個期望值相減。$K$ 是常數可以拿出，$e^{-r\\tau}$ 也是常數，兩個因子分別乘到兩塊上：\n\n$$E_1=e^{-r\\tau}E^Q[S_T1_{\\{S_T>K\\}}],\\quad E_2=Ke^{-r\\tau}E^Q[1_{\\{S_T>K\\}}]$$\n\n$S_T$ 是隨機的，跟指示函數留在同一個期望值裡。" }
+        narration: "括號乘開，期望值是線性的，拆成兩塊。第一塊叫 E1，是領到股票的價值。第二塊叫 E2，是付出履約價，折現之後乘上履約的機率。後面分別算。"
+
+      - id: l3-e
+        title: 履約條件變成 ε 的範圍
+        from: '\fa{1}{S_te^{(r-q-\frac12\sigma^2)\tau+\sigma\sqrt\tau\,\varepsilon}>K}'
+        to: '\fb{1}{\varepsilon>\dfrac{\ln\frac KS-(r-q-\frac12\sigma^2)\tau}{\sigma\sqrt\tau}}=\fb{2}{\varepsilon>-d_2}'
+        terms:
+          - { from: [1], to: [1], why: inequality-rearrange,
+              ask: "取對數時不等號為什麼不變？",
+              apply: "$\\ln$ 是遞增函數，$S_T>K\\iff\\ln S_T>\\ln K$。代入 $S_T$ 得：\n\n$$\\ln S_t+(r-q-\\tfrac12\\sigma^2)\\tau+\\sigma\\sqrt\\tau\\,\\varepsilon>\\ln K$$" }
+          - { from: [1], to: [1], why: log-and-exp,
+              ask: "不等式怎麼變成 ε>(…)？",
+              apply: "把 $\\varepsilon$ 以外的項移到右邊：$\\sigma\\sqrt\\tau\\,\\varepsilon>\\ln K-\\ln S_t-(r-q-\\tfrac12\\sigma^2)\\tau=\\ln\\frac KS-(r-q-\\tfrac12\\sigma^2)\\tau$。除以 $\\sigma\\sqrt\\tau>0$，不等號方向不變：\n\n$$\\varepsilon>\\frac{\\ln\\frac KS-(r-q-\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}$$" }
+          - { from: [1], to: [2], why: merton-dividend-model,
+              ask: "這一長串為什麼剛好是 −d₂？",
+              apply: "$\\ln\\frac KS=-\\ln\\frac SK$，分子可以提出負號：\n\n$$\\frac{\\ln\\frac KS-(r-q-\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}=-\\frac{\\ln\\frac SK+(r-q-\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}$$\n\n分數就是 $d_2=d_1-\\sigma\\sqrt\\tau$（$d_1$ 含 $r-q+\\frac12\\sigma^2$，減去 $\\sigma\\sqrt\\tau$ 後 $+\\frac12\\sigma^2$ 變成 $-\\frac12\\sigma^2$）。所以整串是 $-d_2$。" }
+        narration: "S T 大於 K，兩邊取對數，把 ε 留在一邊，就得到 ε 大於一長串。簡報 p.10 把這串寫出來，這串其實就是負的 d 2，後面比較好寫。"
+        added: true   # 簡報整串寫出，沒有標成 -d2
+
+      - id: l3-f
+        title: E1：代入 S_T，變成積分
+        from: 'E_1=e^{-r\tau}E^{Q}\Big[\fa{1}{S_T}\,1_{\{S_T>K\}}\Big|\mathcal F_t\Big]'
+        to: 'E_1=\fb{1}{S_te^{-q\tau-\frac12\sigma^2\tau}}\displaystyle\int_{-\infty}^{\infty}\fb{2}{e^{\sigma\sqrt\tau\,\varepsilon}}\,1_{\{\varepsilon>-d_2\}}\,\fb{3}{\dfrac1{\sqrt{2\pi}}e^{-\varepsilon^2/2}}\,d\varepsilon'
+        terms:
+          - { from: [1], to: [1], why: exponent-rules,
+              ask: "e^{−rτ} 和 S_T 裡的指數怎麼消掉？",
+              apply: "$$e^{-r\\tau}\\cdot S_te^{(r-q-\\frac12\\sigma^2)\\tau+\\sigma\\sqrt\\tau\\varepsilon}=S_te^{-q\\tau-\\frac12\\sigma^2\\tau}\\,e^{\\sigma\\sqrt\\tau\\varepsilon}$$\n\n$e^{-r\\tau}$ 和 $e^{r\\tau}$ 相消，只剩 $-q\\tau-\\frac12\\sigma^2\\tau$ 在指數裡。這部分不含 $\\varepsilon$，是常數，提到積分外，是新式第 1 項。" }
+          - { from: [1], to: [2], why: lognormal-distribution,
+              ask: "e^{σ√τ ε} 為什麼留在積分裡？",
+              apply: "它含 $\\varepsilon$，期望值就是對 $\\varepsilon$ 的各個可能值加權平均，不能抽出去。它是新式第 2 項，跟指示函數一起組成被積函數。" }
+          - { from: [1], to: [3], why: normal-density,
+              ask: "期望值怎麼寫成積分？",
+              apply: "$\\varepsilon\\sim N(0,1)$，密度是 $\\frac1{\\sqrt{2\\pi}}e^{-\\varepsilon^2/2}$。對函數 $g(\\varepsilon)$，$E[g(\\varepsilon)]=\\int g(x)\\frac1{\\sqrt{2\\pi}}e^{-x^2/2}\\,dx$。範圍由指示函數 $1_{\\{\\varepsilon>-d_2\\}}$ 限制，所以被積函數是 $e^{\\sigma\\sqrt\\tau\\varepsilon}1_{\\{\\varepsilon>-d_2\\}}\\cdot\\frac1{\\sqrt{2\\pi}}e^{-\\varepsilon^2/2}$。密度是新式第 3 項。" }
+        narration: "先看 E1。S T 換成 S t 乘 e 的指數，那個 e 的 r 次方和前面折現的 e 的負 r 次方剛好抵消，只剩下 e 的負 q τ 減二分之一 σ 平方 τ。ε 是標準常態，期望值就是對標準常態密度積分。"
+
+      - id: l3-g
+        title: E1：配方
+        from: 'E_1=S_te^{-q\tau-\frac12\sigma^2\tau}\displaystyle\int1_{\{\varepsilon>-d_2\}}\fa{1}{e^{\sigma\sqrt\tau\,\varepsilon}\cdot\dfrac1{\sqrt{2\pi}}e^{-\varepsilon^2/2}}\,d\varepsilon'
+        to: 'E_1=S_te^{-q\tau-\frac12\sigma^2\tau}\,\fb{1}{e^{\frac12\sigma^2\tau}}\displaystyle\int1_{\{\varepsilon>-d_2\}}\fb{2}{\dfrac1{\sqrt{2\pi}}e^{-\frac{(\varepsilon-\sigma\sqrt\tau)^2}{2}}}\,d\varepsilon'
+        terms:
+          - { from: [1], to: [1, 2], why: normal-mean-shift,
+              ask: "指數怎麼配方？多出的 e^{σ²τ/2} 是哪來的？",
+              apply: "被積函數的指數是 $\\sigma\\sqrt\\tau\\,\\varepsilon-\\frac12\\varepsilon^2$。目標形狀是 $-\\frac12(\\varepsilon-a)^2=-\\frac12\\varepsilon^2+a\\varepsilon-\\frac12a^2$。一次項對得上 $a=\\sigma\\sqrt\\tau$，多了 $-\\frac12a^2=-\\frac12\\sigma^2\\tau$，所以要補回：\n\n$$\\sigma\\sqrt\\tau\\,\\varepsilon-\\tfrac12\\varepsilon^2=-\\tfrac12(\\varepsilon-\\sigma\\sqrt\\tau)^2+\\tfrac12\\sigma^2\\tau$$\n\n補回的 $e^{\\frac12\\sigma^2\\tau}$ 提到積分外面，是新式第 1 項。剩下的是平均數為 $\\sigma\\sqrt\\tau$ 的常態密度，是第 2 項。" }
+        narration: "兩個指數乘在一起，ε 的一次項和二次項湊成完全平方。配方之後，變成平均數移到西格瑪根號 τ 的常態密度，外面多出一個 e 的二分之一 σ 平方 τ。"
+
+      - id: l3-h
+        title: E1：換變數 ε' = −ε + σ√τ
+        from: 'E_1=S_t\fa{1}{e^{-q\tau-\frac12\sigma^2\tau}e^{\frac12\sigma^2\tau}}\displaystyle\int1_{\{\varepsilon>-d_2\}}\fa{2}{\dfrac1{\sqrt{2\pi}}e^{-\frac{(\varepsilon-\sigma\sqrt\tau)^2}{2}}\,d\varepsilon}'
+        to: 'E_1=\fb{1}{S_te^{-q\tau}}\displaystyle\int_{-\infty}^{\infty}1_{\{\varepsilon^{\prime}<d_1\}}\fb{2}{\dfrac1{\sqrt{2\pi}}e^{-\varepsilon^{\prime2}/2}\,d\varepsilon^{\prime}}'
+        terms:
+          - { from: [1], to: [1], why: exponent-rules,
+              ask: "前面的兩個指數怎麼互相抵消？",
+              apply: "$$e^{-q\\tau-\\frac12\\sigma^2\\tau}\\cdot e^{\\frac12\\sigma^2\\tau}=e^{-q\\tau}$$\n\n$-\\frac12\\sigma^2\\tau$ 和 $+\\frac12\\sigma^2\\tau$ 相消，只剩 $e^{-q\\tau}$。所以係數是 $S_te^{-q\\tau}$，是新式第 1 項。" }
+          - { from: [2], to: [2], why: integral-change-of-variable,
+              ask: "換變數時，條件、dε 和上下限怎麼處理？",
+              apply: "令 $\\varepsilon'=-\\varepsilon+\\sigma\\sqrt\\tau$：\n\n$$(\\varepsilon-\\sigma\\sqrt\\tau)^2=\\varepsilon'^2,\\quad d\\varepsilon=-d\\varepsilon'$$\n\n條件 $\\varepsilon>-d_2$ 兩邊乘 $-1$ 加 $\\sigma\\sqrt\\tau$：$\\varepsilon'<d_2+\\sigma\\sqrt\\tau=d_1$。$\\varepsilon$ 從 $-\\infty$ 到 $\\infty$ 對應 $\\varepsilon'$ 從 $\\infty$ 到 $-\\infty$，上下限對調的負號跟 $d\\varepsilon=-d\\varepsilon'$ 的負號抵消，積分範圍回到 $(-\\infty,\\infty)$，條件由指示函數 $1_{\\{\\varepsilon'<d_1\\}}$ 承擔。被積函數成為標準常態密度，是新式第 2 項。" }
+        narration: "前面的兩個指數互相抵消。令 ε 撇等於負 ε 加上西格瑪根號 τ，密度變回標準常態。履約條件 ε 大於負 d 2，兩邊乘負一再加上西格瑪根號 τ，變成 ε 撇小於 d 2 加西格瑪根號 τ，就是 d 1。"
+
+      - id: l3-i
+        title: E1：積分就是機率
+        from: 'E_1=S_te^{-q\tau}\displaystyle\int_{-\infty}^{\infty}\fa{1}{1_{\{\varepsilon^{\prime}<d_1\}}\,\dfrac1{\sqrt{2\pi}}e^{-\varepsilon^{\prime2}/2}\,d\varepsilon^{\prime}}'
+        to: 'E_1=S_te^{-q\tau}\fb{1}{\Pr(\varepsilon^{\prime}<d_1)}=\fb{2}{S_te^{-q\tau}N(d_1)}'
+        terms:
+          - { from: [1], to: [1], why: indicator-function,
+              ask: "標準常態密度乘指示函數再積分，為什麼就是機率？",
+              apply: "$\\int_{-\\infty}^{\\infty}1_{\\{\\varepsilon'<d_1\\}}\\frac1{\\sqrt{2\\pi}}e^{-\\varepsilon'^2/2}d\\varepsilon'$ 是 $E[1_{\\{\\varepsilon'<d_1\\}}]$，而指示函數的期望值等於事件的機率，$=\\Pr(\\varepsilon'<d_1)$。這是新式第 1 項。" }
+          - { from: [1], to: [2], why: normal-cdf,
+              ask: "Pr(ε'<d₁) 為什麼是 N(d₁)？",
+              apply: "$\\varepsilon'$ 是標準常態，$N(x)$ 就定義成 $\\Pr(\\varepsilon'<x)$。取 $x=d_1$ 即得 $N(d_1)$。乘上係數 $S_te^{-q\\tau}$，$E_1=S_te^{-q\\tau}N(d_1)$，是新式第 2 項。" }
+        narration: "標準常態密度乘指示函數再積分，就是 ε 撇小於 d 1 的機率，也就是 N d 1。所以 E1 等於 S 乘 e 的負 q τ 乘 N d 1。"
+
+      - id: l3-j
+        title: E2：代入並換變數
+        from: 'E_2=Ke^{-r\tau}E^{Q}\!\left[\fa{1}{1_{\{S_T>K\}}}\Big|\mathcal F_t\right]'
+        to: 'E_2=Ke^{-r\tau}\displaystyle\int_{-\infty}^{\infty}\fb{1}{1_{\{\varepsilon^{\prime}<d_2\}}}\,\dfrac1{\sqrt{2\pi}}e^{-\varepsilon^{\prime2}/2}\,d\varepsilon^{\prime}=Ke^{-r\tau}\fb{2}{N(d_2)}'
+        terms:
+          - { from: [1], to: [1], why: indicator-function,
+              ask: "E₂ 的指示函數怎麼變成積分的條件？",
+              apply: "$E^Q[1_{\\{S_T>K\\}}]=\\Pr(S_T>K)=\\Pr(\\varepsilon>-d_2)$，寫成積分是 $\\int1_{\\{\\varepsilon>-d_2\\}}\\varphi(\\varepsilon)d\\varepsilon$。令 $\\varepsilon'=-\\varepsilon$，$\\varepsilon>-d_2$ 兩邊乘 $-1$ 變 $\\varepsilon'<d_2$，條件變成 $1_{\\{\\varepsilon'<d_2\\}}$，是新式第 1 項。" }
+          - { from: [1], to: [1], why: integral-change-of-variable,
+              ask: "換元 ε'=−ε 時，dε 的負號和密度怎麼處理？",
+              apply: "$d\\varepsilon=-d\\varepsilon'$，上下限對調，兩個負號相消。標準常態密度是偶函數，$\\varphi(-\\varepsilon')=\\varphi(\\varepsilon')$，形式不變，所以被積函數仍是 $\\frac1{\\sqrt{2\\pi}}e^{-\\varepsilon'^2/2}$。" }
+          - { from: [1], to: [2], why: normal-cdf,
+              ask: "這個積分為什麼是 N(d₂)？",
+              apply: "$\\int1_{\\{\\varepsilon'<d_2\\}}\\varphi(\\varepsilon')d\\varepsilon'=\\Pr(\\varepsilon'<d_2)=N(d_2)$。乘上 $Ke^{-r\\tau}$，$E_2=Ke^{-r\\tau}N(d_2)$，$N(d_2)$ 是新式第 2 項。" }
+        narration: "E2 簡單一點，只有指示函數，沒有指數要配方。履約條件是 ε 大於負 d 2，令 ε 撇等於負 ε，條件變成 ε 撇小於 d 2。積分就是 N d 2，所以 E2 等於 K 乘 e 的負 r τ 乘 N d 2。"
+
+      - id: l3-k
+        title: 整合
+        from: '\fa{1}{E_1=S_te^{-q\tau}N(d_1)},\qquad \fa{2}{E_2=Ke^{-r\tau}N(d_2)}'
+        to: 'C_t=\fb{1}{S_te^{-q\tau}N(d_1)}-\fb{2}{Ke^{-r\tau}N(d_2)},\quad d_1=\dfrac{\ln\frac{S_t}{K}+(r-q+\frac12\sigma^2)\tau}{\sigma\sqrt\tau},\ d_2=d_1-\sigma\sqrt\tau'
+        terms:
+          - { from: [1], to: [1], why: merton-dividend-model,
+              ask: "E₁ 怎麼直接成為 C 的第一項？",
+              apply: "買權價格 $C_t=E_1-E_2$（l3-d）。$E_1=S_te^{-q\\tau}N(d_1)$ 是第一塊，直接成為 $C_t$ 的第一項。跟 Black-Scholes 比，多了 $e^{-q\\tau}$，這是持有股票期間領股息而折減的部分。" }
+          - { from: [2], to: [2], why: merton-dividend-model,
+              ask: "E₂ 怎麼成為第二項？d₁ 和 d₂ 怎麼定義？",
+              apply: "$E_2=Ke^{-r\\tau}N(d_2)$ 前面帶負號，成為 $C_t$ 的第二項。$d_2$ 定義在 l3-e，$d_1=d_2+\\sigma\\sqrt\\tau$ 是 l3-h 換元出現的上限：\n\n$$d_1=\\frac{\\ln\\frac{S_t}{K}+(r-q-\\frac12\\sigma^2)\\tau+\\sigma^2\\tau}{\\sigma\\sqrt\\tau}=\\frac{\\ln\\frac{S_t}{K}+(r-q+\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}$$" }
+        narration: "兩塊加起來，得到考量股息的買權公式。跟 Black-Scholes 比，S 前面多一個 e 的負 q τ，d 1 裡面的 r 換成 r 減 q。q 等於零的時候，就回到原來的 Black-Scholes。"
+
+  - id: l4
+    title: "4 Merton 模型的應用"
+    source_pages: [16, 17, 18, 19]
+    steps:
+      - id: l4-a
+        title: 4.1 外匯選擇權
+        from: '\fa{1}{q=r_f}'
+        to: 'C_t=\fb{1}{S_te^{-r_f\tau}}N(d_1)-Ke^{-r\tau}N(d_2),\quad d_1=\dfrac{\ln\frac{S_t}{K}+(r-\fb{2}{r_f}+\frac12\sigma^2)\tau}{\sigma\sqrt\tau}'
+        terms:
+          - { from: [1], to: [1, 2], why: foreign-currency-option,
+              ask: "外幣為什麼可以當成配息的股票？",
+              apply: "持有一單位外幣可以存在外國銀行，連續領外國利率 $r_f$，每單位時間的收益是 $r_f\\cdot S_t$（換成本國貨幣）。這和股息殖利率 $q$ 的結構一樣，所以令 $q=r_f$，$S_te^{-q\\tau}\\to S_te^{-r_f\\tau}$，是新式第 1 項。" }
+          - { from: [1], to: [1, 2], why: dividend-yield,
+              ask: "q=r_f 代進 d₁ 裡，r 和 r_f 各在哪？",
+              apply: "$d_1$ 裡的 $(r-q+\\frac12\\sigma^2)\\tau$ 變成 $(r-r_f+\\frac12\\sigma^2)\\tau$。$r$ 是本國利率，來自本國的折現（$Ke^{-r\\tau}$ 也是）；$r_f$ 是外國利率，只在 $S_te^{-r_f\\tau}$ 和這裡出現。兩處的 $r_f$ 是新式第 1、2 項。" }
+        narration: "外匯選擇權的標的是匯率 S，一單位外幣值多少本國貨幣。持有外幣可以存在外國銀行，領外國利率 r f，這就像股票的股息。所以把 q 換成 r f，得到 Garman 和 Kohlhagen 在一九八三年推出的公式。r 是本國利率，r f 是外國利率。"
+
+      - id: l4-b
+        title: 利率平價
+        from: '\fa{1}{\text{兩國的利率 }r,\ r_f}'
+        to: '\fb{1}{\dfrac{F(t,T)}{S(t)}=e^{(r-r_f)\tau}}'
+        terms:
+          - { from: [1], to: [1], why: covered-interest-parity,
+              ask: "利率平價怎麼推出來？",
+              apply: "無套利論證。今天用 $S_t$ 本國貨幣換 $1$ 單位外幣，存外國銀行到 $T$，得 $e^{r_f\\tau}$ 單位外幣，用遠期合約按 $F$ 換回本國貨幣，得 $Fe^{r_f\\tau}$。另一條路是把 $S_t$ 存本國銀行，得 $S_te^{r\\tau}$。兩條路起點相同、終點都確定，必須相等：\n\n$$Fe^{r_f\\tau}=S_te^{r\\tau}\\ \\Rightarrow\\ \\frac{F}{S_t}=e^{(r-r_f)\\tau}$$" }
+        narration: "遠期匯率 F 和即期匯率 S，兩者的比值是 e 的 r 減 r f 乘剩餘期限。兩國的利率差，等於匯率預先約定的漲跌幅。為什麼成立，是因為不這樣就有套利。"
+
+      - id: l4-c
+        title: 4.2 遠期外匯：把 S 換成 F
+        from: 'F_t=\fa{1}{S_te^{(r-r_f)\tau}}'
+        to: '\fb{1}{S_te^{-r_f\tau}}=e^{-r\tau}F_t'
+        terms:
+          - { from: [1], to: [1], why: exponent-rules,
+              ask: "S e^{−r_fτ} 怎麼換成 e^{−rτ}F？",
+              apply: "利率平價 $F_t=S_te^{(r-r_f)\\tau}$ 兩邊乘 $e^{-r\\tau}$：\n\n$$e^{-r\\tau}F_t=S_te^{(r-r_f)\\tau-r\\tau}=S_te^{-r_f\\tau}$$\n\n指數相加，$+r\\tau$ 和 $-r\\tau$ 相消，只剩 $-r_f\\tau$。所以 $S_te^{-r_f\\tau}=e^{-r\\tau}F_t$，是新式的等式。" }
+        narration: "利率平價兩邊乘 e 的負 r τ，左邊是 S 乘 e 的負 r f τ，右邊是 e 的負 r τ 乘 F。意思是，持有一單位外幣的現值，也可以用遠期匯率來算。"
+        added: true   # 簡報 p.19 直接寫結果
+
+      - id: l4-d
+        title: 代入公式
+        from: 'C_t=\fa{1}{S_te^{-r_f\tau}}N(d_1)-Ke^{-r\tau}N(d_2)'
+        to: 'C_t=e^{-r\tau}\big[\fb{1}{F_tN(d_1)}-\fb{2}{KN(d_2)}\big]'
+        terms:
+          - { from: [1], to: [1], why: exponent-rules,
+              ask: "S e^{−r_fτ} 換成 F 之後第一項長什麼樣？",
+              apply: "把上一步的 $S_te^{-r_f\\tau}=e^{-r\\tau}F_t$ 代進第一項：$S_te^{-r_f\\tau}N(d_1)=e^{-r\\tau}F_tN(d_1)$。$F_tN(d_1)$ 是新式括號裡的第 1 項。" }
+          - { from: [1], to: [2], why: combine-terms,
+              ask: "第二項為什麼也能放進括號？",
+              apply: "第二項是 $-Ke^{-r\\tau}N(d_2)$，折現因子也是 $e^{-r\\tau}$，跟第一項相同。兩項共用 $e^{-r\\tau}$，提到括號外面，第二項剩 $-KN(d_2)$，是新式括號裡的第 2 項。" }
+        narration: "把 S 乘 e 的負 r f τ 換成 e 的負 r τ 乘 F，再把 e 的負 r τ 提到括號外面，就是簡報 p.19 的遠期外匯選擇權公式。"
+        added: true   # 簡報 p.19 直接寫結果
+
+      - id: l4-e
+        title: d1 也換成 F
+        from: 'd_1=\dfrac{\fa{1}{\ln\frac{S_t}{K}+(r-r_f)\tau}+\frac12\sigma^2\tau}{\sigma\sqrt\tau}'
+        to: 'd_1=\dfrac{\fb{1}{\ln\frac{F_t}{K}}+\frac12\sigma^2\tau}{\sigma\sqrt\tau}'
+        terms:
+          - { from: [1], to: [1], why: log-and-exp,
+              ask: "分子裡的 ln(S/K)+(r−r_f)τ 怎麼變成 ln(F/K)？",
+              apply: "把 $(r-r_f)\\tau$ 寫成 $\\ln e^{(r-r_f)\\tau}$，用對數加法合起來：\n\n$$\\ln\\frac{S_t}{K}+(r-r_f)\\tau=\\ln\\frac{S_t\\,e^{(r-r_f)\\tau}}{K}$$\n\n利率平價 $F_t=S_te^{(r-r_f)\\tau}$，分子正好是 $F_t$，所以等於 $\\ln\\frac{F_t}{K}$。" }
+        narration: "利率平價取對數，ln F 等於 ln S 加上 r 減 r f 乘 τ。所以分子的前兩項合起來就是 ln F 除以 K。公式裡不再出現 r f，只剩 F、K、σ 和 r。"
+        added: true   # 簡報 p.19 直接寫結果

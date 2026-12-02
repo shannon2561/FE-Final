@@ -1,0 +1,14 @@
+id: imaginary-unit
+title: "虛數單位 i"
+level: 高中
+summary: "i 的平方是 −1；a + bi 這種數叫複數。"
+keywords: ["虛數單位", "imaginary unit", "complex number", "i squared equals -1"]
+body: |
+  實數裡沒有數平方會變負的，所以規定一個新的數 $i$：
+
+  $$i^2 = -1,\qquad i = \sqrt{-1}$$
+
+  複數長這樣：$a + bi$。運算跟一般代數一樣，只是遇到 $i^2$ 就換成 $-1$。
+  例：$(2i)^2 = 4i^2 = -4$。傅立葉轉換和特徵函數裡的 $i$ 就是這個，$(-i\lambda)^2 = -\lambda^2$。
+links:
+  - square-root

@@ -1,0 +1,17 @@
+id: max-plus-min
+title: "最大值加最小值"
+level: 國中
+summary: "兩個數的最大值加最小值，等於這兩個數的和：max(a, b) + min(a, b) = a + b。"
+keywords: ["max plus min", "最大值加最小值", "maximum and minimum identity"]
+body: |
+  $$\max(a, b) + \min(a, b) = a + b$$
+
+  因為兩個數裡，一個是大的、另一個就是小的，加起來就是這兩個數都出現一次。
+  例：$a=7$、$b=3$，$\max + \min = 7 + 3 = 10 = a + b$。
+
+  兩個數各減 $K$ 再各自跟 0 比，也有類似的結果：
+  $\max(\max(a,b)-K, 0) + \max(\min(a,b)-K, 0) = \max(a-K, 0) + \max(b-K, 0)$。
+  大的那個去對應 $a$ 還是 $b$ 都一樣，兩項加起來不變。
+links:
+  - max-function
+  - min-function

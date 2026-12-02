@@ -1,0 +1,74 @@
+# 公式裡的項用 \fa{n}{…}（原式第 n 項）和 \fb{n}{…}（新式第 n 項）標出來。
+# from/to 用單引號，反斜線不用加倍。
+# 記號：τ = T - t；d_{2,i} 是履約價 K_i 對應的 d_2（K_1 < K_2）。
+id: ch08-ex04
+chapter: ch08
+source: "08 降低權利金之權證創新及評價.pdf p.36–37 習題4"
+title: 數據買權與複合數據買權的價值
+problem: |
+  (a) 數據買權（二元素選擇權）到期的收益為 $DC_T=X$（$S_T>K$），否則為 $0$，求它在時間 $t$ 的價值。
+  (b) 複合數據買權到期的收益為 $CDO_T=X$（$K_1<S_T<K_2$），否則為 $0$，求它在時間 $t$ 的價值。
+answer: 'DC_t=Xe^{-r\tau}N(d_2),\qquad CDO_t=Xe^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]'
+
+steps:
+  - id: s1
+    title: 數據買權：期望值只剩下機率
+    from: '\fa{1}{DC_t=E^Q\!\left[e^{-r\tau}X\,1_{\{S_T>K\}}\Big|\mathcal F_t\right]}'
+    to: '\fb{1}{Xe^{-r\tau}}\,\fb{2}{\Pr{}^Q(S_T>K\,|\,\mathcal F_t)}'
+    terms:
+      - { from: [1], to: [1], why: known-factor-out,
+          ask: "X 和折現因子為什麼可以提出期望值？",
+          apply: "條件期望可以提出在條件時間 $t$ 已知的量。$X$ 是合約固定金額。$e^{-r\\tau}$ 中 $r$ 是常數，$\\tau=T-t$ 在 $t$ 已知，所以 $e^{-r\\tau}$ 在 $t$ 是確定的數。\n\n$$E^Q\\big[e^{-r\\tau}X\\,1_{\\{S_T>K\\}}\\big|\\mathcal F_t\\big]=Xe^{-r\\tau}\\,E^Q\\big[1_{\\{S_T>K\\}}\\big|\\mathcal F_t\\big].$$\n\n提出的 $Xe^{-r\\tau}$ 就是新式第 1 項。" }
+      - { from: [1], to: [2], why: indicator-function,
+          ask: "指示函數的期望值為什麼是機率？",
+          apply: "$1_A$ 只取 0 與 1，所以\n\n$$E[1_A]=1\\cdot\\Pr(A)+0\\cdot\\Pr(A^c)=\\Pr(A).$$\n\n條件期望同理，$E^Q[1_{\\{S_T>K\\}}|\\mathcal F_t]=\\Pr^Q(S_T>K|\\mathcal F_t)$。數據選擇權的價值，因此只需要算「到期股價高過 $K$ 的 Q 機率」。" }
+    narration: "價值是風險中立測度下，折現後的期望收益。X 跟折現因子都是已知的常數，提到期望值外面。剩下指示函數的期望值，就是股價高過 K 的機率。"
+
+  - id: s2
+    title: 到期股價在 Q 測度下的樣子
+    from: '\fa{1}{S_T=S_t\,e^{\left(r-\frac12\sigma^2\right)\tau+\sigma\sqrt\tau\,Z},\quad Z\sim N(0,1)}'
+    to: '\fb{1}{S_T>K\iff Z>-d_2}'
+    terms:
+      - { from: [1], to: [1], why: gbm-solution,
+          ask: "S_T 的式子是怎麼得到的？為什麼會出現 Z？",
+          apply: "Q 下 $dS_t=rS_t\\,dt+\\sigma S_t\\,dz_t$。解這個幾何布朗運動（用 Itô 定理對 $\\ln S$ 微分，得 $d\\ln S=(r-\\frac12\\sigma^2)dt+\\sigma dz$，積分）：\n\n$$S_T=S_t\\exp\\Big\\{(r-\\tfrac12\\sigma^2)\\tau+\\sigma(z_T-z_t)\\Big\\}.$$\n\n$z_T-z_t\\sim N(0,\\tau)$，寫成 $\\sqrt\\tau\\,Z$，$Z\\sim N(0,1)$，就得到原式。Z 把所有隨機性集中在一個標準常態，之後只要整理不等式。" }
+      - { from: [1], to: [1], why: inequality-rearrange,
+          ask: "S_T>K 怎麼一步步變成 Z>−d_2？",
+          apply: "$S_T>K$ 代入：\n\n$$S_te^{(r-\\frac12\\sigma^2)\\tau+\\sigma\\sqrt\\tau Z}>K$$\n\n兩邊除以 $S_t>0$ 取對數（遞增，不等號不變）：\n\n$$(r-\\tfrac12\\sigma^2)\\tau+\\sigma\\sqrt\\tau Z>\\ln\\frac{K}{S_t}$$\n\n移項，除以 $\\sigma\\sqrt\\tau>0$：\n\n$$Z>\\frac{\\ln(K/S_t)-(r-\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}=-\\frac{\\ln(S_t/K)+(r-\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}=-d_2.$$\n\n負號來自 $\\ln(K/S_t)=-\\ln(S_t/K)$。" }
+    narration: "在 Q 測度下，股價服從幾何布朗運動，到期的值是 S 乘 e 的某個指數，裡面有一個標準常態的 Z。要 S T 大於 K，兩邊除以 S 再取對數，整理成 Z 大於負的 d 2。d 2 就是 ln S 除以 K，加上括號 r 減二分之一西格瑪平方乘剩餘期限，再除以西格瑪根號剩餘期限。"
+
+  - id: s3
+    title: 這個機率是 N(d₂)
+    from: '\fa{1}{\Pr(Z>-d_2)}'
+    to: '\fb{1}{N(d_2)}'
+    terms:
+      - { from: [1], to: [1], why: normal-cdf,
+          ask: "Pr(Z>−d_2) 為什麼等於 N(d_2)？",
+          apply: "標準常態的密度對 0 對稱，所以 $\\Pr(Z>-a)=\\Pr(Z<a)=N(a)$。\n\n也可以用補集：$\\Pr(Z>-d_2)=1-\\Pr(Z\\le-d_2)=1-N(-d_2)$，並用 $N(-x)=1-N(x)$，得 $N(d_2)$。\n\n乘上 s1 的 $Xe^{-r\\tau}$，$DC_t=Xe^{-r\\tau}N(d_2)$。這個 $N(d_2)$ 的意義是 Q 下到期被履約的機率。" }
+    narration: "標準常態大於負 d 2 的機率，因為鐘形曲線左右對稱，等於小於 d 2 的機率，也就是 N d 2。所以數據買權的價值是 X 乘 e 的負 r 剩餘期限乘 N d 2。"
+
+  - id: s4
+    title: 複合數據買權：兩個數據買權相減
+    from: '\fa{1}{1_{\{K_1<S_T<K_2\}}}'
+    to: '\fb{1}{1_{\{S_T>K_1\}}}-\fb{2}{1_{\{S_T\ge K_2\}}}'
+    terms:
+      - { from: [1], to: [1, 2], why: payoff-decomposition,
+          ask: "為什麼區間的指示函數等於兩個指示函數相減？",
+          apply: "逐區域檢查 $1_{\\{S_T>K_1\\}}-1_{\\{S_T\\ge K_2\\}}$：\n\n- $S_T\\le K_1$：$0-0=0$。\n- $K_1<S_T<K_2$：$1-0=1$。\n- $S_T\\ge K_2$：$1-1=0$。\n\n與 $1_{\\{K_1<S_T<K_2\\}}$ 的值完全一致。直覺上，「高過 $K_1$」包含了「落在區間內」和「高過 $K_2$」兩部分，減掉後者就剩區間。" }
+      - { from: [1], to: [1, 2], why: indicator-function,
+          ask: "這兩個指示函數為什麼各是一個數據買權？",
+          apply: "數據買權的收益是 $X\\cdot1_{\\{S_T>K\\}}$。$X\\,1_{\\{S_T>K_1\\}}$ 是履約價 $K_1$ 的數據買權，$X\\,1_{\\{S_T\\ge K_2\\}}$ 是履約價 $K_2$ 的數據買權，所以區間收益是買進前者、賣出後者。\n\n兩種寫法 $\\{S_T\\ge K_2\\}$ 與 $\\{S_T>K_2\\}$ 只差 $S_T=K_2$ 這一點。$S_T$ 有連續分布，單點機率為 0，價值不變，所以兩者可以互換。" }
+    narration: "股價在 K 1 跟 K 2 中間，等於是高過 K 1，再扣掉高過 K 2 的部分。所以複合數據買權是買進履約價 K 1 的數據買權，賣出履約價 K 2 的數據買權。股價剛好等於 K 2 的機率是零，大於跟大於等於沒有差別。"
+
+  - id: s5
+    title: 兩個價值相減
+    from: '\fa{1}{CDO_t=DC_t(K_1)-DC_t(K_2)}'
+    to: '\fb{1}{Xe^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]}'
+    terms:
+      - { from: [1], to: [1], why: digital-option,
+          ask: "DC_t(K_1) 與 DC_t(K_2) 的 d_2 分別怎麼來？",
+          apply: "s3 的結果 $DC_t(K)=Xe^{-r\\tau}N(d_2)$ 對任意履約價成立，其中 $d_2$ 含履約價 $K$：\n\n$$d_2(K)=\\frac{\\ln(S_t/K)+(r-\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}.$$\n\n$K=K_1$ 得 $d_{2,1}$，$K=K_2$ 得 $d_{2,2}$。所以兩個數據買權的價值分別是 $Xe^{-r\\tau}N(d_{2,1})$ 與 $Xe^{-r\\tau}N(d_{2,2})$。" }
+      - { from: [1], to: [1], why: expectation-linearity,
+          ask: "為什麼收益相減，價值就能相減？",
+          apply: "價值是 $E^Q[e^{-r\\tau}(\\cdot)|\\mathcal F_t]$，對收益線性。複合數據買權收益 $=X1_{\\{S_T>K_1\\}}-X1_{\\{S_T\\ge K_2\\}}$，所以\n\n$$CDO_t=DC_t(K_1)-DC_t(K_2).$$\n\n代入兩個價值，共同的 $Xe^{-r\\tau}$ 提出：$Xe^{-r\\tau}[N(d_{2,1})-N(d_{2,2})]$。因為 $K_1<K_2$，$d_{2,1}>d_{2,2}$，結果為正，與機率一致。" }
+    narration: "把前面的結果，履約價 K 1 的數據買權減掉履約價 K 2 的數據買權，X 跟折現因子提出來，剩下 N d 2 1 減 N d 2 2。"

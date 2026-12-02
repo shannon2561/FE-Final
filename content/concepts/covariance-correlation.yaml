@@ -1,0 +1,16 @@
+id: covariance-correlation
+title: "共變異數與相關係數"
+level: 大學
+summary: "兩個隨機變數一起動的程度。相關係數 ρ 落在 -1 到 1 之間。"
+keywords: ["相關係數", "correlation coefficient", "covariance", "共變異數"]
+body: |
+  $$\mathrm{Cov}(X, Y) = E\big[(X-\mu_X)(Y-\mu_Y)\big], \qquad \rho = \frac{\mathrm{Cov}(X, Y)}{\sigma_X\sigma_Y}$$
+
+  - $\rho = 1$：同漲同跌
+  - $\rho = 0$：沒有線性關係
+  - $\rho = -1$：一漲一跌
+
+  兩個 Wiener 過程的相關寫成 $dz_S\,dz_X = \rho\,dt$，跟 $(dz)^2 = dt$ 是同一個想法：自己跟自己的相關就是 1。
+links:
+  - variance
+  - dz-squared-dt

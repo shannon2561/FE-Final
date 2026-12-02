@@ -1,0 +1,11 @@
+id: arithmetic-mean
+title: "平均數"
+level: 國中
+summary: "全部加起來，除以個數。"
+keywords: ["平均數", "arithmetic mean", "average"]
+body: |
+  $$\bar{x} = \frac{x_1 + x_2 + \cdots + x_n}{n}$$
+
+  例：$2, 4, 9$ 的平均是 $(2 + 4 + 9) \div 3 = 5$。
+  平均數是資料的「中心」，變異數就是從這個中心量出去有多散。
+links: []

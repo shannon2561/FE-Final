@@ -1,0 +1,17 @@
+id: foreign-currency-option
+title: "外匯選擇權（Garman-Kohlhagen）"
+level: 大學
+summary: "把外國利率 r_f 當成股息殖利率 q，Merton 公式直接變成外匯選擇權公式。"
+keywords: ["foreign currency option", "Garman-Kohlhagen model", "外匯選擇權", "FX option"]
+body: |
+  標的是匯率 $S_t$（一單位外幣的本國價格）。持有外幣可以存在外國銀行，賺外國利率 $r_f$，這就像持有股票領到殖利率為 $r_f$ 的股息。所以令 $q = r_f$：
+
+  $$C_t = S_te^{-r_f\tau}N(d_1) - Ke^{-r\tau}N(d_2),\qquad d_1 = \frac{\ln\frac{S_t}{K} + (r-r_f+\tfrac12\sigma^2)\tau}{\sigma\sqrt\tau}$$
+
+  $r$ 是本國無風險利率，$r_f$ 是外國無風險利率，$\sigma$ 是匯率的波動度。
+
+  Garman 和 Kohlhagen 在 1983 年推導出這個公式。
+links:
+  - merton-dividend-model
+  - dividend-yield
+  - exchange-rate

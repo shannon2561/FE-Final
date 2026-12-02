@@ -1,0 +1,11 @@
+id: filtration
+title: "Filtration（資訊集）"
+level: 研究所
+summary: "隨時間累積的資訊：F_t 是 t 時刻以前已經知道的所有資訊。"
+keywords: ["filtration", "資訊集", "information set", "adapted process"]
+body: |
+  $\mathcal F = \{\mathcal F_t\}$，滿足 $\mathcal F_s \subseteq \mathcal F_t$（$s < t$）：時間往前走，知道的事只會變多、不會忘記。
+
+  股價 $S_u$（$u \le t$）的整條歷史都在 $\mathcal F_t$ 裡，所以 $S_t$ 在 $t$ 時刻是已知的；$S_T$（$T > t$）還不知道，只能用 $E[\cdot \mid \mathcal F_t]$ 預期。
+links:
+  - conditional-expectation

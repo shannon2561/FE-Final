@@ -1,0 +1,274 @@
+# 第 3 章課程講解（簡報 p.5–p.28；p.12–19 的 Feynman-Kac 證明放在 ex01，p.29 習題）
+# 架構照簡報頁序；added: true 是簡報沒寫、我補的說明，請檢查
+# 公式的項標記方式同習題：\fa{n}{…} 原式、\fb{n}{…} 新式（from/to 用單引號，反斜線不用加倍）
+# 簡報封面寫 Section 2，檔名編號是 3，章節以檔名編號為準
+# 記號：n(d)=\frac1{\sqrt{2\pi}}e^{-d^2/2} 是標準常態的密度函數，N(d) 是累積分配
+id: ch03-lecture
+chapter: ch03
+source: "3 BS模型和BS選擇權定價公式_260916_005303.pdf"
+title: Black-Scholes 模型和選擇權定價公式
+
+sections:
+  - id: l1
+    title: "1. Black-Scholes 選擇權定價公式之假設"
+    source_pages: [5]
+    steps:
+      - id: l1-a
+        title: 股價過程與市場假設
+        from: '\fa{1}{dS_t=\mu S_t\,dt+\sigma S_t\,dz_t}'
+        to: '\fb{1}{\text{漂移 }\mu S_t\,dt},\quad \fb{2}{\text{波動 }\sigma S_t\,dz_t}'
+        terms:
+          - { from: [1], to: [1, 2], why: gbm-solution,
+              ask: "怎麼看出這個過程是「幾何」布朗運動？",
+              apply: "兩邊除以 $S_t$：$\\dfrac{dS_t}{S_t}=\\mu\\,dt+\\sigma\\,dz_t$。變動的比例，平均是 $\\mu$、波動是 $\\sigma$，跟股價高低無關。這樣的過程解出來是 $S_t=S_0\\exp(\\cdots)$，永遠為正，取對數後是常態，所以叫幾何（對數常態）布朗運動。新式第 1 項 $\\mu S_t\\,dt$ 是漂移部分，大小隨 $S_t$ 等比放大。" }
+          - { from: [1], to: [2], why: wiener-process,
+              ask: "dz_t 到底是什麼量？為什麼它的大小是 √dt？",
+              apply: "$z_t$ 是 Wiener 過程：$z_0=0$，增量互相獨立，$z_t-z_s\\sim N(0,\\,t-s)$。取 $t-s=dt$，$dz_t\\sim N(0,dt)$，標準差是 $\\sqrt{dt}$，比 $dt$ 大很多。$\\sigma S_t\\,dz_t$ 是平均為 $0$、變異數 $\\sigma^2S_t^2\\,dt$ 的隨機擾動，是新式第 2 項。後面「$(dz)^2=dt$」就是從 $\\mathrm{Var}(dz)=dt$ 來的。" }
+        narration: "Black-Scholes 有六個假設。股價服從 Itô 過程，漂移是 μ，波動是 σ。股票交易連續進行，可以無限分割。沒有交易費用和稅。可以無限放空，放空得來的資金可以充分利用。無風險利率存在。標的股在衍生性商品的存續期間不發放現金股息。後面所有的推導都建立在這幾條上。"
+
+  - id: l2-1
+    title: "2.1 Itô 定理表示衍生性商品價格的變動"
+    source_pages: [7]
+    steps:
+      - id: l2-1-a
+        title: 衍生性商品價格 f(t, S) 的變動
+        from: '\fa{1}{f_t=f(t,S_t)},\quad \fa{2}{dS_t=\mu S_t\,dt+\sigma S_t\,dz_t}'
+        to: 'df=\Big(\fb{1}{\frac{\partial f}{\partial t}}+\fb{2}{\frac{\partial f}{\partial S}\mu S_t}+\fb{3}{\tfrac12\frac{\partial^2f}{\partial S^2}\sigma^2S_t^2}\Big)dt+\fb{4}{\frac{\partial f}{\partial S}\sigma S_t\,dz_t}'
+        terms:
+          - { from: [1, 2], to: [1, 2, 3, 4], why: ito-lemma,
+              ask: "df 的 dt 係數怎麼來的？為什麼二階項只剩 σ²S²？",
+              apply: "展開到二階：\n\n$$df=f_t\\,dt+f_S\\,dS+\\tfrac12f_{SS}(dS)^2$$\n\n代入 $dS=\\mu S_t\\,dt+\\sigma S_t\\,dz_t$。一階項 $f_S\\,dS$ 給出 $f_S\\mu S_t\\,dt$（第 2 項）和 $f_S\\sigma S_t\\,dz_t$（第 4 項）。二階項要先平方：\n\n$$(dS)^2=\\mu^2S_t^2(dt)^2+2\\mu\\sigma S_t^2\\,dt\\,dz_t+\\sigma^2S_t^2(dz_t)^2$$\n\n$(dt)^2$ 是 $dt$ 的二階小量，$dt\\,dz_t$ 的量級是 $dt^{3/2}$，都比 $dt$ 小，視為 $0$；$(dz_t)^2\\to dt$（因為 $dz_t$ 的變異數是 $dt$）。只剩 $\\sigma^2S_t^2\\,dt$，乘 $\\tfrac12f_{SS}$ 是第 3 項。$f_t\\,dt$ 直接是第 1 項。" }
+        narration: "衍生性商品的價格是時間和股價的函數。股價的漂移是 μ S，波動是 σ S，用第二章的 Itô 定理，f 的 dt 係數有三塊，dz 的係數是 f 對 S 的偏微分乘 σ S。"
+
+  - id: l2-2
+    title: "2.2 無風險投資組合之建構"
+    source_pages: [8]
+    steps:
+      - id: l2-2-a
+        title: 賣一單位衍生商品，買 ∂f/∂S 股股票
+        from: '\fa{1}{\pi_t=-f_t+\frac{\partial f_t}{\partial S_t}S_t}'
+        to: '\fb{1}{d\pi_t=-df_t+\frac{\partial f_t}{\partial S_t}dS_t}'
+        terms:
+          - { from: [1], to: [1], why: delta-hedging,
+              ask: "為什麼要買 ∂f/∂S 股？這個數字怎麼決定？",
+              apply: "目標是讓組合對 $S$ 的小變動不敏感。衍生商品價值的變動約是 $f_S\\,dS$，買 $\\Delta$ 股股票的變動是 $\\Delta\\,dS$。賣掉衍生商品、買 $\\Delta$ 股：\n\n$$d\\pi\\approx-f_S\\,dS+\\Delta\\,dS=(\\Delta-f_S)\\,dS$$\n\n要讓它對 $dS$ 的反應為 $0$，就要 $\\Delta=f_S=\\frac{\\partial f}{\\partial S}$。所以組合是 $\\pi_t=-f_t+\\frac{\\partial f_t}{\\partial S_t}S_t$（新式的 $-f_t$ 是賣出，股票市值是 Delta 乘 $S_t$）。" }
+          - { from: [1], to: [1], why: self-financing-portfolio,
+              ask: "dπ 為什麼沒有 S 乘 d(∂f/∂S) 那種項？",
+              apply: "若把 $\\pi=-f+\\Delta S$ 當成一般函數微分，會有 $d(\\Delta S)=\\Delta\\,dS+S\\,d\\Delta+d\\Delta\\,dS$。但持股數 $\\Delta$ 是在 $t$ 時刻決定的，$dt$ 內不變，調整持股買賣股票所需的資金由組合自己收支（自融資），不改變組合價值的變動方式。所以價值變動只來自價格變動：\n\n$$d\\pi_t=-df_t+\\frac{\\partial f_t}{\\partial S_t}\\,dS_t$$" }
+        narration: "組合是賣一單位衍生商品，再買 f 對 S 的偏微分那麼多股股票，也就是 Delta 避險。在一小段時間 dt 裡，持股數固定，所以組合的變動就是衍生商品價格的變動加上股票價格的變動。"
+
+      - id: l2-2-b
+        title: 代入 df 和 dS，隨機項消失
+        from: '\fa{1}{-df_t},\quad \fa{2}{\frac{\partial f_t}{\partial S_t}dS_t}'
+        to: 'd\pi_t=\fb{1}{-\left(\frac{\partial f_t}{\partial t}+\tfrac12\frac{\partial^2f_t}{\partial S_t^2}\sigma^2S_t^2\right)dt}'
+        terms:
+          - { from: [1, 2], to: [1], why: combine-terms,
+              ask: "μ 和 dz 是怎麼兩兩抵消的？展開寫出來看看。",
+              apply: "$-df_t$ 和持股的變動各展開：\n\n$$-df_t=-\\Big(f_t'+f_S\\mu S_t+\\tfrac12f_{SS}\\sigma^2S_t^2\\Big)dt-f_S\\sigma S_t\\,dz_t$$\n\n$$f_S\\,dS_t=f_S\\mu S_t\\,dt+f_S\\sigma S_t\\,dz_t$$\n\n（$f_t'$ 指 $\\frac{\\partial f}{\\partial t}$。）相加，$dt$ 係數中 $-f_S\\mu S_t$ 和 $+f_S\\mu S_t$ 相消，$dz_t$ 係數 $-f_S\\sigma S_t+f_S\\sigma S_t=0$。剩下新式的\n\n$$d\\pi_t=-\\Big(f_t'+\\tfrac12f_{SS}\\sigma^2S_t^2\\Big)dt$$" }
+          - { from: [1, 2], to: [1], why: ito-lemma,
+              ask: "df 的展開式從哪來？為什麼剛好能讓 dz 抵消？",
+              apply: "$df$ 用上一節的 Itô 定理，$dz$ 的係數是 $f_S\\sigma S_t$。持股的 $dz$ 係數是 $\\Delta\\cdot\\sigma S_t$。兩者相減是 $(\\Delta-f_S)\\sigma S_t$，只有 $\\Delta=f_S$ 時才是 $0$。這就是 Delta 避險的作用：選 $\\Delta=\\frac{\\partial f}{\\partial S}$，組合的隨機項整個消失，$\\mu$ 因為跟 $dz$ 一起出現在 $dS$ 的展開式裡，也一起消失。" }
+        narration: "把 Itô 定理的 df 和 dS 代進去。含 μ 的那一項，和含 dz 的那一項，在負 df 和股票的變動裡正負抵消。留下的只有 dt，沒有隨機項。這個組合無風險，而且 μ 也跑掉了。"
+
+  - id: l2-3
+    title: "2.3 Black-Scholes 之 PDE"
+    source_pages: [9]
+    steps:
+      - id: l2-3-a
+        title: 無風險的組合，報酬率是 r
+        from: '\fa{1}{d\pi_t=r\pi_t\,dt},\quad \fa{2}{\pi_t=-f_t+\frac{\partial f_t}{\partial S_t}S_t}'
+        to: '-\left(\frac{\partial f_t}{\partial t}+\tfrac12\frac{\partial^2f_t}{\partial S_t^2}\sigma^2S_t^2\right)dt=\fb{1}{r\left(-f_t+\frac{\partial f_t}{\partial S_t}S_t\right)dt}'
+        terms:
+          - { from: [1, 2], to: [1], why: no-arbitrage,
+              ask: "為什麼無風險組合的報酬一定是 r？不是 r 會怎樣？",
+              apply: "$d\\pi_t$ 沒有 $dz$ 項，在 $dt$ 內是確定的。假設 $d\\pi_t>r\\pi_t\\,dt$：以利率 $r$ 借錢買進這個組合，到期還款後仍有確定的盈餘，沒有成本也沒有風險，這就是套利。反過來 $d\\pi_t<r\\pi_t\\,dt$，做相反部位。市場上不存在套利，所以 $d\\pi_t=r\\pi_t\\,dt$。" }
+          - { from: [1, 2], to: [1], why: substitution,
+              ask: "右邊的 rπdt 怎麼代入 π？",
+              apply: "$\\pi_t=-f_t+\\frac{\\partial f_t}{\\partial S_t}S_t$，代入 $r\\pi_t\\,dt$：\n\n$$r\\pi_t\\,dt=r\\Big(-f_t+\\frac{\\partial f_t}{\\partial S_t}S_t\\Big)dt$$\n\n等號左邊用上一節算出的 $d\\pi_t=-\\big(f_t'+\\tfrac12f_{SS}\\sigma^2S_t^2\\big)dt$，兩邊就列成新式。" }
+        narration: "沒有風險的組合，如果報酬率不等於 r，就能套利。所以 dπ 要等於 r π dt。左邊是上一頁的結果，右邊把 π 的定義代進去。"
+
+      - id: l2-3-b
+        title: 整理成 Black-Scholes PDE
+        from: '\fa{1}{-\left(f_t+\tfrac12\sigma^2S^2f_{SS}\right)=-rf+rSf_S}'
+        to: '\fb{1}{rf_t=\frac{\partial f_t}{\partial t}+\frac{\partial f_t}{\partial S_t}rS_t+\tfrac12\frac{\partial^2f_t}{\partial S_t^2}\sigma^2S_t^2}'
+        terms:
+          - { from: [1], to: [1], why: equation-both-sides,
+              ask: "同乘 −1、移項是怎麼走的？",
+              apply: "兩邊的 $dt$ 約掉後，式子是\n\n$$-\\Big(f_t+\\tfrac12\\sigma^2S^2f_{SS}\\Big)=-rf+rSf_S$$\n\n兩邊乘 $-1$：$f_t+\\tfrac12\\sigma^2S^2f_{SS}=rf-rSf_S$。兩邊加 $rSf_S$，再把左右對調：\n\n$$rf=f_t+rSf_S+\\tfrac12\\sigma^2S^2f_{SS}$$\n\n這就是新式。" }
+          - { from: [1], to: [1], why: black-scholes-pde,
+              ask: "μ 怎麼就不見了？為什麼這條 PDE 對所有衍生商品都一樣？",
+              apply: "$\\mu$ 在上一節 $-df$ 和持股的 $dS$ 裡正負抵消，所以 PDE 裡只剩 $r$ 和 $\\sigma$。PDE 只描述「價格函數」要滿足的條件，不管是買權、賣權還是別的商品，它們的差別只在終端條件（到期報酬）。價格因此與投資人對 $\\mu$ 的看法無關，這是風險中立定價的依據。" }
+        narration: "兩邊同除以 dt，所有項同乘負一，再把 r S f S 移到右邊，就是 Black-Scholes 偏微分方程。注意式子裡沒有 μ。任何衍生性商品都滿足這條式子，差別只在終端條件，所以有封閉解和數值解兩種解法。"
+        added: true   # 簡報 p.9 沒寫「同除 dt、移項」這步
+
+  - id: l2-4
+    title: "2.4 Feynman-Kac 定理"
+    source_pages: [10, 11]
+    steps:
+      - id: l2-4-a
+        title: PDE 的解等於折現後的條件期望值
+        from: '\fa{1}{rC_t=\frac{\partial C_t}{\partial t}+rS_tC_S+\tfrac12\sigma^2S_t^2C_{SS},\quad C_T=\max(S_T-K,0)}'
+        to: '\fb{1}{C_t=e^{-r(T-t)}E^{Q}\left(C_T\mid F_t\right)}'
+        terms:
+          - { from: [1], to: [1], why: feynman-kac,
+              ask: "PDE 為什麼會跟期望值扯上關係？怎麼看出是 Q 測度、折現率是 r？",
+              apply: "Feynman-Kac 定理說：對 $dX=a\\,dt+b\\,dz$，折現率 $r$，$u(t,x)=E[e^{-r(T-t)}h(X_T)\\mid X_t=x]$ 滿足\n\n$$u_t+a\\,u_x+\\tfrac12b^2u_{xx}=ru,\\quad u(T,x)=h(x)$$\n\n把 BS PDE $rC=C_t+rSC_S+\\tfrac12\\sigma^2S^2C_{SS}$ 跟它對照：$a=rS$、$b=\\sigma S$，折現率是 $r$，$h(S)=\\max(S-K,0)$。$a=rS$ 的過程 $dS=rS\\,dt+\\sigma S\\,dz^Q$ 就是 $Q$ 下的股價，所以 $C_t=e^{-r(T-t)}E^Q(C_T\\mid F_t)$。ch03 習題 1 直接用 Itô 定理證明了這一點（s1 到 s4）。" }
+        narration: "歐式買權是 Black-Scholes PDE 的一個解，終端條件是到期報酬。Feynman-Kac 定理說，這個 PDE 的解，等於到期報酬在風險中立測度 Q 下的條件期望值，再折現。這一步的證明是習題，放在習題頁。"
+
+      - id: l2-4-b
+        title: 從真實測度換到風險中立測度
+        from: '\fa{1}{\frac{dS_t}{S_t}=\mu\,dt+\sigma\,dz^{P}_t}'
+        to: '\fb{1}{\frac{dS_t}{S_t}=r\,dt+\sigma\,dz^{Q}_t},\quad \fb{2}{E^{Q}(S_T)=S_te^{r(T-t)}}'
+        terms:
+          - { from: [1], to: [1], why: girsanov-theorem,
+              ask: "dz^P 怎麼換成 dz^Q？漂移為什麼剛好變成 r？",
+              apply: "Girsanov 定理：令 $\\lambda=\\dfrac{\\mu-r}{\\sigma}$（每單位風險的超額報酬），定義 $dz^Q_t=dz^P_t+\\lambda\\,dt$，則 $z^Q$ 在 $Q$ 下是 Wiener 過程。解出 $dz^P=dz^Q-\\lambda\\,dt$ 代入：\n\n$$\\frac{dS_t}{S_t}=\\mu\\,dt+\\sigma(dz^Q_t-\\lambda\\,dt)=(\\mu-\\sigma\\lambda)\\,dt+\\sigma\\,dz^Q_t=r\\,dt+\\sigma\\,dz^Q_t$$\n\n$\\lambda$ 就是為了讓 $\\mu-\\sigma\\lambda=r$ 選的。$\\lambda$ 是常數，滿足 Novikov 條件，定理適用。" }
+          - { from: [1], to: [1, 2], why: change-of-measure,
+              ask: "換測度到底改了什麼？σ 為什麼不變？",
+              apply: "Girsanov 只改機率權重，讓 Wiener 過程多出一個漂移 $\\lambda\\,dt$，路徑本身的粗糙程度不變。波動度由二次變差 $(dz)^2=dt$ 決定，這是路徑的性質，在等價測度下相同。所以兩個世界的 $\\sigma$ 一樣，只有漂移不同：從 $\\mu$ 變成 $r$，對應新式第 1 項 $r\\,dt+\\sigma\\,dz^Q$。" }
+          - { from: [1], to: [1, 2], why: risk-neutral-measure,
+              ask: "E^Q(S_T)=S_t e^{r(T−t)} 怎麼算出來？",
+              apply: "$Q$ 下 $S_T=S_t\\exp\\big[(r-\\tfrac12\\sigma^2)\\tau+\\sigma\\sqrt\\tau\\,\\varepsilon\\big]$，$\\varepsilon\\sim N(0,1)$。標準常態的動差母函數 $E[e^{a\\varepsilon}]=e^{a^2/2}$，取 $a=\\sigma\\sqrt\\tau$：\n\n$$E^Q[S_T]=S_te^{(r-\\frac12\\sigma^2)\\tau}\\cdot e^{\\frac12\\sigma^2\\tau}=S_te^{r\\tau}$$\n\n$-\\frac12\\sigma^2$ 和 $+\\frac12\\sigma^2$ 相消，剩 $r$。" }
+        narration: "真實世界裡股價的平均成長率是 μ，期望值是 S t 乘 e 的 μ 乘 T 減 t。換到風險中立世界，漂移變成無風險利率 r，所以到期股價的期望值是 S t 乘 e 的 r 乘 T 減 t。兩個世界波動度 σ 一樣，只有漂移不同。"
+
+      - id: l2-4-c
+        title: 算出期望值，得到 Black-Scholes 公式
+        from: '\fa{1}{C_t=e^{-r(T-t)}E^{Q}\left(C_T\mid F_t\right)}'
+        to: '\fb{1}{S_t\,N(d_1)}-\fb{2}{Ke^{-r(T-t)}N(d_2)}'
+        terms:
+          - { from: [1], to: [1, 2], why: black-scholes-formula,
+              ask: "E^Q[(S_T−K)^+] 怎麼算出 S N(d₁) − K e^{−rτ} N(d₂)？",
+              apply: "先把報酬拆開：$(S_T-K)^+=S_T1_{\\{S_T>K\\}}-K1_{\\{S_T>K\\}}$，所以\n\n$$C_t=e^{-r\\tau}E^Q[S_T1_{\\{S_T>K\\}}]-Ke^{-r\\tau}E^Q[1_{\\{S_T>K\\}}]$$\n\n第二塊是機率：$\\Pr(S_T>K)=\\Pr(\\varepsilon>-d_2)=N(d_2)$。第一塊代入 $S_T$ 後把 $\\varepsilon$ 的密度配方、換元，得 $S_tN(d_1)$。兩塊的詳細過程在 ch03 習題 1 的 s5 到 s11。" }
+        narration: "這個期望值拆成兩項。第一項是股價乘上到期股價高過履約價的指示函數的期望，結果是 S t 乘 N d 一。第二項是履約價折現後乘上股價高過履約價的機率，是 K 乘 e 的負 r 乘 T 減 t，乘 N d 二。簡報 p.12 到 p.19 把每一步寫出來，我們放在習題裡逐步說明。"
+
+      - id: l2-4-d
+        title: 賣權的公式
+        from: '\fa{1}{C_t=S_tN(d_1)-Ke^{-r(T-t)}N(d_2)}'
+        to: '\fb{1}{P_t=Ke^{-r(T-t)}N(-d_2)-S_tN(-d_1)}'
+        terms:
+          - { from: [1], to: [1], why: black-scholes-formula,
+              ask: "賣權的公式怎麼從買權公式變出來？S、K、d 都換成負的是怎麼回事？",
+              apply: "簡報這個換法是記憶用的形式替換：\n\n$$(-S)N(-d_1)-(-K)e^{-r\\tau}N(-d_2)=Ke^{-r\\tau}N(-d_2)-SN(-d_1)$$\n\n真正的推導是把賣權報酬寫成 $(K-S_T)1_{\\{S_T<K\\}}$。跟買權比，指示函數的條件反向：$\\{S_T<K\\}=\\{\\varepsilon<-d_2\\}$，$\\Pr=N(-d_2)$。$E_1$ 的積分範圍也跟著反向，換元後積分到 $-d_1$，得 $N(-d_1)$。報酬 $K-S_T$ 的正負號跟買權相反，所以公式是 $Ke^{-r\\tau}N(-d_2)-S_tN(-d_1)$。" }
+          - { from: [1], to: [1], why: put-option-payoff,
+              ask: "怎麼檢查賣權公式算對了？",
+              apply: "用買賣權平價。$(S_T-K)^+-(K-S_T)^+=S_T-K$，折現期望得 $C-P=S_t-Ke^{-r\\tau}$。檢查：\n\n$$C-P=S\\big[N(d_1)+N(-d_1)\\big]-Ke^{-r\\tau}\\big[N(d_2)+N(-d_2)\\big]=S-Ke^{-r\\tau}$$\n\n因為 $N(x)+N(-x)=1$，兩邊吻合。" }
+        narration: "簡報 p.19 的做法是，把買權公式裡的 S、K、d 一、d 二，分別換成負的 S、負的 K、負的 d 一、負的 d 二。這樣得到 K e 的負 r τ 乘 N 負 d 二，減 S 乘 N 負 d 一，就是歐式賣權的價格。可以用買賣權平價檢查，賣權等於買權減 S 再加 K e 的負 r τ。"
+
+  - id: l3-1
+    title: "3. 避險參數：Delta"
+    source_pages: [20, 21]
+    steps:
+      - id: l3-1-a
+        title: 對 S 偏微分，d₁ 和 d₂ 也跟著動
+        from: '\fa{1}{\delta=\frac{\partial C_t}{\partial S_t}}'
+        to: '\fb{1}{N(d_1)}+\fb{2}{S_t\,n(d_1)\frac{\partial d_1}{\partial S_t}}-\fb{3}{Ke^{-r\tau}n(d_2)\frac{\partial d_2}{\partial S_t}}'
+        terms:
+          - { from: [1], to: [1], why: derivative,
+              ask: "N(d₁) 這項是怎麼出現的？",
+              apply: "$C=SN(d_1)-Ke^{-r\\tau}N(d_2)$。第一項 $S\\cdot N(d_1)$ 用乘法規則：\n\n$$\\frac{\\partial}{\\partial S}\\big[S\\,N(d_1)\\big]=\\frac{\\partial S}{\\partial S}N(d_1)+S\\,\\frac{\\partial N(d_1)}{\\partial S}=N(d_1)+S\\,\\frac{\\partial N(d_1)}{\\partial S}$$\n\n$S$ 對 $S$ 的微分是 $1$，留下 $N(d_1)$，是新式第 1 項。" }
+          - { from: [1], to: [1], why: option-greeks,
+              ask: "Delta 為什麼不直接就是 N(d₁)？其他兩項在做什麼？",
+              apply: "$C$ 有三處用到 $S$：$S$ 本身、$d_1$、$d_2$。對 $S$ 微分是全微分，要把三處的貢獻都算進去：\n\n$$\\frac{\\partial C}{\\partial S}=N(d_1)+\\text{（}d_1\\text{ 隨 }S\\text{ 動的修正）}+\\text{（}d_2\\text{ 隨 }S\\text{ 動的修正）}$$\n\n所以 Delta 是第 1 項加上兩項修正，$\\delta=\\partial C/\\partial S$。下一步會證明兩項修正正好互相抵消，Delta 才等於 $N(d_1)$。" }
+          - { from: [1], to: [2, 3], why: chain-rule,
+              ask: "N(d) 對 S 微分為什麼要出現 n(d)·∂d/∂S？",
+              apply: "$N(d)=\\int_{-\\infty}^{d}n(u)\\,du$。對上限微分，微積分基本定理給 $N'(d)=n(d)$。$d$ 又是 $S$ 的函數，連鎖律：\n\n$$\\frac{\\partial N(d_i)}{\\partial S}=n(d_i)\\,\\frac{\\partial d_i}{\\partial S}$$\n\n用在 $S\\,N(d_1)$ 得第 2 項 $S\\,n(d_1)\\frac{\\partial d_1}{\\partial S}$，用在 $-Ke^{-r\\tau}N(d_2)$ 得第 3 項 $Ke^{-r\\tau}n(d_2)\\frac{\\partial d_2}{\\partial S}$（帶負號）。" }
+        narration: "Delta 是買權價格對股價的偏微分，就是股價動一單位，買權動多少。C 是 S 乘 N d 一，減 K e 的負 r τ 乘 N d 二。S 乘 N d 一的微分用乘法，一項是 N d 一，另一項是 S 乘 n d 一，再乘 d 一對 S 的偏微分，要用連鎖律。第二項同樣是連鎖律。"
+
+      - id: l3-1-b
+        title: 後兩項互相抵消
+        from: '\fa{1}{S_t\,n(d_1)\frac{\partial d_1}{\partial S_t}-Ke^{-r\tau}n(d_2)\frac{\partial d_2}{\partial S_t}}'
+        to: '\fb{1}{n(d_1)\frac{1}{S_t\sigma\sqrt\tau}\Big(S_t-Ke^{-r\tau}e^{d_1\sigma\sqrt\tau-\frac12\sigma^2\tau}\Big)=0}'
+        terms:
+          - { from: [1], to: [1], why: exponent-rules,
+              ask: "怎麼想到把 n(d₂) 寫成 n(d₁) 乘一個指數？",
+              apply: "兩個密度都是 $e^{-x^2/2}$ 的形式，而 $d_2=d_1-\\sigma\\sqrt\\tau$ 相差常數，比值可以算出來：\n\n$$\\frac{n(d_2)}{n(d_1)}=e^{-(d_2^2-d_1^2)/2},\\quad d_2^2-d_1^2=-2\\sigma\\sqrt\\tau\\,d_1+\\sigma^2\\tau$$\n\n所以 $n(d_2)=n(d_1)\\,e^{\\sigma\\sqrt\\tau d_1-\\frac12\\sigma^2\\tau}$。另外 $d_1,d_2$ 只差常數，$\\frac{\\partial d_1}{\\partial S}=\\frac{\\partial d_2}{\\partial S}=\\frac1{S\\sigma\\sqrt\\tau}$。把這兩個結果代入兩項，提出 $\\dfrac{n(d_1)}{S\\sigma\\sqrt\\tau}$，括號是 $S-Ke^{-r\\tau}e^{d_1\\sigma\\sqrt\\tau-\\frac12\\sigma^2\\tau}$。" }
+          - { from: [1], to: [1], why: cancel-common-factor,
+              ask: "括號裡怎麼就等於 0？",
+              apply: "用 $d_1$ 的定義，$\\sigma\\sqrt\\tau\\,d_1=\\ln\\frac SK+(r+\\tfrac12\\sigma^2)\\tau$，所以\n\n$$d_1\\sigma\\sqrt\\tau-\\tfrac12\\sigma^2\\tau=\\ln\\frac SK+r\\tau$$\n\n$$e^{\\cdots}=\\frac SKe^{r\\tau}\\ \\Rightarrow\\ Ke^{-r\\tau}\\cdot\\frac SKe^{r\\tau}=S$$\n\n括號是 $S-S=0$。這等於證明恆等式 $S\\,n(d_1)=Ke^{-r\\tau}n(d_2)$，後面 Vega、Rho、Theta 都用到。因此 $\\delta=N(d_1)$。" }
+        narration: "d 一和 d 二只差一個常數，所以對 S 的偏微分一樣，都是一除以 S 西格瑪根號 τ。n d 二可以寫成 n d 一乘上 e 的 d 一乘西格瑪根號 τ，減二分之一西格瑪平方 τ。再把 d 一的定義代進去，括號裡的 K e 的負 r τ 乘這個指數，剛好等於 S，所以括號是零。所以 Delta 是 N d 一。簡報 p.21 是同一個過程，指數寫得比較長。"
+        added: true   # 簡報 p.21 用較長的指數運算，這裡整理成一步，驗算在 verify/ch03_lecture.py
+
+  - id: l3-2
+    title: "3. 避險參數：Gamma"
+    source_pages: [22]
+    steps:
+      - id: l3-2-a
+        title: Gamma 是 Delta 對股價的變化
+        from: '\fa{1}{\Gamma=\frac{\partial^2C_t}{\partial S_t^2}=\frac{\partial N(d_1)}{\partial S_t}}'
+        to: '\fb{1}{n(d_1)}\cdot\fb{2}{\frac{1}{S_t\sigma\sqrt\tau}}=\fb{3}{\frac{1}{S_t\sigma\sqrt{2\pi\tau}}e^{-d_1^2/2}}'
+        terms:
+          - { from: [1], to: [1, 2], why: chain-rule,
+              ask: "Gamma 的連鎖律怎麼走？為什麼是 1/(Sσ√τ)？",
+              apply: "$\\delta=N(d_1)$，$\\Gamma=\\frac{\\partial\\delta}{\\partial S}$。連鎖律：\n\n$$\\Gamma=N'(d_1)\\frac{\\partial d_1}{\\partial S}=n(d_1)\\frac{\\partial d_1}{\\partial S}$$\n\n$d_1=\\dfrac{\\ln S-\\ln K+(r+\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}$ 只有 $\\ln S$ 含 $S$，$\\frac{\\partial\\ln S}{\\partial S}=\\frac1S$，所以 $\\frac{\\partial d_1}{\\partial S}=\\frac1{S\\sigma\\sqrt\\tau}$。兩個因子分別是新式第 1、2 項。" }
+          - { from: [1], to: [3], why: normal-density,
+              ask: "n(d₁) 展開後，√τ 怎麼跟 √(2π) 合在一起？",
+              apply: "$n(d_1)=\\dfrac1{\\sqrt{2\\pi}}e^{-d_1^2/2}$。乘上 $\\dfrac1{S\\sigma\\sqrt\\tau}$：兩個根號相乘，$\\sqrt{2\\pi}\\cdot\\sqrt\\tau=\\sqrt{2\\pi\\tau}$，得\n\n$$\\Gamma=\\frac1{S\\sigma\\sqrt{2\\pi\\tau}}\\,e^{-d_1^2/2}$$" }
+        narration: "Gamma 是 Delta 再對 S 微分，也就是 N d 一的導數。連鎖律：N 的導數是密度函數 n d 一，d 一對 S 的導數是一除以 S 西格瑪根號 τ。把密度函數展開，就是簡報寫的那個式子。Gamma 越大，Delta 隨股價變動越劇烈，避險要調整得越頻繁。"
+
+  - id: l3-3
+    title: "3. 避險參數：Vega"
+    source_pages: [23, 24]
+    steps:
+      - id: l3-3-a
+        title: 對 σ 偏微分，抵消後剩下 d₁ − d₂ 的導數
+        from: '\fa{1}{\nu=\frac{\partial C_t}{\partial\sigma}=S_t\,n(d_1)\frac{\partial d_1}{\partial\sigma}-Ke^{-r\tau}n(d_2)\frac{\partial d_2}{\partial\sigma}}'
+        to: '\fb{1}{S_t\,n(d_1)\,\frac{\partial\left(d_1-d_2\right)}{\partial\sigma}}=\fb{2}{S_t\sqrt\tau\,n(d_1)}'
+        terms:
+          - { from: [1], to: [1], why: chain-rule,
+              ask: "Vega 為什麼只有 d 的連鎖項，沒有像 Delta 那樣單獨的 N(d₁)？",
+              apply: "$C=SN(d_1)-Ke^{-r\\tau}N(d_2)$ 裡，$S,K,r,\\tau$ 都不含 $\\sigma$，只有 $d_1,d_2$ 含 $\\sigma$。對 $\\sigma$ 微分只能透過 $d_1,d_2$，連鎖律得\n\n$$\\nu=S\\,n(d_1)\\frac{\\partial d_1}{\\partial\\sigma}-Ke^{-r\\tau}n(d_2)\\frac{\\partial d_2}{\\partial\\sigma}$$\n\nDelta 多出 $N(d_1)$，是因為 $S$ 本身被微分，這裡 $S$ 不動。" }
+          - { from: [1], to: [1], why: combine-terms,
+              ask: "兩項怎麼合併成一項？",
+              apply: "用 Delta 一節的恆等式 $Ke^{-r\\tau}n(d_2)=S\\,n(d_1)$，把第二項的係數換成 $S\\,n(d_1)$：\n\n$$\\nu=S\\,n(d_1)\\Big(\\frac{\\partial d_1}{\\partial\\sigma}-\\frac{\\partial d_2}{\\partial\\sigma}\\Big)=S\\,n(d_1)\\,\\frac{\\partial(d_1-d_2)}{\\partial\\sigma}$$\n\n兩項共用 $S\\,n(d_1)$，提出後括號是兩個導數的差，微分是線性的，可以寫成差的導數。" }
+          - { from: [1], to: [2], why: derivative,
+              ask: "d₁−d₂ 對 σ 微分為什麼這麼簡單？",
+              apply: "$d_2=d_1-\\sigma\\sqrt\\tau$，所以 $d_1-d_2=\\sigma\\sqrt\\tau$ 精確成立，不用分別對 $d_1$、$d_2$ 這兩個複雜的分式微分。$\\frac{\\partial(\\sigma\\sqrt\\tau)}{\\partial\\sigma}=\\sqrt\\tau$，所以\n\n$$\\nu=S\\sqrt\\tau\\,n(d_1)$$" }
+        narration: "Vega 是對波動度的偏微分。因為 S 和 N d 的組合，同樣是連鎖律，兩項。上一頁的恆等式 S 乘 n d 一，等於 K e 的負 r τ 乘 n d 二，把兩項合併成 S n d 一乘 d 一減 d 二的偏微分。d 一減 d 二就是西格瑪根號 τ，對 σ 微分得到根號 τ。所以 Vega 是 S 乘根號 τ 乘 n d 一。簡報 p.23 和 p.24 用幾行展開，結果相同。"
+        added: true   # 用 Delta 的恆等式縮短簡報 p.24 的推導
+
+  - id: l3-4
+    title: "3. 避險參數：Rho"
+    source_pages: [25, 26]
+    steps:
+      - id: l3-4-a
+        title: 對 r 偏微分，多一項折現因子的導數
+        from: '\fa{1}{\rho=\frac{\partial C_t}{\partial r}=S_t\,n(d_1)\frac{\partial d_1}{\partial r}-Ke^{-r\tau}n(d_2)\frac{\partial d_2}{\partial r}+K\tau\,e^{-r\tau}N(d_2)}'
+        to: '\fb{1}{K\tau\,e^{-r\tau}N(d_2)}'
+        terms:
+          - { from: [1], to: [1], why: chain-rule,
+              ask: "Rho 為什麼多出一項 Kτe^{−rτ}N(d₂)？",
+              apply: "$r$ 出現在三處：$d_1$、$d_2$ 和折現因子。前兩處連鎖律各給一項。折現因子 $\\frac{\\partial e^{-r\\tau}}{\\partial r}=-\\tau e^{-r\\tau}$，乘上 $-KN(d_2)$：\n\n$$-K\\cdot(-\\tau e^{-r\\tau})\\cdot N(d_2)=K\\tau e^{-r\\tau}N(d_2)$$\n\n這是 Delta 和 Vega 沒有的，因為它們的微分變數不在折現因子裡。" }
+          - { from: [1], to: [1], why: cancel-common-factor,
+              ask: "前兩項為什麼互相抵消？",
+              apply: "$r$ 只出現在 $d_1$ 的分子 $(r+\\frac12\\sigma^2)\\tau$，所以 $\\frac{\\partial d_1}{\\partial r}=\\frac{\\tau}{\\sigma\\sqrt\\tau}$。$d_2=d_1-\\sigma\\sqrt\\tau$，後面不含 $r$，所以 $\\frac{\\partial d_2}{\\partial r}$ 相同。兩項提出公因子：\n\n$$\\frac{\\tau}{\\sigma\\sqrt\\tau}\\Big[S\\,n(d_1)-Ke^{-r\\tau}n(d_2)\\Big]=0$$\n\n方括號由恆等式 $S\\,n(d_1)=Ke^{-r\\tau}n(d_2)$ 等於 $0$。剩下 $\\rho=K\\tau e^{-r\\tau}N(d_2)$。" }
+        narration: "Rho 是對利率的偏微分。除了 d 一和 d 二裡有 r，折現因子 e 的負 r τ 裡也有 r，微分出 K τ e 的負 r τ 乘 N d 二。d 一和 d 二對 r 的偏微分相同，前兩項和 Delta 一樣，抵消成零。剩下的就是 Rho：K τ 乘 e 的負 r τ 乘 N d 二。"
+
+  - id: l3-5
+    title: "3. 避險參數：Theta"
+    source_pages: [27, 28]
+    steps:
+      - id: l3-5-a
+        title: 對時間偏微分，改成對剩餘期限 τ 微分
+        from: '\fa{1}{\theta=\frac{\partial C_t}{\partial t}=-\frac{\partial C}{\partial\tau},\quad\tau=T-t}'
+        to: '-\Big[S_t\,n(d_1)\frac{\partial d_1}{\partial\tau}-Ke^{-r\tau}n(d_2)\frac{\partial d_2}{\partial\tau}+\fb{1}{Kre^{-r\tau}N(d_2)}\Big]'
+        terms:
+          - { from: [1], to: [1], why: partial-in-t,
+              ask: "為什麼對 t 微分可以改成負的對 τ 微分？折現因子那項怎麼出現？",
+              apply: "$C$ 依賴 $t$ 只是透過剩餘期限 $\\tau=T-t$（股價 $S$ 視為固定），所以 $C(t)=\\tilde C(\\tau(t))$，$\\frac{\\partial\\tau}{\\partial t}=-1$。連鎖律：\n\n$$\\theta=\\frac{\\partial C}{\\partial t}=\\frac{\\partial\\tilde C}{\\partial\\tau}\\cdot\\frac{d\\tau}{dt}=-\\frac{\\partial C}{\\partial\\tau}$$\n\n對 $\\tau$ 微分 $-Ke^{-r\\tau}N(d_2)$ 的折現因子：$\\frac{\\partial e^{-r\\tau}}{\\partial\\tau}=-re^{-r\\tau}$，得 $+Kre^{-r\\tau}N(d_2)$，放在括號內是新式第 1 項，括號外的負號之後保留。" }
+          - { from: [1], to: [1], why: chain-rule,
+              ask: "d₁、d₂ 對 τ 的連鎖項怎麼來？",
+              apply: "$d_1,d_2$ 也含 $\\tau$（分子的 $(r\\pm\\frac12\\sigma^2)\\tau$ 和分母的 $\\sqrt\\tau$），所以對 $\\tau$ 微分仍要走連鎖律：\n\n$$S\\,n(d_1)\\frac{\\partial d_1}{\\partial\\tau}-Ke^{-r\\tau}n(d_2)\\frac{\\partial d_2}{\\partial\\tau}$$\n\n這和 Delta、Rho 的結構相同，下一步就是化簡它。整個 $\\frac{\\partial C}{\\partial\\tau}$ 加負號就是 $\\theta$。" }
+        narration: "Theta 是對時間 t 的偏微分。時間往前走，剩餘期限 τ 變短，所以對 t 微分等於負的對 τ 微分。對 τ 微分的時候，折現因子微分出 K r e 的負 r τ 乘 N d 二。"
+
+      - id: l3-5-b
+        title: 抵消後得到 Theta
+        from: '\fa{1}{S_t\,n(d_1)\frac{\partial d_1}{\partial\tau}-Ke^{-r\tau}n(d_2)\frac{\partial d_2}{\partial\tau}},\quad \fa{2}{\frac{\partial d_2}{\partial\tau}=\frac{\partial d_1}{\partial\tau}-\frac{\sigma}{2\sqrt\tau}}'
+        to: '\theta=-\Big[\fb{1}{\frac{S_t\,\sigma\,n(d_1)}{2\sqrt\tau}}+Kre^{-r\tau}N(d_2)\Big]'
+        terms:
+          - { from: [1, 2], to: [1], why: combine-terms,
+              ask: "兩項怎麼合併成 Sσn(d₁)/(2√τ)？",
+              apply: "把 $\\frac{\\partial d_2}{\\partial\\tau}=\\frac{\\partial d_1}{\\partial\\tau}-\\frac{\\sigma}{2\\sqrt\\tau}$ 代入：\n\n$$S\\,n(d_1)\\,d_{1\\tau}-Ke^{-r\\tau}n(d_2)\\Big(d_{1\\tau}-\\frac{\\sigma}{2\\sqrt\\tau}\\Big)=\\big[S\\,n(d_1)-Ke^{-r\\tau}n(d_2)\\big]d_{1\\tau}+Ke^{-r\\tau}n(d_2)\\frac{\\sigma}{2\\sqrt\\tau}$$\n\n第一塊方括號是 $0$（Delta 的恆等式）。第二塊用 $Ke^{-r\\tau}n(d_2)=S\\,n(d_1)$，變成 $\\dfrac{S\\,\\sigma\\,n(d_1)}{2\\sqrt\\tau}$，是新式第 1 項。再接上折現因子那塊 $Kre^{-r\\tau}N(d_2)$，加外層負號就是 $\\theta$。" }
+          - { from: [2], to: [1], why: derivative,
+              ask: "∂d₂/∂τ = ∂d₁/∂τ − σ/(2√τ) 怎麼來的？",
+              apply: "$d_2=d_1-\\sigma\\sqrt\\tau$，對 $\\tau$ 微分。$\\sigma$ 是常數，$\\frac{d}{d\\tau}\\sqrt\\tau=\\frac1{2\\sqrt\\tau}$，所以\n\n$$\\frac{\\partial d_2}{\\partial\\tau}=\\frac{\\partial d_1}{\\partial\\tau}-\\frac{\\sigma}{2\\sqrt\\tau}$$" }
+        narration: "d 二等於 d 一減西格瑪根號 τ，對 τ 微分，d 二的導數等於 d 一的導數，減西格瑪除以二倍根號 τ。再用同一個恆等式，含 d 一導數的部分抵消，剩下 S n d 一乘 σ，除以二倍根號 τ。Theta 是負的，表示買權的價值會隨時間流失。"

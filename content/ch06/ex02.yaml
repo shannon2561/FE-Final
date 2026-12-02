@@ -1,0 +1,57 @@
+# 公式裡的項用 \fa{n}{…}（原式第 n 項）和 \fb{n}{…}（新式第 n 項）標出來。
+# from/to 用單引號，反斜線不用加倍。
+id: ch06-ex02
+chapter: ch06
+source: "06 Black-Scholes之PDE推導Black-Scholes定價公式.pdf p.7 習題2"
+title: n 階導數的傅立葉轉換
+problem: |
+  證明 $f^{(n)}(x)$ 的傅立葉轉換是 $(-i\lambda)^nF(\lambda)$。
+answer: '\mathcal F\left[f^{(n)}\right](\lambda)=(-i\lambda)^n\,F(\lambda)'
+
+steps:
+  - id: s1
+    title: n = 1 就是習題 1
+    from: '\fa{1}{\mathcal F\left[f^{(1)}\right]=-i\lambda\,F}'
+    to: '\fb{1}{\mathcal F\left[f^{(n)}\right]=(-i\lambda)^nF}\ \ \text{在 }n=1\text{ 成立}'
+    terms:
+      - { from: [1], to: [1], why: fourier-transform,
+          ask: "數學歸納法的第一步，為什麼拿習題 1 的結果對一下就算完成？",
+          apply: "歸納法要證「對所有 $n\\ge1$，$\\mathcal F[f^{(n)}]=(-i\\lambda)^nF$」，第一步是驗 $n=1$。把 $n=1$ 代入右邊：$(-i\\lambda)^1F=-i\\lambda F$。左邊 $\\mathcal F[f^{(1)}]=\\mathcal F[f']$，習題 1 已經證出它等於 $-i\\lambda F$。兩邊相同，所以 $n=1$ 成立，這是新式的內容。" }
+    narration: "用數學歸納法。n 等於一的時候，就是習題一的結果，成立。"
+
+  - id: s2
+    title: 假設 n = k 成立，把 f^(k) 當成新的函數
+    from: '\fa{1}{\mathcal F\left[f^{(k)}\right]=(-i\lambda)^kF},\quad \fa{2}{g=f^{(k)}}'
+    to: '\fb{1}{\mathcal F\left[f^{(k+1)}\right]=\mathcal F\left[g^{\prime}\right]}'
+    terms:
+      - { from: [2], to: [1], why: substitution,
+          ask: "為什麼可以把 $f^{(k)}$ 當成一個新的函數 $g$？$k+1$ 階導數怎麼變成 $g'$？",
+          apply: "導數的定義就是逐次微分：$f^{(k+1)}=\\frac{d}{dx}\\left(f^{(k)}\\right)$。令 $g=f^{(k)}$，$g$ 只是一個函數（假設 $f$ 夠平滑、各階導數在兩端衰減，習題 1 要的條件對 $g$ 也成立），則 $f^{(k+1)}=g'$，所以 $\\mathcal F[f^{(k+1)}]=\\mathcal F[g']$。這樣做的好處是 $g'$ 恰好是習題 1 處理過的「一階導數」形式。" }
+    narration: "假設 k 階的時候成立。k 加一階導數，是 k 階導數再微分一次，把 k 階導數叫做 g，那 k 加一階導數就是 g 的一次微分。"
+
+  - id: s3
+    title: 對 g 用習題 1
+    from: '\fa{1}{\mathcal F\left[g^{\prime}\right]=-i\lambda\,\mathcal F[g]}'
+    to: '\fb{1}{-i\lambda}\cdot\fb{2}{(-i\lambda)^kF}=\fb{3}{(-i\lambda)^{k+1}F}'
+    terms:
+      - { from: [1], to: [1], why: fourier-transform,
+          ask: "習題 1 是針對 $f'$ 證的，怎麼拿來用在 $g'$ 上？",
+          apply: "習題 1 的證明（分部積分加邊界項為 0）只用到「$f$ 可微、在兩端衰減」，沒有用到 $f$ 的其他性質，所以對任何滿足條件的函數都成立。把函數名稱 $f$ 換成 $g$：$\\mathcal F[g']=-i\\lambda\\,\\mathcal F[g]$。這是新式裡的第一個因子 $-i\\lambda$。" }
+      - { from: [1], to: [2], why: substitution,
+          ask: "$\\mathcal F[g]$ 為什麼能換成 $(-i\\lambda)^kF$？",
+          apply: "$g=f^{(k)}$，所以 $\\mathcal F[g]=\\mathcal F[f^{(k)}]$。歸納假設（$n=k$ 成立）正是 $\\mathcal F[f^{(k)}]=(-i\\lambda)^kF$，直接代入上式的 $\\mathcal F[g]$，得 $-i\\lambda\\cdot(-i\\lambda)^kF$，第二個因子 $(-i\\lambda)^kF$ 就是新式的第 2 項。" }
+      - { from: [1], to: [3], why: exponent-rules,
+          ask: "兩個因子相乘為什麼是 $k+1$ 次方？這樣就證完了嗎？",
+          apply: "$(-i\\lambda)$ 是 $(-i\\lambda)^1$，同底的冪相乘，指數相加：$(-i\\lambda)^1(-i\\lambda)^k=(-i\\lambda)^{k+1}$。這就是 $n=k+1$ 的公式。歸納法的完整論證是：$n=1$ 成立；若 $n=k$ 成立則 $n=k+1$ 成立；所以每個正整數 $n$ 都成立。" }
+    narration: "g 的一次微分，轉換是負 i 蘭姆達乘 g 的轉換。g 的轉換，就是剛剛假設的負 i 蘭姆達的 k 次方乘 F。兩個相乘，指數加一，得到 k 加一次方。所以對每一個 n 都成立。"
+
+  - id: s4
+    title: 用在熱傳導：n = 2
+    from: '\fa{1}{n=2:\quad(-i\lambda)^2F}'
+    to: '\fb{1}{-\lambda^2F(\lambda)}'
+    terms:
+      - { from: [1], to: [1], why: imaginary-unit,
+          ask: "$(-i\\lambda)^2$ 怎麼變成 $-\\lambda^2$？",
+          apply: "把平方展開：\n\n$$(-i\\lambda)^2=(-i)^2\\lambda^2=i^2\\lambda^2=-\\lambda^2$$\n\n最後一步用虛數單位的定義 $i^2=-1$。結果是實數 $-\\lambda^2$：二階導數的轉換等於 $F$ 乘上一個實的負數，熱傳導方程之後就用這點把 $U_{xx}$ 換成 $-\\lambda^2F$。" }
+    narration: "第三節要用的是二階的情形。負 i 蘭姆達的平方，是負一乘蘭姆達平方，所以二階導數的轉換是負蘭姆達平方乘 F。"
+    added: true   # 簡報 p.10 只寫「由習題 2 結果可知」，沒有把 n=2 算出來

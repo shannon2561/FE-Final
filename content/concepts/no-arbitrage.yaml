@@ -1,0 +1,14 @@
+id: no-arbitrage
+title: "無套利"
+level: 大學
+summary: "不投入本金、沒有虧損風險、卻有機會賺錢的交易不存在。"
+keywords: ["無套利", "no arbitrage", "no free lunch", "arbitrage-free market"]
+body: |
+  套利是指：期初成本 0（或負），期末絕不虧損，而且有正的機率賺錢。
+  如果這種機會存在，大家會一直做，價格就被推到不再有套利為止。所以合理的市場價格要「無套利」。
+
+  例：銀行年利率 5%，某債券保證一年後 105 元，那它現在價格一定是 100 元（折現）。若賣 98 元，借 98 元去買，一年後還銀行 102.9 元，穩賺 2.1 元。
+  這裡用到的就是折現和報酬率的概念。
+links:
+  - discount-factor
+  - rate-of-return

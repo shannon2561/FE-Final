@@ -1,0 +1,16 @@
+id: sum-of-pieces
+title: 分段加總
+level: 國中
+summary: 一段總變化，等於切成很多小段後每段變化相加。
+keywords:
+- 分段加總
+- summation notation
+- sigma notation
+- telescoping sum
+body: |
+  從 $0$ 走到 $T$，可以先走到 $t_1$，再走到 $t_2$，一直走到 $t_n = T$。總共走的距離是每一小段相加：
+
+          $$(t_n - t_0) = \sum_{i=1}^{n}(t_i - t_{i-1})$$
+
+          $\sum$ 是「加起來」的符號。若每段一樣長 $\Delta t$，共 $n$ 段，總長 $n\Delta t = T$。
+links: []

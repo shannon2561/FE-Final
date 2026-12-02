@@ -1,0 +1,19 @@
+id: asset-or-nothing-option
+title: "資產或無償選擇權"
+level: 大學
+summary: "到期條件成立就給一份標的資產本身，不成立就是 0；價值是 S 乘 N(d1)。"
+keywords: ["asset-or-nothing option", "資產或無償選擇權", "asset-or-nothing call"]
+body: |
+  資產或無償買權：$ANC_T = S_T\,1_{\{S_T>K\}}$。
+  和現金或無償（給固定金額 $X$）不同，這裡給的是股票，金額隨 $S_T$ 變動。
+
+  價值 $ANC_t = e^{-r\tau}E^Q[S_T\,1_{\{S_T>K\}}] = S_t\,N(d_1)$，$\tau=T-t$。
+  現金或無償買權是 $Xe^{-r\tau}N(d_2)$，兩個式子只差在 $d_1$ 和 $d_2$（差一個 $\sigma\sqrt\tau$）。
+  差別來自：期望值裡多乘了 $S_T$，要把計價單位換成股票（換到 $R$ 測度），股價的漂移多了 $\sigma^2$，$d_2$ 就變成 $d_1$。
+
+  普通買權 $=$ 資產或無償買權 $- K\times$ 現金或無償買權（$X=1$）。
+links:
+  - digital-option
+  - indicator-function
+  - numeraire
+  - normal-cdf

@@ -1,0 +1,15 @@
+id: integration-by-parts
+title: "分部積分"
+level: 大學
+summary: "把微分從一個函數搬到另一個函數身上，代價是多一個負號和邊界項。"
+keywords: ["分部積分", "integration by parts", "boundary term"]
+body: |
+  $$\int_a^b u\,v'\,dx = \Big[u\,v\Big]_a^b - \int_a^b u'\,v\,dx$$
+
+  來源是乘積微分 $(uv)' = u'v + uv'$，兩邊從 $a$ 積到 $b$ 再移項。
+  右邊第一項叫邊界項，是 $uv$ 在兩端的值相減。上下限是 $\pm\infty$ 時，若 $u v$ 在兩端都趨近 0，邊界項就消失。
+  傅立葉轉換裡 $f(x)$ 在無窮遠處是 0（機率密度和溫度分布都符合），所以搬微分時不用管邊界項。
+links:
+  - product-rule
+  - definite-integral
+  - fundamental-theorem-of-calculus

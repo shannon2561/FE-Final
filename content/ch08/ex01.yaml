@@ -1,0 +1,94 @@
+# 公式裡的項用 \fa{n}{…}（原式第 n 項）和 \fb{n}{…}（新式第 n 項）標出來。
+# from/to 用單引號，反斜線不用加倍。
+# 記號：τ = T - t；d_{1,i}、d_{2,i} 是履約價 K_i 對應的 d_1、d_2（i = 1, 2，K_1 < K_2）；n 是標準常態密度。
+id: ch08-ex01
+chapter: ch08
+source: "08 降低權利金之權證創新及評價.pdf p.22 習題1（配合 p.11、p.20）"
+title: 上限型買權的 ρ 和 θ
+problem: |
+  上限型買權到期的收益是 $C_T=(S_T-K_1)^+-(S_T-K_2)^+$（$K_1<K_2$），
+  價值為 $C_t=\big[S_tN(d_{1,1})-K_1e^{-r\tau}N(d_{2,1})\big]-\big[S_tN(d_{1,2})-K_2e^{-r\tau}N(d_{2,2})\big]$，$\tau=T-t$。
+  求避險參數 $\rho=\dfrac{\partial C_t}{\partial r}$ 和 $\theta=\dfrac{\partial C_t}{\partial t}$。
+answer: '\rho=\tau e^{-r\tau}\left[K_1N(d_{2,1})-K_2N(d_{2,2})\right],\qquad \theta=-\dfrac{\sigma S_t}{2\sqrt\tau}\left[n(d_{1,1})-n(d_{1,2})\right]-re^{-r\tau}\left[K_1N(d_{2,1})-K_2N(d_{2,2})\right]'
+
+steps:
+  - id: s1
+    title: 先對單一個買權求 ρ
+    from: '\fa{1}{c(L)=S\,N(d_1)-Le^{-r\tau}N(d_2)},\quad \fa{2}{\dfrac{\partial d_1}{\partial r}=\dfrac{\partial d_2}{\partial r}=\dfrac{\sqrt\tau}{\sigma}}'
+    to: '\dfrac{\partial c}{\partial r}=\fb{1}{S\,n(d_1)\dfrac{\sqrt\tau}{\sigma}}\ \fb{2}{+L\tau e^{-r\tau}N(d_2)}\ \fb{3}{-Le^{-r\tau}n(d_2)\dfrac{\sqrt\tau}{\sigma}}'
+    terms:
+      - { from: [1, 2], to: [1, 3], why: chain-rule,
+          ask: "d_1 裡面有一大串東西，對 r 微分為什麼只剩 √τ/σ？",
+          apply: "$d_1=\\dfrac{\\ln(S/L)+(r+\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}$ 中只有 $r\\tau$ 這一項含 $r$，其他都是常數。\n\n$$\\frac{\\partial d_1}{\\partial r}=\\frac{\\tau}{\\sigma\\sqrt\\tau}=\\frac{\\sqrt\\tau}{\\sigma}.$$\n\n$d_2=d_1-\\sigma\\sqrt\\tau$，差的是不含 $r$ 的常數，所以 $\\dfrac{\\partial d_2}{\\partial r}$ 也是 $\\dfrac{\\sqrt\\tau}{\\sigma}$。\n\n$S\\,N(d_1)$ 中 $S$ 與 $r$ 無關，只對 $N(d_1)$ 用連鎖律：$S\\,n(d_1)\\dfrac{\\sqrt\\tau}{\\sigma}$，是新式第 1 項。$-Le^{-r\\tau}N(d_2)$ 的 $N(d_2)$ 部分，同樣得 $-Le^{-r\\tau}n(d_2)\\dfrac{\\sqrt\\tau}{\\sigma}$，是第 3 項。" }
+      - { from: [1, 2], to: [1, 3], why: fundamental-theorem-of-calculus,
+          ask: "N(d) 對 d 微分為什麼是 n(d)？",
+          apply: "$N(x)$ 的定義是標準常態密度的累積積分：\n\n$$N(x)=\\int_{-\\infty}^{x}n(u)\\,du,\\qquad n(u)=\\frac{1}{\\sqrt{2\\pi}}e^{-u^2/2}.$$\n\n微積分基本定理：被積函數連續時，對上限微分就得到被積函數在上限的值，$N'(x)=n(x)$。\n\n當 $x=d_1(r)$ 是 $r$ 的函數時，連鎖律：$\\dfrac{\\partial}{\\partial r}N(d_1)=n(d_1)\\dfrac{\\partial d_1}{\\partial r}$。這就是新式裡每一個 $n(\\cdot)\\dfrac{\\sqrt\\tau}{\\sigma}$ 的來源。" }
+      - { from: [1], to: [2], why: exp-derivative,
+          ask: "為什麼 Le^{−rτ}N(d_2) 前面的負號，微分以後變成正的？",
+          apply: "$e^{-r\\tau}$ 對 $r$ 微分，指數 $-r\\tau$ 對 $r$ 的導數是 $-\\tau$：\n\n$$\\frac{\\partial}{\\partial r}e^{-r\\tau}=-\\tau e^{-r\\tau}.$$\n\n原式的 $-Le^{-r\\tau}N(d_2)$ 對這個因子微分：\n\n$$-L\\cdot(-\\tau e^{-r\\tau})\\cdot N(d_2)=+L\\tau e^{-r\\tau}N(d_2).$$\n\n兩個負號相乘變正，就是新式第 2 項。這一項保留 $N(d_2)$ 不動，因為此時被微分的是 $e^{-r\\tau}$，不是 $N$。" }
+    narration: "上限型買權是兩個買權相減，先看一個買權，履約價叫 L。對 r 微分，N d 1 裡面的 d 1 跟 r 有關，用連鎖律，N 的微分是常態密度 n。d 1 跟 d 2 只有分子的 r 乘剩餘期限這一項跟 r 有關，所以兩個對 r 的微分都是根號剩餘期限除以西格瑪。e 的負 r 乘剩餘期限對 r 微分，會多出負的剩餘期限，所以第二項是正的 L 乘剩餘期限乘 e 的負 r 剩餘期限乘 N d 2。"
+
+  - id: s2
+    title: 用恆等式，第一項和第三項抵消
+    from: '\fa{1}{S\,n(d_1)\dfrac{\sqrt\tau}{\sigma}}+\fa{2}{L\tau e^{-r\tau}N(d_2)}\fa{3}{-Le^{-r\tau}n(d_2)\dfrac{\sqrt\tau}{\sigma}}'
+    to: '\fb{1}{\rho_c(L)=L\tau e^{-r\tau}N(d_2)}'
+    terms:
+      - { from: [1, 3], to: [], why: bs-density-identity,
+          ask: "第 1 項和第 3 項為什麼會抵消？恆等式從哪來？",
+          apply: "兩項都含 $\\dfrac{\\sqrt\\tau}{\\sigma}$ 與 $n(\\cdot)$，差別是第 1 項是 $S\\,n(d_1)$，第 3 項是 $-Le^{-r\\tau}n(d_2)$。如果這兩個量相等，就會抵消。\n\n恆等式來自兩個常態密度的比值。因為 $d_1=d_2+\\sigma\\sqrt\\tau$，\n\n$$\\frac{n(d_1)}{n(d_2)}=e^{-\\frac12(d_1^2-d_2^2)},\\qquad d_1^2-d_2^2=(d_1-d_2)(d_1+d_2)=\\sigma\\sqrt\\tau\\cdot\\frac{2\\ln(S/L)+2r\\tau}{\\sigma\\sqrt\\tau}=2\\ln\\frac{S}{L}+2r\\tau$$\n\n代回去得 $\\dfrac{n(d_1)}{n(d_2)}=\\dfrac{L}{S}e^{-r\\tau}$，也就是 $S\\,n(d_1)=L\\,e^{-r\\tau}n(d_2)$。\n\n把第 1 項換成 $Le^{-r\\tau}n(d_2)\\dfrac{\\sqrt\\tau}{\\sigma}$，與第 3 項 $-Le^{-r\\tau}n(d_2)\\dfrac{\\sqrt\\tau}{\\sigma}$ 相加為 0。" }
+      - { from: [2], to: [1], why: combine-terms,
+          ask: "第 2 項為什麼沒有被抵消？",
+          apply: "抵消要靠恆等式，而恆等式只連結 $n(d_1)$ 與 $n(d_2)$ 這兩個密度。第 2 項 $L\\tau e^{-r\\tau}N(d_2)$ 含的是累積分布 $N$，沒有任何恆等式把 $N(d_2)$ 和其他項連起來，所以原封不動留下。\n\n它就是單一買權的 $\\rho_c(L)=L\\tau e^{-r\\tau}N(d_2)$。直覺上，利率上升使履約價的折現值下降，持有買權的人少付現值，所以 $\\rho>0$。" }
+    narration: "S 乘 n d 1，等於 L 乘 e 的負 r 剩餘期限乘 n d 2，這是 Black-Scholes 公式裡常用的恆等式。有了它，第一項跟第三項大小一樣、正負相反，抵消掉。一個買權的 柔，就是 L 乘剩餘期限乘 e 的負 r 剩餘期限乘 N d 2。"
+
+  - id: s3
+    title: 兩個買權相減，得到 ρ
+    from: '\fa{1}{C_t=c(K_1)-c(K_2)}'
+    to: '\fb{1}{\rho=\tau e^{-r\tau}\left[K_1N(d_{2,1})-K_2N(d_{2,2})\right]}'
+    terms:
+      - { from: [1], to: [1], why: bull-spread,
+          ask: "上限型買權的 ρ 為什麼是兩個買權的 ρ 相減？K_1、K_2 各對應哪一個？",
+          apply: "上限型買權是買進 $K_1$ 的買權、賣出 $K_2$ 的買權，所以 $C_t=c(K_1)-c(K_2)$。$\\rho=\\partial C_t/\\partial r$ 對差微分：\n\n$$\\rho=\\frac{\\partial c(K_1)}{\\partial r}-\\frac{\\partial c(K_2)}{\\partial r}=\\rho_c(K_1)-\\rho_c(K_2).$$\n\n買進的 $K_1$ 在前，賣出的 $K_2$ 在後帶負號。" }
+      - { from: [1], to: [1], why: expectation-linearity,
+          ask: "把 L 換成 K_1、K_2 時，N(d_2) 裡面的 d_2 也要跟著換嗎？",
+          apply: "要。$d_2$ 的定義含履約價：$d_2=\\dfrac{\\ln(S/L)+(r-\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}$，所以 $L=K_1$ 時是 $d_{2,1}$，$L=K_2$ 時是 $d_{2,2}$。\n\n$$\\rho=K_1\\tau e^{-r\\tau}N(d_{2,1})-K_2\\tau e^{-r\\tau}N(d_{2,2}).$$\n\n$\\tau e^{-r\\tau}$ 與履約價無關，提出得 $\\tau e^{-r\\tau}[K_1N(d_{2,1})-K_2N(d_{2,2})]$。注意括號內 $K_i$ 與 $N(d_{2,i})$ 是配對的，兩者不能拆開重組。" }
+    narration: "上限型買權是履約價 K 1 的買權減履約價 K 2 的買權，微分是線性的，柔 也是兩個相減。K 1 的那一個減 K 2 的那一個，就是第一個答案。"
+
+  - id: s4
+    title: θ：對 t 微分，d₁ 和 d₂ 差一個 σ√τ
+    from: '\fa{1}{c(L)=S\,N(d_1)-Le^{-r\tau}N(d_2)},\quad \fa{2}{d_1=d_2+\sigma\sqrt\tau}'
+    to: '\dfrac{\partial c}{\partial t}=\fb{1}{S\,n(d_1)\dfrac{\partial d_1}{\partial t}}\ \fb{2}{-rLe^{-r\tau}N(d_2)}\ \fb{3}{-Le^{-r\tau}n(d_2)\dfrac{\partial d_2}{\partial t}},\qquad \dfrac{\partial d_1}{\partial t}=\dfrac{\partial d_2}{\partial t}-\dfrac{\sigma}{2\sqrt\tau}'
+    terms:
+      - { from: [1], to: [1, 3], why: chain-rule,
+          ask: "對 t 微分，d_1、d_2 對 t 的微分都很複雜，這裡為什麼先不算？",
+          apply: "先不算是因為後面會抵消，只需要它們的差。\n\n$c(L)=S\\,N(d_1)-Le^{-r\\tau}N(d_2)$ 對 $t$ 微分時，$S$ 視為固定，$N(d_1)$ 與 $N(d_2)$ 各自用連鎖律：\n\n$$S\\,n(d_1)\\frac{\\partial d_1}{\\partial t}-Le^{-r\\tau}n(d_2)\\frac{\\partial d_2}{\\partial t}+\\ldots$$\n\n先保留符號 $\\dfrac{\\partial d_2}{\\partial t}$。下一步用 $d_1=d_2+\\sigma\\sqrt\\tau$ 把 $\\dfrac{\\partial d_1}{\\partial t}$ 換成 $\\dfrac{\\partial d_2}{\\partial t}$ 加一個簡單項，再用恆等式讓含 $\\dfrac{\\partial d_2}{\\partial t}$ 的兩項互相抵消，最後根本用不到它的長式子。這是新式第 1、3 項的來源。" }
+      - { from: [1], to: [2], why: exp-derivative,
+          ask: "t 增加時，為什麼 e^{−rτ} 的微分是正的 r e^{−rτ}？",
+          apply: "$\\tau=T-t$，所以 $\\dfrac{\\partial\\tau}{\\partial t}=-1$。$e^{-r\\tau}$ 對 $t$ 微分：\n\n$$\\frac{\\partial}{\\partial t}e^{-r\\tau}=e^{-r\\tau}\\cdot(-r)\\cdot\\frac{\\partial\\tau}{\\partial t}=re^{-r\\tau}.$$\n\n直覺上 $t$ 越大，離到期越近，折現因子 $e^{-r\\tau}$ 越接近 1，所以它隨 $t$ 增加。原式的 $-Le^{-r\\tau}N(d_2)$ 乘上這個導數，得 $-rLe^{-r\\tau}N(d_2)$，是新式第 2 項。" }
+      - { from: [2], to: [1], why: derivative,
+          ask: "∂d_1/∂t 為什麼等於 ∂d_2/∂t 減 σ/(2√τ)？",
+          apply: "$d_1=d_2+\\sigma\\sqrt\\tau$，兩邊對 $t$ 微分。$d_2$ 的部分保留符號，後面一項用連鎖律：\n\n$$\\frac{\\partial}{\\partial t}\\big(\\sigma\\sqrt\\tau\\big)=\\sigma\\cdot\\frac{1}{2\\sqrt\\tau}\\cdot\\frac{\\partial\\tau}{\\partial t}=-\\frac{\\sigma}{2\\sqrt\\tau}.$$\n\n所以 $\\dfrac{\\partial d_1}{\\partial t}=\\dfrac{\\partial d_2}{\\partial t}-\\dfrac{\\sigma}{2\\sqrt\\tau}$。代入新式第 1 項 $S\\,n(d_1)\\dfrac{\\partial d_1}{\\partial t}$，就是下一步要抵消的那個式子。" }
+    narration: "再看 西塔，是對日曆時間 t 微分。這時候剩餘期限 T 減 t 是會變的，t 增加一點，剩餘期限就減少一點。e 的負 r 剩餘期限對 t 微分，是正的 r 乘 e 的負 r 剩餘期限，所以第二項前面有負號。d 1 等於 d 2 加西格瑪乘根號剩餘期限，後面那項對 t 微分，是負的西格瑪除以 2 倍根號剩餘期限。"
+
+  - id: s5
+    title: 再用一次恆等式，d₂ 的微分抵消
+    from: '\fa{1}{S\,n(d_1)\left(\dfrac{\partial d_2}{\partial t}-\dfrac{\sigma}{2\sqrt\tau}\right)}\fa{2}{-rLe^{-r\tau}N(d_2)}\fa{3}{-Le^{-r\tau}n(d_2)\dfrac{\partial d_2}{\partial t}}'
+    to: '\fb{1}{\theta_c(L)=-\dfrac{\sigma S\,n(d_1)}{2\sqrt\tau}-rLe^{-r\tau}N(d_2)}'
+    terms:
+      - { from: [1, 3], to: [1], why: bs-density-identity,
+          ask: "∂d_2/∂t 的式子很長，為什麼可以不算就抵消？",
+          apply: "把第 1 項展開：\n\n$$S\\,n(d_1)\\Big(\\frac{\\partial d_2}{\\partial t}-\\frac{\\sigma}{2\\sqrt\\tau}\\Big)=S\\,n(d_1)\\frac{\\partial d_2}{\\partial t}-S\\,n(d_1)\\frac{\\sigma}{2\\sqrt\\tau}.$$\n\n用恆等式 $S\\,n(d_1)=Le^{-r\\tau}n(d_2)$（證明見上一題）：\n\n$$S\\,n(d_1)\\frac{\\partial d_2}{\\partial t}=Le^{-r\\tau}n(d_2)\\frac{\\partial d_2}{\\partial t}.$$\n\n這與第 3 項 $-Le^{-r\\tau}n(d_2)\\dfrac{\\partial d_2}{\\partial t}$ 只差一個負號，相加為 0。不管 $\\dfrac{\\partial d_2}{\\partial t}$ 長什麼樣子，兩邊都含它，所以抵消與它的具體式子無關。剩下 $-\\dfrac{\\sigma S\\,n(d_1)}{2\\sqrt\\tau}$。" }
+      - { from: [2], to: [1], why: combine-terms,
+          ask: "−rLe^{−rτ}N(d_2) 這一項需要用恆等式嗎？",
+          apply: "不需要。恆等式只對含 $n(d_1)$ 或 $n(d_2)$ 的項有用。這一項含 $N(d_2)$，是累積分布，與其他項沒有關係，不能與它們合併，所以在合併後原樣保留。\n\n最後 $\\theta_c(L)=-\\dfrac{\\sigma S\\,n(d_1)}{2\\sqrt\\tau}-rLe^{-r\\tau}N(d_2)$。第一項是時間價值的衰減（$\\sigma$ 越大，衰減越快），第二項是履約價折現值隨時間上升的影響。" }
+    narration: "S 乘 n d 1 換成 L 乘 e 的負 r 剩餘期限乘 n d 2。第一項裡的 d 2 對 t 的微分，跟第三項的剛好抵消，只剩下 d 1 減 d 2 對 t 微分的那一塊，負的西格瑪除以 2 倍根號剩餘期限。所以一個買權的 西塔，是負的西格瑪乘 S 乘 n d 1，除以 2 倍根號剩餘期限，再減掉 r 乘 L 乘 e 的負 r 剩餘期限乘 N d 2。"
+
+  - id: s6
+    title: 兩個買權相減，得到 θ
+    from: '\fa{1}{\theta=\theta_c(K_1)-\theta_c(K_2)}'
+    to: '\fb{1}{\theta=-\dfrac{\sigma S_t}{2\sqrt\tau}\left[n(d_{1,1})-n(d_{1,2})\right]}\ \fb{2}{-re^{-r\tau}\left[K_1N(d_{2,1})-K_2N(d_{2,2})\right]}'
+    terms:
+      - { from: [1], to: [1, 2], why: bull-spread,
+          ask: "兩個買權的 θ 相減，n 項和 N 項各自怎麼分？",
+          apply: "$\\theta=\\theta_c(K_1)-\\theta_c(K_2)$。兩個買權的 $\\theta_c(L)$ 各有兩項。\n\n第一項 $-\\dfrac{\\sigma S_t\\,n(d_1)}{2\\sqrt\\tau}$ 中，$\\sigma,S_t,\\tau$ 兩個買權相同，只有 $d_1$ 隨履約價變，所以相減後提出共同因子：\n\n$$-\\frac{\\sigma S_t}{2\\sqrt\\tau}\\big[n(d_{1,1})-n(d_{1,2})\\big].$$\n\n第二項 $-rLe^{-r\\tau}N(d_2)$ 中，提出共同的 $-re^{-r\\tau}$，再把 $L$ 換成 $K_1,K_2$：\n\n$$-re^{-r\\tau}\\big[K_1N(d_{2,1})-K_2N(d_{2,2})\\big].$$\n\n兩部分各自對應新式第 1、2 項。" }
+    narration: "最後把履約價 K 1 的 西塔減掉履約價 K 2 的 西塔。第一項是兩個 n 相減，第二項是 r 乘 e 的負 r 剩餘期限，乘 K 1 乘 N d 2 1，減 K 2 乘 N d 2 2。"

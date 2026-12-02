@@ -1,0 +1,14 @@
+id: discount-factor
+title: "折現因子"
+level: 高中
+summary: "未來的 1 元，換算成現在值多少錢。"
+keywords: ["折現因子", "discount factor", "present value"]
+body: |
+  連續複利下，現在的 1 元到 $T$ 會長成 $e^{rT}$，所以 $T$ 時的 1 元現在值
+
+  $$e^{-rT}$$
+
+  從 $t$ 折到 $T$：$e^{-r(T-t)}$。利率會變動時是 $e^{-\int_t^T r(u)\,du}$。
+  折現因子永遠小於 1（利率為正時），因為錢有時間價值。
+links:
+  - continuous-compounding

@@ -1,0 +1,13 @@
+id: derivative-of-ln
+title: "ln 的微分"
+level: 高中
+summary: "ln x 對 x 微分，結果是 1/x。"
+keywords: ["ln 的微分", "derivative of natural logarithm", "d/dx ln x"]
+body: |
+  $$\frac{d}{dx}\ln x = \frac1x$$
+
+  $\ln x$ 是「$e$ 的幾次方等於 $x$」。$x$ 越大，$\ln x$ 長得越慢，
+  所以斜率隨 $x$ 變大而變小，剛好是 $\frac1x$。
+links:
+  - derivative
+  - power-rule

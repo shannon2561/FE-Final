@@ -1,0 +1,15 @@
+id: ito-lemma-2d
+title: "二維 Itô 定理"
+level: 研究所
+summary: "f 同時取決於兩個隨機過程時的 Itô 定理，多出一個相關係數的交叉項。"
+keywords: ["multidimensional Itô's lemma", "二維伊藤引理", "Itô formula for two assets", "stochastic calculus"]
+body: |
+  若 $dX_i = a_i\,dt + b_i\,dz_i$（$i=1,2$），$dz_1dz_2 = \rho\,dt$，$f = f(t, X_1, X_2)$，則
+
+  $$df = \Big(f_t + f_{X_1}a_1 + f_{X_2}a_2 + \tfrac12 f_{X_1X_1}b_1^2 + \tfrac12 f_{X_2X_2}b_2^2 + f_{X_1X_2}\,b_1b_2\rho\Big)dt + f_{X_1}b_1\,dz_1 + f_{X_2}b_2\,dz_2$$
+
+  比一維多了混合偏微分 $f_{X_1X_2}$ 乘 $b_1b_2\rho$ 這一項。
+  推導跟一維一樣：泰勒展開到二階，再用 $(dz_i)^2 = dt$、$dz_1dz_2 = \rho\,dt$ 化簡。
+links:
+  - ito-lemma
+  - covariance-correlation

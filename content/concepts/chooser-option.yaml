@@ -1,0 +1,20 @@
+id: chooser-option
+title: "後定選擇權（Chooser Option）"
+level: 大學
+summary: "先買進，等到事先約定的時間點 t 再決定它是買權還是賣權；選價值比較高的那個。"
+keywords: ["chooser option", "後定選擇權", "as-you-like-it option", "Rubinstein 1991"]
+body: |
+  到期日 $T$，履約價 $K$，選擇時點 $t<T$。到了 $t$ 看到股價 $S_t$，選當時價值較高的：
+
+  $$w(t)=\max\{C(K,T-t,T),\ P(K,T-t,T)\}$$
+
+  用買賣權平價 $P=C+Ke^{-r(T-t)}-S_t$，可以把 $\max$ 拆成「一個買權加一個提早到期的賣權」：
+  $w(t)=C+\max\{0,\ Ke^{-r(T-t)}-S_t\}$。第二項是到期日 $t$、履約價 $Ke^{-r(T-t)}$ 的賣權。
+
+  兩個極端：$t=0$ 時一開始就選，價值是 $\max(C,P)$；$t=T$ 時等於跨式。
+links:
+  - call-option-payoff
+  - put-option-payoff
+  - put-call-parity
+  - straddle
+  - max-function

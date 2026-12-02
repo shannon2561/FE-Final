@@ -1,0 +1,22 @@
+id: linear-homogeneous
+title: "一階齊次與 Euler 定理"
+level: 大學
+summary: "輸入全部放大 λ 倍，輸出也剛好放大 λ 倍，就叫一階齊次；這時函數等於各個輸入乘上它的偏微分再加總。"
+keywords: ["homogeneous function", "一階齊次", "linear homogeneous", "Euler's homogeneous function theorem", "線性同質"]
+body: |
+  若對所有 $\lambda > 0$，
+
+  $$f(\lambda x_1, \lambda x_2) = \lambda f(x_1, x_2)$$
+
+  就說 $f$ 是一階齊次（線性同質）。例：$f = \max\{x_1 - x_2, 0\}$，兩個輸入同乘 $\lambda$，$\lambda$ 可以提到 max 外面。
+
+  兩邊對 $\lambda$ 微分（左邊用連鎖律），再令 $\lambda = 1$：
+
+  $$\frac{\partial f}{\partial x_1}x_1 + \frac{\partial f}{\partial x_2}x_2 = f(x_1, x_2)$$
+
+  這是 Euler 定理。選擇權裡的意思是：價值 = 各資產的持有單位數 × 資產價格，加起來剛好等於選擇權價值，所以避險組合不用另外補錢。
+  若 $f(\lambda x) = \lambda^{\alpha}f(x)$，就是 $\alpha$ 階齊次，Euler 定理右邊變成 $\alpha f$。
+links:
+  - chain-rule
+  - partial-in-t
+  - max-function

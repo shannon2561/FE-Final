@@ -1,0 +1,24 @@
+id: lognormal-distribution
+title: 對數常態分配
+level: 大學
+summary: 取對數之後是常態分配的變數；股價在 Black-Scholes 模型下是對數常態，所以不會是負數。
+keywords:
+- 對數常態
+- lognormal distribution
+- geometric Brownian motion
+- log return
+body: '若 $\ln X \sim N(m, s^2)$，就說 $X$ 是對數常態。例：
+
+
+  $$S_T = S_t\,e^{(r-\frac12\sigma^2)\tau+\sigma\sqrt\tau\,\varepsilon},\quad \varepsilon\sim N(0,1)$$
+
+
+  $\ln(S_T/S_t)$ 是常態，平均 $(r-\tfrac12\sigma^2)\tau$，變異數 $\sigma^2\tau$。
+
+  $e$ 的任何次方都是正數，所以股價不會跌到零以下。
+
+  '
+links:
+- normal-density
+- log-and-exp
+- gbm-solution

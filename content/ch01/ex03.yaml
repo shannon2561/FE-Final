@@ -1,0 +1,80 @@
+id: ch01-ex03
+chapter: ch01
+source: "01 financial engineering.pdf p.43 Exercise 3（配合 p.40 兩期公式）"
+title: N 期二項樹的歐式買權公式
+problem: |
+  到期日 $T$，切成 $N$ 期，每期長 $\Delta t=T/N$。求歐式買權的定價公式。
+answer: 'C_0=e^{-rT}\sum_{j=0}^{N}\binom{N}{j}q^{j}(1-q)^{N-j}\max\!\left(S_0u^{j}d^{N-j}-K,\ 0\right),\quad q=\dfrac{e^{r\Delta t}-d}{u-d}'
+
+steps:
+  - id: s1
+    title: 從兩期的式子看規律
+    from: '\fa{1}{f=e^{-r\Delta t}\left[qf_u+(1-q)f_d\right]},\quad \fa{2}{f_u=e^{-r\Delta t}\left[qf_{uu}+(1-q)f_{ud}\right]},\quad \fa{3}{f_d=e^{-r\Delta t}\left[qf_{ud}+(1-q)f_{dd}\right]}'
+    to: 'f=\fb{1}{e^{-2r\Delta t}}\left[\fb{2}{q^2f_{uu}}+\fb{3}{2q(1-q)f_{ud}}+\fb{4}{(1-q)^2f_{dd}}\right]'
+    terms:
+      - { from: [1, 2, 3], to: [1], why: discount-factor, ask: "三個一期公式合成兩期公式時，折現因子為什麼變成 $e^{-2r\\Delta t}$？", apply: "三個式子各含一個 $e^{-r\\Delta t}$。$f$ 的式子裡的 $f_u$、$f_d$ 又各自展開成含 $e^{-r\\Delta t}$ 的式子，代入後外層一個、內層一個，相乘：\n\n$$e^{-r\\Delta t}\\cdot e^{-r\\Delta t}=e^{-2r\\Delta t}$$\n\n兩個折現因子相同，可以提到括號外面，就是新式第 1 項。" }
+      - { from: [1, 2], to: [2], why: combine-terms, ask: "$q^2f_{uu}$ 是怎麼冒出來的？", apply: "$f$ 的式子裡有 $qf_u$，把 $f_u=e^{-r\\Delta t}\\left[qf_{uu}+(1-q)f_{ud}\\right]$ 代入，括號裡這一份是：\n\n$$q\\cdot\\left[qf_{uu}+(1-q)f_{ud}\\right]=q^2f_{uu}+q(1-q)f_{ud}$$\n\n$q^2f_{uu}$ 是新式第 2 項。終點 $uu$ 只能從上升再上升到達，機率就是 $q\\cdot q$。" }
+      - { from: [1, 2, 3], to: [3], why: combine-terms, ask: "$f_{ud}$ 的係數為什麼是 $2q(1-q)$？", apply: "$f_{ud}$ 有兩個來源：\n\n$f_u$ 這條路徑：外層 $q$ 乘 $f_u$ 內的 $(1-q)f_{ud}$，得 $q(1-q)f_{ud}$。\n$f_d$ 這條路徑：外層 $(1-q)$ 乘 $f_d$ 內的 $qf_{ud}$，得 $(1-q)q\\,f_{ud}$。\n\n兩項相同，加起來 $2q(1-q)f_{ud}$，是新式第 3 項。對應走到 $ud$ 的兩條路徑：先上後下和先下後上。" }
+      - { from: [1, 3], to: [4], why: combine-terms, ask: "$(1-q)^2f_{dd}$ 是怎麼來的？", apply: "$f$ 的式子裡有 $(1-q)f_d$，把 $f_d=e^{-r\\Delta t}\\left[qf_{ud}+(1-q)f_{dd}\\right]$ 代入，取含 $f_{dd}$ 的那份：\n\n$$(1-q)\\cdot(1-q)f_{dd}=(1-q)^2f_{dd}$$\n\n$dd$ 只能連下兩次到達，機率 $(1-q)^2$。是新式第 4 項。" }
+    narration: "兩期的時候，把 f u 和 f d 代進 f，折現因子乘兩次，變成 e 的負二 r Δ t。三個終點的係數是 q 平方、二 q 乘一減 q、一減 q 的平方。中間的二，是先上再下、先下再上兩條路徑加起來。"
+
+  - id: s2
+    title: N 期，終點有 N+1 個
+    from: '\fa{1}{N\text{ 期裡上升 }j\text{ 次}}'
+    to: '\fb{1}{S_T=S_0u^{j}d^{N-j}},\quad \fb{2}{\binom{N}{j}\text{ 條路徑}},\quad \fb{3}{q^{j}(1-q)^{N-j}\text{ 每條的機率}}'
+    terms:
+      - { from: [1], to: [1], why: binomial-tree, ask: "為什麼終點股價只和上升次數 $j$ 有關，和順序無關？", apply: "$N$ 期裡有 $j$ 次上升、$N-j$ 次下降。每次上升乘 $u$，每次下降乘 $d$，總共乘 $j$ 個 $u$ 和 $N-j$ 個 $d$：\n\n$$S_T=S_0\\underbrace{u\\cdots u}_{j}\\ \\underbrace{d\\cdots d}_{N-j}=S_0u^{j}d^{N-j}$$\n\n乘法可以交換，上升發生在哪一期不影響乘積。所以終點只有 $N+1$ 個（$j=0,\\dots,N$）。" }
+      - { from: [1], to: [2], why: binomial-coefficient, ask: "為什麼到同一個終點有 $\\binom Nj$ 條路徑？", apply: "一條路徑是一串「升」或「降」的序列。要有 $j$ 個「升」，等於從 $N$ 期中選 $j$ 期當上升期，其餘為下降。選法有 $\\binom Nj$ 種。\n\n例子：$N=2,\\ j=1$ 有 $\\binom21=2$ 條：先升後降、先降後升。這和 s1 的「$f_{ud}$ 兩個來源」對得上。" }
+      - { from: [1], to: [3], why: binomial-distribution, ask: "每條路徑的機率 $q^{j}(1-q)^{N-j}$ 是怎麼來的？", apply: "每期獨立，上升機率 $q$、下降機率 $1-q$。一條有 $j$ 次上升和 $N-j$ 次下降的路徑，機率是各期機率相乘：\n\n$$\\underbrace{q\\cdots q}_{j}\\ \\underbrace{(1-q)\\cdots(1-q)}_{N-j}=q^{j}(1-q)^{N-j}$$\n\n$N=2,\\ j=1$ 時是 $q(1-q)$。乘上路徑數 2 就是 s1 的 $2q(1-q)$。" }
+    narration: "N 期裡面上升 j 次，到期股價是 S 零乘 u 的 j 次方乘 d 的 N 減 j 次方，只跟 j 有關，跟上升發生在哪一期無關。這樣的路徑有 N 取 j 條，每一條的機率都是 q 的 j 次方乘一減 q 的 N 減 j 次方。"
+    added: true   # 簡報只給兩期，N 期的路徑計數是我補的
+
+  - id: s3
+    title: 倒推 N 次等於一次加權平均再折現
+    from: '\fa{1}{f_0=e^{-r\Delta t}\left[qf_{u}+(1-q)f_{d}\right]\ \text{重複 }N\text{ 次}}'
+    to: 'f_0=\fb{1}{e^{-rT}}\sum_{j=0}^{N}\fb{2}{\binom{N}{j}q^{j}(1-q)^{N-j}}\,\fb{3}{f_{j}}'
+    terms:
+      - { from: [1], to: [1], why: discount-factor, ask: "倒推 $N$ 次，折現為什麼合成 $e^{-rT}$？", apply: "每倒推一期乘 $e^{-r\\Delta t}$，共 $N$ 期，連乘 $N$ 次：\n\n$$\\left(e^{-r\\Delta t}\\right)^{N}=e^{-rN\\Delta t}=e^{-rT}$$\n\n最後一步用 $N\\Delta t=T$。這個因子和終點無關，可以提到和外面。" }
+      - { from: [1], to: [2], why: binomial-distribution, ask: "為什麼加權的權重是 $\\binom Nj q^{j}(1-q)^{N-j}$？", apply: "$N$ 層加權平均展開後，每個終點的總權重是走到它的所有路徑的機率和。路徑數是 $\\binom Nj$（s2），每條機率相同，是 $q^j(1-q)^{N-j}$，所以總權重是兩者相乘。\n\n這是二項分配 $\\mathrm{Bin}(N,q)$ 的機率質量函數，所有 $j$ 的權重加起來是 $(q+(1-q))^N=1$，合法的機率分配。" }
+      - { from: [1], to: [3], why: backward-induction, ask: "$f_j$ 是什麼？為什麼是終點的報酬？", apply: "$f_j$ 是上升 $j$ 次的終點節點的衍生商品價值，也就是到期時的報酬（到期日價值不需要倒推）。\n\n倒推 $N$ 次的總效果是：把終點報酬按 $Q$ 機率加權，再折現一次。所以 $f_0=e^{-rT}E^Q[f_N]=e^{-rT}\\sum_j\\binom Nj q^j(1-q)^{N-j}f_j$。" }
+    narration: "每倒推一期折現一次，N 次總共是 e 的負 r Δ t 乘 N，也就是 e 的負 r T。每個終點的報酬 f j，乘上走到它的機率，再加起來。這就是二項分配的期望值。"
+    added: true   # 簡報沒寫 N 期的歸納
+
+  - id: s4
+    title: 代入買權的終點報酬
+    from: '\fa{1}{f_j=\max(S_0u^{j}d^{N-j}-K,\ 0)}'
+    to: 'C_0=e^{-rT}\sum_{j=0}^{N}\binom{N}{j}q^{j}(1-q)^{N-j}\,\fb{1}{\max(S_0u^{j}d^{N-j}-K,\ 0)}'
+    terms:
+      - { from: [1], to: [1], why: call-option-payoff, ask: "終點報酬 $f_j$ 對買權是什麼？", apply: "買權到期報酬是 $\\max(S_T-K,0)$。終點 $j$ 的股價是 $S_0u^jd^{N-j}$（s2），所以\n\n$$f_j=\\max\\!\\left(S_0u^{j}d^{N-j}-K,\\ 0\\right)$$\n\n這是新式的 max 項。" }
+      - { from: [1], to: [1], why: substitution, ask: "把 $f_j$ 代進去以後怎麼就是答案了？", apply: "s3 的 $C_0=e^{-rT}\\sum_{j=0}^N\\binom Nj q^{j}(1-q)^{N-j}f_j$ 裡只有 $f_j$ 沒有具體化。把它換成上一項的 $\\max(\\cdot)$，式子就只含已知量 $S_0,u,d,K,r,T,q$，直接就是題目要的買權價格。" }
+    narration: "買權到期的報酬是股價減履約價，不夠就是零。把它代進去，就是這題的答案。"
+
+  - id: s5
+    title: 只有價內的終點有貢獻
+    from: '\fa{1}{S_0u^{j}d^{N-j}>K}'
+    to: '\fb{1}{j\ge a},\quad a=\left\lceil \dfrac{\ln\!\left(K/(S_0d^{N})\right)}{\ln(u/d)}\right\rceil'
+    terms:
+      - { from: [1], to: [1], why: inequality-rearrange, ask: "怎麼從 $S_0u^jd^{N-j}>K$ 變成 $\\left(\\frac ud\\right)^j>\\frac{K}{S_0d^N}$？", apply: "兩邊除以 $S_0d^{N}$（正數，不等號不變）：\n\n$$\\frac{S_0u^{j}d^{N-j}}{S_0d^{N}}=u^{j}d^{N-j-N}=u^{j}d^{-j}=\\left(\\frac ud\\right)^{j}$$\n\n所以條件是 $\\left(\\frac ud\\right)^{j}>\\dfrac{K}{S_0d^{N}}$。目的是把 $j$ 隔離在一邊。" }
+      - { from: [1], to: [1], why: log-and-exp, ask: "取對數以後怎麼得到 $j\\ge a$？天花板函數是怎麼來的？", apply: "兩邊取對數（對數遞增，不等號方向不變）：\n\n$$j\\ln\\frac ud>\\ln\\frac{K}{S_0d^{N}}$$\n\n$u>d$，$\\ln(u/d)>0$，兩邊除過去不等號方向不變：\n\n$$j>\\frac{\\ln\\!\\left(K/(S_0d^{N})\\right)}{\\ln(u/d)}$$\n\n$j$ 是整數，所以最小的 $j$ 是這個數的上取整 $a$。若右邊剛好是整數，$j=a$ 的報酬是 0，多算進去不影響結果。" }
+    narration: "報酬不是零的條件是股價高過履約價。兩邊取對數整理，就是上升次數 j 要大過某個門檻 a。a 以下的項報酬是零，可以直接丟掉，求和從 a 開始。"
+    added: true   # 簡報沒寫，為了下一步補
+
+  - id: s6
+    title: 改寫成「股票 × 機率 − 現金 × 機率」
+    from: '\fa{1}{e^{-rT}S_0u^{j}d^{N-j}\,q^{j}(1-q)^{N-j}}'
+    to: '\fb{1}{S_0\,(q^{\prime})^{j}(1-q^{\prime})^{N-j}},\quad q^{\prime}=q\,u\,e^{-r\Delta t}'
+    terms:
+      - { from: [1], to: [1], why: exponent-rules, ask: "$e^{-rT}$ 為什麼可以拆成 $N$ 份分給上升和下降的因子？", apply: "$e^{-rT}=\\left(e^{-r\\Delta t}\\right)^{N}=\\left(e^{-r\\Delta t}\\right)^{j}\\left(e^{-r\\Delta t}\\right)^{N-j}$，因為 $N\\Delta t=T$。\n\n被求和的式子有 $u^{j}$ 和 $q^{j}$（上升那份）、$d^{N-j}$ 和 $(1-q)^{N-j}$（下降那份）。把 $j$ 份折現分給上升，$N-j$ 份分給下降：\n\n$$S_0\\,\\left(q\\,u\\,e^{-r\\Delta t}\\right)^{j}\\left((1-q)\\,d\\,e^{-r\\Delta t}\\right)^{N-j}$$\n\n上升那份的底數 $que^{-r\\Delta t}$ 記成 $q'$。" }
+      - { from: [1], to: [1], why: binomial-risk-neutral-q, ask: "為什麼下降那份的底數剛好是 $1-q'$？", apply: "由 $q$ 的定義，$qu+(1-q)d=e^{r\\Delta t}$（2.3 節）。兩邊乘 $e^{-r\\Delta t}$：\n\n$$que^{-r\\Delta t}+(1-q)de^{-r\\Delta t}=1$$\n\n即 $q'+(1-q)de^{-r\\Delta t}=1$，所以 $(1-q)de^{-r\\Delta t}=1-q'$。\n\n$q'$ 和 $1-q'$ 加起來是 1，也是一組機率，所以新式是二項分配的形式。" }
+    narration: "把 e 的負 r T 拆成 N 份，每一期分給一個上升或下降的因子。上升這邊變成 q 乘 u 乘 e 的負 r Δ t，記成 q 撇。因為 q u 加 一減 q 乘 d 等於 e 的 r Δ t，所以下降這邊剛好是一減 q 撇。"
+    added: true   # 簡報沒寫，這個形式後面對應 BS 公式的 N(d1)、N(d2)
+
+  - id: s7
+    title: 最後的形式
+    from: '\fa{1}{C_0=e^{-rT}\sum_{j\ge a}\binom{N}{j}q^{j}(1-q)^{N-j}\left(S_0u^{j}d^{N-j}-K\right)}'
+    to: 'C_0=\fb{1}{S_0\sum_{j\ge a}\binom{N}{j}(q^{\prime})^{j}(1-q^{\prime})^{N-j}}-\fb{2}{Ke^{-rT}\sum_{j\ge a}\binom{N}{j}q^{j}(1-q)^{N-j}}'
+    terms:
+      - { from: [1], to: [1], why: sum-of-pieces, ask: "含股價的那項為什麼變成 $S_0\\sum\\binom Nj(q')^j(1-q')^{N-j}$？", apply: "把 $\\left(S_0u^jd^{N-j}-K\\right)$ 拆成兩項，先看含股價的那項。由 s6，\n\n$$e^{-rT}\\binom Nj q^j(1-q)^{N-j}S_0u^jd^{N-j}=S_0\\binom Nj(q')^j(1-q')^{N-j}$$\n\n$j$ 只從 $a$ 加到 $N$（s5，其餘為 0），就是新式第 1 項。" }
+      - { from: [1], to: [2], why: sum-of-pieces, ask: "含 $-K$ 的那項為什麼是 $Ke^{-rT}\\sum\\binom Nj q^j(1-q)^{N-j}$？", apply: "$-K$ 那一項保持原來的機率 $q$，不需要改寫：\n\n$$-e^{-rT}\\sum_{j\\ge a}\\binom Nj q^j(1-q)^{N-j}K=-Ke^{-rT}\\sum_{j\\ge a}\\binom Nj q^j(1-q)^{N-j}$$\n\n$K$ 和 $e^{-rT}$ 與 $j$ 無關，提到和外面。加上前面的負號，就是新式第 2 項。這個和的意義是上升次數 $\\ge a$ 的機率，之後對應 $N(d_2)$。" }
+    narration: "括號裡的股價項和履約價項分開求和。股價那一項用 q 撇，是上升次數大過門檻的機率；履約價那一項用 q，同樣是上升次數大過門檻的機率，再乘上折現後的履約價。看起來就和 Black-Scholes 公式的 S 乘 N d 一，減 K e 的負 r T 乘 N d 二一樣。"
+    added: true

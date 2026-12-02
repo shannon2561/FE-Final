@@ -1,0 +1,12 @@
+id: log-and-exp
+title: "ln 與 e 的次方互為反函數"
+level: 高中
+summary: "ln(e^x) = x，e^(ln x) = x；ln 把乘法變加法，兩邊取 ln 不改變不等號方向。"
+keywords: ["自然對數", "natural logarithm", "inverse function", "ln and exp"]
+body: |
+  $$\ln\big(e^{x}\big) = x,\qquad e^{\ln x} = x,\qquad \ln(ab) = \ln a + \ln b,\qquad \ln\frac ab = \ln a - \ln b$$
+
+  $e^x$ 和 $\ln x$ 都是越大越大，所以 $a > b$（兩者都為正）等價於 $\ln a > \ln b$，不等號方向不變。
+  例：$S\,e^{x} > K \iff e^{x} > K/S \iff x > \ln(K/S)$。
+links:
+  - exponent-rules

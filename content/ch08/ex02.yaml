@@ -1,0 +1,86 @@
+# 公式裡的項用 \fa{n}{…}（原式第 n 項）和 \fb{n}{…}（新式第 n 項）標出來。
+# from/to 用單引號，反斜線不用加倍。
+# 記號：τ = T - t；d_{1,i}、d_{2,i} 是履約價 K_i 對應的 d_1、d_2（K_1 < K_2）。
+id: ch08-ex02
+chapter: ch08
+source: "08 降低權利金之權證創新及評價.pdf p.23–24 習題2"
+title: 利率下限選擇權的價值
+problem: |
+  利率下限選擇權（flooring option）到期的收益為
+  $P_T=K_2-K_1$（$S_T\le K_1$）、$K_2-S_T$（$K_1\le S_T\le K_2$）、$0$（$S_T\ge K_2$）。
+  求它在時間 $t$ 的價值。
+answer: 'P_t=\left[K_2e^{-r\tau}N(-d_{2,2})-S_tN(-d_{1,2})\right]-\left[K_1e^{-r\tau}N(-d_{2,1})-S_tN(-d_{1,1})\right]'
+
+steps:
+  - id: s1
+    title: 報酬拆成兩個賣權
+    from: '\fa{1}{P_T=\begin{cases}K_2-K_1&S_T\le K_1\\K_2-S_T&K_1\le S_T\le K_2\\0&S_T\ge K_2\end{cases}}'
+    to: '\fb{1}{(K_2-S_T)^+}-\fb{2}{(K_1-S_T)^+}'
+    terms:
+      - { from: [1], to: [1, 2], why: bear-spread,
+          ask: "為什麼熊市價差的報酬等於分段式？怎麼看出來的？",
+          apply: "做法是逐區域代入 $(K_2-S_T)^+-(K_1-S_T)^+$：\n\n- $S_T\\le K_1$：兩個賣權都會履約，$(K_2-S_T)-(K_1-S_T)=K_2-K_1$。\n- $K_1\\le S_T\\le K_2$：只有高履約價的那張有報酬，$(K_2-S_T)-0=K_2-S_T$。\n- $S_T\\ge K_2$：兩張都是 0。\n\n三個區域和原式一致。買高履約價 $K_2$ 的賣權、賣低履約價 $K_1$ 的賣權，叫熊市價差，因為股價下跌時賺錢。" }
+      - { from: [1], to: [1, 2], why: put-option-payoff,
+          ask: "−(K_1−S_T)^+ 這一項的作用是什麼？",
+          apply: "賣權報酬 $(K-S_T)^+$ 在股價低於 $K$ 時，隨 $S_T$ 下降而增加，斜率為 $-1$。只有第 1 項 $(K_2-S_T)^+$ 時，$S_T<K_1$ 時報酬會繼續隨 $S_T$ 降低而增加。\n\n第 2 項 $-(K_1-S_T)^+$ 在 $S_T<K_1$ 時斜率是 $+1$，與第 1 項的 $-1$ 相加為 0，所以 $S_T$ 消掉，報酬封頂在 $K_2-K_1$。$S_T\\ge K_1$ 時第 2 項為 0，不影響中間那段。" }
+    narration: "股價低於 K 1 的時候，高履約價賣權賺 K 2 減 S，低履約價賣權賺 K 1 減 S，相減剛好是 K 2 減 K 1。股價在 K 1 到 K 2 中間，只有高履約價那張賣權有報酬。高過 K 2 都是零。所以這是買進高履約價 K 2 的賣權，賣出低履約價 K 1 的賣權，叫熊市價差。"
+
+  - id: s2
+    title: 價值等於兩個賣權的價值相減
+    from: '\fa{1}{P_t=E^Q\!\left[e^{-r\tau}\left((K_2-S_T)^+-(K_1-S_T)^+\right)\Big|\mathcal F_t\right]}'
+    to: '\fb{1}{p(K_2)}-\fb{2}{p(K_1)},\quad p(K)=E^Q\!\left[e^{-r\tau}(K-S_T)^+\Big|\mathcal F_t\right]'
+    terms:
+      - { from: [1], to: [1, 2], why: expectation-linearity,
+          ask: "為什麼價值是兩個賣權價值相減？",
+          apply: "價值是折現期望：\n\n$$P_t=E^Q\\big[e^{-r\\tau}(X-Y)\\big|\\mathcal F_t\\big],\\quad X=(K_2-S_T)^+,\\ Y=(K_1-S_T)^+.$$\n\n期望值對差線性，$E[X-Y]=E[X]-E[Y]$，折現因子 $e^{-r\\tau}$ 兩邊相同。所以\n\n$$P_t=E^Q[e^{-r\\tau}X|\\mathcal F_t]-E^Q[e^{-r\\tau}Y|\\mathcal F_t]=p(K_2)-p(K_1).$$\n\n$p(K)$ 是履約價 $K$ 的賣權價值。無套利的角度，買一張 $K_2$ 賣權、賣一張 $K_1$ 賣權，到期報酬與原合約相同，現值必須相同。" }
+    narration: "價值是風險中立測度下折現的期望值。期望值有線性性質，兩個賣權相減，期望值也相減。所以只要先求單一個賣權。"
+
+  - id: s3
+    title: 單一賣權：寫成指示函數，拆成兩項
+    from: '\fa{1}{p(K)=E^Q\!\left[e^{-r\tau}(K-S_T)\,1_{\{S_T<K\}}\Big|\mathcal F_t\right]}'
+    to: '\fb{1}{Ke^{-r\tau}\Pr{}^Q(S_T<K\,|\,\mathcal F_t)}-\fb{2}{S_t\Pr{}^R(S_T<K\,|\,\mathcal F_t)}'
+    terms:
+      - { from: [1], to: [1, 2], why: indicator-function,
+          ask: "賣權為什麼可以寫成 (K−S_T) 乘指示函數？乘開之後兩項怎麼處理？",
+          apply: "$(K-S_T)^+$ 只在 $S_T<K$ 時等於 $K-S_T$，其他為 0，所以 $(K-S_T)^+=(K-S_T)1_{\\{S_T<K\\}}$。乘開：\n\n$$p(K)=Ke^{-r\\tau}E^Q\\big[1_{\\{S_T<K\\}}\\big|\\mathcal F_t\\big]-E^Q\\big[e^{-r\\tau}S_T1_{\\{S_T<K\\}}\\big|\\mathcal F_t\\big].$$\n\n第一塊中 $K,e^{-r\\tau}$ 是已知常數，提出；指示函數期望值等於機率（$E[1_A]=\\Pr(A)$），得 $Ke^{-r\\tau}\\Pr^Q(S_T<K|\\mathcal F_t)$，是新式第 1 項。第二塊含 $S_T$，下一個 term 處理。" }
+      - { from: [1], to: [2], why: change-of-measure,
+          ask: "第二塊 S_T 乘指示函數的期望值，為什麼能換成 S_t 乘 R 測度下的機率？",
+          apply: "換測度用的密度是 $Z_T=\\dfrac{e^{-r\\tau}S_T}{S_t}$。折現後的股價 $e^{-rt}S_t$ 在 Q 下是 martingale，所以 $E^Q[Z_T|\\mathcal F_t]=1$，$Z_T>0$，是合法的 Radon-Nikodym 密度，定義 $\\dfrac{dR}{dQ}\\Big|_{\\mathcal F_T}=Z_T$。\n\n由密度的定義，對任何事件 $A\\in\\mathcal F_T$：$E^R[1_A|\\mathcal F_t]=E^Q[Z_T1_A|\\mathcal F_t]$。\n\n取 $A=\\{S_T<K\\}$：\n\n$$E^Q\\big[e^{-r\\tau}S_T1_{\\{S_T<K\\}}\\big|\\mathcal F_t\\big]=S_t\\,E^Q[Z_T1_A|\\mathcal F_t]=S_t\\Pr^R(S_T<K|\\mathcal F_t).$$\n\n這一塊在原式帶負號，所以得新式第 2 項 $-S_t\\Pr^R(S_T<K)$。" }
+    narration: "賣權只有在股價低於 K 的時候才有報酬，所以乘一個指示函數。乘開以後，K 的那一項，期望值就是 Q 測度下股價低於 K 的機率。股票的那一項，用第七章換 numeraire 的辦法，換成 R 測度，變成 S t 乘上 R 測度下的機率。"
+
+  - id: s4
+    title: 兩個機率都是標準常態的機率
+    from: '\fa{1}{\Pr{}^Q(S_T<K)},\quad \fa{2}{\Pr{}^R(S_T<K)}'
+    to: '\fb{1}{N(-d_2)},\quad \fb{2}{N(-d_1)}'
+    terms:
+      - { from: [1], to: [1], why: inequality-rearrange,
+          ask: "S_T<K 是怎麼一步步變成 Z<−d_2 的？",
+          apply: "Q 下 $\\ln S_T=\\ln S_t+(r-\\frac12\\sigma^2)\\tau+\\sigma\\sqrt\\tau Z$，$Z\\sim N(0,1)$。取對數是遞增變換，不等號方向不變：\n\n$$S_T<K\\iff(r-\\tfrac12\\sigma^2)\\tau+\\sigma\\sqrt\\tau Z<\\ln\\frac{K}{S_t}$$\n\n移項、除以 $\\sigma\\sqrt\\tau>0$：\n\n$$Z<\\frac{\\ln(K/S_t)-(r-\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}=-\\frac{\\ln(S_t/K)+(r-\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}=-d_2.$$\n\n$\\ln(K/S_t)=-\\ln(S_t/K)$ 是負號的來源。" }
+      - { from: [2], to: [2], why: inequality-rearrange,
+          ask: "R 測度下為什麼是 d_1？",
+          apply: "R 與 Q 的差別是 $\\ln S_T$ 的漂移。R 下是 $r+\\frac12\\sigma^2$（Girsanov：$z^R_t=z^Q_t-\\sigma t$ 是 R 下的布朗運動，$S$ 的漂移改變後，$\\ln S$ 的漂移變成 $r+\\frac12\\sigma^2$）：\n\n$$\\ln S_T=\\ln S_t+(r+\\tfrac12\\sigma^2)\\tau+\\sigma\\sqrt\\tau Z.$$\n\n做同樣整理，$S_T<K$ 等價於 $Z<-d_1$，$d_1=\\dfrac{\\ln(S_t/K)+(r+\\frac12\\sigma^2)\\tau}{\\sigma\\sqrt\\tau}$。$d_1$ 的定義正好用 $r+\\frac12\\sigma^2$。" }
+      - { from: [1, 2], to: [1, 2], why: normal-cdf,
+          ask: "既然是 Z 小於某數，為什麼直接是 N(−d)，不用像買權那樣再轉成 N(d)？",
+          apply: "$Z\\sim N(0,1)$ 時，$\\Pr(Z<a)=N(a)$ 是 $N$ 的定義。這裡 $a=-d_2$ 或 $-d_1$，所以直接是 $N(-d_2)$、$N(-d_1)$。\n\n買權的事件是 $Z>-d_2$（大於），需要 $\\Pr(Z>-d_2)=1-N(-d_2)=N(d_2)$ 轉成 $N(d_2)$。賣權的事件方向相反，剛好不必轉。所以賣權公式裡的 $N$ 前面帶負號。" }
+    narration: "Q 測度下股價是 S 乘 e 的括號 r 減二分之一西格瑪平方乘剩餘期限，加西格瑪根號剩餘期限乘標準常態。小於 K，整理成標準常態小於負 d 2，機率是 N 負 d 2。R 測度下漂移是 r 加二分之一西格瑪平方，所以是 N 負 d 1。"
+
+  - id: s5
+    title: 組合起來
+    from: '\fa{1}{p(K)=Ke^{-r\tau}N(-d_2)-S_tN(-d_1)}'
+    to: '\fb{1}{P_t=\left[K_2e^{-r\tau}N(-d_{2,2})-S_tN(-d_{1,2})\right]-\left[K_1e^{-r\tau}N(-d_{2,1})-S_tN(-d_{1,1})\right]}'
+    terms:
+      - { from: [1], to: [1], why: substitution,
+          ask: "單一賣權的結果為什麼直接套進 K=K_2 和 K=K_1 就好？",
+          apply: "$p(K)=Ke^{-r\\tau}N(-d_2)-S_tN(-d_1)$ 對任意履約價 $K$ 都成立，$d_1,d_2$ 是 $K$ 的函數。\n\n把 $K=K_2$ 代入：$p(K_2)=K_2e^{-r\\tau}N(-d_{2,2})-S_tN(-d_{1,2})$。把 $K=K_1$ 代入：$p(K_1)=K_1e^{-r\\tau}N(-d_{2,1})-S_tN(-d_{1,1})$。\n\n依 s2，$P_t=p(K_2)-p(K_1)$，兩個中括號相減就是新式。$d_{i,j}$ 的第一個下標是 $d_1$ 或 $d_2$，第二個下標是履約價編號。" }
+    narration: "把 K 換成 K 2 再減掉 K 換成 K 1，就是答案。K 2 那一張是賣權買進，K 1 那一張是賣出。"
+
+  - id: s6
+    title: 和簡報 p.24 的式子比較
+    from: '\fa{1}{\text{簡報 p.24：}\left[K_1e^{-r\tau}N(-d_{2,1})-S_tN(-d_{1,1})\right]-\left[K_2e^{-r\tau}N(-d_{2,2})-S_tN(-d_{1,2})\right]}'
+    to: '\fb{1}{=-P_t\le 0}'
+    terms:
+      - { from: [1], to: [1], why: put-option-payoff,
+          ask: "簡報的式子為什麼和這裡差一個負號？怎麼確認我們這邊才對？",
+          apply: "簡報的式子是\n\n$$\\big[K_1e^{-r\\tau}N(-d_{2,1})-S_tN(-d_{1,1})\\big]-\\big[K_2e^{-r\\tau}N(-d_{2,2})-S_tN(-d_{1,2})\\big]=p(K_1)-p(K_2)=-P_t.$$\n\n判斷方法是看符號。賣權的報酬恆 $\\ge0$，所以價值恆 $\\ge0$。履約價越高的賣權越值錢（到期報酬 $(K-S_T)^+$ 隨 $K$ 遞增），所以 $K_2>K_1$ 時 $p(K_2)\\ge p(K_1)$，$P_t=p(K_2)-p(K_1)\\ge0$，簡報式 $=-P_t\\le0$，不可能是價值。簡報把 $K_1,K_2$ 的順序寫反了，這裡採用 $K_2$ 在前。" }
+    narration: "簡報 p.24 的式子，高低履約價的位置跟這裡相反，算出來是負的。但是賣權的報酬永遠不會是負的，價值也不能是負的，所以這裡採用 K 2 減 K 1 的順序。我用蒙地卡羅模擬核對過，上面的答案才對。"
+    added: true   # 簡報 p.24 的式子符號和 p.23 的報酬圖相反（K1、K2 角色寫反），這裡改正

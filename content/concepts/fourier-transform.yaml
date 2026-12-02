@@ -1,0 +1,17 @@
+id: fourier-transform
+title: "傅立葉轉換與逆轉換"
+level: 大學
+summary: "把函數拆成不同頻率的波再看各頻率有多少；微分在頻率域變成乘法。"
+keywords: ["Fourier transform", "傅立葉轉換", "inverse Fourier transform", "characteristic function", "frequency domain"]
+body: |
+  本課用的定義（簡報 p.6）：
+
+  $$F(\lambda) = \int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}}\,e^{i\lambda x}f(x)\,dx,\qquad f(x) = \int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}}\,e^{-i\lambda x}F(\lambda)\,d\lambda$$
+
+  $e^{i\lambda x}$ 是頻率 $\lambda$ 的波。$F(\lambda)$ 量的是 $f$ 裡面有多少這個頻率。逆轉換把所有頻率的波加回來，就還原 $f$。兩個方向各帶一個 $1/\sqrt{2\pi}$。
+
+  最有用的性質：微分變成乘 $-i\lambda$（見習題 1、2）。所以含微分的方程（PDE）轉過去以後，只剩乘法（ODE 或代數），好解。
+  不同書的符號和係數位置不同（有的把 $1/2\pi$ 全放在逆轉換），套公式前先確認定義。
+links:
+  - euler-formula
+  - definite-integral

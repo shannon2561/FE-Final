@@ -1,0 +1,24 @@
+id: replicating-portfolio
+title: 複製投資組合
+level: 大學
+summary: 用 Δ 股股票加上一筆借貸，讓到期時的報酬和選擇權一模一樣，選擇權的價格就是這個組合的成本。
+keywords:
+- replicating portfolio
+- 複製概念
+- replication
+- hedge portfolio
+body: '一期二項樹裡只有上升、下降兩種結果，所以用兩個未知數（股票 $\Delta$ 股、銀行存款 $B$）就能湊出和選擇權相同的兩個報酬：
+
+
+  $$\Delta\,S u + B\,e^{r\Delta t} = f_u,\qquad \Delta\,S d + B\,e^{r\Delta t} = f_d$$
+
+
+  兩式相減得 $\Delta = \dfrac{f_u-f_d}{Su-Sd}$。兩個結果都一樣，所以選擇權現在的價格必須等於這個組合現在的成本 $\Delta S + B$，否則就有套利。
+
+  這種定價不需要知道股價上漲的真實機率，也不需要知道投資人的風險偏好。
+
+  '
+links:
+- no-arbitrage
+- binomial-tree
+- discount-factor

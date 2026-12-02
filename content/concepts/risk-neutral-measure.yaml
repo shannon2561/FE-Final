@@ -1,0 +1,16 @@
+id: risk-neutral-measure
+title: "風險中立測度 Q"
+level: 研究所
+summary: "無套利時存在一個機率測度 Q，所有資產的相對價格在 Q 下都是 martingale。"
+keywords: ["risk-neutral measure", "風險中立測度", "equivalent martingale measure", "Harrison-Pliska", "fundamental theorem of asset pricing"]
+body: |
+  資產價格基本定理（Harrison and Pliska, 1981）：市場無套利，等價於存在一個和真實測度 $P$ 等價的測度 $Q$，使得
+
+  $$\frac{S_t}{\beta(t)} = E^Q\!\left[\frac{S_T}{\beta(T)}\,\Big|\,\mathcal F_t\right]$$
+
+  在 $Q$ 下股價的平均成長率是無風險利率 $r$：$E^Q[dS_t/S_t] = r\,dt$，沒有風險溢酬。
+  這不是說風險溢酬不存在，風險溢酬在測度轉換時被放進了布朗運動的漂移裡（$dw^P = dw^Q - \frac{\mu-r}{\sigma}dt$）。
+links:
+  - martingale
+  - no-arbitrage
+  - probability-measure

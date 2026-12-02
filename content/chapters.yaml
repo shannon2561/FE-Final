@@ -1,0 +1,37 @@
+# 章節清單與順序。id 照簡報檔名編號；章名等使用者確認。
+- id: ch02
+  title: "股價動態過程及 Itô 定理"
+  file: "2 股價動態過程及Ito定理.pdf"
+- id: ch07
+  title: "Martingale 定價理論"
+  file: "07 Martingale定價理論.pdf"
+- id: ch01
+  title: "選擇權介紹與二項樹模型"
+  file: "01 financial engineering.pdf"
+- id: ch03
+  title: "BS 模型和 BS 選擇權定價公式"
+  file: "3 BS模型和BS選擇權定價公式_260916_005303.pdf"
+- id: ch06
+  title: "Black-Scholes 之 PDE 推導 Black-Scholes 定價公式"
+  file: "06 Black-Scholes之PDE推導Black-Scholes定價公式.pdf"
+- id: ch08
+  title: "降低權利金之權證創新及評價"
+  file: "08 降低權利金之權證創新及評價.pdf"
+- id: ch04
+  title: "考量股息之 Merton 模型"
+  file: "04 考量股息之Merton模型.pdf"
+- id: ch05
+  title: "期貨選擇權（Black 模型）"
+  file: "5 期貨選擇權（Black模型）_260916_005327.pdf"
+- id: ch09
+  title: "二元素選擇權"
+  file: "09 二元素選擇權.pdf"
+- id: ch11
+  title: "後定選擇權"
+  file: "11 後定選擇權.pdf"
+- id: ch10
+  title: "互換選擇權"
+  file: "10 互換選擇權.pdf"
+- id: ch12
+  title: "極大及極小值選擇權"
+  file: "12 極大及極小值選擇權.pdf"

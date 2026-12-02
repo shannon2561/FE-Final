@@ -1,0 +1,14 @@
+id: euler-formula
+title: "Euler 公式"
+level: 高中
+summary: "e 的 iθ 次方等於 cos θ 加 i sin θ，是一個在單位圓上繞圈的點。"
+keywords: ["Euler 公式", "Euler's formula", "complex exponential", "e^(i theta)"]
+body: |
+  $$e^{i\theta} = \cos\theta + i\sin\theta$$
+
+  $\theta$ 增加，點就沿著半徑 1 的圓轉。所以 $|e^{i\theta}| = 1$，而且 $e^{i\theta}$ 乘上 $e^{i\phi}$ 等於 $e^{i(\theta+\phi)}$，跟一般指數律一樣。
+  傅立葉轉換裡的 $e^{i\lambda x}$ 就是在轉圈，轉得多快由 $\lambda$ 決定。
+  對 $x$ 微分時，$\dfrac{d}{dx}e^{i\lambda x} = i\lambda\,e^{i\lambda x}$，規則跟實數指數函數一樣。
+links:
+  - imaginary-unit
+  - exponent-rules

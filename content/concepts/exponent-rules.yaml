@@ -1,0 +1,12 @@
+id: exponent-rules
+title: "指數運算"
+level: 國中
+summary: "同底數相乘指數相加，負指數是倒數。"
+keywords: ["指數律", "laws of exponents", "negative exponent"]
+body: |
+  - $a^m \cdot a^n = a^{m+n}$
+  - $\dfrac{a^m}{a^n} = a^{m-n}$
+  - $a^{-n} = \dfrac{1}{a^n}$，所以 $\dfrac1x = x^{-1}$
+
+  例：$2^3 \cdot 2^2 = 2^5 = 32$；$2^{-2} = \frac14$。
+links: []

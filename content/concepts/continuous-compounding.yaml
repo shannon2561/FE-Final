@@ -1,0 +1,15 @@
+id: continuous-compounding
+title: "連續複利"
+level: 高中
+summary: "把一年切成無限多期來算複利，本金 1 元 t 年後長成 e 的 rt 次方。"
+keywords: ["連續複利", "continuous compounding", "force of interest"]
+body: |
+  年利率 $r$，一年分 $n$ 期複利，$t$ 年後是 $\left(1+\frac rn\right)^{nt}$。$n$ 越來越大，這個數會趨近
+
+  $$e^{rt}$$
+
+  例：$r = 5\%$、$t = 2$，$e^{0.1} \approx 1.105$，跟一年複利一次的 $1.05^2 = 1.1025$ 很接近，只多一點點。
+  利率隨時間變動時，指數改成累積起來的利率 $\int_0^t r(u)\,du$。
+links:
+  - compound-interest
+  - exponent-rules

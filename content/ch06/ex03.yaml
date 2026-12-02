@@ -1,0 +1,78 @@
+# 公式裡的項用 \fa{n}{…}（原式第 n 項）和 \fb{n}{…}（新式第 n 項）標出來。
+# from/to 用單引號，反斜線不用加倍。
+id: ch06-ex03
+chapter: ch06
+source: "06 Black-Scholes之PDE推導Black-Scholes定價公式.pdf p.8 習題3"
+title: 由特徵函數用逆轉換找出常態分配
+problem: |
+  隨機變數的特徵函數為 $F(\lambda)=e^{\,i\mu\lambda+\frac{i^2\lambda^2\sigma^2}{2}}$。
+  利用傅立葉逆轉換找出它的機率分配函數。
+answer: 'p(x)=\dfrac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-\mu)^2}{2\sigma^2}},\quad\text{即 }X\sim N(\mu,\sigma^2)'
+
+steps:
+  - id: s1
+    title: 把 i² 換成 −1
+    from: 'F(\lambda)=e^{\,i\mu\lambda+\fa{1}{\frac{i^2\lambda^2\sigma^2}{2}}}'
+    to: 'F(\lambda)=e^{\,i\mu\lambda\fb{1}{-\frac12\sigma^2\lambda^2}}'
+    terms:
+      - { from: [1], to: [1], why: imaginary-unit,
+          ask: "指數裡的 $i^2$ 為什麼可以直接換成 $-1$？換完以後這一項長什麼樣子？",
+          apply: "$i$ 是虛數單位，定義為 $i^2=-1$，所以 $\\frac{i^2\\lambda^2\\sigma^2}{2}=\\frac{(-1)\\lambda^2\\sigma^2}{2}=-\\frac12\\sigma^2\\lambda^2$。指數整體變成 $i\\mu\\lambda-\\frac12\\sigma^2\\lambda^2$：第一項 $i\\mu\\lambda$ 是純虛數（只造成相位旋轉），新式的 $-\\frac12\\sigma^2\\lambda^2$ 是實的負數（造成衰減），這個形式是常態分配特徵函數的標準寫法。" }
+    narration: "指數裡的 i 平方是負一，所以第二項是負的二分之一 σ 平方蘭姆達平方。這是常態分配的特徵函數。"
+
+  - id: s2
+    title: 套用逆轉換，指數合併
+    from: '\fa{1}{f(x)=\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}}e^{-i\lambda x}F(\lambda)\,d\lambda}'
+    to: 'f(x)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}e^{\fb{1}{-i\lambda(x-\mu)}\fb{2}{-\frac12\sigma^2\lambda^2}}\,d\lambda'
+    terms:
+      - { from: [1], to: [1, 2], why: exponent-rules,
+          ask: "逆轉換的 $e^{-i\\lambda x}$ 和 $F$ 裡的 $e^{i\\mu\\lambda}$ 是怎麼合併成 $-i\\lambda(x-\\mu)$ 的？",
+          apply: "逆轉換 $f(x)=\\int\\frac{1}{\\sqrt{2\\pi}}e^{-i\\lambda x}F(\\lambda)\\,d\\lambda$ 代入 $F=e^{i\\mu\\lambda-\\frac12\\sigma^2\\lambda^2}$，被積函數是三個指數相乘：\n\n$$e^{-i\\lambda x}\\cdot e^{i\\mu\\lambda}\\cdot e^{-\\frac12\\sigma^2\\lambda^2}=e^{-i\\lambda x+i\\mu\\lambda-\\frac12\\sigma^2\\lambda^2}$$\n\n同底相乘指數相加。前兩項提出 $-i\\lambda$：$-i\\lambda x+i\\mu\\lambda=-i\\lambda(x-\\mu)$，成為新式第 1 項；$-\\frac12\\sigma^2\\lambda^2$ 原樣搬下來，成為第 2 項。" }
+    narration: "把特徵函數代進逆轉換。e 的負 i 蘭姆達 x 次方，乘上 e 的 i μ 蘭姆達次方，指數相加，變成負 i 蘭姆達乘 x 減 μ。另一項是負二分之一 σ 平方蘭姆達平方。"
+
+  - id: s3
+    title: 對蘭姆達配方
+    from: '\fa{1}{-\frac12\sigma^2\lambda^2-i\lambda(x-\mu)}'
+    to: '\fb{1}{-\frac12\sigma^2\left(\lambda+\frac{i(x-\mu)}{\sigma^2}\right)^2}\ \fb{2}{-\frac{(x-\mu)^2}{2\sigma^2}}'
+    terms:
+      - { from: [1], to: [1, 2], why: complete-the-square,
+          ask: "為什麼配方後會多出 $-\\frac{(x-\\mu)^2}{2\\sigma^2}$？怎麼知道要補多少？",
+          apply: "指數是 $\\lambda$ 的二次式。先提出 $\\lambda^2$ 的係數 $-\\frac12\\sigma^2$：\n\n$$-\\frac12\\sigma^2\\lambda^2-i\\lambda(x-\\mu)=-\\frac12\\sigma^2\\left[\\lambda^2+2ia\\lambda\\right],\\quad a=\\frac{x-\\mu}{\\sigma^2}$$\n\n括號用配方 $\\lambda^2+2ia\\lambda=(\\lambda+ia)^2-(ia)^2=(\\lambda+ia)^2+a^2$，因為 $(ia)^2=-a^2$。所以\n\n$$=-\\frac12\\sigma^2(\\lambda+ia)^2-\\frac12\\sigma^2a^2=-\\frac12\\sigma^2\\left(\\lambda+\\frac{i(x-\\mu)}{\\sigma^2}\\right)^2-\\frac{(x-\\mu)^2}{2\\sigma^2}$$\n\n前一項是新式第 1 項，後一項不含 $\\lambda$，是第 2 項。補多少由 $(\\lambda+ia)^2$ 展開後多出的 $-a^2$ 決定，再乘回 $-\\frac12\\sigma^2$ 即得。" }
+    narration: "指數是蘭姆達的二次式。把負二分之 σ 平方提出來，括號裡湊成完全平方，多出來的常數是負的 x 減 μ 的平方，除以 2 σ 平方。這個常數跟蘭姆達無關，可以拿出積分。"
+
+  - id: s4
+    title: 剩下的是高斯積分
+    from: '\fa{1}{\int_{-\infty}^{\infty}e^{-\frac12\sigma^2\left(\lambda+\frac{i(x-\mu)}{\sigma^2}\right)^2}d\lambda}'
+    to: '\fb{1}{\frac{\sqrt{2\pi}}{\sigma}}'
+    terms:
+      - { from: [1], to: [1], why: gaussian-integral,
+          ask: "括號裡有虛數 $i$ 的平移，高斯積分 $\\int e^{-au^2}du=\\sqrt{\\pi/a}$ 還能用嗎？",
+          apply: "能用，因為平移不改變積分值，即使平移量是虛數。令 $a=\\frac12\\sigma^2$、$b=\\frac{x-\\mu}{\\sigma^2}$，定義 $I(b)=\\int_{-\\infty}^{\\infty}e^{-a(\\lambda+ib)^2}d\\lambda$。對 $b$ 微分：\n\n$$\\frac{\\partial}{\\partial b}e^{-a(\\lambda+ib)^2}=-2ia(\\lambda+ib)\\,e^{-a(\\lambda+ib)^2}=i\\,\\frac{\\partial}{\\partial\\lambda}e^{-a(\\lambda+ib)^2}$$\n\n所以 $I'(b)=i\\left[e^{-a(\\lambda+ib)^2}\\right]_{-\\infty}^{\\infty}=0$（高斯在兩端衰減到 0），$I(b)$ 與 $b$ 無關，$I(b)=I(0)=\\sqrt{\\pi/a}$。代入 $a=\\frac12\\sigma^2$：$\\sqrt{\\frac{\\pi}{\\sigma^2/2}}=\\frac{\\sqrt{2\\pi}}{\\sigma}$，就是新式的值。" }
+    narration: "e 的負 a 倍平方，整條線的積分是根號 π 除以 a 的平方根。這裡 a 是二分之一 σ 平方，結果是根號 2 派除以 σ。括號裡的平移不影響面積，即使平移的量是虛數。"
+
+  - id: s5
+    title: 合併前面的係數
+    from: 'f(x)=\fa{1}{\frac{1}{\sqrt{2\pi}}}\cdot\fa{2}{\frac{\sqrt{2\pi}}{\sigma}}\cdot\fa{3}{e^{-\frac{(x-\mu)^2}{2\sigma^2}}}'
+    to: 'f(x)=\fb{1}{\frac{1}{\sigma}\,e^{-\frac{(x-\mu)^2}{2\sigma^2}}}'
+    terms:
+      - { from: [1, 2], to: [1], why: cancel-common-factor,
+          ask: "$\\sqrt{2\\pi}$ 是怎麼約掉的？",
+          apply: "逆轉換最前面有 $\\frac{1}{\\sqrt{2\\pi}}$，上一步高斯積分的結果是 $\\frac{\\sqrt{2\\pi}}{\\sigma}$，兩者相乘：\n\n$$\\frac{1}{\\sqrt{2\\pi}}\\cdot\\frac{\\sqrt{2\\pi}}{\\sigma}=\\frac1\\sigma$$\n\n分子分母同一個 $\\sqrt{2\\pi}$ 約掉，剩 $\\frac1\\sigma$。" }
+      - { from: [3], to: [1], why: normal-density,
+          ask: "配方時拿出來的那個指數 $e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$，為什麼原樣留在最後的式子？",
+          apply: "那個指數與 $\\lambda$ 無關，對 $\\lambda$ 積分時是常數，已經被提到積分外面，所以高斯積分只處理含 $\\lambda$ 的部分，不會動到它。最後乘在一起，$\\frac1\\sigma$ 與 $e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$ 並排，就是新式。這個形狀對 $x=\\mu$ 對稱、寬度由 $\\sigma$ 控制，是常態曲線。" }
+    narration: "根號 2 派分之一，乘上根號 2 派除以 σ，根號 2 派約掉，剩下 σ 分之一。這個形狀已經是中心在 μ、寬度是 σ 的鐘形曲線。"
+
+  - id: s6
+    title: 換成機率密度的正規化
+    from: '\fa{1}{f(x)=\frac{1}{\sigma}e^{-\frac{(x-\mu)^2}{2\sigma^2}}},\quad \fa{2}{F(\lambda)=E\left[e^{i\lambda X}\right]}'
+    to: '\fb{1}{p(x)=\frac{1}{\sqrt{2\pi}}f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}}'
+    terms:
+      - { from: [1], to: [1], why: probability-density,
+          ask: "為什麼還要把 $f$ 除以 $\\sqrt{2\\pi}$ 才是機率密度？",
+          apply: "算出的 $f(x)=\\frac1\\sigma e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$ 積分是 $\\sqrt{2\\pi}$，不是 1，所以還不是密度。原因在定義：若 $p$ 是密度，$F(\\lambda)=\\int e^{i\\lambda x}p(x)dx$，真正的逆轉換是 $p(x)=\\frac{1}{2\\pi}\\int e^{-i\\lambda x}F\\,d\\lambda$。簡報的逆轉換是 $f=\\frac{1}{\\sqrt{2\\pi}}\\int e^{-i\\lambda x}F\\,d\\lambda=\\sqrt{2\\pi}\\,p$。所以 $p=\\frac{f}{\\sqrt{2\\pi}}=\\frac{1}{\\sigma\\sqrt{2\\pi}}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$，這才是平均 $\\mu$、變異數 $\\sigma^2$ 的常態密度。" }
+      - { from: [2], to: [1], why: characteristic-function,
+          ask: "特徵函數 $E[e^{i\\lambda X}]$ 和傅立葉轉換的定義差在哪？",
+          apply: "傅立葉轉換的定義有 $\\frac{1}{\\sqrt{2\\pi}}$：$\\mathcal F[f]=\\int\\frac{1}{\\sqrt{2\\pi}}e^{i\\lambda x}f\\,dx$。特徵函數是 $\\varphi(\\lambda)=E[e^{i\\lambda X}]=\\int e^{i\\lambda x}p(x)\\,dx$，沒有這個係數。比對可得 $\\varphi=\\sqrt{2\\pi}\\,\\mathcal F[p]$。這個差一個 $\\sqrt{2\\pi}$ 的關係，就是上一項要補除 $\\sqrt{2\\pi}$ 的來源（簡報沒說明這個係數，所以這一步標 `added`）。" }
+    narration: "最後有個係數要補。特徵函數是密度乘 e 的 i 蘭姆達 x 的積分，沒有根號 2 派分之一，而簡報的逆轉換多帶了一個根號 2 派分之一，所以逆轉換出來的 f 是密度乘上根號 2 派。把 f 除以根號 2 派，才是機率密度，就是平均 μ、變異數 σ 平方的常態分配。"
+    added: true   # 簡報 p.8 沒說明係數怎麼對；用簡報的定義逆轉換，結果比密度多一個根號 2 派

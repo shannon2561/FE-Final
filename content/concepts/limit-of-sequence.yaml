@@ -1,0 +1,17 @@
+id: limit-of-sequence
+title: 極限
+level: 國中
+summary: 一串數字越來越接近某個固定的數，那個數就是極限。
+keywords:
+- 極限
+- limit
+- convergence
+- sequence limit
+body: '例：$1,\ \tfrac12,\ \tfrac13,\ \tfrac14,\ \dots$ 越來越小，越來越靠近 0，所以當 $n\to\infty$，$\dfrac1n \to 0$。
+
+  極限不一定要真的到達，只要能讓差距小到任何你指定的程度。
+
+  二項樹的期數 $N\to\infty$ 時，每期的時間 $\Delta t = T/N \to 0$，$\Delta t$ 就是一串趨近 0 的數。
+
+  '
+links: []

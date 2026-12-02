@@ -1,0 +1,19 @@
+id: variance-zero-converges
+title: 變異數趨近 0 就趨近平均數
+level: 大學
+summary: 平均數固定為 m、變異數趨近 0 的隨機變數，會趨近常數 m。
+keywords:
+- convergence in mean square
+- Chebyshev inequality
+- 切比雪夫不等式
+- 均方收斂
+- L2 convergence
+body: |
+  若 $E(Q_n) = m$，且 $\mathrm{Var}(Q_n) \to 0$，則 $Q_n$ 以均方收斂到常數 $m$：
+
+          $$E\big[(Q_n - m)^2\big] = \mathrm{Var}(Q_n) \to 0$$
+
+          切比雪夫不等式：$P(|Q_n - m| > \epsilon) \le \dfrac{\mathrm{Var}(Q_n)}{\epsilon^2} \to 0$。
+          也就是說，$Q_n$ 離 $m$ 很遠的機率會變得任意小。
+links:
+- variance

@@ -1,0 +1,13 @@
+id: participation-rate
+title: "參與率（調降比率）α"
+level: 大學
+summary: "只拿標的報酬的 α 倍，換取較低的權利金；價值也是原價值的 α 倍。"
+keywords: ["participation rate", "參與率", "調降比率", "scaled call"]
+body: |
+  $$C_T = \alpha\cdot\max\{S_T-K,\,0\},\qquad 0<\alpha<1$$
+
+  合約收益是原買權的 $\alpha$ 倍，無套利價值也是原買權價值的 $\alpha$ 倍。
+  用在投資型保單（保戶分到指數報酬的一部分）和現金增資（認購率）。
+links:
+  - call-option-payoff
+  - percentage

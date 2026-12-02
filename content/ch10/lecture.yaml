@@ -1,0 +1,527 @@
+# 第 10 章課程講解（簡報 p.3–p.34；本章簡報沒有習題，所以沒有 ex 檔）
+# 架構照簡報頁序；added: true 是簡報沒寫、我補的說明，請檢查
+# 取捨：簡報 p.9–14（Q 測度）和 p.15–19（以 S2 計價）是同一個公式的兩種證明，兩條都收；
+#       p.29–32（賣權的證明）和買權是同一套做法，只收結果和「S1、S2 對調」的說明，不重複長式子。
+# 記號：τ = T - t；B_{1}、B_{⊥} 是 Q 下獨立的布朗運動在 τ 的值（簡報寫 B_{1,T-t}）；
+#       R1 是以 S1 為計價單位的測度、R2 是以 S2 為計價單位的測度；Q_S 是以 S2 為計價單位（簡報 p.17）。
+# 簡報有誤處：p.12 分母 σ1²-σ2²-2ρσ1σ2 應為 +σ2²；p.19 文字買進 N(d2)、出售 N(d1) 對調；
+#            p.27 第二個 N 內是 S2、σ2，應為 K·P(t,T)、σp；p.34 最後一行 w_c - S2 = w_p - S1 應為 w_c + S2 = w_p + S1；
+#            p.6 (4) 的賣權描述（標的 S1、履約價 S2）其實是 w_p，w 本身是標的 S2、履約價 S1 的賣權。
+# 公式的項標記方式同習題：\fa{n}{…} 原式、\fb{n}{…} 新式（from/to 用單引號，反斜線不用加倍）
+id: ch10-lecture
+chapter: ch10
+source: "10 互換選擇權.pdf"
+title: 互換選擇權
+
+sections:
+  - id: l1
+    title: "1 簡介"
+    source_pages: [3]
+    steps:
+      - id: l1-a
+        title: 投資顧問的績效報酬
+        from: '\fa{1}{R_T-R^*_T},\quad \fa{2}{0<\alpha<1}'
+        to: '\fb{1}{w(T)=\max\{\alpha(R_T-R^*_T),\ 0\}}'
+        terms:
+          - { from: [1], to: [1], why: max-function,
+              ask: "為什麼報酬可以直接寫成 max{…, 0}？",
+              apply: "判斷依據：報酬的規則是「超出標準才拿，沒超出就是 0」，這是分兩種情況的分段函數。令 $x=R_T-R^*_T$：\n\n$$\\text{報酬}=\\begin{cases}x,&x>0\\\\0,&x\\le0\\end{cases}=\\max\\{x,0\\}$$\n\n$x>0$ 時 $\\max\\{x,0\\}=x$，$x\\le0$ 時 $\\max\\{x,0\\}=0$，兩段剛好對上，所以整個規則可以用一個 max 寫出來。\n\n這跟買權到期收益 $\\max\\{S_T-K,0\\}$ 是同一個形狀，$x$ 扮演 $S_T-K$。新式 max 內第一個引數是超出部分，第二個引數 0 是沒超出時的下限。" }
+          - { from: [2], to: [1], why: participation-rate,
+              ask: "α 乘在 max 裡面和外面有差嗎？",
+              apply: "判斷依據：$\\alpha$ 是正數，乘上去不會改變 $x$ 的正負號。逐一檢查兩種情況：\n\n$x>0$：$\\alpha x>0$，所以 $\\max\\{\\alpha x,0\\}=\\alpha x=\\alpha\\max\\{x,0\\}$。\n\n$x\\le0$：$\\alpha x\\le0$，所以 $\\max\\{\\alpha x,0\\}=0=\\alpha\\cdot0=\\alpha\\max\\{x,0\\}$。\n\n兩種情況都相等，所以 $\\max\\{\\alpha x,0\\}=\\alpha\\max\\{x,0\\}$，新式把 $\\alpha$ 寫在裡面只是寫法的選擇。若 $\\alpha<0$，兩種情況的結果會對調，這個等式就不成立，所以才需要 $0<\\alpha$。" }
+        narration: "互換選擇權是你已經持有一種資產，到期可以選擇要不要換成另一種。簡報先拿投資顧問的報酬當例子。顧問的績效報酬率 R T，要高過標準報酬率才拿錢，拿的是超出部分的 α 倍。沒超過就是零，所以寫成跟零取大值。"
+
+  - id: l2
+    title: "2 收益及特徵"
+    source_pages: [4, 5, 6, 7]
+    steps:
+      - id: l2-a
+        title: 到期收益
+        from: '\fa{1}{\dfrac{dS_{i,t}}{S_{i,t}}=\mu_i\,dt+\sigma_i\,dw^P_{i,t}},\quad i=1,2'
+        to: '\fb{1}{w(T)=\max\{S_{1,T}-S_{2,T},\ 0\}}'
+        terms:
+          - { from: [1], to: [1], why: exchange-option,
+              ask: "S1 − S2 為負的時候怎麼辦？為什麼要跟 0 取大值？",
+              apply: "選擇權的意思是可以換，也可以不換，持有人只會選對自己有利的。到期時兩種做法的結果：\n\n不換：多拿 0。\n\n換成 $S_1$：多拿 $S_{1,T}-S_{2,T}$，這個數可能是負的。\n\n持有人取較大的那個：\n\n$$w(T)=\\max\\{S_{1,T}-S_{2,T},\\,0\\}$$\n\n$S_{1,T}<S_{2,T}$ 時換了會虧，所以選不換，收益是 0。左邊的幾何布朗運動只交代 $S_{1,T}$、$S_{2,T}$ 是兩個隨機的正數，隨機性要到評價時才用到。" }
+          - { from: [1], to: [1], why: call-option-payoff,
+              ask: "這個收益跟我熟悉的買權是什麼關係？",
+              apply: "一般買權的收益是 $\\max\\{S_T-K,0\\}$，$K$ 是事先定好的常數。把 $S_{1,T}$ 當標的、$S_{2,T}$ 放在 $K$ 的位置，就是這個收益，所以叫「買權」。\n\n差別在 $K$ 本身是隨機的：$S_{2,T}$ 到期前不知道。Black-Scholes 的推導假設履約價是常數，這裡不能直接套，後面用換計價單位的方式處理。" }
+        narration: "有兩種資產，各自照幾何布朗運動走。互換選擇權到期的時候，你手上有 S 二，可以選擇換成 S 一。換了賺 S 一減 S 二，不換就是零，所以收益是 S 一減 S 二，跟零取大值。"
+
+      - id: l2-b
+        title: 特徵 (a)：價值落在 0 和 S₁ 之間
+        from: '\fa{1}{S_{2,T}>0}'
+        to: '0\le\fb{1}{\max\{S_{1,T}-S_{2,T},0\}}\le\fb{2}{S_{1,T}}'
+        terms:
+          - { from: [1], to: [1], why: max-function,
+              ask: "為什麼收益一定大於等於 0？",
+              apply: "$\\max\\{a,0\\}$ 是 $a$ 和 0 兩個數中較大的，所以它不會小於 0：\n\n若 $a\\ge0$，取到 $a\\ge0$；若 $a<0$，取到 0。\n\n新式左邊的 $0\\le$ 就是這個事實。再多一層：到期收益不可能是負的，而且有機會為正，若現在的價格小於 0，等於收錢還拿到一個不會賠的權利，這是套利，所以現在的價值也 $\\ge0$。" }
+          - { from: [1], to: [2], why: exchange-option,
+              ask: "S2 是正的這個條件在哪裡用到？為什麼收益不會超過 S1？",
+              apply: "要證明 $\\max\\{S_{1,T}-S_{2,T},0\\}\\le S_{1,T}$，max 的兩個引數都要不超過 $S_{1,T}$：\n\n第一個引數：$S_{2,T}>0$，所以 $S_{1,T}-S_{2,T}<S_{1,T}$。這裡用到 $S_2>0$，若 $S_2$ 可以是負的，減掉它會讓差變大，不等式就不成立。\n\n第二個引數：$0<S_{1,T}$，因為幾何布朗運動 $S_{1,T}=S_{1,t}e^{\\cdots}$ 恆正。\n\n兩個引數都不超過 $S_{1,T}$，取大的也不超過，所以收益 $\\le S_{1,T}$。直覺是：換股最多換到整個 $S_1$，而你要放棄的 $S_2$ 一定是正的。" }
+        narration: "到期收益一定大於等於零。S 二是正的，所以 S 一減 S 二一定比 S 一小，收益不會超過 S 一。沒有套利的話，現在的價格也夾在零跟 S 一之間。"
+        added: true   # 簡報 p.5 只寫不等式，沒寫為什麼
+
+      - id: l2-c
+        title: 特徵 (b)：線性同質
+        from: '\fa{1}{\max\{\lambda S_1-\lambda S_2,\ 0\}}'
+        to: '\fb{1}{\lambda\,\max\{S_1-S_2,\ 0\}}'
+        terms:
+          - { from: [1], to: [1], why: linear-homogeneous,
+              ask: "λ 是怎麼從兩項裡同時提出來的？這跟線性同質有什麼關係？",
+              apply: "$\\lambda S_1-\\lambda S_2$ 兩項有公因子 $\\lambda$，提出來：\n\n$$\\lambda S_1-\\lambda S_2=\\lambda(S_1-S_2)$$\n\n這個步驟只是分配律，後面再處理 max。\n\n線性同質的定義是 $f(\\lambda x)=\\lambda f(x)$（$\\lambda>0$）。這裡 $w(S_1,S_2)=\\max\\{S_1-S_2,0\\}$，所以 $w(\\lambda S_1,\\lambda S_2)=\\max\\{\\lambda(S_1-S_2),0\\}$。接下來只要證明 $\\lambda$ 可以搬出 max，就得到 $w(\\lambda S_1,\\lambda S_2)=\\lambda w(S_1,S_2)$。" }
+          - { from: [1], to: [1], why: max-function,
+              ask: "λ 為什麼能搬出 max？",
+              apply: "判斷依據：$\\lambda>0$，乘上去不改變正負。令 $x=S_1-S_2$，分兩種情況：\n\n$x>0$：$\\max\\{\\lambda x,0\\}=\\lambda x$，而 $\\lambda\\max\\{x,0\\}=\\lambda x$，相等。\n\n$x\\le0$：$\\max\\{\\lambda x,0\\}=0$，而 $\\lambda\\max\\{x,0\\}=\\lambda\\cdot0=0$，相等。\n\n所以 $\\max\\{\\lambda x,0\\}=\\lambda\\max\\{x,0\\}$，得到新式 $\\lambda\\max\\{S_1-S_2,0\\}$。若 $\\lambda<0$，$\\lambda x$ 的正負會翻過來，這個搬法就不成立。" }
+        narration: "兩種資產的價格同時放大 λ 倍，收益也剛好放大 λ 倍，因為 λ 是正的，可以從取大值裡面提出來。這個性質叫線性同質。價值是收益的折現期望值，λ 是常數，所以價值也有同樣的性質。"
+        added: true   # 簡報 p.5 只列結果，沒有檢查
+
+      - id: l2-d
+        title: 特徵 (3)：Euler 定理
+        from: '\fa{1}{\dfrac{d}{d\lambda}\,w(\lambda S_1,\lambda S_2)}=\fa{2}{\dfrac{d}{d\lambda}\,\big[\lambda\,w(S_1,S_2)\big]}'
+        to: '\fb{1}{\dfrac{\partial w}{\partial S_1}S_1+\dfrac{\partial w}{\partial S_2}S_2}=\fb{2}{w(S_1,S_2)}\quad(\lambda=1)'
+        terms:
+          - { from: [1], to: [1], why: chain-rule,
+              ask: "∂w/∂S1·S1 是怎麼從對 λ 微分冒出來的？",
+              apply: "令 $g(\\lambda)=w(\\lambda S_1,\\lambda S_2)$。它是兩個變數都含 $\\lambda$ 的複合函數，用連鎖律：\n\n$$g'(\\lambda)=\\frac{\\partial w}{\\partial S_1}\\Big|_{(\\lambda S_1,\\lambda S_2)}\\cdot\\frac{d(\\lambda S_1)}{d\\lambda}+\\frac{\\partial w}{\\partial S_2}\\Big|_{(\\lambda S_1,\\lambda S_2)}\\cdot\\frac{d(\\lambda S_2)}{d\\lambda}$$\n\n$\\frac{d(\\lambda S_i)}{d\\lambda}=S_i$，這就是 $S_1$、$S_2$ 出現在偏微分後面的原因。\n\n令 $\\lambda=1$，偏微分取值的位置變回 $(S_1,S_2)$：\n\n$$g'(1)=\\frac{\\partial w}{\\partial S_1}S_1+\\frac{\\partial w}{\\partial S_2}S_2$$\n\n這就是新式左邊。" }
+          - { from: [1], to: [1], why: linear-homogeneous,
+              ask: "為什麼等式兩邊可以直接對 λ 微分？",
+              apply: "因為上一步證明了 $w(\\lambda S_1,\\lambda S_2)=\\lambda w(S_1,S_2)$ 對所有 $\\lambda>0$ 成立。兩邊是同一個關於 $\\lambda$ 的函數，在每一個 $\\lambda$ 的值都相等，所以它們的導數也相等，這是一般微積分的事實。\n\n需要的另一個條件是 $w$ 可微。$\\max$ 在 $S_1=S_2$ 有折點，但評價出來的價值 $w(t)=S_1N(d_1)-S_2N(d_2)$（t 在到期前）是平滑的，所以對現在的價值 $w$ 可以微分。" }
+          - { from: [2], to: [2], why: derivative,
+              ask: "右邊為什麼只剩 w？",
+              apply: "右邊是 $h(\\lambda)=\\lambda\\,w(S_1,S_2)$。對 $\\lambda$ 微分時，$S_1$、$S_2$ 是固定的數，$w(S_1,S_2)$ 是個常數，乘在 $\\lambda$ 前面：\n\n$$h'(\\lambda)=\\frac{d}{d\\lambda}\\big[\\lambda\\cdot c\\big]=c=w(S_1,S_2)$$\n\n所以右邊微分後是 $w(S_1,S_2)$，不含 $\\lambda$，令 $\\lambda=1$ 也不變。跟左邊拼起來，就是 Euler 定理 $\\frac{\\partial w}{\\partial S_1}S_1+\\frac{\\partial w}{\\partial S_2}S_2=w$。" }
+        narration: "簡報直接寫出 Euler 定理，這裡補上它怎麼來。把線性同質的兩邊對 λ 微分。左邊用連鎖律，得到 S 一乘 w 對 S 一的偏微分，加 S 二乘 w 對 S 二的偏微分。右邊 w 跟 λ 無關，微分以後就是 w。再讓 λ 等於一。"
+        added: true
+
+      - id: l2-e
+        title: 偏微分的意思：持有單位數
+        from: '\fa{1}{w=\dfrac{\partial w}{\partial S_1}S_1+\dfrac{\partial w}{\partial S_2}S_2}'
+        to: '\fb{1}{\dfrac{\partial w}{\partial S_1}}\text{：持有 }S_1\text{ 的單位數},\quad \fb{2}{\dfrac{\partial w}{\partial S_2}}\text{：持有 }S_2\text{ 的單位數}'
+        terms:
+          - { from: [1], to: [1, 2], why: option-greeks,
+              ask: "偏微分憑什麼是持有單位數？",
+              apply: "不能只因為 Euler 式的形狀像「單位數乘價格」就認定。要看複製組合要求什麼。\n\n設組合持有 $N_1$ 單位 $S_1$、$N_2$ 單位 $S_2$，要在瞬間內讓價值變動等於 $dw$。用 Itô 定理：\n\n$$dw=\\Big(\\tfrac{\\partial w}{\\partial t}+\\cdots\\Big)dt+\\frac{\\partial w}{\\partial S_1}\\sigma_1S_1\\,dz_1+\\frac{\\partial w}{\\partial S_2}\\sigma_2S_2\\,dz_2$$\n\n組合的變動是 $N_1dS_1+N_2dS_2$，隨機項是 $N_1\\sigma_1S_1dz_1+N_2\\sigma_2S_2dz_2$。要消掉風險，兩個隨機項的係數要一一對上。$dz_1$、$dz_2$ 的相關係數 $|\\rho|<1$，兩者不是同一個隨機源，所以係數要分別相等：$N_i=\\frac{\\partial w}{\\partial S_i}$。\n\n這就是偏微分等於持有單位數的原因，Euler 式只是把這些單位數乘上價格後加起來。" }
+          - { from: [1], to: [1, 2], why: delta-hedging,
+              ask: "為什麼價值剛好等於持股組合，沒有多出現金部位？",
+              apply: "一般 Black-Scholes 買權複製時有第三個部位：貨幣帳戶（借錢）。這裡持有的資產只有 $S_1$、$S_2$。\n\n設組合價值 $V=\\Delta_1S_1+\\Delta_2S_2+M$，$M$ 是現金部位，要複製 $w$ 就是 $V=w$。Euler 定理給的是 $\\Delta_1S_1+\\Delta_2S_2=w$，代入：\n\n$$M=w-(\\Delta_1S_1+\\Delta_2S_2)=0$$\n\n所以現金部位是 0。在評價公式裡可以對照：$w=S_1N(d_1)-S_2N(d_2)$，$\\Delta_1=N(d_1)$、$\\Delta_2=-N(d_2)$，原本 BS 裡「借錢」那一塊，這裡變成賣出 $N(d_2)$ 單位的 $S_2$，不用另外借。" }
+        narration: "Euler 定理右邊的兩項，是持有單位數乘價格。w 對 S 一的偏微分，就是持有幾單位的 S 一。對 S 二的偏微分，是持有幾單位的 S 二。價值剛好等於這個持股組合的價值。"
+
+      - id: l2-f
+        title: 兩種讀法：買權或賣權
+        from: '\fa{1}{\max\{S_{1,T}-S_{2,T},\ 0\}}'
+        to: '\fb{1}{\text{標的 }S_1\text{、履約價 }S_2\text{ 的買權}},\quad \fb{2}{\text{標的 }S_2\text{、履約價 }S_1\text{ 的賣權}}'
+        terms:
+          - { from: [1], to: [1], why: call-option-payoff,
+              ask: "S2 是隨機的，還能叫買權嗎？",
+              apply: "買權的收益結構是「標的減履約價，取正部分」。把兩個資產對上：\n\n$$\\max\\{\\underbrace{S_{1,T}}_{\\text{標的}}-\\underbrace{S_{2,T}}_{\\text{履約價}},\\,0\\}$$\n\n收益的形狀只看到這個代數式，不看履約價是不是常數。所以可以把 $S_2$ 看成履約價，叫它買權。履約價是隨機的這點，在評價時才會處理（l3 的做法），分類上不影響。" }
+          - { from: [1], to: [2], why: put-option-payoff,
+              ask: "賣權收益是履約價減標的，這裡怎麼對上？",
+              apply: "賣權收益 $\\max\\{K-S,0\\}$：履約價在前、標的在後。要讓它等於 $\\max\\{S_{1,T}-S_{2,T},0\\}$，需要 $K=S_{1,T}$、$S=S_{2,T}$：\n\n$$\\max\\{\\underbrace{S_{1,T}}_{K}-\\underbrace{S_{2,T}}_{S},\\,0\\}$$\n\n所以同一個收益也是「標的 $S_2$、履約價 $S_1$ 的賣權」。意思是你持有 $S_2$，到期有權利用 $S_2$ 去換 $S_1$，換到的比較多才換。換股的雙方各看成買權和賣權，只是站的立場對調。" }
+        narration: "同一個收益有兩種讀法。把 S 二當成履約價，它就是 S 一的買權。把 S 一當成履約價，它就是 S 二的賣權，賣權的收益是履約價減標的，也就是 S 一減 S 二。"
+        added: true   # 簡報 p.6 (4) 的賣權說法寫成標的 S1、履約價 S2，與 p.28 的 w_p 對調了，這裡照 p.28 的邏輯改正
+
+      - id: l2-g
+        title: 避險組合的成本為零
+        from: '\fa{1}{\pi_t=-w+\dfrac{\partial w}{\partial S_1}S_1+\dfrac{\partial w}{\partial S_2}S_2}'
+        to: '\fb{1}{\pi_t=0},\quad \fb{2}{dw-\dfrac{\partial w}{\partial S_1}dS_1-\dfrac{\partial w}{\partial S_2}dS_2=0}'
+        terms:
+          - { from: [1], to: [1], why: linear-homogeneous,
+              ask: "π 為什麼剛好是 0？",
+              apply: "組合是賣掉一張選擇權（$-w$），買進兩個資產各 $\\frac{\\partial w}{\\partial S_i}$ 單位：\n\n$$\\pi_t=-w+\\frac{\\partial w}{\\partial S_1}S_1+\\frac{\\partial w}{\\partial S_2}S_2$$\n\nEuler 定理（l2-d）說 $\\frac{\\partial w}{\\partial S_1}S_1+\\frac{\\partial w}{\\partial S_2}S_2=w$，代入：\n\n$$\\pi_t=-w+w=0$$\n\n不需要新的計算，只是把 Euler 式右邊的和換成 $w$。" }
+          - { from: [1], to: [2], why: self-financing-portfolio,
+              ask: "π 恆為 0，為什麼就能推到 dw − ΣΔ dS = 0？",
+              apply: "$-dw+\\frac{\\partial w}{\\partial S_1}dS_1+\\frac{\\partial w}{\\partial S_2}dS_2$ 是這個組合在瞬間內的損益（單位數在 $dt$ 內固定）。用 Itô 展開 $dw$：\n\n$$dw=\\Big(w_t+\\tfrac12\\textstyle\\sum w_{ij}\\,dS_idS_j/dt\\Big)dt+\\frac{\\partial w}{\\partial S_1}dS_1+\\frac{\\partial w}{\\partial S_2}dS_2$$\n\n代入損益，$dS_i$ 的項消掉，剩 $-\\big(w_t+\\tfrac12\\sum\\cdots\\big)dt$，沒有 $dz$，所以組合是無風險的。\n\n無風險、成本為 0 的組合，損益必須是 0，否則是套利機會。損益為 0 就是 $dw-\\frac{\\partial w}{\\partial S_1}dS_1-\\frac{\\partial w}{\\partial S_2}dS_2=0$。" }
+          - { from: [1], to: [2], why: replicating-portfolio,
+              ask: "dw = ΣΔ dS 為什麼就是「複製」？",
+              apply: "複製的意思是：有一個只用 $S_1$、$S_2$ 建立的組合，它的價值在每個時間點都等於 $w$。\n\n組合 $V=\\frac{\\partial w}{\\partial S_1}S_1+\\frac{\\partial w}{\\partial S_2}S_2$ 由 Euler 定理在每個時間點都等於 $w$。它的損益是單位數乘價格變動：$dV=\\frac{\\partial w}{\\partial S_1}dS_1+\\frac{\\partial w}{\\partial S_2}dS_2$（自融資，沒有外部資金進出）。\n\n上一個 term 得到這個損益等於 $dw$。所以 $V$ 和 $w$ 起點相同、每一瞬間的變動也相同，兩條路徑一致：兩個資產的持股組合複製了選擇權。" }
+        narration: "賣掉一張互換選擇權，同時持有 w 對兩個資產的偏微分單位，這個避險組合現在的價值是 π。依 Euler 定理，π 剛好是零，避險不用另外出錢。瞬間時間內，選擇權價值的變動，完全被兩個資產的變動抵消。"
+
+  - id: l3
+    title: "3 互換選擇權之評價（無股息）"
+    source_pages: [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - id: l3-a
+        title: 定價公式
+        from: '\fa{1}{w(T)=\max\{S_{1,T}-S_{2,T},\ 0\}}'
+        to: 'w(t)=\fb{1}{S_{1,t}N(d_1)}-\fb{2}{S_{2,t}N(d_2)},\quad \fb{3}{d_1=\dfrac{\ln\frac{S_{1,t}}{S_{2,t}}+\frac12\sigma^2\tau}{\sigma\sqrt\tau}},\ d_2=d_1-\sigma\sqrt\tau'
+        terms:
+          - { from: [1], to: [1, 2], why: black-scholes-formula,
+              ask: "S1·N(d1) − S2·N(d2) 是怎麼來的？為什麼跟 Black-Scholes 這麼像？",
+              apply: "先寫價值：\n\n$$w(t)=E^Q\\!\\Big[e^{-r\\tau}(S_{1,T}-S_{2,T})1_{\\{S_{1,T}>S_{2,T}\\}}\\,\\Big|\\,\\mathcal F_t\\Big]$$\n\n拆成領到 $S_1$ 和付出 $S_2$ 兩塊（l3-e）。每一塊換成對應資產當計價單位的測度後，期望值變成「資產現價乘機率」（l3-g、l3-j）：\n\n$$w(t)=S_{1,t}\\Pr^{R_1}(S_1>S_2)-S_{2,t}\\Pr^{R_2}(S_1>S_2)=S_{1,t}N(d_1)-S_{2,t}N(d_2)$$\n\nBlack-Scholes 買權 $SN(d_1)-Ke^{-r\\tau}N(d_2)$ 是同樣的拆法，履約價的現值 $Ke^{-r\\tau}$ 在這裡換成 $S_{2,t}$。" }
+          - { from: [1], to: [3], why: normal-cdf,
+              ask: "d1 裡的 σ 是誰的波動？",
+              apply: "$\\sigma$ 是兩個資產的比值 $\\frac{S_1}{S_2}$ 的波動，定義為：\n\n$$\\sigma^2=\\sigma_1^2+\\sigma_2^2-2\\rho\\sigma_1\\sigma_2$$\n\n判斷依據：事件 $\\{S_1>S_2\\}$ 等於 $\\{\\ln S_1-\\ln S_2>0\\}$，而 $\\ln\\frac{S_{1,T}}{S_{2,T}}$ 隨機部分是 $\\sigma_1B_1-\\sigma_2B_2$，變異數 $\\sigma^2\\tau$（l3-c 會算）。所以 $\\sigma\\sqrt\\tau$ 是 $\\ln\\frac{S_1}{S_2}$ 的標準差，也就是 $d_1$ 的分母。分子的 $\\frac12\\sigma^2\\tau$ 來自換測度後的位移（l3-h）。" }
+        narration: "先看結果。價值是 S 一乘 N d 一，減 S 二乘 N d 二。形狀跟 Black-Scholes 買權一樣，履約價換成了 S 二。d 一裡面的波動率 σ，不是哪一個資產的波動，是下面這個式子的平方根，接下來兩頁說明它的來源。"
+
+      - id: l3-b
+        title: σ 的來源（一）：把 B₂ 拆開
+        from: '\fa{1}{\sigma_1B_1-\sigma_2B_2},\quad \fa{2}{B_2=\rho B_1+\sqrt{1-\rho^2}\,B_\perp}'
+        to: '\fb{1}{(\sigma_1-\rho\sigma_2)B_1}\ \fb{2}{-\ \sigma_2\sqrt{1-\rho^2}\,B_\perp}'
+        terms:
+          - { from: [2], to: [1, 2], why: correlated-brownian,
+              ask: "B2 怎麼可以拆成 ρB1 + √(1−ρ²)B⊥？怎麼知道這樣拆是對的？",
+              apply: "這是把相關的常態變數拆成獨立的兩塊。記 $B_1,B_\\perp$ 為互相獨立、在 $\\tau$ 時各自 $N(0,\\tau)$ 的值，驗證 $\\rho B_1+\\sqrt{1-\\rho^2}B_\\perp$ 有 $B_2$ 該有的性質：\n\n變異數：$\\rho^2\\tau+(1-\\rho^2)\\tau=\\tau$。\n\n與 $B_1$ 的共變異數：$\\mathrm{Cov}(B_1,\\rho B_1+\\sqrt{1-\\rho^2}B_\\perp)=\\rho\\tau$，相關係數 $\\rho$。\n\n兩個變數的聯合常態分配只由均值和共變異數矩陣決定，拆法給出的 $(B_1,\\text{拆出的}B_2)$ 和原本的 $(B_1,B_2)$ 有相同的矩，所以是同一個分配。（這是 Cholesky 分解。）\n\n代入 $-\\sigma_2B_2$：\n\n$$-\\sigma_2B_2=-\\rho\\sigma_2B_1-\\sigma_2\\sqrt{1-\\rho^2}\\,B_\\perp$$\n\n第二項 $-\\sigma_2\\sqrt{1-\\rho^2}B_\\perp$ 就是新式第二項。" }
+          - { from: [1], to: [1, 2], why: combine-terms,
+              ask: "σ1B1 和 −ρσ2B1 怎麼合起來？",
+              apply: "原式 $\\sigma_1B_1-\\sigma_2B_2$ 代入拆法後有三項：\n\n$$\\sigma_1B_1-\\rho\\sigma_2B_1-\\sigma_2\\sqrt{1-\\rho^2}B_\\perp$$\n\n前兩項都含 $B_1$，提出公因式：$(\\sigma_1-\\rho\\sigma_2)B_1$。第三項含 $B_\\perp$，沒有同類項。\n\n這樣做的目的是把隨機部分寫成「獨立的兩塊」，因為獨立的常態變數，變異數可以直接相加，下一步會用到。" }
+        narration: "兩個股價的隨機部分，差別是 σ 一 B 一 減 σ 二 B 二。B 二跟 B 一有相關，把它拆成跟 B 一獨立的兩塊，ρ 乘 B 一，加根號一減 ρ 平方 乘 B 垂直。代進去以後，B 一的係數是 σ 一減 ρ σ 二，B 垂直的係數是負的 σ 二乘根號一減 ρ 平方。"
+        added: true   # 簡報 p.8 直接給 σ²，p.9 才用到這個拆法
+
+      - id: l3-c
+        title: σ 的來源（二）：兩塊變異數相加
+        from: '\fa{1}{(\sigma_1-\rho\sigma_2)^2}+\fa{2}{\sigma_2^2(1-\rho^2)}'
+        to: '\fb{1}{\sigma_1^2+\sigma_2^2-2\rho\sigma_1\sigma_2}=\sigma^2'
+        terms:
+          - { from: [1, 2], to: [1], why: expand-square,
+              ask: "(σ1−ρσ2)² 展開後 ρ² 的項怎麼消掉？",
+              apply: "逐項展開：\n\n$$(\\sigma_1-\\rho\\sigma_2)^2=\\sigma_1^2-2\\rho\\sigma_1\\sigma_2+\\rho^2\\sigma_2^2$$\n\n$$\\sigma_2^2(1-\\rho^2)=\\sigma_2^2-\\rho^2\\sigma_2^2$$\n\n相加：\n\n$$\\sigma_1^2-2\\rho\\sigma_1\\sigma_2+\\underline{\\rho^2\\sigma_2^2}+\\sigma_2^2-\\underline{\\rho^2\\sigma_2^2}=\\sigma_1^2+\\sigma_2^2-2\\rho\\sigma_1\\sigma_2$$\n\n兩個 $\\rho^2\\sigma_2^2$ 一正一負，直接抵消。這就是新式 $\\sigma^2$。" }
+          - { from: [1, 2], to: [1], why: variance-of-difference,
+              ask: "為什麼兩塊的變異數可以直接相加？",
+              apply: "$X=aB_1+bB_\\perp$ 的變異數是：\n\n$$\\mathrm{Var}(X)=a^2\\mathrm{Var}(B_1)+b^2\\mathrm{Var}(B_\\perp)+2ab\\,\\mathrm{Cov}(B_1,B_\\perp)$$\n\n$B_1$ 和 $B_\\perp$ 獨立，$\\mathrm{Cov}=0$，交叉項沒有，只剩兩個平方項。這裡 $a=\\sigma_1-\\rho\\sigma_2$、$b=-\\sigma_2\\sqrt{1-\\rho^2}$，每個 $B$ 的變異數是 $\\tau$：\n\n$$\\mathrm{Var}=\\big[(\\sigma_1-\\rho\\sigma_2)^2+\\sigma_2^2(1-\\rho^2)\\big]\\tau=\\sigma^2\\tau$$\n\n跟直接算 $\\mathrm{Var}(\\sigma_1B_1-\\sigma_2B_2)=(\\sigma_1^2+\\sigma_2^2-2\\rho\\sigma_1\\sigma_2)\\tau$ 一致，可當作檢查。" }
+        narration: "兩塊互相獨立，變異數直接相加。把第一個平方展開，σ 一平方減 二 ρ σ 一 σ 二 加 ρ 平方 σ 二平方。第二項是 σ 二平方減 ρ 平方 σ 二平方。ρ 平方的兩項抵消，剩下 σ 一平方加 σ 二平方減 二 ρ σ 一 σ 二，這就是 σ 平方。"
+        added: true
+
+      - id: l3-d
+        title: 證明一（Q 測度）：兩個股價在 Q 下的解
+        from: '\fa{1}{\dfrac{dS_{i,t}}{S_{i,t}}=r\,dt+\sigma_i\,dB^Q_{i,t}},\ i=1,2'
+        to: 'S_{1,T}=S_{1,t}\,\fb{1}{e^{(r-\frac12\sigma_1^2)\tau+\sigma_1B^Q_{1}}},\quad S_{2,T}=S_{2,t}\,\fb{2}{e^{(r-\frac12\sigma_2^2)\tau+\sigma_2\left(\rho B^Q_{1}+\sqrt{1-\rho^2}B^Q_{\perp}\right)}}'
+        terms:
+          - { from: [1], to: [1, 2], why: gbm-solution,
+              ask: "dS/S = r dt + σ dB 怎麼解出指數形式？",
+              apply: "對 $\\ln S$ 用 Itô 定理。$f=\\ln S$，$f_S=\\frac1S$，$f_{SS}=-\\frac1{S^2}$：\n\n$$d\\ln S=\\frac{dS}{S}-\\frac12\\frac{(dS)^2}{S^2}=r\\,dt+\\sigma\\,dB-\\frac12\\sigma^2dt$$\n\n這裡 $(dS)^2/S^2=\\sigma^2dt$。係數是常數，從 $t$ 積分到 $T$：\n\n$$\\ln S_T-\\ln S_t=\\Big(r-\\tfrac12\\sigma^2\\Big)\\tau+\\sigma\\,(B_T-B_t)$$\n\n取指數就是新式。$-\\frac12\\sigma^2$ 是 Itô 二階項留下來的修正。" }
+          - { from: [1], to: [1, 2], why: risk-neutral-measure,
+              ask: "P 下的 μ 去哪了？為什麼換成 r？",
+              apply: "判斷依據：風險中立測度 $Q$ 的定義是，折現後的價格 $e^{-rt}S_t$ 是 martingale。\n\n在原測度 $P$ 下 $dS/S=\\mu\\,dt+\\sigma\\,dB^P$。令 $\\theta=\\frac{\\mu-r}{\\sigma}$，Girsanov 定理說 $dB^Q=dB^P+\\theta\\,dt$ 是 $Q$ 下的標準布朗運動。代回：\n\n$$\\frac{dS}{S}=\\mu\\,dt+\\sigma(dB^Q-\\theta\\,dt)=(\\mu-\\sigma\\theta)dt+\\sigma\\,dB^Q=r\\,dt+\\sigma\\,dB^Q$$\n\n$\\mu$ 被 $\\theta$ 吸收，只剩 $r$。兩個資產各有自己的 $\\theta_i$，但平移是確定的漂移，不改變 $dB_1dB_2=\\rho\\,dt$，相關係數保持。" }
+          - { from: [1], to: [2], why: correlated-brownian,
+              ask: "S2 的指數裡那個括號是怎麼來的？",
+              apply: "$S_2$ 的解跟 $S_1$ 同形，指數裡的隨機項是 $\\sigma_2B^Q_2$。要讓 $S_1,S_2$ 的相關是 $\\rho$，把 $B^Q_2$ 寫成 $\\rho B^Q_1+\\sqrt{1-\\rho^2}B^Q_\\perp$（l3-b 的拆法）：\n\n$$\\sigma_2B^Q_2=\\sigma_2\\big(\\rho B^Q_1+\\sqrt{1-\\rho^2}B^Q_\\perp\\big)$$\n\n這樣 $S_1,S_2$ 共用 $B^Q_1$，相關性就由共用的這一塊帶出來，$B^Q_\\perp$ 負責 $S_2$ 自己獨立的部分。後面的計算只需要處理 $B^Q_1$ 和 $B^Q_\\perp$ 兩個獨立的變數。" }
+        narration: "第一種證法，用貨幣帳戶計價，也就是 Q 測度。兩個股價的平均成長率都是無風險利率 r。解出來是我們熟悉的指數形式。S 二的隨機項，用剛才的拆法，寫成 ρ B 一 加根號一減 ρ 平方 B 垂直。"
+
+      - id: l3-e
+        title: 價值拆成兩項
+        from: 'w(t)=\fa{1}{E^Q\!\left[e^{-r\tau}(S_{1,T}-S_{2,T})\,1_{\{S_{1,T}>S_{2,T}\}}\,\Big|\,\mathcal F_t\right]}'
+        to: '\fb{1}{E^Q\!\left[e^{-r\tau}S_{1,T}\,1_{\{S_{1,T}>S_{2,T}\}}\,\Big|\,\mathcal F_t\right]}-\fb{2}{E^Q\!\left[e^{-r\tau}S_{2,T}\,1_{\{S_{1,T}>S_{2,T}\}}\,\Big|\,\mathcal F_t\right]}'
+        terms:
+          - { from: [1], to: [1, 2], why: expectation-linearity,
+              ask: "期望值怎麼拆，指示函數為什麼兩項都留著？",
+              apply: "指示函數 $1_A$ 是乘在整個括號上的因子，分配律把它乘進每一項：\n\n$$(S_{1,T}-S_{2,T})\\,1_A=S_{1,T}1_A-S_{2,T}1_A$$\n\n期望值有線性 $E[X-Y]=E[X]-E[Y]$（兩項期望都存在，這裡成立因為 $S_{i,T}$ 可積），所以：\n\n$$E^Q[e^{-r\\tau}S_{1,T}1_A]-E^Q[e^{-r\\tau}S_{2,T}1_A]$$\n\n$1_A$ 沒有被「拿掉」，兩項的事件仍都是 $A=\\{S_{1,T}>S_{2,T}\\}$，這是之後兩項都要算機率的原因。" }
+          - { from: [1], to: [1, 2], why: indicator-function,
+              ask: "收益怎麼變成 (S1−S2) 乘指示函數？",
+              apply: "$\\max\\{x,0\\}=x\\cdot1_{\\{x>0\\}}$：$x>0$ 時右邊是 $x$，$x\\le0$ 時指示函數是 0，右邊是 0，兩邊一致。令 $x=S_{1,T}-S_{2,T}$：\n\n$$\\max\\{S_{1,T}-S_{2,T},0\\}=(S_{1,T}-S_{2,T})1_{\\{S_{1,T}>S_{2,T}\\}}$$\n\n這樣寫的好處是 max 不見了，剩下一般的乘積，可以對期望值做線性拆項。" }
+        narration: "互換選擇權的收益，只有在 S 一大於 S 二的時候才有，所以是 S 一減 S 二，乘上指示函數。價值是折現後的期望值。期望值可以拆開，一項是領到 S 一，一項是付出 S 二，兩項都只在 S 一大於 S 二的時候發生。"
+
+      - id: l3-f
+        title: 第一項：r 消掉，事件整理成對數
+        from: '\fa{1}{e^{-r\tau}S_{1,T}},\quad \fa{2}{S_{1,T}>S_{2,T}}'
+        to: '\fb{1}{S_{1,t}\,e^{-\frac12\sigma_1^2\tau+\sigma_1B^Q_1}},\quad \fb{2}{\ln\frac{S_{1,t}}{S_{2,t}}-\frac12(\sigma_1^2-\sigma_2^2)\tau+(\sigma_1-\rho\sigma_2)B^Q_1-\sigma_2\sqrt{1-\rho^2}\,B^Q_\perp>0}'
+        terms:
+          - { from: [1], to: [1], why: exponent-rules,
+              ask: "e^{−rτ} 怎麼跟 S1T 合在一起？",
+              apply: "把 $S_{1,T}$ 的解乘上 $e^{-r\\tau}$。同底數的指數相乘，指數相加：\n\n$$e^{-r\\tau}S_{1,T}=S_{1,t}\\,e^{-r\\tau}\\cdot e^{(r-\\frac12\\sigma_1^2)\\tau+\\sigma_1B^Q_1}=S_{1,t}\\,e^{-r\\tau+(r-\\frac12\\sigma_1^2)\\tau+\\sigma_1B^Q_1}$$\n\n這一步只是把兩個指數合成一個，還沒有化簡指數裡的數，下一個 term 再處理。" }
+          - { from: [1], to: [1], why: cancel-common-factor,
+              ask: "r 是怎麼消掉的？",
+              apply: "看指數裡的常數部分：\n\n$$-r\\tau+\\Big(r-\\tfrac12\\sigma_1^2\\Big)\\tau=-\\tfrac12\\sigma_1^2\\tau$$\n\n$-r\\tau$ 和 $+r\\tau$ 抵消。這是因為 Q 下的股價平均成長率恰好是 $r$，折現率也是 $r$，兩個互相抵掉。剩下的 $e^{-\\frac12\\sigma_1^2\\tau+\\sigma_1B^Q_1}$ 就是新式第一項，後面（l3-g）它會被當作密度吸收。" }
+          - { from: [2], to: [2], why: log-and-exp,
+              ask: "S1T > S2T 怎麼變成一個式子大於 0？對數可以隨便取嗎？",
+              apply: "兩邊都是正數，$\\ln$ 是嚴格遞增函數，所以不等號保持：\n\n$$S_{1,T}>S_{2,T}\\iff\\ln S_{1,T}-\\ln S_{2,T}>0$$\n\n代入兩個解（取對數後指數直接掉下來）：\n\n$$\\ln S_{1,t}+\\big(r-\\tfrac12\\sigma_1^2\\big)\\tau+\\sigma_1B_1-\\ln S_{2,t}-\\big(r-\\tfrac12\\sigma_2^2\\big)\\tau-\\sigma_2\\big(\\rho B_1+\\sqrt{1-\\rho^2}B_\\perp\\big)>0$$\n\n$r\\tau$ 一正一負抵消，常數部分是 $\\ln\\frac{S_{1,t}}{S_{2,t}}-\\frac12(\\sigma_1^2-\\sigma_2^2)\\tau$。" }
+          - { from: [2], to: [2], why: inequality-rearrange,
+              ask: "B1 的係數 (σ1−ρσ2) 怎麼出來的？",
+              apply: "上一個 term 的隨機部分是 $\\sigma_1B_1-\\sigma_2\\rho B_1-\\sigma_2\\sqrt{1-\\rho^2}B_\\perp$。含 $B_1$ 的兩項提公因式：\n\n$$\\sigma_1B_1-\\rho\\sigma_2B_1=(\\sigma_1-\\rho\\sigma_2)B_1$$\n\n$B_\\perp$ 的項 $-\\sigma_2\\sqrt{1-\\rho^2}B_\\perp$ 保持。這與 l3-b 是同一個合併。整個事件寫成：\n\n$$\\ln\\frac{S_{1,t}}{S_{2,t}}-\\tfrac12(\\sigma_1^2-\\sigma_2^2)\\tau+(\\sigma_1-\\rho\\sigma_2)B_1-\\sigma_2\\sqrt{1-\\rho^2}B_\\perp>0$$\n\n即新式第二項。" }
+        narration: "e 的負 r τ 乘上 S 一的指數形式，r 的部分剛好消掉，剩下 S 一 t 乘 e 的負二分之一 σ 一平方 τ 加 σ 一 B 一。S 一大於 S 二這個事件，兩邊取對數再移項，變成一個式子大於零，B 一和 B 垂直各有自己的係數。"
+
+      - id: l3-g
+        title: 換成 R₁ 測度，把指數項吸收掉
+        from: '\fa{1}{E^Q\!\left[S_{1,t}\,e^{-\frac12\sigma_1^2\tau+\sigma_1B^Q_1}\,1_{\{\cdots\}}\,\Big|\,\mathcal F_t\right]}'
+        to: '\fb{1}{S_{1,t}}\,\fb{2}{E^{R_1}\!\left[1_{\{\cdots\}}\,\Big|\,\mathcal F_t\right]},\quad \fb{3}{B^Q_1=B^{R_1}_1+\sigma_1\tau}'
+        terms:
+          - { from: [1], to: [1, 2], why: numeraire,
+              ask: "指數項為什麼能被吸收進測度？機率是怎麼出現的？",
+              apply: "判斷依據：$e^{-r t}S_{1,t}$ 在 $Q$ 下是 martingale。所以 $\\frac{e^{-r\\tau}S_{1,T}}{S_{1,t}}$ 是一個正的隨機變數，條件期望是 1。這樣的變數可以當密度，定義新測度：\n\n$$\\frac{dR_1}{dQ}\\Big|_{\\mathcal F_T}=\\frac{e^{-r\\tau}S_{1,T}}{S_{1,t}}=e^{-\\frac12\\sigma_1^2\\tau+\\sigma_1B^Q_1}$$\n\n對任意事件 $A$：\n\n$$E^Q\\!\\big[S_{1,t}\\,e^{-\\frac12\\sigma_1^2\\tau+\\sigma_1B^Q_1}1_A\\big]=S_{1,t}\\,E^Q\\!\\Big[\\frac{dR_1}{dQ}1_A\\Big]=S_{1,t}\\,E^{R_1}[1_A]=S_{1,t}\\,R_1(A)$$\n\n指數項被當成密度「用掉」，期望值剩下指示函數的期望，也就是事件在 $R_1$ 下的機率。" }
+          - { from: [1], to: [3], why: girsanov-theorem,
+              ask: "B1 怎麼多出 σ1τ 的漂移？",
+              apply: "在新測度 $R_1$ 下算 $B_1$ 的分配。用動差生成函數，$Q$ 下 $B_1\\sim N(0,\\tau)$，所以 $E^Q[e^{uB_1}]=e^{\\frac12u^2\\tau}$：\n\n$$E^{R_1}[e^{uB_1}]=E^Q\\!\\big[e^{uB_1}e^{-\\frac12\\sigma_1^2\\tau+\\sigma_1B_1}\\big]=e^{\\frac12(u+\\sigma_1)^2\\tau-\\frac12\\sigma_1^2\\tau}=e^{u\\sigma_1\\tau+\\frac12u^2\\tau}$$\n\n這是 $N(\\sigma_1\\tau,\\tau)$ 的動差生成函數。所以 $R_1$ 下 $B_1$ 的均值多了 $\\sigma_1\\tau$，即 $B^{R_1}_1=B^Q_1-\\sigma_1\\tau$ 是均值 0 的標準布朗運動，$B^Q_1=B^{R_1}_1+\\sigma_1\\tau$。這就是 Girsanov 定理的結論。密度只含 $B_1$，$B_\\perp$ 的分配不變。" }
+        narration: "指數項 e 的負二分之一 σ 一平方 τ 加 σ 一 B 一，正好是從 Q 換到以 S 一計價的測度 R 一的密度。把它吸收進測度，期望值裡只剩下指示函數，也就是一個機率。代價是 B 一在新測度下多了漂移，B 一 Q 等於 B 一 R 一加 σ 一 τ。"
+
+      - id: l3-h
+        title: 位移後，常數項合併
+        from: '\fa{1}{\ln\frac{S_{1,t}}{S_{2,t}}-\frac12(\sigma_1^2-\sigma_2^2)\tau}\ \fa{2}{+\,(\sigma_1-\rho\sigma_2)\,\sigma_1\tau}'
+        to: '\fb{1}{\ln\frac{S_{1,t}}{S_{2,t}}+\frac12\left(\sigma_1^2+\sigma_2^2-2\rho\sigma_1\sigma_2\right)\tau}'
+        terms:
+          - { from: [1, 2], to: [1], why: combine-terms,
+              ask: "多出來的常數是怎麼來的，又怎麼跟原來的常數合併？",
+              apply: "事件裡有 $(\\sigma_1-\\rho\\sigma_2)B^Q_1$ 這一項。換測度後 $B^Q_1=B^{R_1}_1+\\sigma_1\\tau$，代入：\n\n$$(\\sigma_1-\\rho\\sigma_2)B^Q_1=(\\sigma_1-\\rho\\sigma_2)B^{R_1}_1+(\\sigma_1-\\rho\\sigma_2)\\sigma_1\\tau$$\n\n右邊第二項是新多出來的常數，$B^{R_1}_1$ 的部分是均值 0 的隨機項，留在機率裡。常數項和原本的 $\\ln\\frac{S_{1,t}}{S_{2,t}}-\\frac12(\\sigma_1^2-\\sigma_2^2)\\tau$ 加在一起，才是新式裡的常數。" }
+          - { from: [1, 2], to: [1], why: expand-square,
+              ask: "σ1² 的係數怎麼從 −½ 變成 +½？",
+              apply: "先展開新多出來的那項：$(\\sigma_1-\\rho\\sigma_2)\\sigma_1\\tau=(\\sigma_1^2-\\rho\\sigma_1\\sigma_2)\\tau$。再逐項對照：\n\n$$\\begin{array}{c|ccc}&\\sigma_1^2&\\sigma_2^2&\\rho\\sigma_1\\sigma_2\\\\\\hline\\text{原常數}&-\\frac12&+\\frac12&0\\\\\\text{位移新增}&+1&0&-1\\\\\\hline\\text{合計}&+\\frac12&+\\frac12&-1\\end{array}$$\n\n合計為 $\\frac12\\sigma_1^2+\\frac12\\sigma_2^2-\\rho\\sigma_1\\sigma_2=\\frac12(\\sigma_1^2+\\sigma_2^2-2\\rho\\sigma_1\\sigma_2)=\\frac12\\sigma^2$，乘 $\\tau$ 就是新式的常數。" }
+        narration: "把 B 一換成 B 一 R 一 加 σ 一 τ，多出來一項 σ 一 減 ρ σ 二 乘 σ 一 τ。跟前面的常數項放在一起，σ 一平方有負二分之一也有一，合起來是二分之一。σ 二平方是正的二分之一，ρ σ 一 σ 二 是負的一份，整理出來剛好是二分之一 σ 平方 τ。"
+        added: true   # 簡報 p.11 到 p.12 之間跳過這個合併
+
+      - id: l3-i
+        title: 標準化，得到 N(d₁)
+        from: '\fa{1}{\Pr^{R_1}\!\left((\sigma_1-\rho\sigma_2)B_1-\sigma_2\sqrt{1-\rho^2}B_\perp\ >\ -\ln\frac{S_{1,t}}{S_{2,t}}-\frac12\sigma^2\tau\right)}'
+        to: '\fb{1}{\Pr\!\left(\varepsilon<\dfrac{\ln\frac{S_{1,t}}{S_{2,t}}+\frac12\sigma^2\tau}{\sigma\sqrt\tau}\right)}=\fb{2}{N(d_1)},\quad \varepsilon\sim N(0,1)'
+        terms:
+          - { from: [1], to: [1], why: standard-normal,
+              ask: "為什麼除以 σ√τ 就變成標準常態？",
+              apply: "機率裡的隨機部分 $Y=(\\sigma_1-\\rho\\sigma_2)B_1-\\sigma_2\\sqrt{1-\\rho^2}B_\\perp$ 是兩個獨立常態的線性組合，所以是均值 0 的常態。常態除以它的標準差，得到均值 0、變異數 1 的常態，即標準常態：\n\n$$\\varepsilon=\\frac{Y}{\\sigma\\sqrt\\tau}\\sim N(0,1)$$\n\n不等式兩邊同除以正數 $\\sigma\\sqrt\\tau$，不等號方向不變：\n\n$$\\Pr\\Big(\\varepsilon>\\frac{-\\ln\\frac{S_{1,t}}{S_{2,t}}-\\frac12\\sigma^2\\tau}{\\sigma\\sqrt\\tau}\\Big)$$" }
+          - { from: [1], to: [1], why: variance-of-difference,
+              ask: "σ√τ 這個標準差怎麼算出來的？",
+              apply: "$B_1$、$B_\\perp$ 在 $R_1$ 下仍是獨立、各自變異數 $\\tau$ 的常態（測度只改變 $B_1$ 的均值，變異數不變）。所以：\n\n$$\\mathrm{Var}(Y)=\\big[(\\sigma_1-\\rho\\sigma_2)^2+\\sigma_2^2(1-\\rho^2)\\big]\\tau=\\sigma^2\\tau$$\n\n這個計算在 l3-c 展開過。標準差是 $\\sigma\\sqrt\\tau$，就是 $d_1$ 的分母。" }
+          - { from: [1], to: [2], why: normal-cdf,
+              ask: "大於號怎麼變成小於號？機率怎麼變成 N(d1)？",
+              apply: "標準常態的密度對 0 對稱，所以 $\\varepsilon$ 和 $-\\varepsilon$ 同分配：\n\n$$\\Pr(\\varepsilon>-a)=\\Pr(-\\varepsilon<a)=\\Pr(\\varepsilon<a)$$\n\n令 $a=\\frac{\\ln\\frac{S_{1,t}}{S_{2,t}}+\\frac12\\sigma^2\\tau}{\\sigma\\sqrt\\tau}$，就得到新式的 $\\Pr(\\varepsilon<a)$。累積分配函數定義 $N(a)=\\Pr(\\varepsilon<a)$，而這個 $a$ 恰好是 $d_1$，所以機率是 $N(d_1)$。" }
+        narration: "左邊的隨機部分，變異數是 σ 平方乘 τ，除以 σ 根號 τ 就是標準常態。常態分配左右對稱，大於某個數的機率，等於小於它的負數的機率，所以不等號可以翻過來。機率就是標準常態的累積分配 N d 一。簡報 p.12 最後一式分母的 σ 二平方前面寫了負號，是印錯，應該是加。"
+
+      - id: l3-j
+        title: 第二項換成 R₂ 測度，得到 N(d₂)
+        from: 'E^Q\!\left[e^{-r\tau}S_{2,T}\,1_{\{\cdots\}}\right]=\fa{1}{S_{2,t}\,E^Q\!\left[e^{-\frac12\sigma_2^2\tau+\sigma_2B^Q_2}\,1_{\{\cdots\}}\right]}'
+        to: '\fb{1}{S_{2,t}\,E^{R_2}\!\left[1_{\{\cdots\}}\right]},\quad \fb{2}{B^Q_1=B^{R_2}_1+\rho\sigma_2\tau},\ \fb{3}{B^Q_\perp=B^{R_2}_\perp+\sigma_2\sqrt{1-\rho^2}\,\tau}'
+        terms:
+          - { from: [1], to: [1], why: numeraire,
+              ask: "第二項為什麼要換成另一個測度 R2，不能沿用 R1？",
+              apply: "第二項裡的 $e^{-r\\tau}S_{2,T}$ 化簡後是 $S_{2,t}e^{-\\frac12\\sigma_2^2\\tau+\\sigma_2B^Q_2}$（$r$ 的消法同 l3-f）。這個指數的形狀和 $S_1$ 的指數不一樣：它是以 $S_2$ 為計價單位的密度，因為：\n\n$$\\frac{dR_2}{dQ}=\\frac{e^{-r\\tau}S_{2,T}}{S_{2,t}}=e^{-\\frac12\\sigma_2^2\\tau+\\sigma_2B^Q_2}$$\n\n$R_1$ 的密度是 $S_1$ 的指數，用在這一項會留下 $S_2$ 的指數吸收不掉。所以第二項要換成 $R_2$：吸收後 $S_{2,t}$ 留在外面，剩下 $E^{R_2}[1_{\\{\\cdots\\}}]$。" }
+          - { from: [1], to: [2, 3], why: girsanov-theorem,
+              ask: "B1 和 B⊥ 的位移 ρσ2τ、σ2√(1−ρ²)τ 怎麼來的？",
+              apply: "$R_2$ 的密度裡 $B^Q_2$ 要拆成獨立的兩塊：\n\n$$\\sigma_2B^Q_2=\\rho\\sigma_2B^Q_1+\\sigma_2\\sqrt{1-\\rho^2}\\,B^Q_\\perp$$\n\n對每一個獨立的塊，Girsanov 的位移等於它在指數裡的係數（l3-g 的動差生成函數算法）：\n\n$B^Q_1$ 的係數是 $\\rho\\sigma_2$，所以 $B^Q_1=B^{R_2}_1+\\rho\\sigma_2\\tau$。\n\n$B^Q_\\perp$ 的係數是 $\\sigma_2\\sqrt{1-\\rho^2}$，所以 $B^Q_\\perp=B^{R_2}_\\perp+\\sigma_2\\sqrt{1-\\rho^2}\\,\\tau$。\n\n兩個塊獨立，各自位移互不影響。" }
+          - { from: [1], to: [1], why: change-of-measure,
+              ask: "位移之後常數項怎麼變成 −½σ²τ？d2 怎麼出現？",
+              apply: "把兩個位移代入事件裡 $(\\sigma_1-\\rho\\sigma_2)B^Q_1-\\sigma_2\\sqrt{1-\\rho^2}B^Q_\\perp$，新增的常數：\n\n$$(\\sigma_1-\\rho\\sigma_2)\\rho\\sigma_2\\tau-\\sigma_2^2(1-\\rho^2)\\tau=(\\rho\\sigma_1\\sigma_2-\\rho^2\\sigma_2^2-\\sigma_2^2+\\rho^2\\sigma_2^2)\\tau=(\\rho\\sigma_1\\sigma_2-\\sigma_2^2)\\tau$$\n\n加上原常數 $-\\frac12(\\sigma_1^2-\\sigma_2^2)\\tau$：\n\n$$-\\tfrac12\\sigma_1^2\\tau-\\tfrac12\\sigma_2^2\\tau+\\rho\\sigma_1\\sigma_2\\tau=-\\tfrac12\\sigma^2\\tau$$\n\n事件變成 $\\ln\\frac{S_{1,t}}{S_{2,t}}-\\frac12\\sigma^2\\tau+Y>0$，$Y$ 的變異數 $\\sigma^2\\tau$。照 l3-i 標準化並用對稱性：\n\n$$\\Pr=N\\Big(\\frac{\\ln\\frac{S_{1,t}}{S_{2,t}}-\\frac12\\sigma^2\\tau}{\\sigma\\sqrt\\tau}\\Big)=N(d_1-\\sigma\\sqrt\\tau)=N(d_2)$$" }
+        narration: "第二項同樣的做法，這次吸收的是 S 二的指數項，測度換成以 S 二計價的 R 二。B 二 是 ρ B 一 加根號一減 ρ 平方 B 垂直，所以 B 一 位移 ρ σ 二 τ，B 垂直位移 σ 二乘根號一減 ρ 平方 τ。位移之後常數項是 ln S 一比 S 二，減二分之一 σ 平方 τ，除以 σ 根號 τ，等於 d 一減 σ 根號 τ，也就是 d 二。所以第二項是 S 二乘 N d 二。"
+
+      - id: l3-k
+        title: 證明二（以 S₂ 計價）：換單位
+        from: '\fa{1}{\max\{S_{1,T}-S_{2,T},\ 0\}}'
+        to: '\fb{1}{S_{2,T}}\cdot\fb{2}{\max\left\{\dfrac{S_{1,T}}{S_{2,T}}-1,\ 0\right\}}'
+        terms:
+          - { from: [1], to: [1, 2], why: max-function,
+              ask: "S2T 怎麼從 max 裡提出來？",
+              apply: "$S_{2,T}>0$（幾何布朗運動恆正），所以 $\\max\\{a,0\\}$ 可以乘除正數而不變號。令 $a=S_{1,T}-S_{2,T}$：\n\n$$\\max\\{a,0\\}=S_{2,T}\\max\\Big\\{\\frac{a}{S_{2,T}},0\\Big\\}=S_{2,T}\\max\\Big\\{\\frac{S_{1,T}}{S_{2,T}}-1,0\\Big\\}$$\n\n這就是 l2-c 的同一個事實：正數可以搬進搬出 max。新式第一個因子是 $S_{2,T}$，第二個因子是比值 $X_T=\\frac{S_{1,T}}{S_{2,T}}$ 的買權收益，履約價是 1。" }
+          - { from: [1], to: [1, 2], why: numeraire,
+              ask: "除以 S2 到底在做什麼？為什麼說是換計價單位？",
+              apply: "$S_2$ 是可以交易的資產。以 $S_2$ 為計價單位，就是把所有價值都除以 $S_2$ 來量。選擇權價值 $w$ 以 $S_2$ 計價是 $\\frac{w}{S_2}$。\n\n計價單位定理：以 $S_2$ 為計價單位的測度 $Q_S$ 下，任何可交易資產除以 $S_2$ 後都是 martingale：\n\n$$\\frac{w_t}{S_{2,t}}=E^{Q_S}\\Big[\\frac{w_T}{S_{2,T}}\\Big|\\mathcal F_t\\Big]=E^{Q_S}\\big[\\max\\{X_T-1,0\\}\\mid\\mathcal F_t\\big]$$\n\n所以只要算 $X$ 的買權（履約價 1）在 $Q_S$ 下的期望值，不用再折現（因為計價單位 $S_2$ 把折現吸收了），最後乘回 $S_{2,t}$ 就得到 $w_t$。" }
+        narration: "第二種證法，換單位。收益除以 S 二，變成 S 一除以 S 二減一，跟零取大值。這是履約價為一、標的是比值 S 一比 S 二 的買權。所以可以用 Black-Scholes 的架構，只是計價單位換成 S 二。"
+
+      - id: l3-l
+        title: 比值的變動：Itô 定理
+        from: '\fa{1}{f=\dfrac{S_{1,t}}{S_{2,t}}}'
+        to: 'df=\fb{1}{\frac{1}{S_{2}}\,dS_{1}}\fb{2}{-\frac{S_{1}}{S_{2}^2}\,dS_{2}}+\frac12\Big(\fb{3}{-\frac{2}{S_{2}^2}\,dS_{1}dS_{2}}+\fb{4}{\frac{2S_{1}}{S_{2}^3}\,(dS_{2})^2}\Big)'
+        terms:
+          - { from: [1], to: [1, 2, 3, 4], why: ito-lemma-2d,
+              ask: "二維 Itô 的各項偏微分怎麼算？二階為什麼只剩兩項？",
+              apply: "$f(S_1,S_2)=\\frac{S_1}{S_2}=S_1S_2^{-1}$，逐一微分：\n\n一階：$f_{S_1}=\\frac1{S_2}$，$f_{S_2}=-\\frac{S_1}{S_2^2}$。\n\n二階：$f_{S_1S_1}=0$，$f_{S_1S_2}=-\\frac1{S_2^2}$，$f_{S_2S_2}=\\frac{2S_1}{S_2^3}$。\n\n二維 Itô 定理（$f$ 不含 $t$）：\n\n$$df=f_{S_1}dS_1+f_{S_2}dS_2+\\tfrac12\\big(f_{S_1S_1}(dS_1)^2+2f_{S_1S_2}dS_1dS_2+f_{S_2S_2}(dS_2)^2\\big)$$\n\n$f_{S_1S_1}=0$ 使 $(dS_1)^2$ 這項消失，只剩交叉項 $\\frac12\\cdot2\\cdot(-\\frac1{S_2^2})dS_1dS_2=-\\frac{1}{S_2^2}dS_1dS_2$（新式寫成 $\\frac12(-\\frac2{S_2^2}dS_1dS_2)$）和 $\\frac12\\cdot\\frac{2S_1}{S_2^3}(dS_2)^2$，剛好是新式的第 3、4 項。" }
+        narration: "要知道比值怎麼動，用二維 Itô 定理。f 對 S 一的一階偏微分是一除以 S 二，對 S 二是負的 S 一除以 S 二平方。二階的部分，對 S 一的二階是零，所以只剩交叉項和 S 二的二階項。"
+
+      - id: l3-m
+        title: 比值的變動：代入
+        from: '\fa{1}{dS_i=\mu_iS_i\,dt+\sigma_iS_i\,dW_i,\quad dS_1dS_2=\rho\sigma_1\sigma_2S_1S_2\,dt,\quad (dS_2)^2=\sigma_2^2S_2^2\,dt}'
+        to: 'df=\dfrac{S_1}{S_2}\Big[\fb{1}{(\mu_1-\mu_2-\rho\sigma_1\sigma_2+\sigma_2^2)\,dt}+\fb{2}{\delta\,dW^P}\Big],\quad \delta\,dW^P=\sigma_1dW_1-\sigma_2dW_2,\ \ \delta^2=\sigma^2'
+        terms:
+          - { from: [1], to: [1], why: dz-squared-dt,
+              ask: "(dS2)² 為什麼是 σ2²S2²dt？dt 的平方怎麼不見了？",
+              apply: "Itô 的乘法規則：$(dt)^2=0$、$dt\\,dW=0$、$(dW)^2=dt$。展開：\n\n$$(dS_2)^2=(\\mu_2S_2dt+\\sigma_2S_2dW_2)^2=\\mu_2^2S_2^2(dt)^2+2\\mu_2\\sigma_2S_2^2\\,dt\\,dW_2+\\sigma_2^2S_2^2(dW_2)^2$$\n\n前兩項是 $dt$ 的高階小量（$dt^{2}$、$dt^{3/2}$），消失。只剩 $\\sigma_2^2S_2^2\\,dt$。代入 $\\frac12\\cdot\\frac{2S_1}{S_2^3}\\cdot\\sigma_2^2S_2^2dt=\\frac{S_1}{S_2}\\sigma_2^2\\,dt$，這是漂移裡的 $+\\sigma_2^2$。" }
+          - { from: [1], to: [1], why: covariance-correlation,
+              ask: "dS1dS2 怎麼變成 ρσ1σ2S1S2dt？",
+              apply: "同樣用乘法規則，$dW_1dW_2=\\rho\\,dt$（兩個布朗運動的相關係數是 $\\rho$）：\n\n$$dS_1dS_2=(\\mu_1S_1dt+\\sigma_1S_1dW_1)(\\mu_2S_2dt+\\sigma_2S_2dW_2)=\\sigma_1\\sigma_2S_1S_2\\,dW_1dW_2=\\rho\\sigma_1\\sigma_2S_1S_2\\,dt$$\n\n含 $dt$ 的交叉項都是高階小量。代入交叉項：$-\\frac1{S_2^2}\\cdot\\rho\\sigma_1\\sigma_2S_1S_2\\,dt=-\\frac{S_1}{S_2}\\rho\\sigma_1\\sigma_2\\,dt$，這是漂移裡的 $-\\rho\\sigma_1\\sigma_2$。" }
+          - { from: [1], to: [2], why: combine-terms,
+              ask: "漂移 μ1−μ2−ρσ1σ2+σ2² 怎麼湊出來？δ 又是什麼？",
+              apply: "一階項：\n\n$$\\frac1{S_2}dS_1-\\frac{S_1}{S_2^2}dS_2=\\frac{S_1}{S_2}\\big[(\\mu_1-\\mu_2)dt+\\sigma_1dW_1-\\sigma_2dW_2\\big]$$\n\n加上上面兩個 term 算出的二階項 $\\frac{S_1}{S_2}(-\\rho\\sigma_1\\sigma_2+\\sigma_2^2)dt$，$dt$ 的係數合起來是 $\\mu_1-\\mu_2-\\rho\\sigma_1\\sigma_2+\\sigma_2^2$。\n\n隨機部分 $\\sigma_1dW_1-\\sigma_2dW_2$ 是兩個布朗運動的組合，仍是單一個布朗運動乘一個大小 $\\delta$：記 $\\delta\\,dW^P$。它的變異數：\n\n$$\\delta^2dt=(\\sigma_1dW_1-\\sigma_2dW_2)^2=(\\sigma_1^2+\\sigma_2^2-2\\rho\\sigma_1\\sigma_2)dt$$\n\n所以 $\\delta^2=\\sigma^2$。" }
+        narration: "把各個 dS 代進去。dS 一 乘 dS 二 是 ρ σ 一 σ 二 乘 S 一 S 二 乘 dt。dS 二的平方是 σ 二平方 S 二平方 乘 dt。合併以後，漂移是 μ 一減 μ 二減 ρ σ 一 σ 二 加 σ 二平方。隨機項是 σ 一 dW 一 減 σ 二 dW 二，它的波動大小 δ，平方就是 σ 平方。"
+
+      - id: l3-n
+        title: 換成 S₂ 計價測度，比值變成 martingale
+        from: '\fa{1}{(\mu_1-\mu_2-\rho\sigma_1\sigma_2+\sigma_2^2)\,dt+\delta\,dW^P}'
+        to: '\dfrac{d(S_1/S_2)}{S_1/S_2}=\fb{1}{\delta\,dW^{Q_S}}\ \Longleftrightarrow\ \fb{2}{\dfrac{S_{1,T}}{S_{2,T}}=\dfrac{S_{1,t}}{S_{2,t}}\,e^{-\frac12\delta^2\tau+\delta W^{Q_S}_\tau}}'
+        terms:
+          - { from: [1], to: [1], why: girsanov-theorem,
+              ask: "怎麼把 dW^P 換成 dW^{Q_S}，漂移就沒了？",
+              apply: "令 $m=\\mu_1-\\mu_2-\\rho\\sigma_1\\sigma_2+\\sigma_2^2$，目前是 $m\\,dt+\\delta\\,dW^P$。定義：\n\n$$dW^{Q_S}=dW^P+\\frac m\\delta\\,dt$$\n\n這是 Girsanov 定理的做法：給布朗運動加上確定的漂移 $\\frac m\\delta$（滿足 Novikov 條件，因為是常數）。存在一個等價測度 $Q_S$，在它之下 $W^{Q_S}$ 是標準布朗運動。代回：\n\n$$m\\,dt+\\delta\\,dW^P=m\\,dt+\\delta\\Big(dW^{Q_S}-\\frac m\\delta dt\\Big)=\\delta\\,dW^{Q_S}$$\n\n$m\\,dt$ 剛好抵消，漂移為 0。" }
+          - { from: [1], to: [1], why: numeraire,
+              ask: "為什麼選以 S2 計價的測度，就保證比值是 martingale？",
+              apply: "計價單位定理：選資產 $N$ 當計價單位，對應測度 $Q_N$ 下，任何可交易資產 $V$ 的相對價格 $V/N$ 是 martingale。理由是無套利：相對價格若有漂移，就能用它做出無風險的獲利。\n\n$S_1$ 是可交易資產，$S_2$ 是計價單位，所以 $X=S_1/S_2$ 在 $Q_S$ 下是 martingale，漂移必為 0。這給出上一步位移 $\\frac m\\delta$ 的值：不用自己算，只要確認結果漂移為 0 就好。" }
+          - { from: [1], to: [2], why: gbm-solution,
+              ask: "dX/X = δ dW 怎麼解出 e^{−½δ²τ+δW}？",
+              apply: "跟 l3-d 同一個做法：對 $\\ln X$ 用 Itô，$(dX)^2/X^2=\\delta^2dt$：\n\n$$d\\ln X=\\frac{dX}{X}-\\frac12\\frac{(dX)^2}{X^2}=\\delta\\,dW^{Q_S}-\\frac12\\delta^2dt$$\n\n積分：$\\ln X_T=\\ln X_t-\\frac12\\delta^2\\tau+\\delta W^{Q_S}_\\tau$，取指數就是新式。跟股價的解比，漂移項的 $r$ 換成 0，因為這裡的相對價格是 martingale。" }
+        narration: "用 Girsanov 定理選一個測度 Q S，讓比值的漂移剛好是零。以 S 二當計價單位，S 一除以 S 二本來就該是 martingale。漂移為零以後，比值的隨機微分方程只剩 δ dW。它的解跟股價一樣是指數形式，指數裡有負二分之一 δ 平方 τ。"
+
+      - id: l3-o
+        title: 價值拆成兩個機率
+        from: '\fa{1}{E^{Q_S}\!\left[(X_T-1)\,1_{\{X_T>1\}}\,\Big|\,\mathcal F_t\right]},\quad X=\dfrac{S_1}{S_2}'
+        to: 'X_t\,\fb{1}{E^{R_S}\!\left[1_{\{X_T>1\}}\,\Big|\,\mathcal F_t\right]}-\fb{2}{E^{Q_S}\!\left[1_{\{X_T>1\}}\,\Big|\,\mathcal F_t\right]}'
+        terms:
+          - { from: [1], to: [1], why: change-of-measure,
+              ask: "X 乘指示函數的期望，為什麼可以變成 X_t 乘新測度下的機率？",
+              apply: "$X$ 在 $Q_S$ 下是正的 martingale，$E^{Q_S}[X_T\\mid\\mathcal F_t]=X_t$，所以 $\\frac{X_T}{X_t}$ 條件期望是 1，可以當密度定義新測度 $R_S$。計算：\n\n$$E^{Q_S}[X_T1_A\\mid\\mathcal F_t]=X_t\\,E^{Q_S}\\Big[\\frac{X_T}{X_t}1_A\\Big|\\mathcal F_t\\Big]=X_t\\,E^{R_S}[1_A\\mid\\mathcal F_t]$$\n\n$X_t$ 是 $\\mathcal F_t$ 已知，可以提出。這跟 l3-g 同一個操作，這次的密度是 $\\frac{X_T}{X_t}$。" }
+          - { from: [1], to: [1, 2], why: indicator-function,
+              ask: "(X_T−1)·1{X_T>1} 的事件怎麼來的？",
+              apply: "$\\max\\{X_T-1,0\\}$ 在 $X_T>1$ 時是 $X_T-1$，其餘是 0，所以可以寫成 $(X_T-1)1_{\\{X_T>1\\}}$（l3-e 的同一個做法）。\n\n拆成兩項後，兩項都帶著 $\\{X_T>1\\}$：\n\n$$E[X_T1_{\\{X_T>1\\}}]-E[1_{\\{X_T>1\\}}]$$\n\n$X_T>1$ 的意思就是 $S_{1,T}>S_{2,T}$，跟前面的事件相同。" }
+          - { from: [1], to: [1, 2], why: expectation-linearity,
+              ask: "期望值可以拆成兩項嗎？",
+              apply: "期望值的線性要求兩項的期望都有限。$E^{Q_S}[X_T1_A]\\le E^{Q_S}[X_T]=X_t<\\infty$（martingale 的期望），$E^{Q_S}[1_A]\\le1$，兩項都有限，所以可以拆：\n\n$$E^{Q_S}[(X_T-1)1_A]=E^{Q_S}[X_T1_A]-E^{Q_S}[1_A]$$\n\n新式第二項 $E^{Q_S}[1_{\\{X_T>1\\}}\\mid\\mathcal F_t]$ 就是 $Q_S$ 下 $X_T>1$ 的機率。" }
+        narration: "X 在 Q S 下是 martingale。期望值裡 X 乘指示函數那一項，用 X 當密度換一次測度，得到 X t 乘 R S 下的機率。減一那一項是 Q S 下的機率。所以價值除以 S 二，就是兩個機率相減。"
+
+      - id: l3-p
+        title: 兩個測度下，對數的漂移不同
+        from: '\fa{1}{\ln X_T=\ln X_t-\frac12\delta^2\tau+\delta W^{Q_S}_\tau}'
+        to: '\fb{1}{Q_S\text{：漂移 }-\tfrac12\delta^2\tau},\quad \fb{2}{W^{Q_S}=W^{R_S}+\delta\tau\ \Rightarrow\ R_S\text{：漂移 }+\tfrac12\delta^2\tau}'
+        terms:
+          - { from: [1], to: [1], why: gbm-solution,
+              ask: "ln X_T 的漂移 −½δ²τ 是怎麼讀出來的？",
+              apply: "在 $Q_S$ 下 $W^{Q_S}_\\tau\\sim N(0,\\tau)$，均值 0，所以 $E^{Q_S}[\\ln X_T]=\\ln X_t-\\frac12\\delta^2\\tau$，漂移是 $-\\frac12\\delta^2\\tau$。\n\n為什麼不是 0：$X$ 是 martingale，$E[X_T]=X_t$。$\\ln$ 是凹函數，Jensen 不等式給 $E[\\ln X_T]\\le\\ln E[X_T]=\\ln X_t$，$\\ln X$ 的均值一定要比 $\\ln X_t$ 小。差距剛好是 Itô 的 $-\\frac12\\delta^2\\tau$。" }
+          - { from: [1], to: [2], why: girsanov-theorem,
+              ask: "換測度之後，漂移為什麼從 −½ 變成 +½？",
+              apply: "從 $Q_S$ 換到 $R_S$，密度是 $\\frac{X_T}{X_t}=e^{-\\frac12\\delta^2\\tau+\\delta W^{Q_S}}$，跟 l3-g 同樣的形式，位移參數是 $\\delta$：$W^{Q_S}=W^{R_S}+\\delta\\tau$。代入：\n\n$$\\ln X_T=\\ln X_t-\\tfrac12\\delta^2\\tau+\\delta\\big(W^{R_S}+\\delta\\tau\\big)=\\ln X_t+\\big(-\\tfrac12+1\\big)\\delta^2\\tau+\\delta W^{R_S}$$\n\n$-\\frac12+1=\\frac12$，漂移變成 $+\\frac12\\delta^2\\tau$。直覺：換成以 $X$ 計價以後，$X$ 高的路徑權重變大，$\\ln X$ 的均值被拉高。" }
+        narration: "Q S 下，對數的漂移是負二分之一 δ 平方 τ。換成 R S 以後，W 多了 δ τ 的位移，δ 乘 δ τ 是 δ 平方 τ，減掉原來的二分之一，漂移變成正的二分之一 δ 平方 τ。這兩個符號，決定了後面 d 一 是加、d 二 是減。"
+        added: true   # 簡報 p.18 直接寫出兩個機率裡的 ±½δ²τ
+
+      - id: l3-q
+        title: 變成 N(d₁) 減 N(d₂)，再乘回 S₂
+        from: '\fa{1}{\Pr^{R_S}\!\left(\ln X_t+\frac12\delta^2\tau+\delta W>0\right)},\quad \fa{2}{\Pr^{Q_S}\!\left(\ln X_t-\frac12\delta^2\tau+\delta W>0\right)}'
+        to: 'w(t)=S_{2,t}\Big[X_t\,\fb{1}{N(d_1)}-\fb{2}{N(d_2)}\Big]=S_{1,t}N(d_1)-S_{2,t}N(d_2)'
+        terms:
+          - { from: [1], to: [1], why: normal-cdf,
+              ask: "機率怎麼變成 N(d1)？乘回 S2 又是怎麼做的？",
+              apply: "$R_S$ 下 $\\delta W^{R_S}_\\tau\\sim N(0,\\delta^2\\tau)$，除以 $\\delta\\sqrt\\tau$ 成標準常態 $\\varepsilon$。用對稱性（l3-i）：\n\n$$\\Pr(\\ln X_t+\\tfrac12\\delta^2\\tau+\\delta W>0)=\\Pr\\Big(\\varepsilon<\\frac{\\ln X_t+\\frac12\\delta^2\\tau}{\\delta\\sqrt\\tau}\\Big)=N(d_1)$$\n\n$\\delta=\\sigma$（l3-m），$\\ln X_t=\\ln\\frac{S_{1,t}}{S_{2,t}}$，所以括號裡就是 $d_1$。\n\n價值除以 $S_2$ 是 $X_tN(d_1)-N(d_2)$，乘回 $S_{2,t}$：$S_{2,t}X_t=S_{1,t}$，得 $S_{1,t}N(d_1)-S_{2,t}N(d_2)$。" }
+          - { from: [2], to: [2], why: normal-cdf,
+              ask: "Q_S 下那個機率為什麼是 d2？",
+              apply: "$Q_S$ 下漂移是 $-\\frac12\\delta^2\\tau$，標準化的方式相同：\n\n$$\\Pr(\\ln X_t-\\tfrac12\\delta^2\\tau+\\delta W>0)=N\\Big(\\frac{\\ln X_t-\\frac12\\delta^2\\tau}{\\delta\\sqrt\\tau}\\Big)$$\n\n$d_2=d_1-\\sigma\\sqrt\\tau=\\frac{\\ln X_t+\\frac12\\sigma^2\\tau}{\\sigma\\sqrt\\tau}-\\frac{\\sigma^2\\tau}{\\sigma\\sqrt\\tau}=\\frac{\\ln X_t-\\frac12\\sigma^2\\tau}{\\sigma\\sqrt\\tau}$，跟上式的括號一致。所以兩種證法算出同一個公式。" }
+        narration: "標準化以後，兩個機率分別是 N d 一 和 N d 二，δ 就是 σ。價值除以 S 二等於 X t 乘 N d 一 減 N d 二，兩邊乘回 S 二，得到 S 一 乘 N d 一，減 S 二乘 N d 二，跟第一種證法一樣。避險組合是買進 N d 一 單位的 S 一，賣出 N d 二 單位的 S 二。簡報 p.19 的文字把兩個寫反了。"
+
+  - id: l4
+    title: "3 互換選擇權之評價（有股息）"
+    source_pages: [20, 21, 22]
+    steps:
+      - id: l4-a
+        title: 公式：股價換成扣掉股息的現值
+        from: '\fa{1}{S_{i,t}\ \to\ S_{i,t}e^{-q_i\tau}}'
+        to: 'w_c(t)=\fb{1}{S_{1,t}e^{-q_1\tau}N(d_1)}-\fb{2}{S_{2,t}e^{-q_2\tau}N(d_2)},\quad \fb{3}{d_1=\dfrac{\ln\frac{S_{1,t}e^{-q_1\tau}}{S_{2,t}e^{-q_2\tau}}+\frac12\sigma^2\tau}{\sigma\sqrt\tau}}'
+        terms:
+          - { from: [1], to: [1, 2, 3], why: dividend-yield,
+              ask: "為什麼股價換成 S·e^{−qτ} 就能得到有股息的公式？",
+              apply: "有連續股利率 $q$ 的資產，持有人在期間內會收到股利。買權持有人拿不到股利，所以評價時只能算到期仍屬於股票的部分。\n\n用複製的觀點：想在到期時持有 1 股，現在只要買 $e^{-q\\tau}$ 股並把股利再投資（股利率 $q$ 的複利使股數成長 $e^{q\\tau}$）。所以到期 1 股的現值是 $S_te^{-q\\tau}$。\n\n無股息公式只依賴「到期持有一股的現值」，把 $S_{i,t}$ 全換成 $S_{i,t}e^{-q_i\\tau}$：前兩項直接得到新式，$d_1$ 裡的 $\\ln\\frac{S_1}{S_2}$ 也換成 $\\ln\\frac{S_1e^{-q_1\\tau}}{S_2e^{-q_2\\tau}}$。" }
+          - { from: [1], to: [1, 2], why: merton-dividend-model,
+              ask: "Merton 股息模型的漂移為什麼是 r−q？",
+              apply: "在 $Q$ 下，持有股票的總報酬（價格變動加股利）的期望必須是無風險利率 $r$。股利率 $q$ 貢獻 $q\\,dt$，所以價格本身的漂移是：\n\n$$r-q$$\n\n即 $\\frac{dS}{S}=(r-q)dt+\\sigma dB^Q$。解是 $S_T=S_te^{(r-q-\\frac12\\sigma^2)\\tau+\\sigma B}$。乘上 $e^{-r\\tau}$：\n\n$$e^{-r\\tau}S_T=S_te^{-q\\tau}\\cdot e^{-\\frac12\\sigma^2\\tau+\\sigma B}$$\n\n後一個因子跟無股息時完全一樣，所以隨機部分的結構不變，只有前面多一個常數 $e^{-q\\tau}$。這就是 $\\sigma$ 不受股息影響的原因。" }
+        narration: "兩個資產各自有股利率 q 一 和 q 二。結果是把原來公式裡的每一個股價，換成乘上 e 的負 q τ 的版本。σ 還是原來那個，σ 一平方加 σ 二平方減二ρσ一σ二，股息不影響波動。"
+
+      - id: l4-b
+        title: 證明：e 的 q 項提到外面
+        from: '\fa{1}{E^Q\!\left[e^{-r\tau}S_{i,T}\,1_{\{S_{1,T}>S_{2,T}\}}\right]},\quad S_{i,T}=S_{i,t}\,e^{(r-q_i-\frac12\sigma_i^2)\tau+\sigma_iB_i}'
+        to: '\fb{1}{S_{i,t}e^{-q_i\tau}}\cdot\fb{2}{E^{R_i}\!\left[1_{\{S_{1,T}>S_{2,T}\}}\right]}'
+        terms:
+          - { from: [1], to: [1], why: exponent-rules,
+              ask: "e^{−qτ} 是怎麼被提出來的？",
+              apply: "逐步合併指數：\n\n$$e^{-r\\tau}S_{i,T}=S_{i,t}\\,e^{-r\\tau}\\cdot e^{(r-q_i-\\frac12\\sigma_i^2)\\tau+\\sigma_iB_i}=S_{i,t}\\,e^{(-r+r-q_i-\\frac12\\sigma_i^2)\\tau+\\sigma_iB_i}$$\n\n$-r$ 和 $+r$ 抵消，指數是 $-q_i\\tau-\\frac12\\sigma_i^2\\tau+\\sigma_iB_i$。拆成兩個因子：\n\n$$S_{i,t}\\,e^{-q_i\\tau}\\cdot e^{-\\frac12\\sigma_i^2\\tau+\\sigma_iB_i}$$\n\n$e^{-q_i\\tau}$ 是確定的常數，從期望值提出來。" }
+          - { from: [1], to: [2], why: numeraire,
+              ask: "剩下的指數項為什麼還能當密度？",
+              apply: "密度要滿足兩個條件：正的，而且期望值為 1。$e^{-\\frac12\\sigma_i^2\\tau+\\sigma_iB_i}$ 是正的，而且 $Q$ 下 $B_i\\sim N(0,\\tau)$：\n\n$$E^Q\\big[e^{\\sigma_iB_i}\\big]=e^{\\frac12\\sigma_i^2\\tau}\\ \\Rightarrow\\ E^Q\\big[e^{-\\frac12\\sigma_i^2\\tau+\\sigma_iB_i}\\big]=1$$\n\n所以可以當密度，定義 $R_i$。經濟意義是以股利再投資的 $S_i$ 為計價單位。吸收後 $E^Q[\\text{密度}\\cdot1_A]=E^{R_i}[1_A]$，加上提出的 $S_{i,t}e^{-q_i\\tau}$，就是新式。" }
+        narration: "有股息的時候，股價平均的成長率是 r 減 q。乘上 e 的負 r τ 以後，剩下 S t 乘 e 的負 q τ，乘上跟前面一樣的指數項。那個指數項照舊吸收進測度，變成機率。機率裡 S 一大於 S 二這個事件，用 S 一 e 的負 q 一 τ，和 S 二 e 的負 q 二 τ 比，就跟沒有股息的時候同一個形狀。"
+        added: true   # 簡報 p.21–22 只寫整理後的機率，沒寫 q 項怎麼提出來
+
+  - id: l5
+    title: "4 互換選擇權之延伸"
+    source_pages: [23, 24, 25, 26, 27]
+    steps:
+      - id: l5-a
+        title: S₂ 是確定的數：變成 Black-Scholes 買權
+        from: '\fa{1}{S_{2,T}=K,\quad S_{2,t}=Ke^{-r\tau}}'
+        to: 'w(t)=S_{1,t}N(d_1)-Ke^{-r\tau}N(d_2),\quad \fb{1}{\sigma^2=\sigma_1^2},\quad d_1=\fb{2}{\dfrac{\ln\frac{S_{1,t}}{K}+\left(r+\frac12\sigma_1^2\right)\tau}{\sigma_1\sqrt\tau}}'
+        terms:
+          - { from: [1], to: [1], why: variance-of-difference,
+              ask: "σ2 = 0 之後 σ² 怎麼只剩 σ1²？",
+              apply: "$S_2$ 到期一定是 $K$，沒有隨機項，所以波動 $\\sigma_2=0$。代入 $\\sigma^2$ 的定義：\n\n$$\\sigma^2=\\sigma_1^2+\\sigma_2^2-2\\rho\\sigma_1\\sigma_2=\\sigma_1^2+0-2\\rho\\sigma_1\\cdot0=\\sigma_1^2$$\n\n$\\rho$ 在這裡沒有意義（常數跟任何東西的相關係數都沒有定義），但乘上 $\\sigma_2=0$ 以後這一項不影響結果。" }
+          - { from: [1], to: [2], why: black-scholes-formula,
+              ask: "d1 裡的 r 是怎麼冒出來的？",
+              apply: "$S_{2,t}=Ke^{-r\\tau}$，代入 $d_1$ 的分子 $\\ln\\frac{S_{1,t}}{S_{2,t}}$：\n\n$$\\ln\\frac{S_{1,t}}{Ke^{-r\\tau}}=\\ln\\frac{S_{1,t}}{K}-\\ln e^{-r\\tau}=\\ln\\frac{S_{1,t}}{K}+r\\tau$$\n\n分子是 $\\ln\\frac{S_{1,t}}{K}+r\\tau+\\frac12\\sigma_1^2\\tau=\\ln\\frac{S_{1,t}}{K}+\\big(r+\\frac12\\sigma_1^2\\big)\\tau$，分母是 $\\sigma_1\\sqrt\\tau$，這就是 BS 買權的 $d_1$。第二項 $S_{2,t}N(d_2)=Ke^{-r\\tau}N(d_2)$，整個公式回到 Black-Scholes。" }
+        narration: "如果 S 二到期一定是 K，現在的價格就是 K 乘 e 的負 r τ，它沒有任何隨機性，σ 二等於零，σ 平方就只剩 σ 一平方。公式變成 Black-Scholes 買權。ln 裡的 S 二，是 K e 的負 r τ，所以 ln 多出一個 r τ，剛好湊成 r 加二分之一 σ 一 平方。"
+        added: true   # 簡報 p.23 沒寫 σ2 = 0 這個推論
+
+      - id: l5-b
+        title: S₂ 是零息債券的 K 倍
+        from: '\fa{1}{S_{2,t}=K\,P(t,T)},\quad \fa{2}{P(t,T)=e^{-\int_t^Tr(s)ds}=\dfrac{B(t)}{B(T)}}'
+        to: 'w(t)=S_{1,t}N(d_1)-\fb{1}{K\,P(t,T)}\,N(d_2),\quad d_1=\dfrac{\ln\frac{S_{1,t}}{K\,P(t,T)}+\frac12\sigma^2\tau}{\sigma\sqrt\tau},\ \ \sigma^2=\sigma_1^2+\sigma_p^2-2\rho\sigma_1\sigma_p'
+        terms:
+          - { from: [1], to: [1], why: zero-coupon-bond,
+              ask: "為什麼可以把 S2 當成 K·P(t,T)？",
+              apply: "$S_2$ 在互換選擇權裡必須是可交易資產。到期付 $K$ 元的零息債券（K 張面額 1 元的債券）是可交易的，現在的價格是 $K\\,P(t,T)$，到期是 $K\\,P(T,T)=K$。\n\n所以令 $S_{2,t}=KP(t,T)$，原本「用資產 $S_2$ 換資產 $S_1$」的選擇權，就是「用到期的 $K$ 元換 $S_1$」，也就是履約價 $K$ 的買權。公式裡所有 $S_{2,t}$ 換成 $KP(t,T)$：$-S_{2,t}N(d_2)\\to-KP(t,T)N(d_2)$，$d_1$ 裡 $\\ln\\frac{S_1}{S_2}\\to\\ln\\frac{S_1}{KP}$。" }
+          - { from: [2], to: [1], why: money-market-account,
+              ask: "P(t,T) = B(t)/B(T) 是怎麼來的？",
+              apply: "貨幣帳戶 $B(t)=e^{\\int_0^tr(s)ds}$。兩個時間點的比值：\n\n$$\\frac{B(t)}{B(T)}=e^{\\int_0^tr-\\int_0^Tr}=e^{-\\int_t^Tr(s)ds}$$\n\n這就是債券價格定義 $P(t,T)=e^{-\\int_t^Tr(s)ds}$。利率固定時 $=e^{-r\\tau}$，回到前一個結果。\n\n利率隨機時，債券的價格是 $E^Q[\\frac{B(t)}{B(T)}\\mid\\mathcal F_t]$，而不是 $\\frac{B(t)}{B(T)}$ 本身，這是 l5-c 要換測度的原因。" }
+        narration: "再推廣，S 二是履約價 K 乘上一張到期付一元的零息債券價格。這是利率會變動的情形，履約價的現值本身也在動。公式的形狀不變，σ 平方裡多了債券的波動 σ p 和它跟股價的相關。"
+
+      - id: l5-c
+        title: 利率會動時，兩項各用自己的計價單位
+        from: '\fa{1}{\dfrac{w(t)}{K}=E^Q\!\left[\dfrac{B(t)}{B(T)}\left(\dfrac{S_{1,T}}{K}-1\right)1_{\{S_{1,T}>K\}}\Big|\mathcal F_t\right]}'
+        to: '\dfrac{S_{1,t}}{K}\,\fb{1}{\Pr^{R}(S_{1,T}>K)}-\fb{2}{P(t,T)\,\Pr^{Q^T}(S_{1,T}>K)}'
+        terms:
+          - { from: [1], to: [1], why: numeraire,
+              ask: "S1/K 那一項怎麼變成一個機率？",
+              apply: "這項是 $E^Q\\big[\\frac{B(t)}{B(T)}\\frac{S_{1,T}}{K}1_A\\big]$，$A=\\{S_{1,T}>K\\}$。$\\frac{B(t)S_{1,T}}{B(T)S_{1,t}}$ 是 $S_1$ 以貨幣帳戶折現後的比值，在 $Q$ 下是 martingale 且期望為 1，可以當密度定義 $R$：\n\n$$\\frac{dR}{dQ}=\\frac{B(t)S_{1,T}}{B(T)S_{1,t}}$$\n\n則：\n\n$$E^Q\\Big[\\frac{B(t)}{B(T)}\\frac{S_{1,T}}{K}1_A\\Big]=\\frac{S_{1,t}}{K}E^Q\\Big[\\frac{dR}{dQ}1_A\\Big]=\\frac{S_{1,t}}{K}\\Pr^R(A)$$" }
+          - { from: [1], to: [2], why: zero-coupon-bond,
+              ask: "B(t)/B(T) 為什麼不能直接提出來？",
+              apply: "提出常數需要它是確定的。利率 $r(s)$ 是隨機過程，$\\frac{B(t)}{B(T)}=e^{-\\int_t^Tr}$ 是隨機變數，跟事件 $\\{S_{1,T}>K\\}$ 可能相關（股價和利率一起動），所以 $E[\\frac{B(t)}{B(T)}1_A]\\ne E[\\frac{B(t)}{B(T)}]E[1_A]$。\n\n需要換一個測度，讓折現因子變成已知的 $P(t,T)$。想法是以零息債券 $P(\\cdot,T)$ 為計價單位：它到期值確定是 1，所以用它折現的結果沒有利率風險。" }
+          - { from: [1], to: [2], why: change-of-measure,
+              ask: "換成零息債券計價以後，P(t,T) 怎麼跑到外面？",
+              apply: "定義 $Q^T$ 的密度（T 遠期測度）：\n\n$$\\frac{dQ^T}{dQ}=\\frac{B(t)}{B(T)P(t,T)}$$\n\n它是正的，且 $E^Q\\big[\\frac{B(t)}{B(T)}\\big]/P(t,T)=1$（因為 $P(t,T)=E^Q[\\frac{B(t)}{B(T)}]$），可以當密度。\n\n$$E^Q\\Big[\\frac{B(t)}{B(T)}1_A\\Big]=P(t,T)\\,E^Q\\Big[\\frac{B(t)}{B(T)P(t,T)}1_A\\Big]=P(t,T)\\,E^{Q^T}[1_A]=P(t,T)\\Pr^{Q^T}(A)$$\n\n$P(t,T)$ 在 $\\mathcal F_t$ 已知，被提到前面。這就是新式第二項。" }
+        narration: "證明的做法跟前面一樣，領到股票的那一項，換成以 S 一計價的測度。付出履約價的那一項，因為折現率是隨機的，要換成以零息債券當計價單位的測度，才能把折現因子 P t T 提出來。簡報 p.25 這一項寫成 Q，是簡寫。"
+        added: true   # 簡報 p.25 第二項在 Q 下直接寫 P(t,T)·Pr^Q，嚴格說要用 T 遠期測度
+
+      - id: l5-d
+        title: 結果，以及回到 Black-Scholes
+        from: '\fa{1}{\Pr^{R}(S_{1,T}>K)},\quad \fa{2}{\Pr^{Q^T}(S_{1,T}>K)}'
+        to: 'w(t)=S_{1,t}\fb{1}{N(d_1)}-K\,P(t,T)\fb{2}{N(d_2)},\quad d_2=d_1-\sigma\sqrt\tau;\quad P(t,T)=e^{-r\tau}\ \Rightarrow\ \text{Black-Scholes 買權}'
+        terms:
+          - { from: [1], to: [1], why: normal-cdf,
+              ask: "N(d1) 的 d1 是怎麼標準化出來的？利率隨機也一樣嗎？",
+              apply: "$\\Pr^R(S_{1,T}>K)$：取 $\\ln$、代入 $R$ 下 $\\ln S_{1,T}$ 的分配（均值多了 $\\frac12$ 倍變異數），標準化，步驟同 l3-i：\n\n$$\\Pr^R(S_{1,T}>K)=N\\Big(\\frac{\\ln\\frac{S_{1,t}}{KP(t,T)}+\\frac12\\sigma^2\\tau}{\\sigma\\sqrt\\tau}\\Big)=N(d_1)$$\n\n$\\ln\\frac{S_{1,t}}{KP(t,T)}$ 裡 $KP(t,T)$ 是履約價的現值，因為在 $Q^T$ 下的遠期價格是 $S_{1,t}/P(t,T)$，跟 $K$ 比。利率隨機時 $\\sigma^2\\tau$ 要理解成 $\\ln\\frac{S_1}{\\text{債券}}$ 的總變異數（見這一步 narration）；我在 Ho-Lee 模型下驗過。" }
+          - { from: [2], to: [2], why: normal-cdf,
+              ask: "d2 = d1 − σ√τ 怎麼來的？",
+              apply: "$Q^T$ 下，$\\ln\\frac{S_{1,T}}{K}$ 的漂移跟 $R$ 下差一個 $\\sigma^2\\tau$（跟 l3-p 的 $-\\frac12$、$+\\frac12$ 同樣的原因），所以標準化後的上限是：\n\n$$\\frac{\\ln\\frac{S_{1,t}}{KP(t,T)}-\\frac12\\sigma^2\\tau}{\\sigma\\sqrt\\tau}=d_1-\\frac{\\sigma^2\\tau}{\\sigma\\sqrt\\tau}=d_1-\\sigma\\sqrt\\tau=d_2$$\n\n機率是 $N(d_2)$。" }
+          - { from: [2], to: [2], why: black-scholes-formula,
+              ask: "債券價格怎麼讓公式回到 Black-Scholes？",
+              apply: "令 $P(t,T)=e^{-r\\tau}$（利率固定），債券價格沒有波動：$\\sigma_p=0$，所以 $\\sigma^2=\\sigma_1^2+\\sigma_p^2-2\\rho\\sigma_1\\sigma_p=\\sigma_1^2$。代入：\n\n$$w(t)=S_{1,t}N(d_1)-Ke^{-r\\tau}N(d_2),\\quad d_1=\\frac{\\ln\\frac{S_{1,t}}{K}+\\big(r+\\frac12\\sigma_1^2\\big)\\tau}{\\sigma_1\\sqrt\\tau}$$\n\n這跟 l5-a 的結果一樣，是 Black-Scholes 買權，說明推廣的公式包含它。" }
+        narration: "標準化以後，兩個機率是 N d 一 和 N d 二，d 二是 d 一減 σ 根號 τ。如果債券價格就是 e 的負 r τ，利率固定，這個公式又回到 Black-Scholes 買權。簡報 p.27 第二個 N 裡面寫成 S 二 和 σ 二，是沒有改乾淨，應該是 K 乘 P 和 σ p。另外，簡報把 σ p 當常數，但債券到期價格一定是一，債券的波動會越來越小，所以 σ 平方乘 τ 在這裡要讀成 ln S 一比債券的總變異數。我用 Ho-Lee 利率模型驗算過這個讀法。"
+        added: true   # 解讀 σ_p 的部分是我加的，驗算見 verify/ch10_lecture.py 第 9 項
+
+  - id: l6
+    title: "4 互換選擇權之延伸：賣權與買賣權平價"
+    source_pages: [28, 29, 30, 31, 32, 33, 34]
+    steps:
+      - id: l6-a
+        title: 賣權的價值
+        from: '\fa{1}{\max\{S_{2,T}-S_{1,T},\ 0\}}'
+        to: 'w_p(t)=\fb{1}{S_{2,t}N(-d_2)}-\fb{2}{S_{1,t}N(-d_1)}'
+        terms:
+          - { from: [1], to: [1, 2], why: put-option-payoff,
+              ask: "賣權價值為什麼是 S2·N(−d2) − S1·N(−d1)？",
+              apply: "賣權收益 $\\max\\{S_{2,T}-S_{1,T},0\\}=(S_{2,T}-S_{1,T})1_{\\{S_{2,T}>S_{1,T}\\}}$（同 l3-e），價值：\n\n$$w_p=E^Q[e^{-r\\tau}S_{2,T}1_B]-E^Q[e^{-r\\tau}S_{1,T}1_B],\\quad B=\\{S_{2,T}>S_{1,T}\\}$$\n\n第一項換到 $R_2$，第二項換到 $R_1$（同 l3-g、l3-j），得 $S_{2,t}\\Pr^{R_2}(B)-S_{1,t}\\Pr^{R_1}(B)$。\n\n$S_2$ 項在 $R_2$ 下，$S_1$ 項在 $R_1$ 下。因此跟買權相比，兩項的角色對調，符號相反。" }
+          - { from: [1], to: [1, 2], why: normal-cdf,
+              ask: "N(−d2)、N(−d1) 的負號怎麼來？",
+              apply: "事件 $B=\\{S_2>S_1\\}$ 是買權事件 $A=\\{S_1>S_2\\}$ 的補集（平手機率為 0）。$\\Pr(B)=1-\\Pr(A)$：\n\n$$\\Pr^{R_2}(B)=1-N(d_2)=N(-d_2),\\qquad\\Pr^{R_1}(B)=1-N(d_1)=N(-d_1)$$\n\n最後一步用 $N$ 的對稱性 $1-N(x)=N(-x)$。所以 $S_2$ 配 $N(-d_2)$，$S_1$ 配 $N(-d_1)$。" }
+        narration: "賣權是標的 S 一、履約價 S 二的賣權，到期持有人放棄 S 一，換到 S 二，收益是 S 二減 S 一，跟零取大值。價值是 S 二乘 N 負 d 二，減 S 一乘 N 負 d 一。d 一和 d 二跟買權用的一樣。"
+
+      - id: l6-b
+        title: 賣權的證明：S₁、S₂ 對調
+        from: '\fa{1}{d_1^{\text{對調}}=\dfrac{\ln\frac{S_2}{S_1}+\frac12\sigma^2\tau}{\sigma\sqrt\tau}},\quad \fa{2}{d_2^{\text{對調}}=d_1^{\text{對調}}-\sigma\sqrt\tau}'
+        to: 'w_p=S_2N(d_1^{\text{對調}})-S_1N(d_2^{\text{對調}})\ \text{ 而 }\ \fb{1}{d_1^{\text{對調}}=-d_2},\ \ \fb{2}{d_2^{\text{對調}}=-d_1}'
+        terms:
+          - { from: [1], to: [1], why: log-and-exp,
+              ask: "對調以後 d1 為什麼變成 −d2？",
+              apply: "對調後的 $d_1$ 把 $\\frac{S_1}{S_2}$ 換成 $\\frac{S_2}{S_1}$：\n\n$$d_1^{\\text{對調}}=\\frac{\\ln\\frac{S_2}{S_1}+\\frac12\\sigma^2\\tau}{\\sigma\\sqrt\\tau}=\\frac{-\\ln\\frac{S_1}{S_2}+\\frac12\\sigma^2\\tau}{\\sigma\\sqrt\\tau}=-\\frac{\\ln\\frac{S_1}{S_2}-\\frac12\\sigma^2\\tau}{\\sigma\\sqrt\\tau}$$\n\n原來的 $d_2=d_1-\\sigma\\sqrt\\tau=\\frac{\\ln\\frac{S_1}{S_2}-\\frac12\\sigma^2\\tau}{\\sigma\\sqrt\\tau}$，所以 $d_1^{\\text{對調}}=-d_2$。$\\sigma^2=\\sigma_1^2+\\sigma_2^2-2\\rho\\sigma_1\\sigma_2$ 對 $1\\leftrightarrow2$ 對稱，不受對調影響。" }
+          - { from: [2], to: [2], why: log-and-exp,
+              ask: "對調以後 d2 為什麼是 −d1？",
+              apply: "按定義 $d_2^{\\text{對調}}=d_1^{\\text{對調}}-\\sigma\\sqrt\\tau$，代入上一個結果：\n\n$$d_2^{\\text{對調}}=-d_2-\\sigma\\sqrt\\tau=-(d_1-\\sigma\\sqrt\\tau)-\\sigma\\sqrt\\tau=-d_1$$\n\n回到賣權公式：$w_p=S_2N(d_1^{\\text{對調}})-S_1N(d_2^{\\text{對調}})=S_2N(-d_2)-S_1N(-d_1)$，跟 l6-a 的結果一致。" }
+        narration: "簡報 p.29 到 p.32，把 Itô、Girsanov 和機率的做法，對賣權重做一次。其實只要把買權公式裡的 S 一和 S 二對調。對調以後的 d 一，是 ln S 二比 S 一 加二分之一 σ 平方 τ，除以 σ 根號 τ，剛好是原來 d 二的負數。對調以後的 d 二，是原來 d 一的負數。代回去就是 p.33 的結果。"
+        added: true   # 簡報用同樣的長推導重做；這裡改用對調說明，結果相同
+
+      - id: l6-c
+        title: 買賣權平價
+        from: '\fa{1}{\text{投資組合 1：買權 }w_c\text{ 加一單位 }S_2},\quad \fa{2}{\text{投資組合 2：賣權 }w_p\text{ 加一單位 }S_1}'
+        to: '\fb{1}{\text{兩個組合到期都是 }\max\{S_{1,T},S_{2,T}\}},\quad w_c+S_{2,t}=w_p+S_{1,t}'
+        terms:
+          - { from: [1, 2], to: [1], why: put-call-parity,
+              ask: "怎麼看出兩個組合到期的收益一樣？",
+              apply: "分兩種情況逐一算（到期時 $w_c=\\max\\{S_1-S_2,0\\}$，$w_p=\\max\\{S_2-S_1,0\\}$）：\n\n$$\\begin{array}{c|cc}&S_{1,T}>S_{2,T}&S_{1,T}\\le S_{2,T}\\\\\\hline\\text{組合 1: }w_c+S_2&(S_1-S_2)+S_2=S_1&0+S_2=S_2\\\\\\text{組合 2: }w_p+S_1&0+S_1=S_1&(S_2-S_1)+S_1=S_2\\end{array}$$\n\n兩個組合在兩種情況下都相同，都是 $\\max\\{S_{1,T},S_{2,T}\\}$。" }
+          - { from: [1, 2], to: [1], why: no-arbitrage,
+              ask: "到期收益一樣，為什麼現在的價值也一樣？",
+              apply: "無套利原理：兩個到期收益在每一個情況都一樣的組合，現在價格必須相同。假設不同，例如組合 1 較貴：賣出組合 1，買進組合 2，現在淨收到差額，到期兩邊收益互相抵消，淨付出 0，這就是無風險套利。\n\n所以 $w_c+S_{2,t}=w_p+S_{1,t}$。這個等式對 $S_1$ 和 $S_2$ 對稱，可以檢驗：代入 l6-a 與 l3-a 的公式，$S_1N(d_1)-S_2N(d_2)+S_2=S_2N(-d_2)-S_1N(-d_1)+S_1$ 成立（利用 $N(x)+N(-x)=1$）。" }
+        narration: "買權加一單位 S 二：S 一大於 S 二時是 S 一減 S 二加 S 二，等於 S 一，不然是零加 S 二，等於 S 二。賣權加一單位 S 一，結果一樣。兩個組合到期的收益完全相同，沒有套利的話，現在的價值也相同，所以 w c 加 S 二 等於 w p 加 S 一。簡報 p.34 最後一行寫成兩邊都減，符號寫反了。"

@@ -1,0 +1,16 @@
+id: dz-squared-dt
+title: "(dz)² = dt"
+level: 研究所
+summary: "Wiener 過程增量的平方，在極限下等於時間增量，不是零。"
+keywords: ["(dz)^2 = dt", "Wiener process quadratic variation", "二次變異", "Brownian motion"]
+body: |
+  Wiener 過程的增量 $dz = \varepsilon\sqrt{dt}$，其中 $\varepsilon \sim N(0,1)$。平方後取期望值：
+
+  $$E[(dz)^2] = E[\varepsilon^2]\,dt = dt$$
+
+  $(dz)^2$ 的變異數只有 $dt^2$ 等級，比 $dt$ 小得多，所以在 $dt \to 0$ 時可以直接寫成 $(dz)^2 = dt$。
+
+  同一個推理可以得到：$dt\,dz \to 0$、$(dt)^2 \to 0$。
+  所以一般微積分裡「二階小量可以忽略」的做法，遇到 $dz$ 就不能照搬。
+links:
+  - variance

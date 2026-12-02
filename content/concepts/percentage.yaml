@@ -1,0 +1,13 @@
+id: percentage
+title: "百分比與比例"
+level: 國中
+summary: "比例 α = 0.4 就是 40%，拿一個東西的 α 倍，等於取它的 40%。"
+keywords: ["百分比", "percentage", "proportion", "ratio"]
+body: |
+  比例 $\alpha$ 乘上一個金額，得到這個金額的 $\alpha$ 倍：
+
+  $$\alpha = 0.4 \;\Rightarrow\; \alpha \times 100 = 40$$
+
+  例：收益是 50 元，參與率 $\alpha = 0.4$，拿到 $0.4\times 50 = 20$ 元。
+  $\alpha = 1$ 是全拿，$\alpha = 0$ 是什麼都沒有。
+links: []

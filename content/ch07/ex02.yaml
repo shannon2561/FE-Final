@@ -1,0 +1,88 @@
+id: ch07-ex02
+chapter: ch07
+source: "07 Martingale定價理論.pdf p.16 習題2（配合 p.15、p.19、p.21–22）"
+title: 測度由 Q 轉成 Q̃ 的用意
+problem: |
+  測度由 $Q$ 測度轉換成 $\tilde Q$ 測度，有何用意？
+  （簡報沒有給答案。這裡用買權公式裡最難算的那一項 $E_1$ 當例子說明。）
+answer: 'E^{Q}\!\left[\dfrac{d\tilde Q}{dQ}\,1_{\{A\}}\right]=\Pr{}^{\tilde Q}(A)\quad\Rightarrow\quad E_1=S_t\,\Pr{}^{R}\!\left(S_T>K\mid\mathcal F_t\right)'
+
+steps:
+  - id: s1
+    title: 在 Q 下，E₁ 同時有 S_T 和指示函數
+    from: '\fa{1}{E_1=e^{-r\tau}\,E^{Q}\!\left[S_T\cdot 1_{\{S_T>K\}}\,\Big|\,\mathcal F_t\right]},\quad \tau=T-t'
+    to: '\fb{1}{S_T\text{ 是隨機的}},\quad \fb{2}{1_{\{S_T>K\}}\text{ 也是隨機的}}'
+    terms:
+      - { from: [1], to: [1], why: conditional-expectation,
+          ask: "$E_1$ 的期望為什麼不好直接算？",
+          apply: "$E_1=e^{-r\\tau}E^Q\\!\\left[S_T\\cdot1_{\\{S_T>K\\}}\\mid\\mathcal F_t\\right]$ 的期望裡，$S_T$ 是 $t$ 時刻還不知道的隨機變數，要用分布的資訊積分。" }
+      - { from: [1], to: [2], why: indicator-function,
+          ask: "指示函數也是隨機的，為什麼這讓問題變難？",
+          apply: "$1_{\\{S_T>K\\}}$ 只取 0 或 1，由 $S_T$ 是否超過 $K$ 決定。$S_T$ 和 $1_{\\{S_T>K\\}}$ 依賴同一個 $\\Delta w$，兩者相關，不能拆成 $E[S_T]\\cdot E[1]$。要算的是乘積的期望 $E[S_T1]$，也就是 $\\int_K^\\infty s\\,f(s)\\,ds$ 這類帶截斷的積分，直接算很麻煩，下面幾步用換測度把它化簡。" }
+    narration: "買權公式分成兩半。第一半是 E 一，期望值裡面有兩個會動的東西，一個是到期股價，一個是股價有沒有高過履約價。兩個擠在一起，不好直接算。"
+
+  - id: s2
+    title: 把 S_T 拆成確定的部分乘上一個密度
+    from: '\fa{1}{S_T}=S_t\,e^{(r-\frac12\sigma^2)\tau+\sigma\Delta w^{Q}}'
+    to: '\fb{1}{S_t\,e^{r\tau}}\cdot\fb{2}{e^{-\frac12\sigma^2\tau+\sigma\Delta w^{Q}}}'
+    terms:
+      - { from: [1], to: [1, 2], why: exponent-rules,
+          ask: "$S_T$ 怎麼拆成確定的部分乘上隨機的部分？",
+          apply: "$S_T=S_te^{(r-\\frac12\\sigma^2)\\tau+\\sigma\\Delta w^Q}$，指數 $(r-\\frac12\\sigma^2)\\tau=r\\tau-\\frac12\\sigma^2\\tau$。同底相乘指數相加的反向：\n\n$$e^{(r-\\frac12\\sigma^2)\\tau+\\sigma\\Delta w}=e^{r\\tau}\\cdot e^{-\\frac12\\sigma^2\\tau+\\sigma\\Delta w}$$\n\n$S_te^{r\\tau}$ 在 $t$ 時已知，是新式第 1 項；$e^{-\\frac12\\sigma^2\\tau+\\sigma\\Delta w}$ 含 $\\Delta w$，是第 2 項。" }
+      - { from: [1], to: [2], why: gbm-solution,
+          ask: "這個 $S_T$ 的式子是從哪裡來的？",
+          apply: "它是幾何布朗運動 $dS=rS\\,dt+\\sigma S\\,dw^Q$（$Q$ 下漂移 $r$）的解：$S_T=S_t\\exp\\!\\left[(r-\\frac12\\sigma^2)\\tau+\\sigma\\Delta w^Q\\right]$，$\\Delta w^Q=w^Q_T-w^Q_t$。$-\\frac12\\sigma^2$ 是 Itô 修正（$d\\ln S=(r-\\frac12\\sigma^2)dt+\\sigma\\,dw$）。" }
+    narration: "股價的解可以拆成兩塊。前面是 S t 乘 e 的 r 套次方，這是確定的。後面是 e 的負二分之一西格瑪平方套，加上西格瑪乘布朗運動增量，這個會動。"
+
+  - id: s3
+    title: 後面那塊正好是 Radon-Nikodym 導數
+    from: '\fa{1}{e^{-\frac12\sigma^2\tau+\sigma\Delta w^{Q}}}'
+    to: '\fb{1}{\dfrac{dR}{dQ}}=e^{\int\beta\,dw^{Q}-\frac12\int\beta^2dt}\Big|_{\beta=\sigma}'
+    terms:
+      - { from: [1], to: [1], why: girsanov-theorem,
+          ask: "這一塊為什麼剛好是 Girsanov 的密度？",
+          apply: "Girsanov 密度是 $e^{\\int\\beta\\,dw-\\frac12\\int\\beta^2dt}$。在區間 $[t,T]$ 取 $\\beta=\\sigma$（常數）：$\\int_t^T\\sigma\\,dw=\\sigma\\Delta w$、$\\frac12\\int_t^T\\sigma^2dt=\\frac12\\sigma^2\\tau$，密度是 $e^{\\sigma\\Delta w-\\frac12\\sigma^2\\tau}$，與 $e^{-\\frac12\\sigma^2\\tau+\\sigma\\Delta w}$ 逐項相同。" }
+      - { from: [1], to: [1], why: radon-nikodym,
+          ask: "為什麼可以把它當成 $\\frac{dR}{dQ}$？$\\beta=\\sigma$ 是什麼意思？",
+          apply: "密度 $\\xi=e^{\\int\\beta\\,dw-\\frac12\\int\\beta^2dt}$ 滿足 $E^Q[\\xi]=1$，所以對任何 $\\beta$ 都定義了一個新測度 $\\tilde Q$。這裡選 $\\beta=\\sigma$，把新測度命名為 $R$，$\\frac{dR}{dQ}=e^{\\sigma\\Delta w-\\frac12\\sigma^2\\tau}$。$\\beta$ 控制新測度的布朗運動漂移多少（$dw^Q=dw^R+\\beta\\,dt$），$\\beta=\\sigma$ 代表漂移 $\\sigma\\,dt$，使股價的對數漂移增加 $\\sigma^2$。" }
+    narration: "這一塊跟 Girsanov 定理裡的密度長得一模一樣，只要讓貝它等於西格瑪。我們把這個新的測度叫 R。"
+
+  - id: s4
+    title: 密度吸收進測度，期望值變成機率
+    from: '\fa{1}{E^{Q}\!\left[\dfrac{dR}{dQ}\cdot 1_{\{S_T>K\}}\,\Big|\,\mathcal F_t\right]}'
+    to: '\fb{1}{\Pr{}^{R}\!\left(S_T>K\mid\mathcal F_t\right)}'
+    terms:
+      - { from: [1], to: [1], why: change-of-measure,
+          ask: "為什麼密度乘指示函數的期望，等於新測度下的機率？",
+          apply: "這是 l3-c、l3-d 的結果。$\\frac{dR}{dQ}$ 是密度，期望 $E^Q\\!\\left[\\frac{dR}{dQ}\\cdot1_A\\right]=\\int\\frac{dR}{dQ}1_A\\,dQ$，積分裡 $\\frac{dR}{dQ}dQ=dR$，變成 $\\int1_A\\,dR=R(A)$。取 $A=\\{S_T>K\\}$，就得到 $\\Pr^R(S_T>K\\mid\\mathcal F_t)$。測度變了，事件沒變。" }
+      - { from: [1], to: [1], why: indicator-function,
+          ask: "指示函數在這裡扮演什麼角色？",
+          apply: "指示函數 $1_A$ 在 $A$ 上是 1、在 $A^C$ 上是 0，所以 $\\int1_A\\,dR=1\\cdot R(A)+0\\cdot R(A^C)=R(A)$。如果沒有它，積分是對整個空間，結果是 $R(\\Omega)=1$；有了它，積分只留下事件 $A$ 的機率。這讓難算的期望變成只需要算一個機率。" }
+    narration: "Q 測度下，密度乘上指示函數的期望值，等於 R 測度下事件發生的機率。難算的期望值，變成只要算一個機率。"
+
+  - id: s5
+    title: E₁ 化簡成 S_t 乘機率
+    from: 'E_1=e^{-r\tau}\,\fa{1}{S_te^{r\tau}}\,\fa{2}{\Pr{}^{R}\!\left(S_T>K\mid\mathcal F_t\right)}'
+    to: 'E_1=\fb{1}{S_t\,\Pr{}^{R}\!\left(S_T>K\mid\mathcal F_t\right)}'
+    terms:
+      - { from: [1], to: [1], why: exponent-rules,
+          ask: "$e^{-r\\tau}$ 和 $e^{r\\tau}$ 為什麼互相抵消？",
+          apply: "$E_1=e^{-r\\tau}\\cdot S_te^{r\\tau}\\cdot\\Pr^R(\\cdots)$。同底相乘指數相加：$e^{-r\\tau}\\cdot e^{r\\tau}=e^{-r\\tau+r\\tau}=e^0=1$。折現與複利成長相反，抵消後 $S_t$ 的係數是 1。" }
+      - { from: [2], to: [1], why: cancel-common-factor,
+          ask: "所以 $E_1$ 為什麼只剩 $S_t$ 乘機率？",
+          apply: "抵消後沒有任何與 $S_T$ 有關的隨機因子：$S_te^{r\\tau}$ 在 $t$ 時已知，提到期望外；期望裡剩下的 $e^{-\\frac12\\sigma^2\\tau+\\sigma\\Delta w}1_{\\{S_T>K\\}}$ 在 s4 已被換成 $\\Pr^R(S_T>K\\mid\\mathcal F_t)$。所以 $E_1=S_t\\cdot\\Pr^R(S_T>K\\mid\\mathcal F_t)$。" }
+    narration: "前面 e 的負 r 套次方，跟 S t 乘 e 的 r 套次方相乘，兩個指數互相抵消，只剩 S t。所以 E 一就是 S t 乘上一個 R 測度下的機率。"
+
+  - id: s6
+    title: 另一個用意：改變布朗運動的漂移
+    from: 'dw^{Q}_t=dw^{\tilde Q}_t+\fa{1}{\beta_t\,dt},\quad \dfrac{dS_t}{S_t}=r\,dt+\sigma\,dw^{Q}_t'
+    to: '\dfrac{dS_t}{S_t}=\fb{1}{(r+\sigma\beta_t)\,dt}+\sigma\,dw^{\tilde Q}_t'
+    terms:
+      - { from: [1], to: [1], why: substitution,
+          ask: "為什麼可以把 $dw^Q$ 換成 $dw^{\\tilde Q}+\\beta_t\\,dt$？",
+          apply: "這是 Girsanov 定理的結論（l3-b）：新測度下，原來的布朗運動 $w^Q$ 多出漂移 $\\beta_t\\,dt$。因為 $dw^Q$ 本身是 $\\tilde Q$ 下「布朗運動加漂移」。用這個恆等式把 $dS_t/S_t=r\\,dt+\\sigma\\,dw^Q$ 中的 $dw^Q$ 替換：$r\\,dt+\\sigma(dw^{\\tilde Q}+\\beta_t\\,dt)$。" }
+      - { from: [1], to: [1], why: combine-terms,
+          ask: "漂移項怎麼合併成 $(r+\\sigma\\beta_t)dt$？",
+          apply: "展開 $\\sigma(dw^{\\tilde Q}+\\beta_t\\,dt)=\\sigma\\,dw^{\\tilde Q}+\\sigma\\beta_t\\,dt$。$dt$ 的係數是 $r$ 與 $\\sigma\\beta_t$，相加：\n\n$$r\\,dt+\\sigma\\beta_t\\,dt+\\sigma\\,dw^{\\tilde Q}=(r+\\sigma\\beta_t)\\,dt+\\sigma\\,dw^{\\tilde Q}$$\n\n$\\beta_t$ 是自由選擇的，所以新測度下股價的漂移可以調整。簡報習題 2 沒有答案，這一步是補充。" }
+    narration: "轉換測度還有另一個作用：布朗運動的漂移可以自己選。貝它選多少，股價的漂移就變成 r 加西格瑪乘貝它。選得好，式子就變簡單。"
+    added: true   # 簡報 p.16 習題2沒有答案，這一步是補充

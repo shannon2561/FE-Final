@@ -1,0 +1,19 @@
+id: black-model
+title: "Black 模型（期貨選擇權）"
+level: 研究所
+summary: "標的是期貨價格 F：C = e^(−rτ)[F·N(d₁) − K·N(d₂)]，d₁ = (ln(F/K) + ½σ²τ)/(σ√τ)。"
+keywords: ["Black model", "Black 76", "options on futures", "期貨選擇權"]
+body: |
+  $$C_t = e^{-r\tau}\big[F_tN(d_1) - K\,N(d_2)\big],\qquad d_1 = \frac{\ln\frac{F_t}{K}+\tfrac12\sigma^2\tau}{\sigma\sqrt\tau},\ d_2 = d_1-\sigma\sqrt\tau$$
+
+  對應的 PDE 沒有一次微分項：
+
+  $$rC = C_t + \tfrac12\sigma^2F^2C_{FF}$$
+
+  因為期貨進場不用付錢，把期貨當成一檔「股息殖利率剛好等於 $r$」的股票，$r-q=0$，Merton 公式裡的漂移項就消失了。
+
+  另一個看法：$F_t$ 在 $Q$ 下沒有漂移（$F_t$ 是 martingale），所以 $C_t = e^{-r\tau}E^Q[(F_T-K)^+]$。
+links:
+  - merton-dividend-model
+  - futures-contract
+  - black-scholes-formula

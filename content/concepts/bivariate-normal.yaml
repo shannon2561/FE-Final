@@ -1,0 +1,19 @@
+id: bivariate-normal
+title: "二元常態分配"
+level: 大學
+summary: "兩個各自服從常態、又有相關係數 ρ 的隨機變數一起的分配；ρ 決定兩者一起動的程度。"
+keywords: ["bivariate normal distribution", "multivariate normal", "二元常態分配", "多元常態分配"]
+body: |
+  兩個標準常態 $\varepsilon_1,\varepsilon_2$，相關係數 $\rho$，聯合密度是
+
+  $$f(\varepsilon_1,\varepsilon_2)=\frac{1}{2\pi\sqrt{1-\rho^2}}\exp\!\left(-\frac{\varepsilon_1^2-2\rho\varepsilon_1\varepsilon_2+\varepsilon_2^2}{2(1-\rho^2)}\right)$$
+
+  $\rho=0$ 時分子變成 $\varepsilon_1^2+\varepsilon_2^2$，密度可以拆成兩個單變數密度相乘，也就是互相獨立。
+  $\rho\ne0$ 時，等高線是斜的橢圓。
+
+  做模擬時常用的造法：取兩個獨立標準常態 $Z_1,W$，令 $\varepsilon_1=Z_1$、$\varepsilon_2=\rho Z_1+\sqrt{1-\rho^2}\,W$，就得到相關係數為 $\rho$ 的一組。
+  $k$ 個變數時，用平均向量 $\mu$ 和共變異數矩陣 $\Sigma$ 描述，記作 $N_k(\mu,\Sigma)$。
+links:
+  - normal-density
+  - covariance-correlation
+  - probability-density

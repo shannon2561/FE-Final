@@ -1,0 +1,13 @@
+id: square-root
+title: "平方根"
+level: 國中
+summary: "平方以後等於 a 的那個正數，寫成 √a。"
+keywords: ["平方根", "square root", "radical"]
+body: |
+  $\sqrt{9} = 3$，因為 $3^2 = 9$。兩個平方根相乘可以合併：
+
+  $$\sqrt{a}\cdot\sqrt{b} = \sqrt{ab}$$
+
+  例：$\sqrt{2}\cdot\sqrt{8} = \sqrt{16} = 4$。
+  $\sqrt{x}$ 的分母寫成 $\dfrac{1}{\sqrt{x}} = x^{-1/2}$，跟指數律一致。
+links: []

@@ -1,0 +1,19 @@
+id: rainbow-option
+title: "彩虹選擇權"
+level: 研究所
+summary: "收益取決於好幾個資產的選擇權；最常見的是取 n 個資產中最大或最小的那一個，再跟履約價比。"
+keywords: ["rainbow option", "彩虹選擇權", "best-of / worst-of option", "max and min options"]
+body: |
+  $$C^{\max}_T = \max\{\max(S_{1,T},\dots,S_{n,T}) - K,\ 0\},\qquad
+  C^{\min}_T = \max\{\min(S_{1,T},\dots,S_{n,T}) - K,\ 0\}$$
+
+  - 極大值買權：n 個資產裡最好的那個，比履約價高才有收益（best-of）
+  - 極小值買權：n 個資產裡最差的那個，還要比履約價高才有收益（worst-of）
+
+  一般選擇權只看一個資產，彩虹選擇權看好幾個，所以資產之間的相關係數會直接影響價格。
+  取最大值的選擇權比單一買權貴，取最小值的比較便宜。
+links:
+  - option-contract
+  - call-option-payoff
+  - max-function
+  - min-function

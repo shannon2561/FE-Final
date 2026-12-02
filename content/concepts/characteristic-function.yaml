@@ -1,0 +1,18 @@
+id: characteristic-function
+title: "特徵函數"
+level: 研究所
+summary: "隨機變數 X 的 E[e^(iλX)]，和機率密度互為傅立葉轉換，唯一決定分配。"
+keywords: ["characteristic function", "特徵函數", "moment generating function", "Lévy inversion"]
+body: |
+  $$\varphi_X(\lambda) = E\big[e^{i\lambda X}\big] = \int_{-\infty}^{\infty}e^{i\lambda x}\,p(x)\,dx$$
+
+  它就是密度 $p(x)$ 的傅立葉轉換，只是少了 $1/\sqrt{2\pi}$。常態分配 $N(\mu,\sigma^2)$ 的特徵函數是
+
+  $$\varphi(\lambda) = e^{i\mu\lambda - \frac12\sigma^2\lambda^2}$$
+
+  特徵函數一定存在（因為 $|e^{i\lambda X}| = 1$），而且相同特徵函數代表相同分配。所以知道特徵函數，就能用逆轉換把密度找回來。
+  兩個獨立變數相加，特徵函數相乘，這讓它在定價（例如 Heston 模型）裡很好用。
+links:
+  - fourier-transform
+  - probability-density
+  - expectation-linearity

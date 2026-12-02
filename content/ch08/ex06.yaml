@@ -1,0 +1,57 @@
+# 公式裡的項用 \fa{n}{…}（原式第 n 項）和 \fb{n}{…}（新式第 n 項）標出來。
+# from/to 用單引號，反斜線不用加倍。
+# 記號：τ = T - t；e = e^{-rτ}；d_{1,K}、d_{2,K}、d_{1,H}、d_{2,H} 是履約價換成 K 或 H 的 d_1、d_2；n 是標準常態密度。
+# 簡報有兩頁都標「習題 6」（p.52 變化類型權證之一、p.59 之二），這裡編成 ex06 和 ex07。
+id: ch08-ex06
+chapter: ch08
+source: "08 降低權利金之權證創新及評價.pdf p.52 習題6（配合 p.47、p.48）"
+title: 變化類型權證之一的 ρ 和 θ
+problem: |
+  到期收益為：$S_T\le K$ 時 $0$；$K<S_T\le H$ 時 $S_T-K$；$S_T>H$ 時 $\alpha(S_T-K)$。價值為
+  $C_t=\big[S_tN(d_{1,K})-Ke^{-r\tau}N(d_{2,K})\big]-(1-\alpha)\big[S_tN(d_{1,H})-Ke^{-r\tau}N(d_{2,H})\big]$。
+  求 $\rho=\dfrac{\partial C_t}{\partial r}$ 和 $\theta=\dfrac{\partial C_t}{\partial t}$。
+answer: '\begin{aligned}\rho&=K\tau e^{-r\tau}N(d_{2,K})-(1-\alpha)\left[K\tau e^{-r\tau}N(d_{2,H})+(H-K)\tfrac{\sqrt\tau}{\sigma}e^{-r\tau}n(d_{2,H})\right]\\[2pt]\theta&=\left[-\tfrac{\sigma S_t}{2\sqrt\tau}n(d_{1,K})-rKe^{-r\tau}N(d_{2,K})\right]-(1-\alpha)\left\{e^{-r\tau}n(d_{2,H})\left[(H-K)m_H-\tfrac{H\sigma}{2\sqrt\tau}\right]-rKe^{-r\tau}N(d_{2,H})\right\}\end{aligned}'
+
+steps:
+  - id: s1
+    title: 報酬拆成一個買權減 (1−α) 個抵付型買權
+    from: '\fa{1}{C_T=\begin{cases}0&S_T\le K\\S_T-K&K<S_T\le H\\\alpha(S_T-K)&S_T>H\end{cases}}'
+    to: '\fb{1}{(S_T-K)^+}-\fb{2}{(1-\alpha)(S_T-K)\,1_{\{S_T>H\}}}'
+    terms:
+      - { from: [1], to: [1, 2], why: payoff-decomposition,
+          ask: "為什麼拆成一般買權減 (1−α) 倍抵付型？怎麼檢查拆對了？",
+          apply: "逐區域比較目標報酬與 $(S_T-K)^+-(1-\\alpha)(S_T-K)1_{\\{S_T>H\\}}$：\n\n- $S_T\\le K$：$0-0=0$。\n- $K<S_T\\le H$：$(S_T-K)-0=S_T-K$。\n- $S_T>H$：$(S_T-K)-(1-\\alpha)(S_T-K)=\\alpha(S_T-K)$。\n\n三段都與原式一致。拆的依據是 $S_T>H$ 時斜率從 1 掉到 $\\alpha$，掉的部分 $(1-\\alpha)(S_T-K)$ 只在 $S_T>H$ 才出現，正好是抵付型買權報酬的 $(1-\\alpha)$ 倍。" }
+    narration: "這個合約在 K 到 H 之間，跟一般買權一樣。股價超過 H 的時候，斜率從 1 掉到 α，所以要扣掉 1 減 α 倍的 S T 減 K。這一塊只有在股價高過 H 才有，剛好是抵付型買權。報酬在 H 這一點會往下跳一段，高度是 1 減 α 乘 H 減 K，這一段已經包含在抵付型買權裡，所以不用另外加數據選擇權。"
+
+  - id: s2
+    title: 價值
+    from: '\fa{1}{(S_T-K)^+},\quad \fa{2}{(S_T-K)\,1_{\{S_T>H\}}}'
+    to: '\fb{1}{c(K)=S_tN(d_{1,K})-Ke^{-r\tau}N(d_{2,K})},\quad \fb{2}{dc(K,H)=S_tN(d_{1,H})-Ke^{-r\tau}N(d_{2,H})}'
+    terms:
+      - { from: [1], to: [1], why: black-scholes-formula,
+          ask: "一般買權那一塊為什麼直接是 Black-Scholes？",
+          apply: "$(S_T-K)^+$ 就是標準歐式買權報酬，沒有額外條件。價值是 Black-Scholes 公式：\n\n$$c(K)=S_tN(d_{1,K})-Ke^{-r\\tau}N(d_{2,K}),$$\n\n$d_{1,K},d_{2,K}$ 以 $K$ 計，是新式第 1 項。" }
+      - { from: [2], to: [2], why: black-scholes-formula,
+          ask: "抵付型那一塊的 d 為什麼用 H，K 卻留在 e 前面？",
+          apply: "$(S_T-K)1_{\\{S_T>H\\}}$ 的事件門檻是 $H$，所以整理 $S_T>H$ 為 $Z$ 的不等式時 $d$ 用 $H$；報酬公式中的常數是 $K$，所以 $Ke^{-r\\tau}$ 用 $K$（l4-2-b 的推導）：\n\n$$dc(K,H)=S_tN(d_{1,H})-Ke^{-r\\tau}N(d_{2,H}).$$\n\n總價值是一般買權減 $(1-\\alpha)$ 倍這個抵付型買權，是 $C_t=c(K)-(1-\\alpha)dc(K,H)$。" }
+    narration: "第一塊是一般買權，用 Black-Scholes 公式。第二塊是抵付型買權，價值也是 S 乘 N d 1，減 K 乘折現乘 N d 2，只是 d 裡面的履約價換成 H。所以總價值是一般買權，減掉 1 減 α 倍的抵付型買權。"
+
+  - id: s3
+    title: ρ：套用習題 1 和習題 5 的結果
+    from: '\fa{1}{\rho_{c(K)}=K\tau e^{-r\tau}N(d_{2,K})},\quad \fa{2}{\rho_{dc}=K\tau e^{-r\tau}N(d_{2,H})+(H-K)\dfrac{\sqrt\tau}{\sigma}e^{-r\tau}n(d_{2,H})}'
+    to: '\fb{1}{\rho=\rho_{c(K)}-(1-\alpha)\,\rho_{dc}}'
+    terms:
+      - { from: [1, 2], to: [1], why: expectation-linearity,
+          ask: "為什麼 ρ 能直接用習題 1 和習題 5 的結果，不用重算？",
+          apply: "$C_t=c(K)-(1-\\alpha)\\,dc(K,H)$，$1-\\alpha$ 是常數，對 $r$ 的微分線性：\n\n$$\\rho=\\frac{\\partial c(K)}{\\partial r}-(1-\\alpha)\\frac{\\partial\\,dc(K,H)}{\\partial r}.$$\n\n$\\dfrac{\\partial c(K)}{\\partial r}$ 是 ex01 單一買權的結果 $K\\tau e^{-r\\tau}N(d_{2,K})$（$n$ 項互相抵消）。$\\dfrac{\\partial\\,dc}{\\partial r}$ 是 ex05 的結果（$n$ 項不抵消，剩 $H-K$）。兩個都已經推導過，直接代入。" }
+    narration: "微分是線性的。一般買權的 柔，在習題一已經算過，是 K 乘剩餘期限乘 e 乘 N d 2。抵付型買權的 柔，習題五算過。總的 柔 是一般買權的，減掉 1 減 α 倍抵付型的。"
+
+  - id: s4
+    title: θ：同樣是線性組合
+    from: '\fa{1}{\theta_{c(K)}=-\dfrac{\sigma S_t}{2\sqrt\tau}n(d_{1,K})-rKe^{-r\tau}N(d_{2,K})},\quad \fa{2}{\theta_{dc}=e^{-r\tau}n(d_{2,H})\left[(H-K)m_H-\dfrac{H\sigma}{2\sqrt\tau}\right]-rKe^{-r\tau}N(d_{2,H})}'
+    to: '\fb{1}{\theta=\theta_{c(K)}-(1-\alpha)\,\theta_{dc}}'
+    terms:
+      - { from: [1, 2], to: [1], why: expectation-linearity,
+          ask: "θ 為什麼也是同樣的線性組合？m_H 又是什麼？",
+          apply: "與 ρ 同理，$\\theta=\\dfrac{\\partial c(K)}{\\partial t}-(1-\\alpha)\\dfrac{\\partial\\,dc(K,H)}{\\partial t}$，$1-\\alpha$ 是常數。\n\n$\\dfrac{\\partial c(K)}{\\partial t}=-\\dfrac{\\sigma S_t}{2\\sqrt\\tau}n(d_{1,K})-rKe^{-r\\tau}N(d_{2,K})$（ex01 s5）。抵付型的 $\\theta$ 取 ex05 s6 的結果。\n\n其中 $m_H$ 是 $d_{2,H}$ 對 $t$ 的偏微分，定義見 ex05 s4：$m_H=\\dfrac{\\ln(S_t/H)-(r-\\frac12\\sigma^2)\\tau}{2\\sigma\\tau^{3/2}}$。" }
+    narration: "西塔也一樣。一般買權的 西塔 是習題一算過的負西格瑪 S n d 1 除以 2 倍根號剩餘期限，再減 r K e N d 2。抵付型的是習題五的結果。把兩個合起來，就是答案。其中 m H 的式子在習題五已經推導過。"

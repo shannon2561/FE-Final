@@ -1,0 +1,13 @@
+id: bear-spread
+title: "熊市價差（利率下限選擇權）"
+level: 大學
+summary: "買高履約價 K₂ 的賣權、賣低履約價 K₁ 的賣權，股價越低報酬越高，最多 K₂ − K₁。"
+keywords: ["bear spread", "熊市價差", "put spread", "interest rate floor"]
+body: |
+  $$\text{報酬} = (K_2-S_T)^+ - (K_1-S_T)^+ = \begin{cases}K_2-K_1 & S_T\le K_1\\ K_2-S_T & K_1\le S_T\le K_2\\ 0 & S_T\ge K_2\end{cases}$$
+
+  股價跌到 $K_1$ 以下時，兩張賣權的獲利差固定是 $K_2-K_1$。價值就是兩個賣權的價差：高履約價那張減低履約價那張。
+  簡報 p.24 把 $K_1,K_2$ 的角色寫反了，本課照 p.23 的報酬圖（$K_1<K_2$）整理。
+links:
+  - put-option-payoff
+  - bull-spread

@@ -1,0 +1,23 @@
+id: forward-contract
+title: "遠期合約"
+level: 大學
+summary: "現在約定好 T 時用 F 的價格買賣標的物，簽約時不用付錢；F 由無套利決定。"
+keywords: ["遠期合約", "forward contract", "forward price", "遠期價格"]
+body: |
+  買方和賣方約定：$T$ 時，買方用價格 $F$ 向賣方買一單位標的物。簽約當天不換錢，$F$ 訂得剛好讓合約今天價值是零。
+
+  標的物是沒有股息的股票時：
+
+  $$F = S_t\,e^{r\tau}$$
+
+  理由：現在借錢買股票持有到 $T$，成本是 $S_te^{r\tau}$，跟遠期合約的結果一樣，兩者價格不同就會有套利。
+
+  標的物有股息殖利率 $q$ 時，持有股票會領股息，所以
+
+  $$F = S_t\,e^{(r-q)\tau}$$
+
+  外匯的版本就是利率平價。
+links:
+  - no-arbitrage
+  - continuous-compounding
+  - dividend-yield

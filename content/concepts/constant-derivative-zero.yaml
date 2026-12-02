@@ -1,0 +1,14 @@
+id: constant-derivative-zero
+title: "常數的微分是零"
+level: 高中
+summary: "不會變的東西，變化率就是 0。"
+keywords: ["常數微分", "derivative of a constant", "derivative of constant is zero"]
+body: |
+  $$\frac{d}{dx}c = 0$$
+
+  常數不隨 $x$ 改變，圖形是一條水平線，斜率是 0。
+
+  微分一個式子兩次後只剩常數時，再微分就是 0。例：$f = S$，則 $f' = 1$，$f'' = 0$。
+links:
+  - derivative
+  - slope

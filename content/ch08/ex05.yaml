@@ -1,0 +1,92 @@
+# 公式裡的項用 \fa{n}{…}（原式第 n 項）和 \fb{n}{…}（新式第 n 項）標出來。
+# from/to 用單引號，反斜線不用加倍。
+# 記號：τ = T - t；e = e^{-rτ}；d_{1,H}、d_{2,H} 是把履約價換成 H 的 d_1、d_2（H > K）；n 是標準常態密度。
+id: ch08-ex05
+chapter: ch08
+source: "08 降低權利金之權證創新及評價.pdf p.45 習題5（配合 p.40、p.42）"
+title: 抵付型買權的 ρ 和 θ
+problem: |
+  抵付型買權到期的收益為 $C_T=S_T-K$（$S_T>H$），否則為 $0$（$H>K$）。價值為
+  $C_t=S_tN(d_{1,H})-Ke^{-r\tau}N(d_{2,H})$。
+  求 $\rho=\dfrac{\partial C_t}{\partial r}$ 和 $\theta=\dfrac{\partial C_t}{\partial t}$。
+answer: '\rho=K\tau e^{-r\tau}N(d_{2,H})+(H-K)\dfrac{\sqrt\tau}{\sigma}e^{-r\tau}n(d_{2,H}),\qquad \theta=e^{-r\tau}n(d_{2,H})\left[(H-K)m_H-\dfrac{H\sigma}{2\sqrt\tau}\right]-rKe^{-r\tau}N(d_{2,H}),\quad m_H=\dfrac{\ln(S_t/H)-\left(r-\frac12\sigma^2\right)\tau}{2\sigma\tau^{3/2}}'
+
+steps:
+  - id: s1
+    title: 對 r 微分
+    from: '\fa{1}{C_t=S_tN(d_{1,H})-Ke^{-r\tau}N(d_{2,H})},\quad \fa{2}{\dfrac{\partial d_{1,H}}{\partial r}=\dfrac{\partial d_{2,H}}{\partial r}=\dfrac{\sqrt\tau}{\sigma}}'
+    to: '\dfrac{\partial C_t}{\partial r}=\fb{1}{S_t\,n(d_{1,H})\dfrac{\sqrt\tau}{\sigma}}\ \fb{2}{+K\tau e^{-r\tau}N(d_{2,H})}\ \fb{3}{-Ke^{-r\tau}n(d_{2,H})\dfrac{\sqrt\tau}{\sigma}}'
+    terms:
+      - { from: [1, 2], to: [1, 3], why: chain-rule,
+          ask: "為什麼對 r 微分的算法，和一般買權一樣，只是 d 裡的履約價換成 H？",
+          apply: "$C_t=S_tN(d_{1,H})-Ke^{-r\\tau}N(d_{2,H})$。$d_{1,H},d_{2,H}$ 的分子含 $r\\tau$，與一般買權的 $d_1,d_2$ 相比只是把 $\\ln(S/K)$ 換成 $\\ln(S/H)$，與 $r$ 無關，所以\n\n$$\\frac{\\partial d_{1,H}}{\\partial r}=\\frac{\\partial d_{2,H}}{\\partial r}=\\frac{\\tau}{\\sigma\\sqrt\\tau}=\\frac{\\sqrt\\tau}{\\sigma}.$$\n\n連鎖律（$N'=n$）得 $S_t\\,n(d_{1,H})\\dfrac{\\sqrt\\tau}{\\sigma}$（新式第 1 項）與 $-Ke^{-r\\tau}n(d_{2,H})\\dfrac{\\sqrt\\tau}{\\sigma}$（第 3 項）。" }
+      - { from: [1], to: [2], why: exp-derivative,
+          ask: "第 2 項 +Kτe^{−rτ}N(d_{2,H}) 為什麼是正的？",
+          apply: "$-Ke^{-r\\tau}N(d_{2,H})$ 對 $e^{-r\\tau}$ 這個因子微分：\n\n$$-K\\cdot(-\\tau e^{-r\\tau})\\cdot N(d_{2,H})=+K\\tau e^{-r\\tau}N(d_{2,H}).$$\n\n指數的導數是 $-\\tau$，與原來的負號相乘變正。這一項保留 $N$，因為這裡被微分的是折現因子。" }
+    narration: "跟一般買權一樣的算法，只是 d 裡面的履約價換成 H。N 的微分是 n，d 對 r 的微分是根號剩餘期限除以西格瑪。e 的負 r 剩餘期限對 r 微分，多出負的剩餘期限，所以第二項是正的。"
+
+  - id: s2
+    title: 恆等式，H 取代 K，第一項和第三項只剩 H − K
+    from: '\fa{1}{S_t\,n(d_{1,H})\dfrac{\sqrt\tau}{\sigma}}\ \fa{2}{-Ke^{-r\tau}n(d_{2,H})\dfrac{\sqrt\tau}{\sigma}}'
+    to: '\fb{1}{(H-K)\dfrac{\sqrt\tau}{\sigma}e^{-r\tau}n(d_{2,H})}'
+    terms:
+      - { from: [1], to: [1], why: bs-density-identity,
+          ask: "恆等式為什麼要用 H 不是 K？換成 K 會怎樣？",
+          apply: "恆等式的內容取決於 $d$ 是用哪個履約價算的。這裡 $d_{1,H},d_{2,H}$ 都以 $H$ 計：\n\n恆等式來自兩個常態密度的比值。因為 $d_{1,H}=d_{2,H}+\\sigma\\sqrt\\tau$，\n\n$$\\frac{n(d_{1,H})}{n(d_{2,H})}=e^{-\\frac12(d_{1,H}^2-d_{2,H}^2)},\\qquad d_{1,H}^2-d_{2,H}^2=(d_{1,H}-d_{2,H})(d_{1,H}+d_{2,H})=\\sigma\\sqrt\\tau\\cdot\\frac{2\\ln(S/H)+2r\\tau}{\\sigma\\sqrt\\tau}=2\\ln\\frac{S}{H}+2r\\tau$$\n\n代回去得 $\\dfrac{n(d_{1,H})}{n(d_{2,H})}=\\dfrac{H}{S}e^{-r\\tau}$，也就是 $S\\,n(d_{1,H})=H\\,e^{-r\\tau}n(d_{2,H})$。\n\n所以第 1 項 $S_tn(d_{1,H})$ 換成 $He^{-r\\tau}n(d_{2,H})$。如果硬換成 $K$，$S_tn(d_{1,H})=Ke^{-r\\tau}n(d_{2,H})$ 不成立，兩邊的比值是 $H/K\\ne1$。" }
+      - { from: [1, 2], to: [1], why: combine-terms,
+          ask: "兩項合併為什麼係數是 H−K，不會抵消成 0？",
+          apply: "換完之後兩項都含 $e^{-r\\tau}n(d_{2,H})\\dfrac{\\sqrt\\tau}{\\sigma}$：\n\n$$H\\cdot[\\,\\cdots\\,]-K\\cdot[\\,\\cdots\\,]=(H-K)\\,e^{-r\\tau}n(d_{2,H})\\frac{\\sqrt\\tau}{\\sigma}.$$\n\n第 3 項的係數是報酬公式裡的 $K$，沒有跟著 $d$ 換成 $H$。$H>K$，所以係數 $H-K>0$，不抵消。一般買權的 $H=K$ 時這項為 0，與 ex01 一致。" }
+    narration: "這裡要小心。恆等式要用履約價配的那一個水準。d 1 H 是用 H 算的，所以 S 乘 n d 1 H，等於 H 乘 e 的負 r 剩餘期限乘 n d 2 H，而不是 K。第三項裡的履約價才是 K。兩項合併，係數是 H 減 K。"
+
+  - id: s3
+    title: ρ
+    from: '\fa{1}{\rho=(H-K)\dfrac{\sqrt\tau}{\sigma}e^{-r\tau}n(d_{2,H})+K\tau e^{-r\tau}N(d_{2,H})}'
+    to: '\fb{1}{\rho=K\tau e^{-r\tau}N(d_{2,H})+(H-K)\dfrac{\sqrt\tau}{\sigma}e^{-r\tau}n(d_{2,H})}'
+    terms:
+      - { from: [1], to: [1], why: combine-terms,
+          ask: "這一步到底做了什麼？",
+          apply: "沒有新的運算，只調整順序。s1 得到三項（第 1、3 項在 s2 已合成 $(H-K)\\dfrac{\\sqrt\\tau}{\\sigma}e^{-r\\tau}n(d_{2,H})$），加上第 2 項 $K\\tau e^{-r\\tau}N(d_{2,H})$。加法交換律把 $K\\tau e^{-r\\tau}N(d_{2,H})$ 放前面，與一般買權的 $\\rho$ 對照：第一項相同，第二項是抵付型多出來的。" }
+    narration: "整理成答案。一項是一般買權的 柔，只是 N 裡面的 d 2 用 H 算。另一項是 H 減 K 乘 e 乘 n d 2 H，乘根號剩餘期限除以西格瑪，是抵付型多出來的部分。H 等於 K 的時候，第二項沒有了，就回到一般買權。"
+
+  - id: s4
+    title: d₂ 對 t 微分
+    from: '\fa{1}{d_{2,H}=\dfrac{\ln(S_t/H)}{\sigma\sqrt\tau}+\dfrac{\left(r-\frac12\sigma^2\right)\sqrt\tau}{\sigma}}'
+    to: '\fb{1}{m_H=\dfrac{\partial d_{2,H}}{\partial t}=\dfrac{\ln(S_t/H)-\left(r-\frac12\sigma^2\right)\tau}{2\sigma\tau^{3/2}}},\qquad \dfrac{\partial d_{1,H}}{\partial t}=m_H-\dfrac{\sigma}{2\sqrt\tau}'
+    terms:
+      - { from: [1], to: [1], why: power-rule,
+          ask: "d_{2,H} 對 t 的微分怎麼算？",
+          apply: "$d_{2,H}$ 寫成 $\\tau$ 的冪（把 $\\ln(S_t/H)$ 當常數）：\n\n$$d_{2,H}=\\frac{\\ln(S_t/H)}{\\sigma}\\tau^{-1/2}+\\frac{r-\\frac12\\sigma^2}{\\sigma}\\tau^{1/2}$$\n\n冪次法則，對 $\\tau$ 微分：\n\n$$\\frac{\\partial d_{2,H}}{\\partial\\tau}=-\\frac{\\ln(S_t/H)}{2\\sigma}\\tau^{-3/2}+\\frac{r-\\frac12\\sigma^2}{2\\sigma}\\tau^{-1/2}.$$\n\n$\\tau=T-t$，$\\dfrac{\\partial\\tau}{\\partial t}=-1$，所以對 $t$ 的微分是上式取負號。通分到分母 $2\\sigma\\tau^{3/2}$（第二項分子乘 $\\tau$）：\n\n$$m_H=\\frac{\\partial d_{2,H}}{\\partial t}=\\frac{\\ln(S_t/H)-\\big(r-\\frac12\\sigma^2\\big)\\tau}{2\\sigma\\tau^{3/2}}.$$\n\n$d_1=d_2+\\sigma\\sqrt\\tau$，多出的 $\\sigma\\sqrt\\tau$ 對 $t$ 微分是 $\\sigma\\cdot\\dfrac{-1}{2\\sqrt\\tau}$，所以 $\\dfrac{\\partial d_1}{\\partial t}=m_H-\\dfrac{\\sigma}{2\\sqrt\\tau}$。" }
+      - { from: [1], to: [1], why: chain-rule,
+          ask: "為什麼 m_H 要這樣通分？分母怎麼變成 2στ^{3/2}？",
+          apply: "微分結果兩項的分母是 $2\\sigma\\tau^{3/2}$ 與 $2\\sigma\\tau^{1/2}$。取公分母 $2\\sigma\\tau^{3/2}$：第二項分子乘 $\\tau$（$\\tau^{-1/2}=\\tau\\cdot\\tau^{-3/2}$）：\n\n$$-\\frac{\\ln(S_t/H)}{2\\sigma\\tau^{3/2}}+\\frac{(r-\\frac12\\sigma^2)\\tau}{2\\sigma\\tau^{3/2}}.$$\n\n再乘 $-1$（因為 $\\partial\\tau/\\partial t=-1$）：\n\n$$m_H=\\frac{\\ln(S_t/H)-(r-\\frac12\\sigma^2)\\tau}{2\\sigma\\tau^{3/2}}.$$\n\n這個形式讓 $\\ln(S_t/H)$ 與 $r\\tau$ 在同一個分子裡，之後保持 $m_H$ 符號即可，不再展開。" }
+    narration: "對 t 微分等於對剩餘期限微分再變號。兩項分別是剩餘期限的負二分之一次方和二分之一次方，微分以後通分，就是這個式子。d 1 H 比 d 2 H 多了西格瑪乘根號剩餘期限，所以微分以後再多減西格瑪除以 2 倍根號剩餘期限。"
+    added: true   # 簡報沒有寫 θ，也沒有 d 對 t 的偏微分
+
+  - id: s5
+    title: 對 t 微分
+    from: '\fa{1}{C_t=S_tN(d_{1,H})-Ke^{-r\tau}N(d_{2,H})}'
+    to: '\dfrac{\partial C_t}{\partial t}=\fb{1}{S_t\,n(d_{1,H})\left(m_H-\dfrac{\sigma}{2\sqrt\tau}\right)}\ \fb{2}{-rKe^{-r\tau}N(d_{2,H})}\ \fb{3}{-Ke^{-r\tau}n(d_{2,H})\,m_H}'
+    terms:
+      - { from: [1], to: [1, 3], why: chain-rule,
+          ask: "N(d_{1,H}) 與 N(d_{2,H}) 對 t 微分時，哪一項該用 m_H？",
+          apply: "$S_tN(d_{1,H})$ 對 $t$ 微分時，$S_t$ 固定，連鎖律得 $S_tn(d_{1,H})\\dfrac{\\partial d_{1,H}}{\\partial t}$。用 s4：$\\dfrac{\\partial d_{1,H}}{\\partial t}=m_H-\\dfrac{\\sigma}{2\\sqrt\\tau}$，是新式第 1 項。\n\n$-Ke^{-r\\tau}N(d_{2,H})$ 中 $e^{-r\\tau}$ 不動，微分 $N$：$-Ke^{-r\\tau}n(d_{2,H})\\dfrac{\\partial d_{2,H}}{\\partial t}=-Ke^{-r\\tau}n(d_{2,H})m_H$，是第 3 項。$d_1$ 對應 $m_H-\\frac{\\sigma}{2\\sqrt\\tau}$，$d_2$ 對應 $m_H$。" }
+      - { from: [1], to: [2], why: exp-derivative,
+          ask: "−rKe^{−rτ}N(d_{2,H}) 怎麼來的？",
+          apply: "$-Ke^{-r\\tau}N(d_{2,H})$ 的另一部分，是微分 $e^{-r\\tau}$ 而 $N$ 不動。$\\dfrac{\\partial}{\\partial t}e^{-r\\tau}=re^{-r\\tau}$（$\\partial\\tau/\\partial t=-1$），所以\n\n$$-K\\cdot re^{-r\\tau}\\cdot N(d_{2,H})=-rKe^{-r\\tau}N(d_{2,H}).$$\n\n$t$ 增加使折現因子變大，履約價的現值變大，買權價值下降，所以這項為負。這是新式第 2 項。" }
+    narration: "對 t 微分，N d 1 H 的微分是 n 乘 d 1 H 對 t 的微分。e 的負 r 剩餘期限對 t 微分是正的 r 乘 e，前面本來有負號。N d 2 H 的微分是 n 乘 m H。"
+
+  - id: s6
+    title: 恆等式，整理成 θ
+    from: '\fa{1}{S_t\,n(d_{1,H})\left(m_H-\dfrac{\sigma}{2\sqrt\tau}\right)}\fa{2}{-rKe^{-r\tau}N(d_{2,H})}\fa{3}{-Ke^{-r\tau}n(d_{2,H})\,m_H}'
+    to: '\fb{1}{\theta=e^{-r\tau}n(d_{2,H})\left[(H-K)m_H-\dfrac{H\sigma}{2\sqrt\tau}\right]-rKe^{-r\tau}N(d_{2,H})}'
+    terms:
+      - { from: [1], to: [1], why: bs-density-identity,
+          ask: "為什麼要把 S_t n(d_{1,H}) 換成 He^{−rτ}n(d_{2,H})？",
+          apply: "換的目的是讓三項中含 $n$ 的項都帶相同的因子 $e^{-r\\tau}n(d_{2,H})$，才能提出合併。恆等式（s2 已證明）：\n\n$$S_t\\,n(d_{1,H})=He^{-r\\tau}n(d_{2,H}).$$\n\n第 1 項變成 $He^{-r\\tau}n(d_{2,H})\\Big(m_H-\\dfrac{\\sigma}{2\\sqrt\\tau}\\Big)$。第 3 項 $-Ke^{-r\\tau}n(d_{2,H})m_H$ 原本就有這個因子。" }
+      - { from: [1, 3], to: [1], why: combine-terms,
+          ask: "m_H 的係數 H−K 和 −Hσ/(2√τ) 怎麼分出來的？",
+          apply: "提出 $e^{-r\\tau}n(d_{2,H})$ 後，括號內是：\n\n$$H\\Big(m_H-\\frac{\\sigma}{2\\sqrt\\tau}\\Big)-K\\,m_H=(H-K)m_H-\\frac{H\\sigma}{2\\sqrt\\tau}.$$\n\n$m_H$ 的係數是 $H$（第 1 項）與 $-K$（第 3 項）之和。$-\\dfrac{\\sigma}{2\\sqrt\\tau}$ 只在第 1 項出現，係數是 $H$，沒有可合併的對象，單獨保留。" }
+      - { from: [2], to: [1], why: combine-terms,
+          ask: "−rKe^{−rτ}N(d_{2,H}) 為什麼放在括號外？",
+          apply: "這一項含 $N(d_{2,H})$，其他項含 $n(d_{2,H})$，是不同的函數，沒有恆等式可以合併。因此提出 $e^{-r\\tau}n(d_{2,H})$ 時，它不在提出範圍內，原樣放在括號外面，成為 $\\theta$ 的最後一項。" }
+    narration: "S 乘 n d 1 H 換成 H 乘 e 乘 n d 2 H。m H 的係數，一個是 H，一個是負 K，合起來是 H 減 K。西格瑪除以 2 倍根號剩餘期限那一塊，係數是 H，留下來。最後一項負 r K e N d 2 H 不動。"

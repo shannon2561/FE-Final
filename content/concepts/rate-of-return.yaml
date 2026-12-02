@@ -1,0 +1,11 @@
+id: rate-of-return
+title: "報酬率"
+level: 國中
+summary: "賺（或賠）的錢占本金的比例。"
+keywords: ["報酬率", "rate of return", "percentage change"]
+body: |
+  $$\text{報酬率} = \frac{\text{賣出價} - \text{買進價}}{\text{買進價}}$$
+
+  例：100 元買進、105 元賣出，報酬率是 $5/100 = 5\%$。
+  股價的小變動 $dS$ 除以股價 $S$，就是這一小段時間的報酬率，寫成 $dS/S$。
+links: []

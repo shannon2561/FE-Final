@@ -1,0 +1,21 @@
+id: wiener-process
+title: Wiener 過程（Brownian 運動）
+level: 研究所
+summary: 股價隨機部分的基本積木：每一小段的增量是平均 0、變異數等於時間長度的常態分配，不同時段互相獨立。
+keywords:
+- Wiener process
+- Brownian motion
+- 布朗運動
+- independent increments
+body: |
+  在長度 $\Delta t$ 的一小段時間內，
+
+          $$\Delta z = \varepsilon\sqrt{\Delta t}, \qquad \varepsilon \sim N(0,1)$$
+
+          所以 $\Delta z \sim N(0, \Delta t)$：平均 0，變異數 $\Delta t$。
+
+          兩個不重疊的時段，增量互相獨立（相關為 0）。把 $[0,T]$ 切成很多小段，總增量 $z_T - z_0$ 就是各小段增量相加。
+links:
+- standard-normal
+- variance
+- sum-of-pieces
