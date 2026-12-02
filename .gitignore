@@ -16,7 +16,7 @@ tools/ref/
 tools/shots/
 tools/demo/
 video/out/
-voice/
+/voice/
 # texture folders: only the files the scene actually uses are added (see blender/ASSETS.md)
 blender/suit_tex/
 blender/tex_room/
