@@ -15,9 +15,29 @@ def enc(src_pattern, dst, extra=()):
                     "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(dst)], check=True)
 
 
+import cv2
+sys.path.insert(0, str(HERE))
+import grade as G
+GR = HERE / "out" / "graded"
+
+
+def graded(d):
+    """grade every frame (bloom, tone, vignette, grain) into out/graded/<clip>/ and return that folder"""
+    g = GR / d.name
+    g.mkdir(parents=True, exist_ok=True)
+    for i, f in enumerate(sorted(d.glob("*.png"))):
+        dst = g / f.name
+        if not dst.exists() or dst.stat().st_mtime < f.stat().st_mtime:
+            cv2.imwrite(str(dst), G.grade(cv2.imread(str(f)), seed=i, grain=0.007))
+    return g
+
+
 for d in sorted(FR.iterdir()):
     if want and d.name not in want:
         continue
+    if not d.is_dir():
+        continue
+    d = graded(d)
     n = len(list(d.glob("*.png")))
     if n == 0:
         continue

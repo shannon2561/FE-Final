@@ -16,6 +16,7 @@ FRAMES = os.path.join(HERE, "out", "frames")
 
 import set_classroom as room
 import teacher_lib as T
+import look_dev
 from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 
@@ -34,7 +35,7 @@ try:
 except Exception as e:
     print("GPU setup failed, using CPU:", e)
 scene.cycles.samples = SPP
-scene.cycles.max_bounces = 6
+scene.cycles.max_bounces = 8
 scene.view_settings.view_transform = "Standard"
 scene.view_settings.look = "None"
 r.resolution_x, r.resolution_y, r.resolution_percentage = W, W * 9 // 16, 100
@@ -45,6 +46,8 @@ r.use_persistent_data = True      # keep the scene between frames: only the came
 wx = room.wx
 FPS = 24
 kids = [o for o in bpy.data.objects if o.parent == T.arm_ob]
+if clips != ["info"]:
+    look_dev.apply(room, [T.arm_ob] + kids, room.STAND)      # cinematic materials, haze, bevels, teacher key and rim lights, AgX tone
 
 
 def look_at_camera(cam_loc, teacher_auth):
@@ -80,6 +83,7 @@ def set_cam(loc, target, mm):
     cam_ob.location = l
     cam_ob.rotation_euler = (t - l).to_track_quat("-Z", "Y").to_euler()
     scene.camera = cam_ob
+    look_dev.focus_on(cam_ob, (T.arm_ob.location.x, T.arm_ob.location.y, 1.5), fstop=2.0)       # depth of field on the teacher
     bpy.context.view_layer.update()
 
 
@@ -274,7 +278,7 @@ for clip in clips:
                     corners.append([round(co.x, 4), round(1 - co.y, 4), round(co.z, 3)])   # x, y from the top-left, depth
                 q[name] = corners
             out["views"][key] = q
-        out["teacher"] = {"stand": list(STAND), "seconds": {"idle_loop": 3.0}}
+        out["teacher"] = {"stand": list(STAND), "seconds": {"idle_loop": float(T.GLANCE_LOOP)}}
         d = os.path.join(ROOT, "web", "assets", "scene")
         os.makedirs(d, exist_ok=True)
         json.dump(out, open(os.path.join(d, "scene.json"), "w"), indent=1)
