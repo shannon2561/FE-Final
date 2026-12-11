@@ -21,3 +21,5 @@ video/out/
 blender/suit_tex/
 blender/tex_room/
 blender/ref/
+# 由 tools/build_web_data.py 產生，部署時 GitHub Actions 會現場重建（見 .github/workflows/pages.yml）
+web/data/content.json

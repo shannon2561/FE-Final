@@ -18,6 +18,15 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # content/ 的 YAML 是唯一來源；部署前現場產生 web/data/content.json（這個檔案不進 repo）
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+      - name: 檢查內容（有問題就停止部署，壞的版本不會上線）
+        run: python tools/check_content.py
+      - name: 產生 web/data/content.json
+        run: python tools/build_web_data.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
