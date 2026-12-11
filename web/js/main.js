@@ -509,28 +509,3 @@ load().then(async () => {
   const ch = state.data.chapters.find((c) => c.id === (params.get("ch") || "ch02")) || state.data.chapters[0];
   startLesson(ch, s === "lec" ? "lecture" : "exercise", params.get("id") || undefined);
 }).catch((e) => { $("#loading").textContent = "載入失敗：" + e.message; console.error(e); });
-
-// ---------- 滑鼠視差：還沒進入教學畫面時，畫面跟著滑鼠往反方向移動一點點，有立體感 ----------
-// 背景影片和貼在白板、投影幕上的內容一起動，所以字會一直貼在白板上。教學中（phase === "lesson"）慢慢回到原位，不影響閱讀。
-(function parallax() {
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const stage = $("#stage"), layers = [$("#plates"), $("#ui")];
-  const P = { tx: 0, ty: 0, x: 0, y: 0, s: 1.045 };
-  window.addEventListener("pointermove", (e) => {
-    const r = stage.getBoundingClientRect();
-    P.tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
-    P.ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
-  });
-  window.addEventListener("pointerleave", () => { P.tx = 0; P.ty = 0; });
-  function tick() {
-    const on = state.phase !== "lesson";
-    const tx = on ? P.tx : 0, ty = on ? P.ty : 0, ts = on ? 1.045 : 1.0;
-    P.x += (tx - P.x) * 0.07; P.y += (ty - P.y) * 0.07; P.s += (ts - P.s) * 0.07;
-    const w = stage.clientWidth;
-    const dx = -P.x * w * 0.012, dy = -P.y * w * 0.007;          // 滑鼠往右，畫面往左
-    const t = `translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px) scale(${P.s.toFixed(4)})`;
-    for (const el of layers) el.style.transform = t;
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-})();
