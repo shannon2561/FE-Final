@@ -260,7 +260,24 @@ function renderPage(L) {
     page.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => { const k = (s.terms || []).findIndex((t) => t.why === c.dataset.why); openConcept(c.dataset.why, { s, k }); }));
     fitPage(page);
   }
-  $("#h-count").textContent = `${L.i + 1} / ${L.pages.length}`;
+  renderSteps(L);
+}
+// 左下角的進度：一個點一步，已走過的淺藍，目前這步拉長，點小點跳到那一步；兩側箭頭在頭尾停用
+function renderSteps(L) {
+  const box = $("#h-dots");
+  if (box.childElementCount !== L.pages.length) {
+    box.textContent = "";
+    L.pages.forEach((_, k) => {
+      const b = document.createElement("button");
+      b.setAttribute("aria-label", `跳到第 ${k + 1} 步`);
+      b.onclick = () => goPage(k);
+      box.appendChild(b);
+    });
+  }
+  [...box.children].forEach((b, k) => { b.className = k === L.i ? "on" : k < L.i ? "done" : ""; });
+  $("#h-count").textContent = `第 ${L.i + 1} 步，共 ${L.pages.length} 步`;
+  $("#h-prev").disabled = L.i === 0;
+  $("#h-next").disabled = L.i === L.pages.length - 1;
 }
 function fitPage(page) {
   // 每條公式太寬就縮小，整頁太高也縮小，讓一頁剛好放得進白板

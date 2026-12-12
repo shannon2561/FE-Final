@@ -28,11 +28,13 @@
   </div>
   <div id="caption" hidden></div>
   <div id="hud" hidden>
-    <button id="h-prev">上一步</button>
-    <button id="h-play">暫停</button>
-    <button id="h-next">下一步</button>
-    <span id="h-count"></span>
-    <button id="h-menu">目錄</button>
+    <button id="h-prev" class="navarrow" aria-label="上一步" title="上一步（←）">‹</button>
+    <button id="h-next" class="navarrow primary" aria-label="下一步" title="下一步（→）">›<span class="navlabel">下一步</span></button>
+    <div id="h-left">
+      <button id="h-play" class="hbtn">暫停</button>
+      <div id="h-steps"><span id="h-dots"></span><span id="h-count"></span></div>
+    </div>
+    <button id="h-menu" class="hbtn">目錄</button>
   </div>
 
   <div id="intro">

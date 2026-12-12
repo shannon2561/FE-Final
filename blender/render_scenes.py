@@ -175,40 +175,38 @@ for clip in clips:
         n = int(T.GLANCE_LOOP * FPS)          # one full glance cycle, so the clip still loops
         render_frames(clip, n, lambda i, n: T.pose_idle(i / FPS, talk=1.0, loop=loop))
     elif clip == "push_board":
-        # the camera moves in from the seat to the board. He starts where he stood during the menu; the zoom crops him out of the frame,
-        # then he walks in from the right edge to where he teaches, turns to face the class and settles.
+        # the camera pushes in from the seat to the board (3.3 s). He starts where he stood during the menu, turns and walks off to the right,
+        # out of the frame, then walks back in from the right edge to where he teaches, turns to face the class and settles.
         show_teacher(True)
         r.resolution_x, r.resolution_y = W_LESSON, W_LESSON * 9 // 16
         a, b = room.CAMS["seat"], room.CAMS["board"]
-        N = 84
+        N = 110
         look_at_camera(room.CAMS["board"]["loc"], STAND_L)
-        X0 = 4.0                      # authored x of the start of the walk: outside the frame in the board view
-        state_ = {"gone": None}
-
-        def off_right(x_auth, y):
-            p0 = world_to_camera_view(scene, cam_ob, Vector((wx(x_auth - 0.45), y, 1.0)))     # his left-most edge on screen (authored +x is screen right)
-            return p0.x > 1.02
+        X0 = 4.0                      # authored x outside the frame in both views
 
         def setup(i, n):
-            u = ease(i / (n - 1))
+            u = ease(min(1.0, i / 80.0))
             set_cam(lerp(a["loc"], b["loc"], u), lerp(a["target"], b["target"], u), a["mm"] + (b["mm"] - a["mm"]) * u)
-            if state_["gone"] is None:
-                if off_right(STAND[0], STAND[1]):
-                    state_["gone"] = i
-                else:
-                    place(STAND[0], STAND[1], FACE_CLASS)
-                    T.pose_idle(i / FPS, talk=1.0, loop=2.0)
-                    return
-            g = state_["gone"]
-            t_end = n * 0.84
-            if i < t_end:
-                w_ = (i - g) / max(1.0, t_end - g)
-                x = X0 + (STAND_L[0] - X0) * w_
-                place(x, STAND_L[1], math.pi / 2)
+            if i < 8:
+                place(STAND[0], STAND[1], FACE_CLASS)
+                T.pose_idle(i / FPS, talk=1.0, loop=2.0)
+            elif i < 14:
+                place(STAND[0], STAND[1], math.pi + (math.pi / 2) * ease((i - 8) / 6.0))
+                T.pose_idle(i / FPS, talk=0.0, loop=2.0)
+            elif i < 44:
+                w_ = (i - 14) / 30.0
+                place(STAND[0] + (X0 - STAND[0]) * w_, STAND[1], 3 * math.pi / 2)
+                T.pose_walk(i / FPS)
+            elif i < 54:
+                place(X0, STAND_L[1], math.pi / 2)
+                T.pose_walk(i / FPS)
+            elif i < 100:
+                w_ = (i - 54) / 46.0
+                place(X0 + (STAND_L[0] - X0) * w_, STAND_L[1], math.pi / 2)
                 T.pose_walk(i / FPS)
             else:
-                t_ = (i - t_end) / (n - t_end)
-                place(STAND_L[0], STAND_L[1], math.pi / 2 + (FACE_CLASS - math.pi / 2) * ease(min(1.0, t_ * 1.6)))
+                t_ = (i - 100) / 10.0
+                place(STAND_L[0], STAND_L[1], math.pi / 2 + (FACE_CLASS - math.pi / 2) * ease(min(1.0, t_)))
                 T.pose_idle(0)
         render_frames("push_board", N, setup)
     elif clip == "pull_seat":

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>翻頁按鈕方案</title>
+<meta name="claude:search" content="五個翻頁控制的設計方案示意圖，疊在財務工程教室網頁的實際畫面上。每張標了編號，說明按鈕位置、怎麼操作、優缺點，用來挑選上一步、下一步的樣子。">
+<style>
+:root{
+  --bg:#f4f1ec; --ink:#1d2430; --muted:#5d6675; --card:#ffffff; --line:#d9d3c9; --accent:#2b6cb0; --warm:#d9822b;
+  --display:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15181e;--ink:#e9ecf2;--muted:#a1a9b8;--card:#1f242d;--line:#323a47;--accent:#6aa6e8;--warm:#e69a50;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15181e;--ink:#e9ecf2;--muted:#a1a9b8;--card:#1f242d;--line:#323a47;--accent:#6aa6e8;--warm:#e69a50;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--display);line-height:1.6}
+main{max-width:1180px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:26px;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 24px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card h2{font-size:18px;margin:0;display:flex;gap:10px;align-items:center}
+.no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:16px;flex:none}
+.rec{margin-left:auto;font-size:13px;font-weight:600;color:var(--warm);border:1px solid var(--warm);border-radius:20px;padding:1px 10px}
+.shot{position:relative;aspect-ratio:16/9;background:#111 url(lesson.jpg) center/cover;border-radius:6px;overflow:hidden;container-type:inline-size}
+dl{margin:0;display:grid;grid-template-columns:4.2em 1fr;gap:4px 10px;font-size:14.5px}
+dt{color:var(--muted)} dd{margin:0}
+.note{margin-top:26px;color:var(--muted);font-size:14.5px;max-width:70ch}
+
+/* shared mock pieces, sized in container units so every mockup scales with its card */
+.m{position:absolute;color:#fff;font-weight:600;font-size:2.1cqw;line-height:1}
+.glass{background:rgba(14,18,28,.78);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(3px)}
+.pri{background:var(--accent);border:1px solid rgba(255,255,255,.55);box-shadow:0 0 0 .5cqw rgba(43,108,176,.28)}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 1.1cqw rgba(43,108,176,.0)}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+.circle{display:grid;place-items:center;border-radius:50%}
+.pill{border-radius:99cqw;display:flex;align-items:center;gap:1.4cqw;padding:1.2cqw 2.2cqw}
+.dots{display:flex;gap:1cqw;align-items:center}
+.dots i{width:1.5cqw;height:1.5cqw;border-radius:50%;background:rgba(255,255,255,.4)}
+.dots i.on{background:#fff;width:3.6cqw;border-radius:1cqw}
+.dots i.done{background:#8fb8e8}
+.tag{font-size:1.6cqw;font-weight:500;opacity:.85}
+.cur{position:absolute;font-size:3cqw;color:#2b6cb0;text-shadow:0 0 .4cqw #fff}
+</style>
+</head>
+<body>
+<main>
+  <h1>翻頁按鈕方案</h1>
+  <p class="lead">目前的上一步、下一步是左下角四顆小按鈕，平常只有三成不透明，所以看不到，也不知道能不能翻。下面五個方案都疊在真正的課程畫面上，標了編號，請挑一個，或說「幾號加幾號」。</p>
+
+  <div class="grid">
+
+    <section class="card">
+      <h2><span class="no">1</span>白板兩側的大箭頭</h2>
+      <div class="shot">
+        <div class="m glass circle" style="left:2.2cqw;top:44%;width:7cqw;height:7cqw;font-size:4cqw">‹</div>
+        <div class="m pri circle pulse" style="right:2.2cqw;top:41%;width:9.5cqw;height:9.5cqw;font-size:5.5cqw">›</div>
+        <div class="m tag" style="right:2.2cqw;top:57.5%;width:9.5cqw;text-align:center;color:#2b6cb0;background:rgba(255,255,255,.85);border-radius:1cqw;padding:.5cqw 0">下一步</div>
+        <div class="m glass pill" style="left:2.2cqw;bottom:2.2cqw;font-size:1.9cqw"><span>⏸ 暫停</span><span style="opacity:.7">1 / 5</span></div>
+      </div>
+      <dl>
+        <dt>怎麼用</dt><dd>點白板左右邊緣的箭頭翻頁，鍵盤 ← → 也行。下一步大、藍色、會輕輕閃；上一步小、灰色。</dd>
+        <dt>優點</dt><dd>像翻書，不用學；兩顆按鈕分得很清楚，不會按錯。</dd>
+        <dt>缺點</dt><dd>右邊箭頭會蓋住白板邊角和老師旁邊的畫面。</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">2</span>底部進度列</h2>
+      <div class="shot">
+        <div class="m glass pill" style="left:50%;bottom:2.4cqw;transform:translateX(-50%);gap:2.4cqw;font-size:2cqw">
+          <span class="pill glass" style="padding:.9cqw 1.8cqw;background:rgba(255,255,255,.12)">‹ 上一步</span>
+          <span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></span>
+          <span class="pill pri pulse" style="padding:.9cqw 2cqw">下一步 ›</span>
+        </div>
+        <div class="m tag" style="left:50%;bottom:9.6cqw;transform:translateX(-50%);background:rgba(14,18,28,.7);padding:.5cqw 1.6cqw;border-radius:99cqw">第 1 步，共 5 步</div>
+        <div class="m glass pill" style="left:2.2cqw;bottom:2.2cqw;font-size:1.9cqw;padding:1cqw 1.8cqw">⏸</div>
+        <div class="m glass pill" style="right:2.2cqw;bottom:2.2cqw;font-size:1.9cqw;padding:1cqw 1.8cqw">目錄</div>
+      </div>
+      <dl>
+        <dt>怎麼用</dt><dd>白板正下方置中一條，上一步、下一步中間是五個小點，代表五步，目前這步拉長。點小點可以直接跳到那一步。</dd>
+        <dt>優點</dt><dd>一眼看出現在第幾步、還剩幾步；位置固定，不遮白板。</dd>
+        <dt>缺點</dt><dd>按鈕比較小，要把視線移到畫面下方。</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">3</span>點白板翻頁，加角落提示</h2>
+      <div class="shot">
+        <div class="m" style="left:0;top:14%;width:36%;height:68%;border:.3cqw dashed rgba(255,255,255,.7);background:rgba(43,108,176,.12);border-radius:1cqw"></div>
+        <div class="m" style="left:36%;top:14%;width:62%;height:68%;border:.3cqw dashed rgba(217,130,43,.95);background:rgba(217,130,43,.12);border-radius:1cqw"></div>
+        <div class="m tag" style="left:2cqw;top:44%;font-size:2cqw;background:rgba(14,18,28,.78);padding:.6cqw 1.4cqw;border-radius:1cqw">點這裡：上一步</div>
+        <div class="m tag" style="left:50%;top:44%;font-size:2cqw;background:rgba(14,18,28,.78);padding:.6cqw 1.4cqw;border-radius:1cqw">點這裡：下一步</div>
+        <div class="m pri pill pulse" style="right:2.2cqw;bottom:2.2cqw;font-size:2.4cqw;padding:1.3cqw 2.6cqw">下一步 →</div>
+        <div class="m glass pill" style="left:2.2cqw;bottom:2.2cqw;font-size:1.9cqw"><span>← 上一步</span><span style="opacity:.7">1 / 5</span></div>
+        <div class="cur" style="left:78%;top:58%">➤</div>
+      </div>
+      <dl>
+        <dt>怎麼用</dt><dd>點白板右邊大部分區域是下一步，點左邊三分之一是上一步（圖中虛線是點擊範圍，實際不顯示）。右下角另有一顆醒目的「下一步」。</dd>
+        <dt>優點</dt><dd>最不費力，手不用移動；像簡報。</dd>
+        <dt>缺點</dt><dd>會和「點公式的項目看概念頁」搶點擊，需要把公式區排除在外，新使用者也不知道白板可以點，要靠角落按鈕提示。</dd>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2><span class="no">4</span>老師帶路的「繼續」</h2>
+      <div class="shot">
+        <div class="m glass" style="right:3cqw;bottom:25cqw;width:21cqw;padding:1.6cqw 2cqw;border-radius:2cqw;font-size:2cqw;line-height:1.5;font-weight:500">
+          這一步講完了。
+          <span class="pulse" style="display:flex;justify-content:flex-end;align-items:center;gap:.8cqw;margin-top:1cqw;color:#fff;font-weight:700;background:var(--accent);border-radius:99cqw;padding:.9cqw 1.8cqw;width:max-content;margin-left:auto">繼續 ▼</span>
+        </div>
+        <div class="m" style="right:12cqw;bottom:23cqw;width:0;height:0;border-left:1.6cqw solid transparent;border-right:1.6cqw solid transparent;border-top:2.4cqw solid rgba(14,18,28,.78)"></div>
+        <div class="m glass pill" style="left:2.2cqw;bottom:2.2cqw;font-size:1.9cqw;padding:1cqw 1.8cqw">↶ 上一步</div>
+        <div class="m glass" style="left:0;right:0;top:0;height:1.1cqw;display:flex;gap:.5cqw;padding:0 1cqw;background:none;border:0">
+          <span style="flex:1;background:#fff;border-radius:1cqw;margin-top:.5cqw;height:.7cqw"></span>
+          <span style="flex:1;background:rgba(255,255,255,.4);border-radius:1cqw;margin-top:.5cqw;height:.7cqw"></span>
+          <span style="flex:1;background:rgba(255,255,255,.4);border-radius:1cqw;margin-top:.5cqw;height:.7cqw"></span>
+          <span style="flex:1;background:rgba(255,255,255,.4);border-radius:1cqw;margin-top:.5cqw;height:.7cqw"></span>
+          <span style="flex:1;background:rgba(255,255,255,.4);border-radius:1cqw;margin-top:.5cqw;height:.7cqw"></span>
+        </div>
+      </div>
+      <dl>
+        <dt>怎麼用</dt><dd>每一步的口白講完，老師旁邊跳出對話框和閃動的「繼續」，點它或按空白鍵往下。左下是小的「上一步」，頂端一條分段線代表五步，點某一段可跳。</dd>
+        <dt>優點</dt><dd>有遊戲對話的感覺，符合教室的氣氛，使用者的視線本來就在老師身上。</dd>
+        <dt>缺點</dt><dd>只有講完才出現，想提早翻、想回頭看的人要找別的按鈕；沒有聲音的章節要另外決定何時出現。</dd>
+      </dl>
+    </section>
+
+    <section class="card" style="grid-column:1/-1">
+      <h2><span class="no">5</span>1 加 2：兩側箭頭加底部進度列<span class="rec">我的建議</span></h2>
+      <div class="shot" style="max-width:760px;margin:0 auto;width:100%">
+        <div class="m glass circle" style="left:2.2cqw;top:44%;width:6.5cqw;height:6.5cqw;font-size:3.8cqw">‹</div>
+        <div class="m pri circle pulse" style="right:2.2cqw;top:41%;width:8.5cqw;height:8.5cqw;font-size:5cqw">›</div>
+        <div class="m glass pill" style="left:50%;bottom:2.4cqw;transform:translateX(-50%);gap:2.4cqw;font-size:1.8cqw">
+          <span class="dots"><i class="done"></i><i class="on"></i><i></i><i></i><i></i></span>
+          <span class="tag" style="font-size:1.7cqw">第 2 步，共 5 步</span>
+        </div>
+        <div class="m glass pill" style="left:2.2cqw;bottom:2.2cqw;font-size:1.8cqw;padding:1cqw 1.8cqw">⏸</div>
+        <div class="m glass pill" style="right:2.2cqw;bottom:2.2cqw;font-size:1.8cqw;padding:1cqw 1.8cqw">目錄</div>
+      </div>
+      <dl style="max-width:760px;margin:0 auto;width:100%">
+        <dt>怎麼用</dt><dd>翻頁就用兩側箭頭（像翻書，下一步大、上一步小）；底部只負責告訴你進度，可以點小點跳步；暫停和目錄放在底部兩角。</dd>
+        <dt>為什麼</dt><dd>箭頭解決「看不到、不知道能翻」，進度列解決「現在第幾步」，兩個職責分開，畫面不擠。我把已走過的點畫成淺藍，這樣回頭看時能知道自己在哪。</dd>
+      </dl>
+    </section>
+  </div>
+
+  <p class="note">五個方案都保留現有的鍵盤操作：← → 翻頁、空白鍵暫停、Esc 回目錄。圖中的白板內容是真的課程畫面，教室背景是舊版，上線後會換成新版。</p>
+</main>
+</body>
+</html>
