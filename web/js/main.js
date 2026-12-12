@@ -61,7 +61,7 @@ function showStill(name) {
   still.classList.add("on");
 }
 // 播放一段背景影片。loop=false 時，播完才 resolve；影片缺檔就直接 resolve，介面照常運作
-function playClip(name, { loop = false } = {}) {
+function playClip(name, { loop = false, onStart = null } = {}) {
   return new Promise((resolve) => {
     const nxt = vids[1 - cur], old = vids[cur];
     let done = false;
@@ -78,11 +78,20 @@ function playClip(name, { loop = false } = {}) {
         old.classList.remove("on");
         old.pause();
         cur = 1 - cur;
+        if (onStart) onStart();
         if (loop) finish();
       }).catch(finish);
     };
     nxt.load();
   });
+}
+// 播一段影片，但「推近／拉遠」的鏡頭很快就到位：early 在影片開始播之後 earlyMs 毫秒 resolve，這時內容就可以出來，
+// 影片繼續播完（老師照自己的步調走），done 在影片播完時 resolve
+function playTimed(name, earlyMs) {
+  let go;
+  const early = new Promise((r) => { go = r; });
+  const done = playClip(name, { onStart: () => setTimeout(go, earlyMs) });
+  return { early, done };
 }
 function skipClip() {
   const v = vids[cur];
@@ -136,50 +145,89 @@ window.addEventListener("keydown", (e) => { if (state.phase === "intro" || state
 window.addEventListener("pointerdown", () => { if (state.phase === "intro" || state.phase === "walkin") startKey(); });
 
 // ---------- 白板上的選單 ----------
-function showMenu(chId) {
+function showMenu() {
   state.phase = "menu";
   if (state.lesson) stopLesson();
   setView("seat");
   hideHud();
   caption("");
   const b = $("#boards-in");
-  if (!chId) {
-    b.innerHTML = `<div class="menu"><h2>選章節</h2><div class="sub">財務工程與金融創新（一）</div><div class="grid">${state.data.chapters.map((c, i) => {
-      const n = c.id.replace("ch", "").replace(/^0/, "");
-      const meta = [c.lecture ? "課程講解" : "", c.exercises.length ? `習題 ${c.exercises.length} 題` : ""].filter(Boolean).join("　");
-      return `<button class="mbtn" data-ch="${c.id}">第 ${n} 章　${esc(c.title)}<small>${meta}</small></button>`;
-    }).join("")}</div></div>`;
-    b.querySelectorAll("[data-ch]").forEach((x) => {
-      x.addEventListener("click", () => showMenu(x.dataset.ch));
-      x.addEventListener("mouseenter", () => previewChapter(x.dataset.ch));
-      x.addEventListener("mouseleave", () => previewChapter(null));
-      x.addEventListener("focus", () => previewChapter(x.dataset.ch));
-    });
-    previewChapter(null);
-  } else {
-    const c = state.data.chapters.find((x) => x.id === chId);
-    b.innerHTML = `<div class="menu"><button class="mback" data-back>← 換一章</button><h2>${esc(c.title)}</h2><div class="grid">
-      ${c.lecture ? `<button class="mbtn" data-lec>課程講解<small>照簡報的順序，把每一步講清楚</small></button>` : ""}
-      ${c.exercises.map((e) => `<button class="mbtn" data-ex="${e.id}">習題：${esc(e.title)}<small>${esc((e.source || "").replace(/^.*pdf\s*/i, ""))}</small></button>`).join("")}</div></div>`;
-    b.querySelector("[data-back]").onclick = () => showMenu();
-    previewChapter(chId);
-    b.querySelector("[data-lec]")?.addEventListener("click", () => startLesson(c, "lecture"));
-    b.querySelectorAll("[data-ex]").forEach((x) => x.addEventListener("click", () => startLesson(c, "exercise", x.dataset.ex)));
-  }
+  b.innerHTML = `<div class="menu"><h2>選章節</h2><div class="sub">財務工程與金融創新（一）</div><div class="grid">${state.data.chapters.map((c, i) => {
+    const n = c.id.replace("ch", "").replace(/^0/, "");
+    const meta = [c.lecture ? "課程講解" : "", c.exercises.length ? `習題 ${c.exercises.length} 題` : ""].filter(Boolean).join("　");
+    return `<button class="mbtn" data-ch="${c.id}">第 ${n} 章　${esc(c.title)}<small>${meta}</small></button>`;
+  }).join("")}</div></div>`;
+  b.querySelectorAll("[data-ch]").forEach((x) => {
+    x.addEventListener("click", () => openChapter(x.dataset.ch));
+    x.addEventListener("mouseenter", () => previewChapter(x.dataset.ch));
+    x.addEventListener("mouseleave", () => previewChapter(null));
+    x.addEventListener("focus", () => previewChapter(x.dataset.ch));
+  });
+  previewChapter(null);
   placeSurfaces();
+}
+
+// 點了章節：鏡頭很快推近到整塊白板，白板上列出這一章的課程講解和習題（旁邊投影幕的說明只在選章節時顯示）
+async function openChapter(chId) {
+  if (state.phase !== "menu") return;
+  state.phase = "transition";
+  SURF.boards.el.hidden = true;
+  SURF.screen.el.hidden = true;
+  setView("transition");
+  const t = playTimed("push_board", 1000);
+  state.boardClip = t.done.then(() => playClip("idle_board", { loop: true }));
+  await t.early;
+  showChapter(chId);
+}
+function showChapter(chId) {
+  state.phase = "menu";
+  state.chapterId = chId;
+  if (state.lesson) stopLesson();
+  setView("board");
+  hideHud();
+  caption("");
+  const c = state.data.chapters.find((x) => x.id === chId);
+  const b = $("#boards-in");
+  b.innerHTML = `<div class="menu"><button class="mback" data-back>← 換一章</button><h2>${esc(c.title)}</h2><div class="grid">
+    ${c.lecture ? `<button class="mbtn" data-lec>課程講解<small>照簡報的順序，把每一步講清楚</small></button>` : ""}
+    ${c.exercises.map((e) => `<button class="mbtn" data-ex="${e.id}">習題：${esc(e.title)}<small>${esc((e.source || "").replace(/^.*pdf\s*/i, ""))}</small></button>`).join("")}</div></div>`;
+  b.querySelector("[data-back]").onclick = () => leaveChapter();
+  b.querySelector("[data-lec]")?.addEventListener("click", () => startLesson(c, "lecture"));
+  b.querySelectorAll("[data-ex]").forEach((x) => x.addEventListener("click", () => startLesson(c, "exercise", x.dataset.ex)));
+  placeSurfaces();
+}
+// 換一章：鏡頭很快拉回座位，老師走出畫面再走回他在選單時站的位置
+async function leaveChapter() {
+  if (state.phase !== "menu") return;
+  state.phase = "transition";
+  SURF.boards.el.hidden = true;
+  setView("transition");
+  const t = playTimed("pull_seat", 1000);
+  state.boardClip = t.done.then(() => playClip("idle_seat", { loop: true }));
+  await t.early;
+  showMenu();
 }
 
 // 投影幕上的章節說明：滑鼠移到哪一章，就列出那一章的小節和習題
 function previewChapter(chId) {
   const a = $("#screen-in");
   if (state.view !== "seat") return;
-  if (!chId) { a.innerHTML = `<div class="hint">把滑鼠移到白板上的章節，這裡會顯示那一章講什麼。</div>`; return; }
+  if (!chId) { a.innerHTML = `<div class="hint">把滑鼠移到白板上的章節，這裡會顯示那一章講什麼。</div>`; fitScreen(); return; }
   const c = state.data.chapters.find((x) => x.id === chId);
   const secs = c.lecture ? c.lecture.sections.map((s) => s.title) : [];
   const more = (arr, n) => arr.slice(0, n).map((t) => `<li>${esc(t)}</li>`).join("") + (arr.length > n ? `<li>⋯⋯還有 ${arr.length - n} 項</li>` : "");
   a.innerHTML = `<h3>${esc(c.title)}</h3>
     ${secs.length ? `<h4>課程講解（${secs.length} 節）</h4><ul>${more(secs, 3)}</ul>` : ""}
     ${c.exercises.length ? `<h4>習題（${c.exercises.length} 題）</h4><ul>${more(c.exercises.map((e) => e.title), 3)}</ul>` : ""}`;
+  fitScreen();
+}
+// 投影幕上的字太多時縮小字體，直到放得進去
+function fitScreen() {
+  const a = $("#screen-in");
+  a.style.fontSize = "";
+  let px = parseFloat(getComputedStyle(a).fontSize) || 25;
+  while (a.scrollHeight > a.clientHeight + 1 && px > 12) { px -= 1; a.style.fontSize = px + "px"; }
+  a.querySelectorAll("h3,h4").forEach((h) => { h.style.fontSize = ""; });
 }
 
 // ---------- 講解 ----------
@@ -201,9 +249,12 @@ async function startLesson(chapter, kind, exId) {
   const doc = kind === "lecture" ? chapter.lecture : chapter.exercises.find((e) => e.id === exId) || chapter.exercises[0];
   state.phase = "lesson";
   SURF.boards.el.hidden = true;
-  setView("transition");
-  await playClip("push_board");
-  await playClip("idle_board", { loop: true });
+  if (state.view !== "board") {            // 直接開講解（網址帶 ?s=）時，才需要在這裡推近
+    setView("transition");
+    const t = playTimed("push_board", 1000);
+    state.boardClip = t.done.then(() => playClip("idle_board", { loop: true }));
+    await t.early;
+  }
   const L = state.lesson = { chapter, kind, doc, pages: buildPages(doc, kind), i: 0, playing: true, audio: new Audio(), dur: {}, tick: 0, token: 0, concepts: [], path: [] };
   if (hasVoice(L)) {
     try { L.dur = await fetch(`assets/voice/${chapter.id}/durations.json`).then((r) => r.json()); } catch (e) { L.dur = {}; }
@@ -417,19 +468,13 @@ function hideHud() { $("#hud").hidden = true; }
 $("#h-play").onclick = () => { const L = state.lesson; if (!L) return; L.playing ? pauseLesson() : resumeLesson(); };
 $("#h-prev").onclick = () => state.lesson && goPage(state.lesson.i - 1);
 $("#h-next").onclick = () => state.lesson && goPage(state.lesson.i + 1);
-$("#h-menu").onclick = async () => {
+$("#h-menu").onclick = () => {
   const L = state.lesson;
-  const chId = L && L.chapter.id;
   if (!L) return;
+  const chId = L.chapter.id;
   modal.hidden = true;
   stopLesson();
-  SURF.boards.el.hidden = true;
-  setView("transition");
-  caption("");
-  hideHud();
-  await playClip("pull_seat");
-  await playClip("idle_seat", { loop: true });
-  showMenu(chId);
+  showChapter(chId);
 };
 window.addEventListener("keydown", (e) => {
   if (state.phase !== "lesson" || !state.lesson || !modal.hidden) return;

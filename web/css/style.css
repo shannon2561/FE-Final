@@ -96,11 +96,11 @@ button{font-family:inherit;cursor:pointer}
 
 /* ---------- 投影幕：選章節時的說明（設計寬度 440×380） ---------- */
 #screen-in{background:var(--screen);color:#20232b;overflow:hidden;padding:14px 20px;font-size:25px;line-height:1.4;font-family:var(--font)}
-#screen-in h3{font-size:32px;margin:0 0 8px;color:#10162e;line-height:1.25}
-#screen-in h4{margin:10px 0 3px;font-size:21px;color:#556}
+#screen-in h3{font-size:1.28em;margin:0 0 8px;color:#10162e;line-height:1.25}
+#screen-in h4{margin:10px 0 3px;font-size:.84em;color:#556}
 #screen-in ul{margin:2px 0;padding-left:26px}
 #screen-in li{margin:0}
-#screen-in .hint{color:#667;font-size:28px;line-height:1.6}
+#screen-in .hint{color:#667;font-size:1.12em;line-height:1.6}
 
 /* ---------- 彈出視窗：蓋住整個畫面 ---------- */
 #modal{position:absolute;inset:0;z-index:35;background:rgba(8,10,20,.72);display:flex;align-items:stretch;justify-content:center;padding:calc(10px*var(--s))}

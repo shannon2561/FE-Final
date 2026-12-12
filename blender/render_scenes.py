@@ -185,7 +185,7 @@ for clip in clips:
         X0 = 4.0                      # authored x outside the frame in both views
 
         def setup(i, n):
-            u = ease(min(1.0, i / 80.0))
+            u = ease(min(1.0, i / 24.0))
             set_cam(lerp(a["loc"], b["loc"], u), lerp(a["target"], b["target"], u), a["mm"] + (b["mm"] - a["mm"]) * u)
             if i < 8:
                 place(STAND[0], STAND[1], FACE_CLASS)
@@ -221,7 +221,7 @@ for clip in clips:
         W_ = math.atan2(0, 1)          # unused
 
         def setup(i, n):
-            u = ease(i / (n - 1))
+            u = ease(min(1.0, i / 24.0))
             set_cam(lerp(a["loc"], b["loc"], u), lerp(a["target"], b["target"], u), a["mm"] + (b["mm"] - a["mm"]) * u)
             f = i / n
             if f < 0.10:                                   # turn from the class toward the right
@@ -261,7 +261,7 @@ for clip in clips:
         T.pose_idle(0)
         a, b = room.CAMS["board"], room.CAMS["screen"]
         def setup(i, n):
-            u = ease(i / (n - 1))
+            u = ease(min(1.0, i / 29.0))
             set_cam(a["loc"], lerp(a["target"], b["target"], u), a["mm"])
         render_frames("pan_screen", 30, setup)
     elif clip == "info":
