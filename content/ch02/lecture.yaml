@@ -43,12 +43,10 @@ handout:
           [[conditional-probability|條件機率 Pr( | )]]　　[[@markov|例子]]
       - id: standard-brownian
         title: 標準布朗運動
+        lead: 以 0 為起點，增量穩定且獨立，$B(t)$ 服從平均數 0、變異數 $t$ 的常態分配。
+        math: 'B(0) = 0, \qquad B(t) \sim N(0,\, t)'
         body: |
-          $B(t),\ 0 \le t \le T$ 滿足：
-
-          - $B(0) = 0$
-          - [[@standard-brownian|增量]]穩定且獨立
-          - $B(t) \sim N(0, t)$
+          [[@standard-brownian|增量]]　　[[standard-normal|常態分配 N(0, t)]]
       - id: dz-mean
         title: 一小段時間的增量 Δz
         math: '\Delta z_t = \varepsilon_t \sqrt{\Delta t}, \quad \varepsilon_t \sim N(0,1) \qquad E(\Delta z_t) = E(\varepsilon_t)\sqrt{\Delta t} = 0'
