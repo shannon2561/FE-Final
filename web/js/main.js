@@ -194,6 +194,17 @@ function buildPages(doc, kind) {
   }
   return pages;
 }
+// 新版課程講解（content 的 lecture.yaml 有 overview 和 handout 時）：白板是簡報，自己翻頁，不自動播放
+function isSlides(doc, kind) { return kind === "lecture" && !!(doc.overview && doc.handout); }
+function buildSlides(doc) {
+  const pages = [{ type: "overview" }];
+  doc.overview.questions.forEach((q) => q.sections.forEach((ref) => {
+    const sec = doc.handout.find((h) => h.id === ref.id) || { id: ref.id, title: ref.title };
+    const slides = sec.slides && sec.slides.length ? sec.slides : [{ id: "todo", title: sec.title, body: "這一節還沒寫。" }];
+    slides.forEach((sl) => pages.push({ type: "slide", sl, sec }));
+  }));
+  return pages;
+}
 function voiceUrl(L, key) { return `assets/voice/${L.chapter.id}/${key}.mp3`; }
 function hasVoice(L) { return state.voice.chapters.includes(L.chapter.id) && !params.get("mute"); }
 
@@ -204,7 +215,9 @@ async function startLesson(chapter, kind, exId) {
   setView("transition");
   await playClip("push_board");
   await playClip("idle_board", { loop: true });
-  const L = state.lesson = { chapter, kind, doc, pages: buildPages(doc, kind), i: 0, playing: true, audio: new Audio(), dur: {}, tick: 0, token: 0, concepts: [], path: [] };
+  const manual = isSlides(doc, kind);
+  const L = state.lesson = { chapter, kind, doc, pages: manual ? buildSlides(doc) : buildPages(doc, kind), i: 0, playing: !manual, manual, audio: new Audio(), dur: {}, tick: 0, token: 0, concepts: [], path: [] };
+  $("#h-play").hidden = manual;
   if (hasVoice(L)) {
     try { L.dur = await fetch(`assets/voice/${chapter.id}/durations.json`).then((r) => r.json()); } catch (e) { L.dur = {}; }
   }
@@ -233,6 +246,7 @@ function pageSeconds(L, p) {
 function renderPage(L) {
   const p = L.pages[L.i];
   const b = $("#boards-in");
+  if (L.manual) { renderSlide(L, p, b); $("#h-count").textContent = `${L.i + 1} / ${L.pages.length}`; return; }
   if (p.type === "problem") {
     b.innerHTML = `<div class="prob"><span class="tag">題目</span>${md(p.doc.problem)}</div>`;
   } else if (p.type === "answer") {
@@ -262,6 +276,54 @@ function renderPage(L) {
   }
   $("#h-count").textContent = `${L.i + 1} / ${L.pages.length}`;
 }
+// ---------- 簡報（新版課程講解） ----------
+const circ = (n) => "①②③④⑤⑥⑦⑧⑨"[n - 1] || n;
+// [[概念頁 id|詞]] → 概念頁（彈出視窗）；[[@補充網頁 id|詞]] → 補充網頁（彈出視窗裡的講義頁）
+function slideLinks(html) {
+  const C = state.data.concepts;
+  return html.replace(/\[\[(@?)([\w-]+)(?:\|([^\]]+))?\]\]/g, (m, at, id, text) => {
+    const label = text || (at ? id : C[id] ? esc(C[id].title) : id);
+    return `<a class="slink" ${at ? "data-note" : "data-concept"}="${id}">${label}</a>`;
+  });
+}
+function renderSlide(L, p, b) {
+  const doc = L.doc;
+  if (p.type === "overview") {
+    const ov = doc.overview, d = ov.diagram;
+    const ask = (n) => (n ? `<span class="qmark">?${circ(n)}</span>` : "");
+    const box = (x) => `<div class="obox"><div class="osym">${tex(x.symbol, false)}</div><div class="olab">${esc(x.label)}</div>${ask(x.ask)}</div>`;
+    let n = 0;
+    const qs = ov.questions.map((q) => `<div class="oq"><div class="oqt"><span class="qmark">${circ(q.n)}</span>${esc(q.text)}</div>${q.sections.map((r) => {
+      n++;
+      const sec = (doc.handout || []).find((h) => h.id === r.id);
+      return `<button class="sbtn" data-sec="${r.id}">${n}. ${esc((sec && sec.title) || r.title)}</button>`;
+    }).join("")}</div>`).join("");
+    b.innerHTML = `<div class="page slide ov"><div class="tit"><span>${esc(L.chapter.title)}</span></div>
+      <div class="oflow">${box(d.left)}<div class="oarr"><div class="oover">${ask(d.arrow.ask)}</div><div class="oshaft"></div></div>${box(d.right)}</div>
+      <div class="oqs">${qs}</div></div>`;
+  } else {
+    const sl = p.sl;
+    b.innerHTML = `<div class="page slide"><div class="tit"><span>${esc(sl.title)}${sl.added ? '<span class="added">補充說明</span>' : ""}</span><span class="sec">${esc(p.sec.title)}</span></div>
+      ${sl.math ? `<div class="fm" data-fit><div>${tex(sl.math, true)}</div></div>` : ""}
+      <div class="sbody">${slideLinks(md(sl.body || ""))}</div></div>`;
+  }
+  const page = b.querySelector(".page");
+  page.querySelectorAll("[data-sec]").forEach((x) => (x.onclick = () => goPage(L.pages.findIndex((q) => q.type === "slide" && q.sec.id === x.dataset.sec))));
+  page.querySelectorAll("[data-concept]").forEach((x) => (x.onclick = () => openConcept(x.dataset.concept)));
+  page.querySelectorAll("[data-note]").forEach((x) => (x.onclick = () => openNote(L, x.dataset.note)));
+  fitPage(page);
+}
+function openNote(L, pageId) {
+  let sec = null, i = -1;
+  for (const s of L.doc.handout || []) { const k = (s.pages || []).findIndex((pg) => pg.id === pageId); if (k >= 0) { sec = s; i = k; break; } }
+  if (!sec) return;
+  L.path = [];
+  modal.hidden = false;
+  const src = "lecture.html?" + new URLSearchParams({ ch: L.chapter.id, sec: sec.id, p: i, embed: 1 });
+  mIn.innerHTML = `<div class="mtop"><div class="crumbs"><span class="cur">補充說明</span></div><button class="mxbtn" data-close>關閉　Esc</button></div><iframe class="note" src="${src}"></iframe>`;
+  mIn.querySelector("[data-close]").onclick = closeModal;
+}
+
 function fitPage(page) {
   // 每條公式太寬就縮小，整頁太高也縮小，讓一頁剛好放得進白板
   page.querySelectorAll("[data-fit]").forEach((box) => {
@@ -318,6 +380,7 @@ function goPage(i) {
   clearTimeout(L.next);
   L.audio.pause();
   renderPage(L);
+  if (L.manual) { caption(""); return; }
   const p = L.pages[L.i];
   caption(p.type === "step" ? p.s.narration || "" : "");
   const dur = pageSeconds(L, p);
@@ -356,7 +419,7 @@ function endOfLesson() {
 }
 function pauseLesson() {
   const L = state.lesson;
-  if (!L || !L.playing) return;
+  if (!L || !L.playing || L.manual) return;
   L.playing = false;
   L.audio.pause();
   L.clock.base = L.clock.t;
@@ -364,7 +427,7 @@ function pauseLesson() {
 }
 function resumeLesson() {
   const L = state.lesson;
-  if (!L || L.playing) return;
+  if (!L || L.playing || L.manual) return;
   L.playing = true;
   const p = L.pages[L.i], key = pageKey(L, p);
   if (key && L.dur[key]) L.audio.play().catch(() => {});

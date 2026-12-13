@@ -63,6 +63,53 @@ def main():
                     print(f"[錯] {p.name} {step['id']}: why '{why}' 沒有對應的概念頁")
                     problems += 1
 
+    # 講義（閱讀版）：推導的 why，以及文字裡 [[概念頁 id|顯示文字]] 的連結
+    LINK = re.compile(r"\[\[(@?)([\w-]+)")   # [[概念頁 id|詞]]；[[@頁 id|詞]] 連到同一份講義的補充網頁
+    for p in sorted(CONTENT.glob("ch*/lecture.yaml")):
+        doc = load(p)
+        page_ids = {pg["id"] for sec in doc.get("handout", []) for pg in sec.get("pages", [])}
+
+        def check_links(text, where):
+            nonlocal_problems = 0
+            for at, cid in LINK.findall(text):
+                if at:
+                    if cid not in page_ids:
+                        print(f"[錯] {p.name} {where}: 連結 [[@{cid}]] 沒有對應的補充網頁")
+                        nonlocal_problems += 1
+                else:
+                    referenced.add(cid)
+                    if cid not in concepts:
+                        print(f"[錯] {p.name} {where}: 連結 [[{cid}]] 沒有對應的概念頁")
+                        nonlocal_problems += 1
+            return nonlocal_problems
+
+        for sec in doc.get("handout", []):
+            for sl in sec.get("slides", []):
+                problems += check_links(sl.get("body", "") + " " + sl.get("math", ""), f"簡報 {sec['id']}/{sl['id']}")
+            for pg in sec.get("pages", []):
+                for b in pg.get("blocks", []):
+                    texts = [b.get("text", "")]
+                    step = b.get("step")
+                    if step:
+                        fa = {int(n) for n in re.findall(r"\\fa\{(\d+)\}", step.get("from", ""))}
+                        fb = {int(n) for n in re.findall(r"\\fb\{(\d+)\}", step.get("to", ""))}
+                        for t in step.get("terms", []):
+                            texts.append(t.get("apply", ""))
+                            for n in t.get("from", []):
+                                if n not in fa:
+                                    print(f"[錯] {p.name} 講義 {pg['id']}/{step['id']}: terms 的 from 第 {n} 項，但原式沒有標 \\fa{{{n}}}")
+                                    problems += 1
+                            for n in t.get("to", []):
+                                if n not in fb:
+                                    print(f"[錯] {p.name} 講義 {pg['id']}/{step['id']}: terms 的 to 第 {n} 項，但新式沒有標 \\fb{{{n}}}")
+                                    problems += 1
+                            why = t["why"]
+                            referenced.add(why)
+                            if why not in concepts:
+                                print(f"[錯] {p.name} 講義 {pg['id']}/{step['id']}: why '{why}' 沒有對應的概念頁")
+                                problems += 1
+                    problems += check_links(" ".join(texts), f"補充網頁 {pg['id']}")
+
     # 概念頁之間的 links
     for cid, c in concepts.items():
         for target in c.get("links", []):

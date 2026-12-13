@@ -1,0 +1,15 @@
+id: conditional-probability
+title: 條件機率
+level: 高中
+summary: 已經知道某件事發生之後，另一件事發生的機率。
+keywords:
+- 條件機率
+- conditional probability
+body: |
+  「已知 $B$ 發生，$A$ 發生的機率」寫成 $\Pr(A \mid B)$，直線後面放已經知道的事。
+
+  $$\Pr(A \mid B) = \frac{\Pr(A \text{ 且 } B)}{\Pr(B)}$$
+
+  例：擲一顆公平的骰子。沒有任何條件時，點數是 6 的機率是 $1/6$。已知點數是偶數時，可能的結果只剩 2、4、6 三種，點數是 6 的機率變成 $1/3$。知道的事情不同，機率就可能不同。
+links:
+- basic-probability

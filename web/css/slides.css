@@ -1,0 +1,27 @@
+/* 新版課程講解：白板上的簡報（main.js 的 renderSlide），以及彈出視窗裡的補充網頁 */
+.slide .sbody{font-size:27px;line-height:1.55;text-align:left;color:var(--ink);margin-top:8px}
+.slide .sbody p{margin:6px 0}
+.slide .sbody ul{margin:4px 0 6px;padding-left:1.3em}
+.slide .sbody li{margin:3px 0}
+.slink{color:var(--ink);border-bottom:3px solid var(--accent);cursor:pointer;padding:0 2px}
+.slink:hover{background:var(--hl0)}
+.slide .qmark{color:var(--accent);font-weight:700;white-space:nowrap}
+
+/* 章節首頁：兩個框、箭頭、問題和小節 */
+.ov .oflow{display:flex;justify-content:center;align-items:stretch;margin:14px 0 18px}
+.ov .obox{width:300px;border:2px dashed var(--ink-soft);border-radius:14px;padding:10px 8px;text-align:center;color:var(--ink)}
+.ov .osym{font-size:30px}
+.ov .olab{font-size:23px}
+.ov .obox .qmark{display:block;font-size:24px;margin-top:2px}
+.ov .oarr{width:170px;display:flex;flex-direction:column;justify-content:center;padding:0 12px}
+.ov .oover{text-align:center;font-size:24px;min-height:34px}
+.ov .oshaft{height:3px;background:var(--ink);position:relative}
+.ov .oshaft::after{content:"";position:absolute;right:-2px;top:-7px;border-left:14px solid var(--ink);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.ov .oqs{display:flex;gap:36px;text-align:left;padding:0 20px}
+.ov .oq{flex:1}
+.ov .oqt{font-size:23px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.ov .oqt .qmark{margin-right:8px}
+.sbtn{display:block;background:none;border:0;border-bottom:2px solid var(--line);font-family:inherit;font-size:23px;color:var(--ink);padding:1px 2px;margin:6px 0 0 34px;cursor:pointer}
+.sbtn:hover{border-color:var(--accent);color:var(--accent);background:var(--hl0)}
+
+#modal-in iframe.note{display:block;width:100%;height:calc(880px*var(--s));border:0;border-radius:calc(12px*var(--s));background:#fbfbf8;margin-top:calc(10px*var(--s))}

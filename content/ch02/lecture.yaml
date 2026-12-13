@@ -6,6 +6,207 @@ chapter: ch02
 source: "2 股價動態過程及Ito定理.pdf"
 title: 股價動態過程及 Itô 定理
 
+# 章節首頁：一張圖加兩個問題。圖的左框和箭頭各有一個問號，下面的問題照編號回答它們。
+overview:
+  diagram:
+    left:  { symbol: 'X_t', label: 資產的價格變動, ask: 1 }
+    arrow: { ask: 2 }
+    right: { symbol: 'f_t', label: 衍生性商品的價格變動 }
+  questions:
+    - n: 1
+      text: 股價怎麼變動？
+      sections:
+        - { id: brownian, title: 布朗運動 }
+        - { id: ito-process, title: Itô 過程 }
+    - n: 2
+      text: 股價變動了，衍生性商品的價格怎麼跟著變動？
+      sections:
+        - { id: ito-lemma, title: Itô lemma }
+  # 章末：同一張圖，問號換成答案
+  summary:
+    left: 'dS_t=\mu S_t\,dt+\sigma S_t\,dZ_t'
+    arrow: Itô lemma
+    right: 'df_t=a^*(f_t,t)\,dt+b^*(f_t,t)\,dZ_t'
+
+# 講義（閱讀版）的內容。每一節分成好幾頁，一頁裡面是文字（text）、公式（math）、推導（step）依序排列。
+# added: true 是簡報沒寫、我們補的說明。文字裡 [[概念頁 id|顯示文字]] 是連到概念頁的連結。
+handout:
+  - id: brownian
+    title: 布朗運動
+    # 白板簡報：一張一目了然。[[@頁 id|詞]] 連到下面 pages 的補充網頁，[[概念頁 id|詞]] 連到概念頁
+    slides:
+      - id: empirical
+        title: 股價無法用過去預測
+        body: |
+          - [[@markov|實證研究]]：股價、利率、匯率的變動呈現隨機漫步（random walk）
+          - 三五天內的價格無法預測（Fama，2013 諾貝爾經濟學獎）
+      - id: markov
+        title: Markov 過程
+        math: '\Pr(S_t \mid S_{t-1}, S_{t-2}, \dots, S_0) = \Pr(S_t \mid S_{t-1})'
+        body: |
+          知道今天的價格之後，過去怎麼走到這裡，對預測明天沒有幫助。
+
+          [[conditional-probability|條件機率]]的意思、[[@markov|例子]]
+      - id: standard-brownian
+        title: 標準布朗運動
+        body: |
+          $B(t),\ 0 \le t \le T$ 滿足：
+
+          - $B(0) = 0$
+          - [[@standard-brownian|增量]]穩定且獨立
+          - $B(t) \sim N(0, t)$
+      - id: dz-mean
+        title: 一小段時間的增量 Δz
+        math: '\Delta z_t = \varepsilon_t \sqrt{\Delta t}, \quad \varepsilon_t \sim N(0,1) \qquad E(\Delta z_t) = E(\varepsilon_t)\sqrt{\Delta t} = 0'
+        body: |
+          $\varepsilon_t$：[[standard-normal|標準常態]]　期望值：[[expectation-linearity|常數提出來]]
+      - id: dz-var
+        title: Δz 的變異數
+        math: 'Var(\Delta z_t) = Var(\varepsilon_t)\,\Delta t = \Delta t \quad\Rightarrow\quad \Delta z_t \sim N(0, \Delta t)'
+        body: |
+          [[variance-properties|常數提出來要平方]]　[[@standard-brownian|推導細節]]
+      - id: why-sqrt
+        title: 為什麼是 ε√Δt
+        added: true
+        body: |
+          $[0, T]$ 切成 $n$ 段，變異數相加：
+
+          - $\varepsilon\sqrt{\Delta t}$：$n \cdot \Delta t = T$，不管切幾段都一樣
+          - $\varepsilon\,\Delta t$：$n \cdot (\Delta t)^2 = T\,\Delta t \to 0$，隨機的變動消失
+
+          [[@why-sqrt-dt|完整說明]]
+      - id: no-overlap
+        title: 不重疊時段的增量
+        math: 'Cov(\Delta z_t, \Delta z_s) = 0'
+        body: |
+          - 兩段分開：成立
+          - 兩段相鄰（$t = s-1$）：成立
+          - 兩段重疊：不成立
+
+          [[@independent-increments|為什麼重疊就不成立]]
+      - id: continuous
+        title: 連續時間
+        math: 'dz_t \sim N(0, dt), \qquad Cov(dz_t, dz_s) = 0,\ t < s'
+        body: |
+          $\Delta t \to dt$：$dt$ 是瞬時時間，$\Delta z_t \to dz_t$
+    pages:
+      - id: markov
+        title: Markov 過程
+        source_pages: [4, 5, 6]
+        blocks:
+          - text: |
+              相關文獻指出，股價、利率及匯率的變動呈現隨機漫步（random walk），無法用過去的價格預測下一期的價格。
+
+              2013 年諾貝爾經濟學獎頒給 Fama、Hansen、Shiller，表彰他們對資產價格的實證研究。其中一個結論是：股票和債券在三五天內的價格無法預測。
+          - text: |
+              「過去的價格對預測沒有幫助」寫成數學，就是 Markov 過程：
+          - math: '\Pr(S_t \mid S_{t-1}, S_{t-2}, \dots, S_0) = \Pr(S_t \mid S_{t-1})'
+            label: 定義
+          - added: true
+            text: |
+              左邊是知道 $S_{t-1}$ 一直到 $S_0$ 整段歷史之後，$S_t$ 的[[conditional-probability|條件機率]]分配；右邊是只知道 $S_{t-1}$ 時的分配。兩邊相等，代表 $S_{t-1}$ 以前的歷史，對預測 $S_t$ 沒有幫助。
+
+              例：今天收盤 100 元。不管它是從 80 元漲上來，還是從 120 元跌下來，明天股價的分配都一樣。
+          - added: true
+            text: |
+              Markov 是股價要滿足的條件，還沒有說股價具體怎麼動。下一頁的標準布朗運動，是滿足這個條件的具體過程。
+
+      - id: standard-brownian
+        title: 標準布朗運動
+        source_pages: [11, 12]
+        blocks:
+          - text: |
+              布朗運動（Brownian motion）又叫 Wiener 過程。若 $B(t),\ 0 \le t \le T$ 滿足：
+
+              - $B(0) = 0$
+              - 增量是穩定（stationary）且獨立的
+              - $B(t)$ 是常態分配，平均數 0、變異數 $t$
+
+              則 $B(t)$ 是布朗運動。
+          - added: true
+            text: |
+              增量是一段時間內的變動量，例如 $B(t) - B(s)$。獨立是指不同時段的增量互不影響，所以過去那段怎麼變，不會影響下一段怎麼變，這就滿足上一頁的 Markov 條件。穩定是指增量的分配只看時段有多長，不看從哪個時間點開始。
+          - text: |
+              計算時用一小段時間 $\Delta t$ 內的增量。在 $[t-1, t]$ 期間內：
+          - math: '\Delta z_t = z_t - z_{t-1} = \varepsilon_t \sqrt{\Delta t}, \qquad \varepsilon_t \sim N(0, 1)'
+            label: 定義
+          - text: |
+              $\varepsilon_t$ 是[[standard-normal|標準常態分配]]的隨機變量。$\Delta z_t$ 的期望值和變異數：
+          - step:
+              id: e-dz
+              title: Δz 的期望值
+              from: 'E(\Delta z_t) = E(\fa{1}{\varepsilon_t \sqrt{\Delta t}})'
+              to: '= \fb{1}{E(\varepsilon_t)\sqrt{\Delta t}} = 0'
+              terms:
+                - from: [1]
+                  to: [1]
+                  why: expectation-linearity
+                  ask: √Δt 為什麼可以提到期望值外面？
+                  apply: '$\Delta t$ 是一段固定的時間長度，不是隨機的，$\sqrt{\Delta t}$ 是常數。常數可以提到期望值外面：$E(cX) = c\,E(X)$。再用 $E(\varepsilon_t) = 0$，得到 0。'
+          - step:
+              id: var-dz
+              title: Δz 的變異數
+              from: 'Var(\Delta z_t) = Var(\fa{1}{\varepsilon_t \sqrt{\Delta t}})'
+              to: '= \fb{1}{Var(\varepsilon_t)\,\Delta t} = \Delta t'
+              terms:
+                - from: [1]
+                  to: [1]
+                  why: variance-properties
+                  ask: √Δt 提出來，為什麼變成 Δt？
+                  apply: '常數提到變異數外面要平方：$Var(cX) = c^2\,Var(X)$。這裡 $c = \sqrt{\Delta t}$，$c^2 = \Delta t$。再用 $Var(\varepsilon_t) = 1$，得到 $\Delta t$。'
+          - math: '\Delta z_t \sim N(0, \Delta t)'
+            label: 結果
+
+      - id: why-sqrt-dt
+        title: 為什麼是 ε√Δt
+        source_pages: []
+        added: true
+        blocks:
+          - added: true
+            text: |
+              增量寫成 $\varepsilon\sqrt{\Delta t}$，不寫成 $\varepsilon\,\Delta t$，是因為變異數要能隨時間相加。
+
+              把 $[0, T]$ 切成 $n$ 段，每段長 $\Delta t = T/n$。各段的增量互相獨立，總變動的變異數等於各段變異數相加：
+          - step:
+              id: var-sum
+              title: 切成 n 段再加總
+              added: true
+              from: 'Var(z_T - z_0) = Var\Big(\fa{1}{\sum_{i=1}^{n} \Delta z_i}\Big)'
+              to: '= \fb{1}{\sum_{i=1}^{n} Var(\Delta z_i)} = n\,\Delta t = T'
+              terms:
+                - from: [1]
+                  to: [1]
+                  why: variance-properties
+                  ask: 和的變異數，為什麼可以拆成變異數的和？
+                  apply: '各段增量互相獨立，獨立的隨機變數相加，變異數直接相加。每段 $Var(\Delta z_i) = \Delta t$，共 $n$ 段，$n\,\Delta t = n \cdot T/n = T$。'
+          - added: true
+            text: |
+              不管切成幾段，結果都是 $T$，跟定義裡 $B(T)$ 的變異數是 $T$ 一致。
+
+              如果改成 $\Delta z = \varepsilon\,\Delta t$，每段變異數是 $(\Delta t)^2$，加總是 $n(\Delta t)^2 = T\,\Delta t$。切得越細，$\Delta t \to 0$，總變異數趨近 0，股價就沒有隨機的變動了。所以每段的標準差必須是 $\sqrt{\Delta t}$。
+
+      - id: independent-increments
+        title: 不重疊時段的增量
+        source_pages: [13, 14]
+        blocks:
+          - text: |
+              若 $\Delta z_t$ 和 $\Delta z_s$ 是兩個不重疊的時段的增量：
+          - math: 'Cov(\Delta z_t, \Delta z_s) = 0'
+            label: 定義
+          - text: |
+              三種情況：
+
+              - 兩段分開，$[t-1, t]$ 在 $[s-1, s]$ 之前：成立
+              - 兩段相鄰，$t = s-1$：成立
+              - 兩段重疊：不成立
+          - added: true
+            text: |
+              相鄰的兩段只共用一個時間點，各段的變動量是各自算的，所以仍然成立。重疊的兩段有一部分時間被兩個增量同時算到，那段時間的變動會讓兩個增量一起變大或一起變小，[[covariance-correlation|共變異數]]就不是 0。
+          - text: |
+              在連續時間下，令 $\Delta t \to dt$，$dt$ 為瞬時時間（instantaneous time），$\Delta z_t \to dz_t$：
+          - math: 'dz_t \sim N(0, dt), \qquad Cov(dz_t, dz_s) = 0,\ t < s'
+            label: 結果
+
 sections:
   - id: l5-1
     title: "5.1 Itô 定理要解決什麼問題"
