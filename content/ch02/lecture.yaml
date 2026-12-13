@@ -39,13 +39,12 @@ handout:
         title: Markov 過程
         figure:
           type: sequence
+          caption: 無記憶性
           items:
-            - { tex: 'S_0', role: past }
-            - { tex: '\cdots', role: past }
-            - { tex: 'S_{t-2}', role: past }
-            - { tex: 'S_{t-1}', role: now, label: 現在 }
-            - { tex: 'S_t', role: next, label: 下一期, ask: true }
-          past_label: '過去的價格：對預測 $S_t$ 沒有幫助'
+            - { text: 過去的價格, role: past }
+            - { text: 現在的價格, role: now }
+            - { text: 下一期的價格, role: next, ask: true }
+          past_label: 對預測下一期沒有幫助
         math: '\underbrace{\Pr(S_t \mid S_{t-1}, S_{t-2}, \dots, S_0)}_{\text{知道全部的過去}} = \underbrace{\Pr(S_t \mid S_{t-1})}_{\text{只知道現在}}'
         body: |
           [[conditional-probability|Pr( | ) 是什麼]]　　[[@markov|例子]]

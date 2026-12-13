@@ -385,11 +385,11 @@ function renderSlide(L, p, b) {
 // 簡報上的圖。sequence：一排格子，past 灰色、底下一個括號加說明；now → next 畫箭頭
 function figureHtml(f) {
   if (f.type !== "sequence") return "";
-  const cell = (x) => `<div class="fcell ${x.role || ""}"><div class="fbox">${tex(x.tex, false)}${x.ask ? '<span class="qmark">?</span>' : ""}</div>${x.role === "past" ? "" : `<div class="flab">${esc(x.label || "")}</div>`}</div>`;
+  const cell = (x) => `<div class="fcell ${x.role || ""}"><div class="fbox">${x.text ? esc(x.text) : tex(x.tex, false)}${x.ask ? '<span class="qmark">?</span>' : ""}</div>${x.role === "past" ? "" : `<div class="flab">${esc(x.label || "")}</div>`}</div>`;
   const past = f.items.filter((x) => x.role === "past"), rest = f.items.filter((x) => x.role !== "past");
   const pastHtml = past.length ? `<div class="fpast"><div class="frow">${past.map(cell).join("")}</div><div class="fbrace"></div><div class="fplab">${md(f.past_label || "")}</div></div>` : "";
   const restHtml = rest.map((x, k) => (k ? '<div class="farr"><div></div></div>' : "") + cell(x)).join("");
-  return `<div class="fig">${pastHtml}${restHtml}</div>`;
+  return `${f.caption ? `<div class="fcap">${esc(f.caption)}</div>` : ""}<div class="fig">${pastHtml}${restHtml}</div>`;
 }
 function openNote(L, pageId) {
   let sec = null, i = -1;

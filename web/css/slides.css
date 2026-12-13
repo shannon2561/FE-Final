@@ -43,3 +43,6 @@
 .farr div::after{content:"";position:absolute;right:-2px;top:-7px;border-left:14px solid var(--ink);border-top:8px solid transparent;border-bottom:8px solid transparent}
 .slide .fig+.fm{margin-top:10px}
 .slide .fm+.sbody{margin-top:28px}
+.fcap{text-align:center;font-size:24px;font-weight:700;color:var(--accent);margin-top:28px}
+.fcap+.fig{margin-top:14px}
+.fbox{font-size:24px}
