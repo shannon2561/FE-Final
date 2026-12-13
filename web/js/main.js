@@ -372,6 +372,7 @@ function renderSlide(L, p, b) {
   } else {
     const sl = p.sl;
     b.innerHTML = `<div class="page slide"><div class="tit"><span>${esc(sl.title)}${sl.added ? '<span class="added">補充說明</span>' : ""}</span><span class="sec">${esc(p.sec.title)}</span></div>
+      ${sl.figure ? figureHtml(sl.figure) : ""}
       ${sl.math ? `<div class="fm" data-fit><div>${tex(sl.math, true)}</div></div>` : ""}
       <div class="sbody">${slideLinks(md(sl.body || ""))}</div></div>`;
   }
@@ -380,6 +381,15 @@ function renderSlide(L, p, b) {
   page.querySelectorAll("[data-concept]").forEach((x) => (x.onclick = () => openConcept(x.dataset.concept)));
   page.querySelectorAll("[data-note]").forEach((x) => (x.onclick = () => openNote(L, x.dataset.note)));
   fitPage(page);
+}
+// 簡報上的圖。sequence：一排格子，past 灰色、底下一個括號加說明；now → next 畫箭頭
+function figureHtml(f) {
+  if (f.type !== "sequence") return "";
+  const cell = (x) => `<div class="fcell ${x.role || ""}"><div class="fbox">${tex(x.tex, false)}${x.ask ? '<span class="qmark">?</span>' : ""}</div>${x.role === "past" ? "" : `<div class="flab">${esc(x.label || "")}</div>`}</div>`;
+  const past = f.items.filter((x) => x.role === "past"), rest = f.items.filter((x) => x.role !== "past");
+  const pastHtml = past.length ? `<div class="fpast"><div class="frow">${past.map(cell).join("")}</div><div class="fbrace"></div><div class="fplab">${md(f.past_label || "")}</div></div>` : "";
+  const restHtml = rest.map((x, k) => (k ? '<div class="farr"><div></div></div>' : "") + cell(x)).join("");
+  return `<div class="fig">${pastHtml}${restHtml}</div>`;
 }
 function openNote(L, pageId) {
   let sec = null, i = -1;

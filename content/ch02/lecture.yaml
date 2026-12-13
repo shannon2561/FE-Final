@@ -35,18 +35,20 @@ handout:
     title: 布朗運動
     # 白板簡報：一張一目了然。[[@頁 id|詞]] 連到下面 pages 的補充網頁，[[概念頁 id|詞]] 連到概念頁
     slides:
-      - id: empirical
-        title: 股價無法用過去預測
-        body: |
-          - [[@markov|實證研究]]：股價、利率、匯率的變動呈現隨機漫步（random walk）
-          - 三五天內的價格無法預測（Fama，2013 諾貝爾經濟學獎）
       - id: markov
         title: Markov 過程
-        math: '\Pr(S_t \mid S_{t-1}, S_{t-2}, \dots, S_0) = \Pr(S_t \mid S_{t-1})'
+        figure:
+          type: sequence
+          items:
+            - { tex: 'S_0', role: past }
+            - { tex: '\cdots', role: past }
+            - { tex: 'S_{t-2}', role: past }
+            - { tex: 'S_{t-1}', role: now, label: 現在 }
+            - { tex: 'S_t', role: next, label: 下一期, ask: true }
+          past_label: '過去的價格：對預測 $S_t$ 沒有幫助'
+        math: '\underbrace{\Pr(S_t \mid S_{t-1}, S_{t-2}, \dots, S_0)}_{\text{知道全部的過去}} = \underbrace{\Pr(S_t \mid S_{t-1})}_{\text{只知道現在}}'
         body: |
-          知道今天的價格之後，過去怎麼走到這裡，對預測明天沒有幫助。
-
-          [[conditional-probability|條件機率]]的意思、[[@markov|例子]]
+          [[conditional-probability|Pr( | ) 是什麼]]　　[[@markov|例子]]
       - id: standard-brownian
         title: 標準布朗運動
         body: |
@@ -92,12 +94,8 @@ handout:
     pages:
       - id: markov
         title: Markov 過程
-        source_pages: [4, 5, 6]
+        source_pages: [5]
         blocks:
-          - text: |
-              相關文獻指出，股價、利率及匯率的變動呈現隨機漫步（random walk），無法用過去的價格預測下一期的價格。
-
-              2013 年諾貝爾經濟學獎頒給 Fama、Hansen、Shiller，表彰他們對資產價格的實證研究。其中一個結論是：股票和債券在三五天內的價格無法預測。
           - text: |
               「過去的價格對預測沒有幫助」寫成數學，就是 Markov 過程：
           - math: '\Pr(S_t \mid S_{t-1}, S_{t-2}, \dots, S_0) = \Pr(S_t \mid S_{t-1})'
