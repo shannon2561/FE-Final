@@ -37,17 +37,10 @@ handout:
     slides:
       - id: markov
         title: Markov 過程
-        figure:
-          type: sequence
-          caption: 無記憶性
-          items:
-            - { text: 過去的價格, role: past }
-            - { text: 現在的價格, role: now }
-            - { text: 下一期的價格, role: next, ask: true }
-          past_label: 對預測下一期沒有幫助
-        math: '\underbrace{\Pr(S_t \mid S_{t-1}, S_{t-2}, \dots, S_0)}_{\text{知道全部的過去}} = \underbrace{\Pr(S_t \mid S_{t-1})}_{\text{只知道現在}}'
+        lead: 具備無記憶性的隨機過程，每個狀態發生的機率僅取決於前一期的狀態。
+        math: '\Pr(S_t \mid S_{t-1}, S_{t-2}, \dots, S_0) = \Pr(S_t \mid S_{t-1})'
         body: |
-          [[conditional-probability|Pr( | ) 是什麼]]　　[[@markov|例子]]
+          [[conditional-probability|條件機率 Pr( | )]]　　[[@markov|例子]]
       - id: standard-brownian
         title: 標準布朗運動
         body: |
