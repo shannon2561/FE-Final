@@ -297,7 +297,7 @@ function pageSeconds(L, p) {
 function renderPage(L) {
   const p = L.pages[L.i];
   const b = $("#boards-in");
-  if (L.manual) { renderSlide(L, p, b); $("#h-count").textContent = `${L.i + 1} / ${L.pages.length}`; return; }
+  if (L.manual) { renderSlide(L, p, b); renderSteps(L); $("#h-count").textContent = `第 ${L.i + 1} 頁，共 ${L.pages.length} 頁`; return; }
   if (p.type === "problem") {
     b.innerHTML = `<div class="prob"><span class="tag">題目</span>${md(p.doc.problem)}</div>`;
   } else if (p.type === "answer") {
