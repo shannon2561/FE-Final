@@ -8,7 +8,7 @@
 .slide .qmark{color:var(--accent);font-weight:700;white-space:nowrap}
 
 /* 章節首頁：兩個框、箭頭、問題和小節 */
-.ov .oflow{display:flex;justify-content:center;align-items:stretch;margin:12px 0 60px}
+.ov .oflow{display:flex;justify-content:center;align-items:stretch;margin:40px 0 60px}
 .ov .obox{width:300px;border:2px dashed var(--ink-soft);border-radius:14px;padding:10px 8px;text-align:center;color:var(--ink)}
 .ov .osym{font-size:30px}
 .ov .olab{font-size:23px}
