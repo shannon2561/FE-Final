@@ -85,7 +85,11 @@ def main():
 
         for sec in doc.get("handout", []):
             for sl in sec.get("slides", []):
-                problems += check_links(sl.get("body", "") + " " + sl.get("math", ""), f"簡報 {sec['id']}/{sl['id']}")
+                problems += check_links(sl.get("lead", "") + " " + sl.get("body", "") + " " + sl.get("math", ""), f"簡報 {sec['id']}/{sl['id']}")
+                ex = (sl.get("exercise") or {}).get("id")
+                if ex and not (p.parent / f"{ex.split('-')[-1]}.yaml").exists():
+                    print(f"[錯] {p.name} 簡報 {sec['id']}/{sl['id']}: 習題 {ex} 不存在")
+                    problems += 1
             for pg in sec.get("pages", []):
                 for b in pg.get("blocks", []):
                     texts = [b.get("text", "")]

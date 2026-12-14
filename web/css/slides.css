@@ -50,3 +50,9 @@
 .slide .slead{font-size:27px;line-height:1.55;text-align:left;color:var(--ink);margin:34px 0 22px}
 .slide .slead p{margin:0}
 .slide .slead+.fm{margin-bottom:6px}
+
+/* 跳到習題：實心按鈕，跟底線的超連結分開 */
+.sex{display:inline-flex;align-items:center;gap:14px;margin-top:34px;padding:8px 22px;border:0;border-radius:24px;background:var(--ink);color:#fff;font-family:inherit;font-size:23px;cursor:pointer}
+.sex span{font-size:28px;line-height:1}
+.sex:hover{background:var(--accent)}
+.slide .sex{float:none}

@@ -375,12 +375,14 @@ function renderSlide(L, p, b) {
       ${sl.lead ? `<div class="slead">${slideLinks(md(sl.lead))}</div>` : ""}
       ${sl.figure ? figureHtml(sl.figure) : ""}
       ${sl.math ? `<div class="fm" data-fit><div>${tex(sl.math, true)}</div></div>` : ""}
-      <div class="sbody">${slideLinks(md(sl.body || ""))}</div></div>`;
+      <div class="sbody">${slideLinks(md(sl.body || ""))}</div>
+      ${sl.exercise ? `<button class="sex" data-ex="${esc(sl.exercise.id)}">${esc(sl.exercise.label)}<span>›</span></button>` : ""}</div>`;
   }
   const page = b.querySelector(".page");
   page.querySelectorAll("[data-sec]").forEach((x) => (x.onclick = () => goPage(L.pages.findIndex((q) => q.type === "slide" && q.sec.id === x.dataset.sec))));
   page.querySelectorAll("[data-concept]").forEach((x) => (x.onclick = () => openConcept(x.dataset.concept)));
   page.querySelectorAll("[data-note]").forEach((x) => (x.onclick = () => openNote(L, x.dataset.note)));
+  page.querySelectorAll("[data-ex]").forEach((x) => (x.onclick = () => startLesson(L.chapter, "exercise", x.dataset.ex)));
   fitPage(page);
 }
 // 簡報上的圖。sequence：一排格子，past 灰色、底下一個括號加說明；now → next 畫箭頭

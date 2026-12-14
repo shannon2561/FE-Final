@@ -53,6 +53,7 @@ handout:
         math: '\sum_{i=1}^{n} (\Delta z_i)^2 \;\to\; t \qquad\Longrightarrow\qquad (dz)^2 = dt'
         body: |
           [[@quadratic-variation|為什麼是 t]]　　[[@smooth-vs-brownian|跟一般函數比較]]
+        exercise: { id: ch02-ex03, label: 習題 3　證明二次變異等於 t }
     pages:
       - id: markov
         title: Markov 過程
