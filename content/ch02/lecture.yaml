@@ -442,6 +442,157 @@ handout:
             text: |
               股價本身的變動 $dS_t$ 跟股價成正比，價格越高、每天變動的金額越大；但報酬率 $dS_t / S_t$ 的平均和波動是固定的 $\mu$、$\sigma$。股價的例子見[[@why-ito-process|為什麼 a、b 要能改變]]。
 
+  - id: ito-lemma
+    title: Itô lemma
+    slides:
+      - id: ito-lemma
+        title: 3. Itô lemma
+        lead: ②股價變動了，衍生性商品的價格怎麼跟著變動？用 Itô lemma 算出 $df_t$：
+        math: 'df_t = \Big(\frac{\partial f}{\partial t} + a\,\frac{\partial f}{\partial X} + {\color{#c9622a}\tfrac{1}{2}\, b^2\,\frac{\partial^2 f}{\partial X^2}}\Big)\,dt + b\,\frac{\partial f}{\partial X}\,dz_t'
+        body: |
+          橘色那一項是一般微積分的[[chain-rule|連鎖律]]沒有的。
+
+          [[partial-in-t|偏微分]]
+        exercises:
+          - { note: ito-derivation, label: 推導過程 }
+      - id: extra-term
+        title: 多出來的一項從哪來
+        lead: 泰勒展開到二次項。$(dX_t)^2$ 裡有 $(dz_t)^2$，它等於 $dt$，不能丟。
+        math: '\begin{aligned} (dX_t)^2 &= a^2\,(dt)^2 + 2ab\,dt\,dz_t + b^2\,(dz_t)^2 \\ &= 0 \;+\; 0 \;+\; b^2\,dt \end{aligned}'
+        body: |
+          乘法表：$(dt)^2 = 0$、$dt\,dz_t = 0$、$(dz_t)^2 = dt$
+
+          [[@quadratic-variation|(dz)² = dt 從哪來]]　　[[@multiplication-table|乘法表怎麼來]]　　[[taylor-expansion|泰勒展開]]
+      - id: use-derivative
+        title: 用途一：衍生性商品怎麼動
+        lead: 股價是 GBM 時，代入 $a = \mu S_t$、$b = \sigma S_t$，就得到任何衍生性商品 $f(S_t, t)$ 的變動：
+        math: 'df_t = \Big(\frac{\partial f}{\partial t} + \mu S_t\,\frac{\partial f}{\partial S} + \tfrac{1}{2}\,\sigma^2 S_t^2\,\frac{\partial^2 f}{\partial S^2}\Big)\,dt + \sigma S_t\,\frac{\partial f}{\partial S}\,dz_t'
+        body: |
+          第 3 章推 Black-Scholes 模型，就從這條式子開始。
+        exercises:
+          - { id: ch02-ex05, label: 習題 5 }
+      - id: use-sde
+        title: 用途二：解出 Sₜ
+        lead: 取 $f = \ln S_t$，套 Itô lemma 之後係數變成常數，可以直接積分，解出 $S_t$：
+        math: '\begin{aligned} d\ln S_t &= \big(\mu - \tfrac{1}{2}\sigma^2\big)\,dt + \sigma\,dz_t \\ S_t &= S_0\, e^{(\mu - \frac{1}{2}\sigma^2)\,t \,+\, \sigma z_t} \end{aligned}'
+        body: |
+          忽略隨機項時是 $S_t = S_0 e^{\mu t}$（簡報 p.25），差在 $-\tfrac{1}{2}\sigma^2$。
+
+          [[@solve-sde|為什麼取 ln、怎麼解]]
+        exercises:
+          - { id: ch02-ex04, label: 習題 4 }
+      - id: ito-2d
+        title: 兩個變數的 Itô lemma
+        lead: $f$ 同時跟兩個資產 $X_1$、$X_2$ 有關時，乘法表多一格，$df_t$ 多一個交叉項：
+        math: 'dz_{1t}\,dz_{2t} = \rho_{12}\,dt \qquad\Longrightarrow\qquad \text{多出}\ \ \rho_{12}\, b_1 b_2\,\frac{\partial^2 f}{\partial X_1 \partial X_2}\,dt'
+        body: |
+          [[@ito-2d-formula|完整式子]]　　[[covariance-correlation|相關係數 ρ]]
+        exercises:
+          - { id: ch02-ex06, label: 習題 6 }
+      - id: answer-2
+        title: 得到②衍生性商品的價格變動
+        flow:
+          left_symbol: 'S_t'
+          left: 'dS_t = \mu S_t\,dt + \sigma S_t\,dz_t'
+          arrow: Itô lemma
+          right: 'df_t = a^*\,dt + b^*\,dz_t'
+    pages:
+      - id: ito-derivation
+        title: Itô lemma 的推導
+        source_pages: [29, 30]
+        blocks:
+          - text: |
+              已知 $dX_t = a(X_t, t)\,dt + b(X_t, t)\,dz_t$，$f = f(X_t, t)$。為了簡潔，下面把 $a(X_t, t)$、$b(X_t, t)$ 寫成 $a$、$b$。
+          - step:
+              id: d-taylor
+              title: 泰勒展開到二次
+              from: 'df'
+              to: '= \fb{1}{\frac{\partial f}{\partial t}dt + \frac{\partial f}{\partial X}dX} + \fb{2}{\tfrac{1}{2}\Big(\frac{\partial^2 f}{\partial t^2}(dt)^2 + 2\frac{\partial^2 f}{\partial t\,\partial X}dt\,dX + \frac{\partial^2 f}{\partial X^2}(dX)^2\Big)}'
+              terms:
+                - from: []
+                  to: [1]
+                  why: taylor-expansion
+                  ask: 一次項是什麼？
+                  apply: '一次項就是一般微積分的[[chain-rule|連鎖律]]：$f$ 對每個變數的偏微分，乘上那個變數的變動。'
+                - from: []
+                  to: [2]
+                  why: taylor-expansion
+                  ask: 為什麼要展開到二次？
+                  apply: '$dX$ 裡有 $dz$，$dz$ 跟 $\sqrt{dt}$ 一樣大，所以 $(dX)^2$ 跟 $dt$ 一樣大，不能當成太小丟掉。三次以上的項比 $dt$ 小很多，才可以丟。'
+          - step:
+              id: d-square
+              title: 代入 dX，用乘法表
+              from: '(dX)^2 = \fa{1}{a^2(dt)^2} + \fa{2}{2ab\,dt\,dz} + \fa{3}{b^2(dz)^2}'
+              to: '= \fb{1}{0} + \fb{2}{0} + \fb{3}{b^2\,dt}'
+              terms:
+                - from: [1, 2]
+                  to: [1, 2]
+                  why: dz-squared-dt
+                  ask: (dt)² 和 dt·dz 為什麼是 0？
+                  apply: '照[[@multiplication-table|乘法表]]：$(dt)^2 = 0$、$dt\,dz = 0$。它們比 $dt$ 小很多，加總後趨近 0。'
+                - from: [3]
+                  to: [3]
+                  why: dz-squared-dt
+                  ask: (dz)² 為什麼是 dt？
+                  apply: '這是[[@quadratic-variation|二次變異]]的結果。'
+          - text: |
+              同樣地，$dt\,dX = a(dt)^2 + b\,dt\,dz = 0$，$(dt)^2 = 0$。所以二次項裡只剩 $\tfrac{1}{2}\dfrac{\partial^2 f}{\partial X^2}\,b^2\,dt$。
+          - step:
+              id: d-collect
+              title: 代回去，整理成 dt 項和 dz 項
+              from: 'df = \frac{\partial f}{\partial t}dt + \frac{\partial f}{\partial X}\fa{1}{(a\,dt + b\,dz)} + \fa{2}{\tfrac{1}{2}\frac{\partial^2 f}{\partial X^2}b^2\,dt}'
+              to: 'df = \Big(\frac{\partial f}{\partial t} + \fb{1}{a\frac{\partial f}{\partial X}} + \fb{2}{\tfrac{1}{2}b^2\frac{\partial^2 f}{\partial X^2}}\Big)dt + \fb{1}{b\frac{\partial f}{\partial X}dz}'
+              terms:
+                - from: [1]
+                  to: [1]
+                  why: combine-terms
+                  ask: dX 代進去之後怎麼分？
+                  apply: '$\frac{\partial f}{\partial X}(a\,dt + b\,dz)$ 拆成 $a\frac{\partial f}{\partial X}dt$ 和 $b\frac{\partial f}{\partial X}dz$，前者併進 $dt$ 項，後者單獨成為 $dz$ 項。'
+                - from: [2]
+                  to: [2]
+                  why: combine-terms
+                  ask: 多出來的項放哪裡？
+                  apply: '它乘的是 $dt$，所以併進 $dt$ 項。'
+          - math: 'a^* = \frac{\partial f}{\partial t} + a\,\frac{\partial f}{\partial X} + \tfrac{1}{2}\,b^2\,\frac{\partial^2 f}{\partial X^2}, \qquad b^* = b\,\frac{\partial f}{\partial X}'
+            label: 結果
+          - added: true
+            text: |
+              兩個特例可以自己檢查：沒有隨機性（$b = 0$）時，多出來的項是 0，回到一般連鎖律；$f$ 是 $X$ 的一次函數（$\frac{\partial^2 f}{\partial X^2} = 0$）時，多出來的項也是 0。
+
+      - id: solve-sde
+        title: 為什麼取 ln、怎麼解
+        source_pages: [24, 25, 32]
+        added: true
+        blocks:
+          - added: true
+            text: |
+              $dS_t = \mu S_t\,dt + \sigma S_t\,dz_t$ 不能直接積分，因為係數 $\mu S_t$、$\sigma S_t$ 裡有 $S_t$ 自己。
+
+              取 $f = \ln S_t$：$\dfrac{\partial f}{\partial S} = \dfrac{1}{S_t}$、$\dfrac{\partial^2 f}{\partial S^2} = -\dfrac{1}{S_t^2}$、$\dfrac{\partial f}{\partial t} = 0$（[[derivative-of-ln|ln 的微分]]）。代入 Itô lemma，$S_t$ 全部約掉：
+          - math: 'd\ln S_t = \Big(0 + \mu S_t\cdot\frac{1}{S_t} - \tfrac{1}{2}\sigma^2 S_t^2\cdot\frac{1}{S_t^2}\Big)dt + \sigma S_t\cdot\frac{1}{S_t}\,dz_t = \big(\mu - \tfrac{1}{2}\sigma^2\big)dt + \sigma\,dz_t'
+          - added: true
+            text: |
+              係數變成常數，跟[[@generalized-integral|一般化布朗運動積分]]一樣，從 0 積分到 $t$：$\ln S_t - \ln S_0 = (\mu - \tfrac{1}{2}\sigma^2)t + \sigma z_t$。兩邊取指數（[[log-and-exp|ln 和 e 互為反函數]]）：
+          - math: 'S_t = S_0\, e^{(\mu - \frac{1}{2}\sigma^2)\,t \,+\, \sigma z_t}'
+            label: 結果
+          - added: true
+            text: |
+              簡報 p.25 忽略隨機項時，用一般微積分得到 $S_t = S_0 e^{\mu t}$。兩者差在 $-\tfrac{1}{2}\sigma^2$，它就是 Itô lemma 多出來那一項 $\tfrac{1}{2}b^2\frac{\partial^2 f}{\partial S^2}$ 在 $f = \ln S$ 時的值。完整的推導是習題 4。
+
+      - id: ito-2d-formula
+        title: 兩個變數的 Itô lemma 完整式子
+        source_pages: [34, 35, 36, 37]
+        blocks:
+          - text: |
+              兩個隨機過程：$dX_{1t} = a_1\,dt + b_1\,dz_{1t}$、$dX_{2t} = a_2\,dt + b_2\,dz_{2t}$，$Cov(dz_{1t}, dz_{2t}) = \rho_{12}\,dt$。$f = f(t, X_{1t}, X_{2t})$：
+          - math: '\begin{aligned} df_t = \Big(&\frac{\partial f}{\partial t} + a_1\frac{\partial f}{\partial X_1} + a_2\frac{\partial f}{\partial X_2} + \tfrac{1}{2}b_1^2\frac{\partial^2 f}{\partial X_1^2} + \tfrac{1}{2}b_2^2\frac{\partial^2 f}{\partial X_2^2} + \rho_{12}\,b_1 b_2\frac{\partial^2 f}{\partial X_1\partial X_2}\Big)dt \\ &+ b_1\frac{\partial f}{\partial X_1}dz_{1t} + b_2\frac{\partial f}{\partial X_2}dz_{2t} \end{aligned}'
+            label: 簡報 p.34
+          - text: |
+              推導方法跟一個變數一樣：泰勒展開到二次，用乘法表代掉。乘法表多了一格：$dz_{1t}\,dz_{2t} = \rho_{12}\,dt$。
+          - added: true
+            text: |
+              交叉項前面沒有 $\tfrac{1}{2}$：泰勒展開的二次項裡，交叉項是 $\tfrac{1}{2}\cdot 2\,\frac{\partial^2 f}{\partial X_1\partial X_2}dX_1\,dX_2$，$\tfrac{1}{2}$ 和 2 相乘剛好是 1。
+
 sections:
   - id: l5-1
     title: "5.1 Itô 定理要解決什麼問題"

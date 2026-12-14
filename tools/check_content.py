@@ -87,6 +87,11 @@ def main():
             for sl in sec.get("slides", []):
                 problems += check_links(sl.get("lead", "") + " " + sl.get("body", "") + " " + sl.get("math", ""), f"簡報 {sec['id']}/{sl['id']}")
                 for e in sl.get("exercises", []):
+                    if e.get("note"):
+                        if e["note"] not in page_ids:
+                            print(f"[錯] {p.name} 簡報 {sec['id']}/{sl['id']}: 按鈕連到的補充網頁 {e['note']} 不存在")
+                            problems += 1
+                        continue
                     ex = e.get("id", "")
                     if not (p.parent / f"{ex.split('-')[-1]}.yaml").exists():
                         print(f"[錯] {p.name} 簡報 {sec['id']}/{sl['id']}: 習題 {ex} 不存在")
