@@ -259,6 +259,12 @@ handout:
         math: '\begin{aligned} dX_t &= a(X_t, t)\,dt + b(X_t, t)\,dz_t \\ &\sim N\big(a(X_t, t)\,dt,\; b^2(X_t, t)\,dt\big) \end{aligned}'
         body: |
           [[@why-ito-process|為什麼 a、b 要能改變]]
+      - id: gbm
+        title: 幾何布朗運動（股價）
+        lead: Itô 過程中取 $a = \mu S_t$、$b = \sigma S_t$：$\mu$ 是平均每年的報酬率（預期報酬率），$\sigma$ 是報酬率波動的大小（波動度）。
+        math: '\begin{aligned} dS_t &= \mu S_t\,dt + \sigma S_t\,dz_t \\ \frac{dS_t}{S_t} &= \mu\,dt + \sigma\,dz_t \;\sim\; N(\mu\,dt,\; \sigma^2\,dt) \end{aligned}'
+        body: |
+          [[@gbm-meaning|除以 Sₜ 之後是什麼]]　　[[rate-of-return|報酬率]]
     pages:
       - id: generalized-mean-var
         title: 一般化布朗運動的平均和變異數
@@ -344,6 +350,37 @@ handout:
           - added: true
             text: |
               一般化布朗運動是 Itô 過程的特例：$a$、$b$ 剛好不隨 $X_t$ 和 $t$ 改變的情況。下一頁的股價模型也是 Itô 過程的特例。
+
+      - id: gbm-meaning
+        title: 除以 Sₜ 之後是什麼
+        source_pages: [24]
+        blocks:
+          - text: |
+              把 $a = \mu S_t$、$b = \sigma S_t$ 代入 Itô 過程，得到股價的變動。兩邊同除以 $S_t$（股價大於 0）：
+          - step:
+              id: gbm-divide
+              title: 兩邊除以 Sₜ
+              from: 'dS_t = \fa{1}{\mu S_t\,dt + \sigma S_t\,dz_t}'
+              to: '\frac{dS_t}{S_t} = \fb{1}{\mu\,dt + \sigma\,dz_t}'
+              terms:
+                - from: [1]
+                  to: [1]
+                  why: equation-both-sides
+                  ask: 為什麼可以兩邊同除 Sₜ？
+                  apply: '等式兩邊同時除以同一個不是 0 的數，等式還是成立。股價 $S_t > 0$，所以可以除。右邊兩項都有 $S_t$，除完就消掉了。'
+          - text: |
+              $\dfrac{dS_t}{S_t}$ 是股價在這一小段時間的[[rate-of-return|報酬率]]：變動量除以原本的價格。
+
+              右邊的 $\mu\,dt + \sigma\,dz_t$ 跟[[@generalized-mean-var|一般化布朗運動]]同樣的形式，$\mu$、$\sigma$ 是常數，所以報酬率服從 $N(\mu\,dt,\ \sigma^2\,dt)$。
+          - text: |
+              簡報 p.24 的說明（令 $dt$ 以年為單位）：
+
+              - $\dfrac{dS_t}{S_t}$：股價的瞬間報酬率
+              - $\mu$：年化的股票期望瞬間報酬率
+              - $\sigma^2$：年化的股票期望瞬間變異數，$\sigma$ 叫波動度
+          - added: true
+            text: |
+              股價本身的變動 $dS_t$ 跟股價成正比，價格越高、每天變動的金額越大；但報酬率 $dS_t / S_t$ 的平均和波動是固定的 $\mu$、$\sigma$。股價的例子見[[@why-ito-process|為什麼 a、b 要能改變]]。
 
 sections:
   - id: l5-1
