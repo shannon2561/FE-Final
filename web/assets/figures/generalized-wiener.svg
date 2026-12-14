@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" font-family="Noto Sans TC, PingFang TC, Microsoft JhengHei, sans-serif" fill="#1b2a5c">
+  <!-- 一般化布朗運動：平均沿直線 X0 + a t 成長，t 時的 X_t 服從常態分配（簡報 p.21 重畫） -->
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1b2a5c"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c9622a"/></marker>
+  </defs>
+  <!-- 軸 -->
+  <line x1="70" y1="290" x2="530" y2="290" stroke="#1b2a5c" stroke-width="2" marker-end="url(#ah)"/>
+  <line x1="70" y1="290" x2="70" y2="20" stroke="#1b2a5c" stroke-width="2" marker-end="url(#ah)"/>
+  <text x="52" y="296" font-size="17" text-anchor="end">0</text>
+  <text x="58" y="30" font-size="20" text-anchor="end" font-style="italic">X<tspan font-size="14" dy="5">t</tspan></text>
+  <text x="530" y="318" font-size="17" text-anchor="end"><tspan font-style="italic">t</tspan>（時間）</text>
+  <!-- 平均：直線 X0 + a t -->
+  <line x1="70" y1="215" x2="380" y2="130" stroke="#1b2a5c" stroke-width="3"/>
+  <text x="56" y="221" font-size="19" text-anchor="end" font-style="italic">X<tspan font-size="13" dy="5">0</tspan></text>
+  <!-- t 時刻的直線與虛線 -->
+  <line x1="380" y1="20" x2="380" y2="290" stroke="#4d5b8c" stroke-width="1.5"/>
+  <line x1="70" y1="130" x2="380" y2="130" stroke="#4d5b8c" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="380" y="310" font-size="17" text-anchor="middle" font-style="italic">t</text>
+  <!-- 常態分配（往右畫） -->
+  <path d="M380.3,31.0 L380.5,33.5 L380.6,36.0 L380.8,38.4 L381.0,40.9 L381.2,43.4 L381.6,45.9 L382.0,48.3 L382.5,50.8 L383.0,53.3 L383.7,55.8 L384.6,58.2 L385.6,60.7 L386.7,63.2 L388.0,65.7 L389.5,68.1 L391.3,70.6 L393.2,73.1 L395.4,75.6 L397.8,78.0 L400.5,80.5 L403.4,83.0 L406.6,85.5 L409.9,87.9 L413.5,90.4 L417.2,92.9 L421.1,95.4 L425.0,97.8 L429.0,100.3 L433.0,102.8 L436.9,105.2 L440.7,107.7 L444.3,110.2 L447.7,112.7 L450.8,115.2 L453.5,117.6 L455.8,120.1 L457.6,122.6 L458.9,125.0 L459.7,127.5 L460.0,130.0 L459.7,132.5 L458.9,134.9 L457.6,137.4 L455.8,139.9 L453.5,142.4 L450.8,144.9 L447.7,147.3 L444.3,149.8 L440.7,152.3 L436.9,154.8 L433.0,157.2 L429.0,159.7 L425.0,162.2 L421.1,164.7 L417.2,167.1 L413.5,169.6 L409.9,172.1 L406.6,174.6 L403.4,177.0 L400.5,179.5 L397.8,182.0 L395.4,184.5 L393.2,186.9 L391.3,189.4 L389.5,191.9 L388.0,194.3 L386.7,196.8 L385.6,199.3 L384.6,201.8 L383.7,204.2 L383.0,206.7 L382.5,209.2 L382.0,211.7 L381.6,214.2 L381.2,216.6 L381.0,219.1 L380.8,221.6 L380.6,224.1 L380.5,226.5 L380.3,229.0" fill="rgba(201,98,42,0.12)" stroke="#c9622a" stroke-width="2.5"/>
+  <circle cx="380" cy="130" r="6" fill="#1b2a5c"/>
+  <!-- 標註 -->
+  <text x="120" y="60" font-size="17">平均　<tspan font-style="italic">E</tspan>(<tspan font-style="italic">X</tspan><tspan font-size="12" dy="4">t</tspan><tspan dy="-4">) = </tspan><tspan font-style="italic">X</tspan><tspan font-size="12" dy="4">0</tspan><tspan dy="-4"> + </tspan><tspan font-style="italic">at</tspan></text>
+  <text x="120" y="88" font-size="17">變異數　<tspan font-style="italic">Var</tspan>(<tspan font-style="italic">X</tspan><tspan font-size="12" dy="4">t</tspan><tspan dy="-4">) = </tspan><tspan font-style="italic">b</tspan><tspan font-size="12" dy="-8">2</tspan><tspan font-style="italic" dy="8">t</tspan></text>
+  <path d="M300,96 C330,100 350,110 372,124" fill="none" stroke="#c9622a" stroke-width="2" marker-end="url(#ao)"/>
+  <text x="392" y="255" font-size="15" fill="#c9622a"><tspan font-style="italic">t</tspan> 時 <tspan font-style="italic">X</tspan><tspan font-size="11" dy="4">t</tspan><tspan dy="-4"> 的分配</tspan></text>
+</svg>

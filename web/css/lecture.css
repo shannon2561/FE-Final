@@ -87,3 +87,8 @@ h1{font-size:30px;margin:0 0 36px;letter-spacing:.04em}
 
 /* 放在白板簡報的彈出視窗裡 */
 body.embed #doc{padding:24px 28px 40px}
+
+/* 補充網頁裡的圖 */
+.pfig{margin:18px 0;text-align:center}
+.pfig img{max-width:100%;width:560px;height:auto}
+.pfig figcaption{font-size:15px;color:var(--ink-soft);margin-top:4px}

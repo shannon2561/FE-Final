@@ -315,6 +315,8 @@ handout:
             label: 結果
           - text: |
               $z_t \sim N(0, t)$，所以 $X_t$ 的平均是 $X_0 + a\,t$，隨時間沿著一條直線成長；變異數是 $b^2 t$，時間越久，離這條直線可能越遠。
+          - image: assets/figures/generalized-wiener.svg
+            caption: 簡報 p.21 的圖重畫。直線是平均 $X_0 + a\,t$，右邊是 $t$ 時 $X_t$ 的常態分配。
 
 sections:
   - id: l5-1

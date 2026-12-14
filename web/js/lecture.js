@@ -83,6 +83,7 @@ function step(s) {
 
 function block(b) {
   if (b.step) return step(b.step);
+  if (b.image) return `<figure class="pfig"><img src="${esc(b.image)}" alt="${esc(b.caption || "")}">${b.caption ? `<figcaption>${rich(b.caption)}</figcaption>` : ""}</figure>`;
   if (b.math) return `<div class="math">${b.label ? `<span class="mlab">${esc(b.label)}</span>` : ""}${tex(b.math, true)}</div>`;
   return `<div class="text${b.added ? " is-added" : ""}">${added(b)}${rich(b.text || "")}</div>`;
 }
