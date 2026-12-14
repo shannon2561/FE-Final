@@ -55,3 +55,5 @@
 .slide .sex{display:flex;align-items:center;gap:10px;margin:34px 0 0;padding:5px 18px;background:transparent;border:2px solid var(--ink);border-radius:8px;color:var(--ink);font-family:inherit;font-size:23px;cursor:pointer}
 .slide .sex span{font-size:24px;line-height:1}
 .slide .sex:hover{background:var(--hl0)}
+.slide .sexs{display:flex;gap:18px;margin-top:34px}
+.slide .sexs .sex{margin:0}

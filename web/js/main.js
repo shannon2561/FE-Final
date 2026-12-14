@@ -376,7 +376,7 @@ function renderSlide(L, p, b) {
       ${sl.figure ? figureHtml(sl.figure) : ""}
       ${sl.math ? `<div class="fm" data-fit><div>${tex(sl.math, true)}</div></div>` : ""}
       <div class="sbody">${slideLinks(md(sl.body || ""))}</div>
-      ${sl.exercise ? `<button class="sex" data-ex="${esc(sl.exercise.id)}">${esc(sl.exercise.label)}<span>›</span></button>` : ""}</div>`;
+      ${(sl.exercises || []).length ? `<div class="sexs">${sl.exercises.map((e) => `<button class="sex" data-ex="${esc(e.id)}">${esc(e.label)}<span>›</span></button>`).join("")}</div>` : ""}</div>`;
   }
   const page = b.querySelector(".page");
   page.querySelectorAll("[data-sec]").forEach((x) => (x.onclick = () => goPage(L.pages.findIndex((q) => q.type === "slide" && q.sec.id === x.dataset.sec))));
