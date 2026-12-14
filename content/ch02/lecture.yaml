@@ -260,7 +260,7 @@ handout:
         lead: 把 $a$、$b$ 從常數換成函數，可以隨著當下的值 $X_t$ 和時間 $t$ 改變。
         math: '\begin{aligned} dX_t &= a(X_t, t)\,dt + b(X_t, t)\,dz_t \\ &\sim N\big(a(X_t, t)\,dt,\; b^2(X_t, t)\,dt\big) \end{aligned}'
         body: |
-          [[@why-ito-process|為什麼 a、b 要能改變]]
+          [[@why-ito-process|為什麼 a、b 要能改變]]　　[[@ito-integral-form|積分形式]]
       - id: gbm
         title: 幾何布朗運動（股價）
         lead: Itô 過程中取 $a = \mu S_t$、$b = \sigma S_t$：$\mu$ 是平均每年的報酬率（預期報酬率），$\sigma$ 是報酬率波動的大小（波動度）。
@@ -352,6 +352,58 @@ handout:
           - added: true
             text: |
               一般化布朗運動是 Itô 過程的特例：$a$、$b$ 剛好不隨 $X_t$ 和 $t$ 改變的情況。下一頁的股價模型也是 Itô 過程的特例。
+
+      - id: ito-integral-form
+        title: Itô 過程的積分形式
+        source_pages: []
+        added: true
+        blocks:
+          - added: true
+            text: |
+              $dX_t = a(X_t, t)\,dt + b(X_t, t)\,dz_t$ 是簡寫，完整的意思是兩邊從 0 積分到 $t$：
+          - math: 'X_t = X_0 + \int_0^t a(X_s, s)\,ds + \int_0^t b(X_s, s)\,dz_s'
+            label: 積分形式
+          - added: true
+            text: |
+              - 第一個積分對時間 $s$ 積分，跟微積分課的積分一樣（黎曼積分）。
+              - 第二個積分對布朗運動 $z_s$ 積分，不能當成黎曼積分，叫 Itô 積分。
+          - added: true
+            text: |
+              黎曼積分把區間切成很多小段，每一小段取一個點算函數值，乘上這段的長度再加總。函數夠平滑時，每段取左端點、右端點或中間任何一點，切得夠細之後結果都一樣。
+
+              對布朗運動積分時，取哪一點會影響結果。用 $\int_0^t z_s\,dz_s$ 來看，切成 $n$ 段，第 $i$ 段的增量是 $\Delta z_i = z_{t_{i+1}} - z_{t_i}$。先看取左端點：
+          - step:
+              id: left-sum
+              title: 取左端點
+              added: true
+              from: '\sum_{i} z_{t_i}\,\Delta z_i = \sum_{i} \fa{1}{\tfrac{1}{2}\big(z_{t_{i+1}}^2 - z_{t_i}^2\big) - \tfrac{1}{2}(\Delta z_i)^2}'
+              to: '= \fb{1}{\tfrac{1}{2} z_t^2} - \fb{2}{\tfrac{1}{2}\sum_i (\Delta z_i)^2} \;\to\; \tfrac{1}{2} z_t^2 - \tfrac{1}{2} t'
+              terms:
+                - from: [1]
+                  to: [1]
+                  why: expand-square
+                  ask: 第一個等號怎麼來的？
+                  apply: '展開 $z_{t_{i+1}}^2 = (z_{t_i} + \Delta z_i)^2 = z_{t_i}^2 + 2 z_{t_i}\Delta z_i + (\Delta z_i)^2$，移項得到 $z_{t_i}\Delta z_i = \tfrac{1}{2}(z_{t_{i+1}}^2 - z_{t_i}^2) - \tfrac{1}{2}(\Delta z_i)^2$。'
+                - from: []
+                  to: [1]
+                  why: sum-of-pieces
+                  ask: 加總為什麼只剩 ½ zₜ²？
+                  apply: '$z_{t_{i+1}}^2 - z_{t_i}^2$ 加總時，中間的項一正一負互相抵消，只剩最後一項減第一項：$z_t^2 - z_0^2 = z_t^2$（$z_0 = 0$）。'
+                - from: []
+                  to: [2]
+                  why: dz-squared-dt
+                  ask: 為什麼 Σ(Δz)² 會變成 t？
+                  apply: '這是[[@quadratic-variation|二次變異]]的性質：每一小段的 $\Delta z$ 平方加總，切得越細越接近 $t$。'
+          - added: true
+            text: |
+              取右端點時，同樣的展開會得到 $\tfrac{1}{2} z_t^2 + \tfrac{1}{2}\sum_i (\Delta z_i)^2 \to \tfrac{1}{2} z_t^2 + \tfrac{1}{2} t$。兩種取法差了 $\sum_i (\Delta z_i)^2 \to t$，不會隨切細而消失。
+
+              對平滑的函數，這個差距是變動量平方的加總，會趨近 0（見[[@smooth-vs-brownian|跟一般函數比較]]），所以黎曼積分不用在意取哪一點。布朗運動的二次變異是 $t$，差距留下來了，所以不能用黎曼積分。
+          - added: true
+            text: |
+              Itô 積分規定取左端點。用在金融上的意思是：每一小段時間開始時就要決定持有多少，不能先看到這段時間股價怎麼變再決定。
+
+              所以 $\int_0^t z_s\,dz_s = \tfrac{1}{2} z_t^2 - \tfrac{1}{2} t$，比一般微積分的 $\int x\,dx = \tfrac{1}{2}x^2$ 多了 $-\tfrac{1}{2}t$。第 3 節 Itô lemma 多出來的那一項，跟這裡是同一個來源。
 
       - id: gbm-meaning
         title: 除以 Sₜ 之後是什麼
