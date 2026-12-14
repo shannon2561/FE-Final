@@ -244,6 +244,78 @@ handout:
             text: |
               一般微積分做[[taylor-expansion|泰勒展開]]時，把 $(\Delta x)^2$ 當成比 $\Delta t$ 小很多的項丟掉。布朗運動的 $(\Delta z)^2$ 跟 $\Delta t$ 一樣大，不能丟。第 3 節 Itô lemma 多出來的 $\frac{1}{2}\frac{\partial^2 f}{\partial X^2} b^2\,dt$ 這一項，就是從這裡來的。
 
+  - id: ito-process
+    title: Itô 過程
+    slides:
+      - id: generalized
+        title: 一般化布朗運動（廣義 Wiener 過程）
+        lead: 在標準布朗運動上加兩個常數：$a$ 是平均每單位時間變動多少，$b$ 是隨機部分的大小。
+        math: 'dX_t = a\,dt + b\,dz_t \;\sim\; N(a\,dt,\; b^2\,dt)'
+        body: |
+          [[@generalized-mean-var|平均和變異數]]　　[[@generalized-integral|積分後的 Xₜ]]
+    pages:
+      - id: generalized-mean-var
+        title: 一般化布朗運動的平均和變異數
+        source_pages: [20]
+        blocks:
+          - text: |
+              $a$、$b$ 是常數，$dz_t \sim N(0, dt)$。$dX_t$ 的平均和變異數：
+          - step:
+              id: g-mean
+              title: 平均
+              from: 'E(dX_t) = E(\fa{1}{a\,dt + b\,dz_t})'
+              to: '= \fb{1}{a\,dt + b\,E(dz_t)} = a\,dt'
+              terms:
+                - from: [1]
+                  to: [1]
+                  why: expectation-linearity
+                  ask: 為什麼可以拆開、把 a dt 和 b 提出來？
+                  apply: '期望值可以拆開加總，常數可以提出來：$E(c + bX) = c + b\,E(X)$。$a\,dt$ 不是隨機的，直接留下；$E(dz_t) = 0$，所以只剩 $a\,dt$。'
+          - step:
+              id: g-var
+              title: 變異數
+              from: 'Var(dX_t) = Var(\fa{1}{a\,dt + b\,dz_t})'
+              to: '= \fb{1}{b^2\,Var(dz_t)} = b^2\,dt'
+              terms:
+                - from: [1]
+                  to: [1]
+                  why: variance-properties
+                  ask: a dt 為什麼不見了？b 為什麼變成 b²？
+                  apply: '加上一個常數不會改變分散的程度，所以 $a\,dt$ 對變異數沒有影響。常數乘進去要平方：$Var(bX) = b^2\,Var(X)$。$Var(dz_t) = dt$，得到 $b^2\,dt$。'
+          - math: 'dX_t \sim N(a\,dt,\; b^2\,dt)'
+            label: 結果
+          - text: |
+              $a\,dt$ 是這一小段時間平均的變動，$b^2\,dt$ 是變異數。標準布朗運動是 $a = 0$、$b = 1$ 的情況。
+
+      - id: generalized-integral
+        title: 積分後的 Xₜ
+        source_pages: [21]
+        blocks:
+          - text: |
+              把 $dX_t = a\,dt + b\,dz_t$ 從 0 積分到 $t$：
+          - step:
+              id: g-int
+              title: 兩邊積分
+              from: '\int_0^t dX_s = \fa{1}{\int_0^t a\,ds} + \fa{2}{\int_0^t b\,dz_s}'
+              to: 'X_t - X_0 = \fb{1}{a\,(t - 0)} + \fb{2}{b\,(z_t - z_0)}'
+              terms:
+                - from: [1]
+                  to: [1]
+                  why: integral-of-constant
+                  ask: ∫ a ds 為什麼是 a t？
+                  apply: '$a$ 是常數，常數的積分是「常數 × 區間長度」：$\int_0^t a\,ds = a\,(t - 0)$。'
+                - from: [2]
+                  to: [2]
+                  why: fundamental-theorem-of-calculus
+                  ask: ∫ b dz 為什麼是 b(z_t − z_0)？
+                  apply: '$b$ 是常數可以提出來，把每一小段的變動 $dz_s$ 加起來，就是全部的變動 $z_t - z_0$。左邊 $\int_0^t dX_s = X_t - X_0$ 也是同樣的道理。'
+          - text: |
+              布朗運動從 0 出發，$z_0 = 0$：
+          - math: 'X_t = X_0 + a\,t + b\,z_t'
+            label: 結果
+          - text: |
+              $z_t \sim N(0, t)$，所以 $X_t$ 的平均是 $X_0 + a\,t$，隨時間沿著一條直線成長；變異數是 $b^2 t$，時間越久，離這條直線可能越遠。
+
 sections:
   - id: l5-1
     title: "5.1 Itô 定理要解決什麼問題"
