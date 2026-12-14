@@ -249,7 +249,7 @@ handout:
     slides:
       - id: generalized
         title: 一般化布朗運動（廣義 Wiener 過程）
-        lead: 在標準布朗運動上加兩個常數：$a$ 是平均每單位時間變動多少（漂移），$b$ 是隨機部分的大小（擴散）。
+        lead: 在標準布朗運動加上：$a$ 是平均每單位時間變動多少（漂移），$b$ 是隨機部分的大小（擴散），$a$、$b$ 皆為常數。
         math: 'dX_t = a\,dt + b\,dz_t \;\sim\; N(a\,dt,\; b^2\,dt)'
         body: |
           [[@generalized-mean-var|平均和變異數]]　　[[@generalized-integral|積分後的 Xₜ]]
