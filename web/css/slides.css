@@ -51,8 +51,7 @@
 .slide .slead p{margin:0}
 .slide .slead+.fm{margin-bottom:6px}
 
-/* 跳到習題：實心按鈕，跟底線的超連結分開 */
-.sex{display:inline-flex;align-items:center;gap:14px;margin-top:34px;padding:8px 22px;border:0;border-radius:24px;background:var(--ink);color:#fff;font-family:inherit;font-size:23px;cursor:pointer}
-.sex span{font-size:28px;line-height:1}
-.sex:hover{background:var(--accent)}
-.slide .sex{float:none}
+/* 跳到習題：外框按鈕、靠左，跟底線的超連結分開 */
+.slide .sex{display:flex;align-items:center;gap:10px;margin:34px 0 0;padding:5px 18px;background:transparent;border:2px solid var(--ink);border-radius:8px;color:var(--ink);font-family:inherit;font-size:23px;cursor:pointer}
+.slide .sex span{font-size:24px;line-height:1}
+.slide .sex:hover{background:var(--hl0)}
