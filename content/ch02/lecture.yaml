@@ -253,6 +253,12 @@ handout:
         math: 'dX_t = a\,dt + b\,dz_t \;\sim\; N(a\,dt,\; b^2\,dt)'
         body: |
           [[@generalized-mean-var|平均和變異數]]　　[[@generalized-integral|積分後的 Xₜ]]
+      - id: ito-process
+        title: Itô 過程
+        lead: 把 $a$、$b$ 從常數換成函數，可以隨著當下的值 $X_t$ 和時間 $t$ 改變。
+        math: '\begin{aligned} dX_t &= a(X_t, t)\,dt + b(X_t, t)\,dz_t \\ &\sim N\big(a(X_t, t)\,dt,\; b^2(X_t, t)\,dt\big) \end{aligned}'
+        body: |
+          [[@why-ito-process|為什麼 a、b 要能改變]]
     pages:
       - id: generalized-mean-var
         title: 一般化布朗運動的平均和變異數
@@ -317,6 +323,27 @@ handout:
               $z_t \sim N(0, t)$，所以 $X_t$ 的平均是 $X_0 + a\,t$，隨時間沿著一條直線成長；變異數是 $b^2 t$，時間越久，離這條直線可能越遠。
           - image: assets/figures/generalized-wiener.svg
             caption: 簡報 p.21 的圖重畫。直線是平均 $X_0 + a\,t$，右邊是 $t$ 時 $X_t$ 的常態分配。
+
+      - id: why-ito-process
+        title: 為什麼 a、b 要能改變
+        source_pages: [23]
+        added: true
+        blocks:
+          - added: true
+            text: |
+              一般化布朗運動的 $a$、$b$ 是常數，代表不管 $X_t$ 現在是多少，每一小段時間的平均變動和波動都一樣大。
+
+              拿股價來看：一支 10 元的股票和一支 1000 元的股票，如果 $b$ 一樣，兩支股票一天的隨機變動都是同樣的幾元。對 1000 元的股票，變動 10 元很平常；對 10 元的股票，變動 10 元等於翻倍。
+
+              所以股價的變動應該跟股價本身有關，$a$、$b$ 必須能隨 $X_t$ 改變。Itô 過程就是允許這件事的寫法。
+          - text: |
+              簡報 p.23 對兩個係數的說明：
+
+              - $a(X_t, t)\,dt$：$X_t$ 的瞬間平均數，$E(dX_t) = a(X_t, t)\,dt$
+              - $b^2(X_t, t)\,dt$：$X_t$ 的瞬間變異數，$Var(dX_t) = b^2(X_t, t)\,dt$
+          - added: true
+            text: |
+              一般化布朗運動是 Itô 過程的特例：$a$、$b$ 剛好不隨 $X_t$ 和 $t$ 改變的情況。下一頁的股價模型也是 Itô 過程的特例。
 
 sections:
   - id: l5-1

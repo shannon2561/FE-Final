@@ -47,7 +47,7 @@
 .fcap+.fig{margin-top:14px}
 .fbox{font-size:24px}
 /* 標題下的一句說明（例如 Markov 的定義） */
-.slide .slead{font-size:27px;line-height:1.55;text-align:left;color:var(--ink);margin:34px 0 22px}
+.slide .slead{font-size:27px;line-height:1.55;text-align:left;color:var(--ink);margin:34px 0 40px}
 .slide .slead p{margin:0}
 .slide .slead+.fm{margin-bottom:6px}
 
