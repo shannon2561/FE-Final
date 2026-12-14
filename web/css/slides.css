@@ -58,3 +58,7 @@
 .slide .sexs{display:flex;gap:18px;margin-top:34px}
 .slide .sexs .sex{margin:0}
 .slide .sbody p+p{margin-top:28px}
+/* 只有兩個框的頁（例如第 2 節最後填上 ① 的答案） */
+.flowonly .oflow{margin-top:150px}
+.ov .obox{min-width:300px;width:auto;padding:10px 18px}
+.ov .oeq{font-size:22px;margin-top:10px;white-space:nowrap}

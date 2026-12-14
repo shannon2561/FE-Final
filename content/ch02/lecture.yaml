@@ -267,6 +267,11 @@ handout:
         math: '\begin{aligned} dS_t &= \mu S_t\,dt + \sigma S_t\,dz_t \\ \frac{dS_t}{S_t} &= \mu\,dt + \sigma\,dz_t \;\sim\; N(\mu\,dt,\; \sigma^2\,dt) \end{aligned}'
         body: |
           [[@gbm-meaning|除以 Sₜ 之後是什麼]]　　[[rate-of-return|報酬率]]
+      # 首頁那張圖，左框填上 ① 的答案；箭頭的 ?② 留給第 3 節
+      - id: answer-1
+        flow:
+          left_symbol: 'S_t'
+          left: 'dS_t = \mu S_t\,dt + \sigma S_t\,dz_t'
     pages:
       - id: generalized-mean-var
         title: 一般化布朗運動的平均和變異數

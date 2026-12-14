@@ -369,6 +369,13 @@ function renderSlide(L, p, b) {
     b.innerHTML = `<div class="page slide ov"><div class="tit"><span>${esc(L.chapter.title)}</span></div>
       <div class="oflow">${box(d.left)}<div class="oarr"><div class="oover">${ask(d.arrow.ask)}</div><div class="oshaft"></div></div>${box(d.right)}</div>
       <div class="oqs">${qs}</div></div>`;
+  } else if (p.sl.flow) {
+    // 首頁那張圖，部分問號換成答案（例如第 2 節最後：左框填上 dS_t）
+    const d = doc.overview.diagram, f = p.sl.flow;
+    const ask = (n) => (n ? `<span class="qmark">?${circ(n)}</span>` : "");
+    const box = (x, sym, eq) => `<div class="obox"><div class="osym">${tex(sym || x.symbol, false)}</div><div class="olab">${esc(x.label)}</div>${eq ? `<div class="oeq">${tex(eq, false)}</div>` : ask(x.ask)}</div>`;
+    b.innerHTML = `<div class="page slide ov flowonly">
+      <div class="oflow">${box(d.left, f.left_symbol, f.left)}<div class="oarr"><div class="oover">${f.arrow ? esc(f.arrow) : ask(d.arrow.ask)}</div><div class="oshaft"></div></div>${box(d.right, f.right_symbol, f.right)}</div></div>`;
   } else {
     const sl = p.sl;
     b.innerHTML = `<div class="page slide"><div class="tit"><span>${esc(sl.title)}${sl.added ? '<span class="added">補充說明</span>' : ""}</span></div>
