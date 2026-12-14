@@ -43,7 +43,7 @@ handout:
           [[conditional-probability|條件機率 Pr( | )]]　　[[@markov|例子]]
       - id: standard-brownian
         title: 標準布朗運動
-        lead: 最基本的 Markov 過程：每一小段時間的變動 $\Delta z$ 互相獨立，都是常態分配。
+        lead: 最基本的 Markov 過程：每一小段時間的變動 $\Delta z$ 互相獨立，服從常態分配。
         math: '\Delta z_t = \varepsilon_t \sqrt{\Delta t} \sim N(0,\, \Delta t)'
         body: |
           [[@standard-brownian|完整定義與推導]]　　[[@why-sqrt-dt|為什麼是 √Δt]]　　[[@independent-increments|互相獨立]]　　[[standard-normal|標準常態]]
@@ -52,7 +52,7 @@ handout:
           - { id: ch02-ex02, label: 習題 2 }
       - id: quadratic-variation
         title: 二次變異
-        lead: 把每一小段的 $\Delta z$ 平方再加總，結果是 $t$，不會像一般函數一樣趨近 0。
+        lead: 把每一小段的 $\Delta z$ 平方再加總，結果是 $t$，不會像一般函數一樣趨近 0。這個性質在第 3 節證明 Itô lemma 時會用到。
         math: '\sum_{i=1}^{n} (\Delta z_i)^2 \;\to\; t \qquad\Longrightarrow\qquad (dz)^2 = dt'
         body: |
           [[@quadratic-variation|為什麼是 t]]　　[[@smooth-vs-brownian|跟一般函數比較]]
