@@ -374,7 +374,7 @@ function renderSlide(L, p, b) {
     const d = doc.overview.diagram, f = p.sl.flow;
     const ask = (n) => (n ? `<span class="qmark">?${circ(n)}</span>` : "");
     const box = (x, sym, eq) => `<div class="obox"><div class="osym">${tex(sym || x.symbol, false)}</div><div class="olab">${esc(x.label)}</div>${eq ? `<div class="oeq">${tex(eq, false)}</div>` : ask(x.ask)}</div>`;
-    b.innerHTML = `<div class="page slide ov flowonly">
+    b.innerHTML = `<div class="page slide ov flowonly${p.sl.title ? " has-tit" : ""}">${p.sl.title ? `<div class="tit"><span>${esc(p.sl.title).replace(/[①-⑨]/g, (m) => `<span class="qmark">${m}</span>`)}</span></div>` : ""}
       <div class="oflow">${box(d.left, f.left_symbol, f.left)}<div class="oarr"><div class="oover">${f.arrow ? esc(f.arrow) : ask(d.arrow.ask)}</div><div class="oshaft"></div></div>${box(d.right, f.right_symbol, f.right)}</div></div>`;
   } else {
     const sl = p.sl;

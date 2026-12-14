@@ -269,6 +269,7 @@ handout:
           [[@gbm-meaning|除以 Sₜ 之後是什麼]]　　[[rate-of-return|報酬率]]
       # 首頁那張圖，左框填上 ① 的答案；箭頭的 ?② 留給第 3 節
       - id: answer-1
+        title: 得到①股價動態過程
         flow:
           left_symbol: 'S_t'
           left: 'dS_t = \mu S_t\,dt + \sigma S_t\,dz_t'
