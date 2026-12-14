@@ -50,9 +50,9 @@ handout:
       - id: quadratic-variation
         title: 二次變異
         lead: 把每一小段的 $\Delta z$ 平方再加總，結果是 $t$，不會像一般函數一樣趨近 0。
-        math: '\sum_{i=1}^{n} (\Delta z_i)^2 \;\to\; t \qquad\Longrightarrow\qquad (dz)^2 = dt'
+        math: '\sum_{i=1}^{n} (\Delta z_i)^2 \;\to\; t \qquad\Longrightarrow\qquad \begin{array}{c|cc} \times & dt & dz \\ \hline dt & 0 & 0 \\ dz & 0 & dt \end{array}'
         body: |
-          [[@quadratic-variation|為什麼是 t]]　　[[@smooth-vs-brownian|跟一般函數比較]]
+          [[@quadratic-variation|為什麼是 t]]　　[[@multiplication-table|乘法表怎麼來]]　　[[@smooth-vs-brownian|跟一般函數比較]]
         exercise: { id: ch02-ex03, label: 習題 3 }
     pages:
       - id: markov
@@ -207,6 +207,23 @@ handout:
               平均是 $t$，變異數 $2t\,\Delta t$ 在切得越細時趨近 0。一個隨機變數的變異數趨近 0，它就趨近自己的平均（[[variance-zero-converges|變異數趨近 0 就趨近平均數]]），所以加總趨近 $t$ 這個確定的數。
 
               連續時間下寫成簡寫：$(dz)^2 = dt$。完整的證明是習題 3。
+
+      - id: multiplication-table
+        title: 乘法表怎麼來
+        source_pages: [30]
+        added: true
+        blocks:
+          - added: true
+            text: |
+              三條規則都用同一個算法：看一小段的乘積有多大，再把 $n$ 段加起來，看會不會趨近 0。關鍵是 $dz$ 跟 $\sqrt{dt}$ 同一個大小（[[@standard-brownian|標準布朗運動]]：$\Delta z = \varepsilon\sqrt{\Delta t}$）。
+
+              - $dt \cdot dt$：大小是 $(dt)^2$，$n$ 段加總 $n(dt)^2 = t\,dt \to 0$，所以是 0。
+              - $dt \cdot dz$：大小是 $dt\sqrt{dt}$，$n$ 段加總 $n\,dt\sqrt{dt} = t\sqrt{dt} \to 0$，所以是 0。
+              - $dz \cdot dz$：大小是 $dt$，$n$ 段加總是 $n\,dt = t$，不會趨近 0，所以是 $dt$。這就是[[@quadratic-variation|二次變異]]。
+          - math: '\begin{array}{c|cc} \times & dt & dz \\ \hline dt & 0 & 0 \\ dz & 0 & dt \end{array}'
+            label: 乘法表
+          - text: |
+              老師簡報在證明 Itô 定理時（p.30）一次用到這三條：「因 $dt \to 0$，忽略 $(dt)^2$ 和 $dt\,dz_t$，而 $(dz_t)^2 \to dt$」。
 
       - id: smooth-vs-brownian
         title: 跟一般函數比較

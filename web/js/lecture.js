@@ -20,7 +20,15 @@ const added = (b) => (b && b.added ? `<span class="added">補充</span>` : "");
 
 // [[概念頁 id|顯示文字]] → 連到概念頁
 function links(html) {
-  return html.replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g, (m, id, text) => {
+  return html.replace(/\[\[(@?)([\w-]+)(?:\|([^\]]+))?\]\]/g, (m, at, id, text) => {
+    if (at) {
+      // [[@補充網頁 id|詞]] → 同一章的另一頁補充網頁
+      for (const s of CH.lecture.handout || []) {
+        const i = (s.pages || []).findIndex((pg) => pg.id === id);
+        if (i >= 0) return `<a class="clink" href="${url({ ch: CH.id, sec: s.id, p: i })}">${text || esc(s.pages[i].title)}</a>`;
+      }
+      return text || id;
+    }
     const c = D.concepts[id];
     return `<a class="clink" href="${url({ ch: CH.id, concept: id, back: location.search })}">${text || (c ? esc(c.title) : id)}</a>`;
   });
