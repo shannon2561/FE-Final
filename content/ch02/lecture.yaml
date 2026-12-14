@@ -464,7 +464,7 @@ handout:
 
           [[@quadratic-variation|(dz)² = dt 從哪來]]　　[[@multiplication-table|乘法表怎麼來]]　　[[taylor-expansion|泰勒展開]]
       - id: use-derivative
-        title: 用途一：衍生性商品怎麼動
+        title: 找到衍生性商品動態價格
         lead: 股價是 GBM 時，代入 $a = \mu S_t$、$b = \sigma S_t$，就得到任何衍生性商品 $f(S_t, t)$ 的變動：
         math: 'df_t = \Big(\frac{\partial f}{\partial t} + \mu S_t\,\frac{\partial f}{\partial S} + \tfrac{1}{2}\,\sigma^2 S_t^2\,\frac{\partial^2 f}{\partial S^2}\Big)\,dt + \sigma S_t\,\frac{\partial f}{\partial S}\,dz_t'
         body: |
@@ -472,7 +472,7 @@ handout:
         exercises:
           - { id: ch02-ex05, label: 習題 5 }
       - id: use-sde
-        title: 用途二：解出 Sₜ
+        title: 找出隨機微分方程 (SDE) 的解
         lead: 取 $f = \ln S_t$，套 Itô lemma 之後係數變成常數，可以直接積分，解出 $S_t$：
         math: '\begin{aligned} d\ln S_t &= \big(\mu - \tfrac{1}{2}\sigma^2\big)\,dt + \sigma\,dz_t \\ S_t &= S_0\, e^{(\mu - \frac{1}{2}\sigma^2)\,t \,+\, \sigma z_t} \end{aligned}'
         body: |
