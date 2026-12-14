@@ -473,11 +473,12 @@ handout:
           - { id: ch02-ex05, label: 習題 5 }
       - id: use-sde
         title: 用途二：找出隨機微分方程 (SDE) 的解
-        lead: 取 $f = \ln S_t$，套 Itô lemma 之後係數變成常數，可以直接積分，解出 $S_t$：
+        lead: |
+          ①股價動態過程 $dS_t = \mu S_t\,dt + \sigma S_t\,dz_t$ 就是一條隨機微分方程。
+
+          取 $f = \ln S_t$ 套 Itô lemma，可以解出 $S_t$：
         math: '\begin{aligned} d\ln S_t &= \big(\mu - \tfrac{1}{2}\sigma^2\big)\,dt + \sigma\,dz_t \\ S_t &= S_0\, e^{(\mu - \frac{1}{2}\sigma^2)\,t \,+\, \sigma z_t} \end{aligned}'
         body: |
-          忽略隨機項時是 $S_t = S_0 e^{\mu t}$（簡報 p.25），差在 $-\tfrac{1}{2}\sigma^2$。
-
           [[@solve-sde|為什麼取 ln、怎麼解]]
         exercises:
           - { id: ch02-ex04, label: 習題 4 }
