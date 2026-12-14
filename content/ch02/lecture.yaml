@@ -50,9 +50,9 @@ handout:
       - id: quadratic-variation
         title: 二次變異
         lead: 把每一小段的 $\Delta z$ 平方再加總，結果是 $t$，不會像一般函數一樣趨近 0。
-        math: '\sum_{i=1}^{n} (\Delta z_i)^2 \;\to\; t \qquad\Longrightarrow\qquad \begin{array}{c|cc} \times & dt & dz \\ \hline dt & 0 & 0 \\ dz & 0 & dt \end{array}'
+        math: '\sum_{i=1}^{n} (\Delta z_i)^2 \;\to\; t \qquad\Longrightarrow\qquad (dz)^2 = dt'
         body: |
-          [[@quadratic-variation|為什麼是 t]]　　[[@multiplication-table|乘法表怎麼來]]　　[[@smooth-vs-brownian|跟一般函數比較]]
+          [[@quadratic-variation|為什麼是 t]]　　[[@smooth-vs-brownian|跟一般函數比較]]
         exercise: { id: ch02-ex03, label: 習題 3 }
     pages:
       - id: markov
@@ -239,6 +239,18 @@ handout:
           - added: true
             text: |
               一般微積分做[[taylor-expansion|泰勒展開]]時，把 $(\Delta x)^2$ 當成比 $\Delta t$ 小很多的項丟掉。布朗運動的 $(\Delta z)^2$ 跟 $\Delta t$ 一樣大，不能丟。第 3 節 Itô lemma 多出來的 $\frac{1}{2}\frac{\partial^2 f}{\partial X^2} b^2\,dt$ 這一項，就是從這裡來的。
+
+  - id: ito-lemma
+    title: Itô lemma
+    # 第 3 節還沒寫；乘法表暫時放這裡（之後可能搬回第 1 節）
+    slides:
+      - id: multiplication-table
+        title: 乘法表
+        lead: 證明 Itô lemma 做泰勒展開時，用這張表把乘積代掉。
+        math: '\begin{array}{c|cc} \times & dt & dz \\ \hline dt & 0 & 0 \\ dz & 0 & dt \end{array}'
+        body: |
+          [[@multiplication-table|乘法表怎麼來]]
+    pages: []
 
 sections:
   - id: l5-1
