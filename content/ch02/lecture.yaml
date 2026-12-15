@@ -446,7 +446,7 @@ handout:
     title: Itô lemma
     slides:
       - id: ito-lemma
-        title: 3. Itô lemma
+        title: 3. Itô 定理
         lead: ②已知股價的變動 $dX_t = a\,dt + b\,dz_t$，衍生性商品的價格 $f(X_t, t)$ 怎麼跟著變動？
         math: 'df_t = \Big(\frac{\partial f}{\partial t} + a\,\frac{\partial f}{\partial X} + {\color{#c9622a}\tfrac{1}{2}\, b^2\,\frac{\partial^2 f}{\partial X^2}}\Big)\,dt + b\,\frac{\partial f}{\partial X}\,dz_t'
         body: |
