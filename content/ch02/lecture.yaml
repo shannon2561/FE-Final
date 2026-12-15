@@ -463,8 +463,9 @@ handout:
         body: |
           [[taylor-expansion|泰勒展開]]　　[[partial-in-t|偏微分]]
       - id: extra-term
-        title: 多出來的一項從哪來
         pre: |
+          泰勒展開的二次項裡，$dt$、$dz_t$ 會兩兩相乘。乘起來等於多少，看乘法表：
+
           $$\begin{array}{c|cc} \times & dt & dz_t \\ \hline dt & 0 & 0 \\ dz_t & 0 & dt \end{array}$$
 
           所以 $(dt)^2$、$dt\,dX_t$ 和三次以上的項都等於 0。
