@@ -341,12 +341,14 @@ function renderPage(L) {
     const s = p.s;
     const whys = [...new Set((s.terms || []).map((t) => t.why))].filter((w) => state.data.concepts[w]);
     const labeled = (s.terms || []).some((t) => t.label);
+    // 底部「用到的工具」：這一步所有項目用到的概念（why 和短句裡的連結），不重複
+    const tools = [...new Set((s.terms || []).flatMap((t) => [t.why, ...[...(t.label || "").matchAll(/\[\[([\w-]+)/g)].map((m) => m[1])]))].filter((w) => state.data.concepts[w]);
     b.innerHTML = `<div class="page${L.kind === "exercise" ? " ex" : ""}">
       <div class="tit"><span>${esc(s.title)}${s.added ? '<span class="added">補充說明</span>' : ""}</span><span class="sec">${esc(p.sec)}</span></div>
       <div class="fm" data-fit><div>${tex(s.from, true)}</div></div>
       ${labeled ? `<div class="arow"><span class="arrow">⇓</span><div class="alabs">${(s.terms || []).map((t, k) => (t.label ? `<span class="alab" data-k="${k}"><b>${circ(k + 1)}</b>${termLabel(t)}</span>` : "")).join("")}</div></div>` : `<div class="arrow">⇓</div>`}
       <div class="fm" data-fit><div>${tex(s.to, true)}</div></div>
-      ${labeled ? "" : `<div class="whys">${whys.map((w) => `<button class="chip" data-why="${w}"><b>為什麼</b>${esc(state.data.concepts[w].title)}</button>`).join("")}</div>`}
+      ${labeled ? `<div class="tools"><span>用到的工具</span>${tools.map((w) => `<a class="slink" data-tool="${w}">${esc(state.data.concepts[w].title)}</a>`).join("")}</div>` : `<div class="whys">${whys.map((w) => `<button class="chip" data-why="${w}"><b>為什麼</b>${esc(state.data.concepts[w].title)}</button>`).join("")}</div>`}
     </div>`;
     const page = b.querySelector(".page");
     (s.terms || []).forEach((t, k) => {
@@ -364,6 +366,11 @@ function renderPage(L) {
       lab.querySelectorAll("[data-concept]").forEach((x) => x.addEventListener("click", () => openConcept(x.dataset.concept, { s, k })));
       lab.addEventListener("mouseenter", () => setMark(k));
     });
+    page.querySelectorAll("[data-tool]").forEach((x) => x.addEventListener("click", () => {
+      const id = x.dataset.tool;
+      const k = (s.terms || []).findIndex((t) => t.why === id || (t.label || "").includes(`[[${id}`));
+      openConcept(id, { s, k: k < 0 ? null : k });
+    }));
     page.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => { const k = (s.terms || []).findIndex((t) => t.why === c.dataset.why); openConcept(c.dataset.why, { s, k }); }));
     fitPage(page);
   }
@@ -646,7 +653,8 @@ function stepBlock(L) {
   if (!c) return "";
   const s = c.s, t = c.k !== null && c.k !== undefined ? (s.terms || [])[c.k] : null;
   const mark = t ? `<div class="mformula">${tex(s.from, true)}</div><div class="arrow">⇓</div><div class="mformula">${tex(s.to, true)}</div>` : "";
-  const ask = t && t.ask ? `<div class="ask">同學會問：${esc(t.ask)}</div>` : "";
+  const plain = (x) => x.replace(/\[\[[\w-]+\|([^\]]+)\]\]/g, "$1").replace(/\[\[([\w-]+)\]\]/g, "$1");
+  const ask = t && t.label ? `<div class="ask">${circ(c.k + 1)} ${esc(plain(t.label))}</div>` : "";
   const apply = t && t.apply ? `<div class="apply">${md(t.apply)}</div>` : "";
   const auto = t && !t.apply ? `<div class="apply">這一項在原式的第 ${(t.from || []).join("、") || "—"} 項，變成新式的第 ${(t.to || []).join("、") || "—"} 項，用到下面的概念。</div>` : "";
   return `<section class="stepbox"><h4>這一步：${esc(s.title)}</h4>${mark}${ask}${apply}${auto}</section>`;

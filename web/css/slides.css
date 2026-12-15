@@ -88,3 +88,6 @@
 .page.ex .alab.on{background:var(--hl0)}
 .page.ex .alab.on.hl-1{background:var(--hl1)}.page.ex .alab.on.hl-2{background:var(--hl2)}.page.ex .alab.on.hl-3{background:var(--hl3)}
 .page.ex .alab.on b{color:var(--ink)}
+.page.ex .tools{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;align-items:baseline;margin-top:40px;font-size:21px;color:var(--ink)}
+.page.ex .tools>span{color:var(--ink-soft);font-size:18px}
+.page.ex .tools .slink{border-bottom-width:2px}
