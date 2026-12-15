@@ -453,16 +453,29 @@ handout:
           橘色那一項是一般微積分的[[chain-rule|連鎖律]]沒有的。
 
           [[partial-in-t|偏微分]]
-        exercises:
-          - { note: ito-derivation, label: 推導過程 }
+      - id: derive-1
+        title: 推導過程
+        lead: |
+          $f$ 是 $X_t$ 和 $t$ 的函數，$dX_t = a\,dt + b\,dz_t$。
+
+          把 $df_t$ 泰勒展開到二次項，再代入 $dX_t$：
+        math: '\begin{aligned} df_t &= \frac{\partial f}{\partial t}\,dt + \frac{\partial f}{\partial X}\,dX_t + \tfrac{1}{2}\,\frac{\partial^2 f}{\partial X^2}\,(dX_t)^2 + \cdots \\ &= \frac{\partial f}{\partial t}\,dt + \frac{\partial f}{\partial X}\,(a\,dt + b\,dz_t) + \tfrac{1}{2}\,\frac{\partial^2 f}{\partial X^2}\,(dX_t)^2 + \cdots \end{aligned}'
+        body: |
+          $\cdots$ 是 $(dt)^2$、$dt\,dX_t$ 和三次以上的項，下一頁說明為什麼都是 0。
+
+          [[taylor-expansion|泰勒展開]]　　[[partial-in-t|偏微分]]
       - id: extra-term
         title: 多出來的一項從哪來
-        lead: 泰勒展開到二次項。$(dX_t)^2$ 裡有 $(dz_t)^2$，它等於 $dt$，不能丟。
+        lead: $(dX_t)^2$ 裡有 $(dz_t)^2 = dt$，不能像一般微積分一樣省略：
         math: '\begin{aligned} (dX_t)^2 &= a^2\,(dt)^2 + 2ab\,dt\,dz_t + b^2\,(dz_t)^2 \\ &= 0 \;+\; 0 \;+\; b^2\,dt \end{aligned}'
         body: |
-          乘法表：$(dt)^2 = 0$、$dt\,dz_t = 0$、$(dz_t)^2 = dt$
+          $$\begin{array}{c|cc} \times & dt & dz_t \\ \hline dt & 0 & 0 \\ dz_t & 0 & dt \end{array}$$
 
-          [[@quadratic-variation|(dz)² = dt 從哪來]]　　[[@multiplication-table|乘法表怎麼來]]　　[[taylor-expansion|泰勒展開]]
+          [[@quadratic-variation|(dz)² = dt 從哪來]]　　[[@multiplication-table|乘法表怎麼來]]
+      - id: derive-2
+        title: 推導過程（續）
+        lead: 把 $(dX_t)^2 = b^2\,dt$ 代回去，整理成 $dt$ 項和 $dz_t$ 項：
+        math: '\begin{aligned} df_t &= \frac{\partial f}{\partial t}\,dt + \frac{\partial f}{\partial X}\,(a\,dt + b\,dz_t) + \tfrac{1}{2}\,\frac{\partial^2 f}{\partial X^2}\,b^2\,dt \\ &= \underbrace{\Big(\frac{\partial f}{\partial t} + a\,\frac{\partial f}{\partial X} + {\color{#c9622a}\tfrac{1}{2}\, b^2\,\frac{\partial^2 f}{\partial X^2}}\Big)}_{a^*}\,dt + \underbrace{b\,\frac{\partial f}{\partial X}}_{b^*}\,dz_t \end{aligned}'
       - id: use-derivative
         title: 用途一：找到衍生性商品動態價格
         lead: 股價是 GBM 時，代入 $a = \mu S_t$、$b = \sigma S_t$，就得到任何衍生性商品 $f(S_t, t)$ 的變動：
@@ -498,68 +511,6 @@ handout:
           arrow: Itô lemma
           right: 'df_t = a^*\,dt + b^*\,dz_t'
     pages:
-      - id: ito-derivation
-        title: Itô lemma 的推導
-        source_pages: [29, 30]
-        blocks:
-          - text: |
-              已知 $dX_t = a(X_t, t)\,dt + b(X_t, t)\,dz_t$，$f = f(X_t, t)$。為了簡潔，下面把 $a(X_t, t)$、$b(X_t, t)$ 寫成 $a$、$b$。
-          - step:
-              id: d-taylor
-              title: 泰勒展開到二次
-              from: 'df'
-              to: '= \fb{1}{\frac{\partial f}{\partial t}dt + \frac{\partial f}{\partial X}dX} + \fb{2}{\tfrac{1}{2}\Big(\frac{\partial^2 f}{\partial t^2}(dt)^2 + 2\frac{\partial^2 f}{\partial t\,\partial X}dt\,dX + \frac{\partial^2 f}{\partial X^2}(dX)^2\Big)}'
-              terms:
-                - from: []
-                  to: [1]
-                  why: taylor-expansion
-                  ask: 一次項是什麼？
-                  apply: '一次項就是一般微積分的[[chain-rule|連鎖律]]：$f$ 對每個變數的偏微分，乘上那個變數的變動。'
-                - from: []
-                  to: [2]
-                  why: taylor-expansion
-                  ask: 為什麼要展開到二次？
-                  apply: '$dX$ 裡有 $dz$，$dz$ 跟 $\sqrt{dt}$ 一樣大，所以 $(dX)^2$ 跟 $dt$ 一樣大，不能當成太小丟掉。三次以上的項比 $dt$ 小很多，才可以丟。'
-          - step:
-              id: d-square
-              title: 代入 dX，用乘法表
-              from: '(dX)^2 = \fa{1}{a^2(dt)^2} + \fa{2}{2ab\,dt\,dz} + \fa{3}{b^2(dz)^2}'
-              to: '= \fb{1}{0} + \fb{2}{0} + \fb{3}{b^2\,dt}'
-              terms:
-                - from: [1, 2]
-                  to: [1, 2]
-                  why: dz-squared-dt
-                  ask: (dt)² 和 dt·dz 為什麼是 0？
-                  apply: '照[[@multiplication-table|乘法表]]：$(dt)^2 = 0$、$dt\,dz = 0$。它們比 $dt$ 小很多，加總後趨近 0。'
-                - from: [3]
-                  to: [3]
-                  why: dz-squared-dt
-                  ask: (dz)² 為什麼是 dt？
-                  apply: '這是[[@quadratic-variation|二次變異]]的結果。'
-          - text: |
-              同樣地，$dt\,dX = a(dt)^2 + b\,dt\,dz = 0$，$(dt)^2 = 0$。所以二次項裡只剩 $\tfrac{1}{2}\dfrac{\partial^2 f}{\partial X^2}\,b^2\,dt$。
-          - step:
-              id: d-collect
-              title: 代回去，整理成 dt 項和 dz 項
-              from: 'df = \frac{\partial f}{\partial t}dt + \frac{\partial f}{\partial X}\fa{1}{(a\,dt + b\,dz)} + \fa{2}{\tfrac{1}{2}\frac{\partial^2 f}{\partial X^2}b^2\,dt}'
-              to: 'df = \Big(\frac{\partial f}{\partial t} + \fb{1}{a\frac{\partial f}{\partial X}} + \fb{2}{\tfrac{1}{2}b^2\frac{\partial^2 f}{\partial X^2}}\Big)dt + \fb{1}{b\frac{\partial f}{\partial X}dz}'
-              terms:
-                - from: [1]
-                  to: [1]
-                  why: combine-terms
-                  ask: dX 代進去之後怎麼分？
-                  apply: '$\frac{\partial f}{\partial X}(a\,dt + b\,dz)$ 拆成 $a\frac{\partial f}{\partial X}dt$ 和 $b\frac{\partial f}{\partial X}dz$，前者併進 $dt$ 項，後者單獨成為 $dz$ 項。'
-                - from: [2]
-                  to: [2]
-                  why: combine-terms
-                  ask: 多出來的項放哪裡？
-                  apply: '它乘的是 $dt$，所以併進 $dt$ 項。'
-          - math: 'a^* = \frac{\partial f}{\partial t} + a\,\frac{\partial f}{\partial X} + \tfrac{1}{2}\,b^2\,\frac{\partial^2 f}{\partial X^2}, \qquad b^* = b\,\frac{\partial f}{\partial X}'
-            label: 結果
-          - added: true
-            text: |
-              兩個特例可以自己檢查：沒有隨機性（$b = 0$）時，多出來的項是 0，回到一般連鎖律；$f$ 是 $X$ 的一次函數（$\frac{\partial^2 f}{\partial X^2} = 0$）時，多出來的項也是 0。
-
       - id: solve-sde
         title: 為什麼取 ln、怎麼解
         source_pages: [24, 25, 32]
