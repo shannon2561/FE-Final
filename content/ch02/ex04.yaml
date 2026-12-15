@@ -21,7 +21,7 @@ steps:
   - from: [1]
     to: [1]
     why: ito-lemma
-    label: '[[ito-lemma|a = μS]]'
+    label: 'dt 前面是 [[ito-lemma|a = μS]]'
     ask: $a$ 是什麼？
     apply: |
       Itô 定理寫成 $dX_t = a\,dt + b\,dz_t$ 的形式。股價的 $dt$ 前面是 $\mu S_t$，所以 $a = \mu S_t$，放在 $\frac{\partial f}{\partial S}$ 前面。
@@ -29,7 +29,7 @@ steps:
   - from: [2]
     to: [2, 3]
     why: ito-lemma
-    label: '[[ito-lemma|b = σS]]'
+    label: 'dz 前面是 [[ito-lemma|b = σS]]，二次項用 b²'
     ask: $b$ 是什麼？為什麼出現兩次？
     apply: |
       $dz_t$ 前面是 $\sigma S_t$，所以 $b = \sigma S_t$。Itô 定理裡 $b$ 出現兩次：$dt$ 項裡的 $\tfrac12 b^2\frac{\partial^2 f}{\partial S^2}$，以及 $dz_t$ 項的 $b\frac{\partial f}{\partial S}$。
@@ -43,7 +43,7 @@ steps:
   - from: [1]
     to: [1]
     why: partial-in-t
-    label: '[[partial-in-t|式子裡沒有 t]]'
+    label: 'ln S 裡沒有 t ⇒ [[partial-in-t|∂f/∂t = 0]]'
     ask: 為什麼對 $t$ 的偏微分是 0？
     apply: |
       $f = \ln S$ 的式子裡沒有 $t$，$S$ 固定時 $t$ 怎麼變，$f$ 都不變，所以 $\frac{\partial f}{\partial t} = 0$。
@@ -51,7 +51,7 @@ steps:
   - from: [1]
     to: [2]
     why: derivative-of-ln
-    label: '[[derivative-of-ln|ln 的微分]]'
+    label: '[[derivative-of-ln|(ln S)′ = 1/S]]'
     ask: $\ln S$ 對 $S$ 微分為什麼是 $\frac1S$？
     apply: |
       $\ln x$ 的導數是 $\frac1x$。
@@ -59,7 +59,7 @@ steps:
   - from: [1]
     to: [3]
     why: power-rule
-    label: '[[power-rule|次方的微分]]'
+    label: '[[power-rule|(S⁻¹)′ = −S⁻²]]'
     ask: 再微分一次為什麼是 $-\frac{1}{S^2}$？
     apply: |
       $\frac1S = S^{-1}$，用次方的微分：$\frac{d}{dS}S^{-1} = -1\cdot S^{-2} = -\frac{1}{S^2}$。
@@ -73,7 +73,7 @@ steps:
   - from: [1, 2]
     to: [1]
     why: cancel-common-factor
-    label: '[[cancel-common-factor|S 約掉]]'
+    label: '(1/S)·μS = μ，[[cancel-common-factor|S 約掉]]'
     ask: 為什麼剩下 $\mu$？
     apply: |
       對 $t$ 的偏微分是 0。$\frac1S\cdot\mu S$，$S$ 約掉，剩 $\mu$。
@@ -81,7 +81,7 @@ steps:
   - from: [3]
     to: [2]
     why: cancel-common-factor
-    label: '[[cancel-common-factor|S² 約掉]]'
+    label: '−½·(1/S²)·σ²S² = −σ²/2：Itô 多出來的項'
     ask: 為什麼剩下 $-\frac{\sigma^2}{2}$？
     apply: |
       $-\frac12\cdot\frac{1}{S^2}\cdot\sigma^2 S^2$，$S^2$ 約掉，剩 $-\frac{\sigma^2}{2}$。這一項就是 Itô 定理比普通連鎖律多出來的那一項。
@@ -89,7 +89,7 @@ steps:
   - from: [4]
     to: [3]
     why: cancel-common-factor
-    label: '[[cancel-common-factor|S 約掉]]'
+    label: '(1/S)·σS = σ'
     ask: $dz_t$ 前面為什麼剩 $\sigma$？
     apply: |
       $\frac1S\cdot\sigma S = \sigma$。

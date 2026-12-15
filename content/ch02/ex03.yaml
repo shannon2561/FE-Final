@@ -21,7 +21,7 @@ steps:
   - from: [1]
     to: [1]
     why: variance-zero-converges
-    label: '[[variance-zero-converges|L² 收斂]]'
+    label: 'Qₙ 是隨機的、t 是常數：看平均平方距離（[[variance-zero-converges|L² 收斂]]）'
     ask: 為什麼要證明 $E[(Q_n - t)^2] \to 0$？
     apply: |
       $Q_n$ 是隨機的，「趨近 $t$」要說清楚是哪一種趨近。這裡用的是平均平方距離：$Q_n$ 和 $t$ 的距離平方，平均起來趨近 0，稱為 $L^2$ 收斂。
@@ -29,7 +29,7 @@ steps:
   - from: [1]
     to: [2]
     why: variance
-    label: '[[variance|E(Y²) = Var + 平均²]]'
+    label: '[[variance|E(Y²) = Var(Y) + (E(Y))²]]，減常數 t 不改變變異數'
     ask: $E[(Q_n - t)^2]$ 為什麼可以拆成這兩項？
     apply: |
       任何隨機變數 $Y$ 都有 $E[Y^2] = \mathrm{Var}(Y) + (E[Y])^2$。令 $Y = Q_n - t$：
@@ -47,7 +47,7 @@ steps:
   - from: [1]
     to: [1]
     why: variance
-    label: '[[variance|E(Y²) = Var + 平均²]]'
+    label: '[[variance|E((ΔBᵢ)²) = Var + 平均²]]'
     ask: $E[(\Delta B_i)^2]$ 為什麼可以寫成 $\mathrm{Var}(\Delta B_i) + E(\Delta B_i)^2$？
     apply: |
       同上一步：$E[Y^2] = \mathrm{Var}(Y) + (E[Y])^2$。期望值可以拆開，所以加總的期望值等於每一項 $E[(\Delta B_i)^2]$ 相加。
@@ -55,7 +55,7 @@ steps:
   - from: [1]
     to: [2]
     why: wiener-process
-    label: '[[wiener-process|ΔBᵢ ~ N(0, Δtᵢ)]]'
+    label: '[[wiener-process|ΔBᵢ ~ N(0, Δtᵢ)]]，每段長度可以不同'
     ask: 為什麼每一項是 $\Delta t_i$？
     apply: |
       $\Delta B_i \sim N(0, \Delta t_i)$，變異數是 $\Delta t_i$，期望值是 0，所以 $\Delta t_i + 0^2 = \Delta t_i$。
@@ -63,7 +63,7 @@ steps:
   - from: [1]
     to: [3]
     why: sum-of-pieces
-    label: '[[sum-of-pieces|每段長度加總]]'
+    label: 'ΣΔtᵢ = t：[[sum-of-pieces|每段長度加總]]，不用每段一樣長'
     ask: 為什麼加起來是 $t$？
     apply: |
       $\Delta t_i$ 是每一段的長度，全部加起來就是 $[0,t]$ 的總長 $t$。所以 $E[Q_n] - t = 0$。
@@ -77,7 +77,7 @@ steps:
   - from: [1]
     to: [1]
     why: variance-properties
-    label: '[[wiener-process|各段獨立]]，[[variance-properties|變異數相加]]'
+    label: '[[wiener-process|增量獨立]] ⇒ 平方也獨立 ⇒ [[variance-properties|變異數相加]]'
     ask: 為什麼可以拆成每一項的變異數相加？
     apply: |
       標準布朗運動不重疊時段的變動互相獨立，所以 $\Delta B_1, \dots, \Delta B_n$ 獨立，它們的平方 $(\Delta B_1)^2, \dots, (\Delta B_n)^2$ 也獨立，兩兩共變異數是 0，變異數可以直接相加。
@@ -87,7 +87,7 @@ steps:
   - from: [1]
     to: [2]
     why: normal-fourth-moment
-    label: '[[normal-fourth-moment|常態的四次動差]]'
+    label: '[[normal-fourth-moment|常態四次方的平均 = 3σ⁴]]，這裡 σ² = Δtᵢ'
     ask: $E[(\Delta B_i)^4]$ 為什麼是 $3\Delta t_i^2$？
     apply: |
       平均 0、變異數 $\sigma^2$ 的常態分配，四次方的期望值是 $3\sigma^4$。這裡 $\sigma^2 = \Delta t_i$，所以 $E[(\Delta B_i)^4] = 3\Delta t_i^2$。另外 $E[(\Delta B_i)^2] = \Delta t_i$，平方是 $\Delta t_i^2$。
@@ -95,7 +95,7 @@ steps:
   - from: [1]
     to: [3]
     why: combine-terms
-    label: '[[combine-terms|3 − 1 = 2]]'
+    label: '3Δtᵢ² − Δtᵢ² = 2Δtᵢ²'
     ask: 最後為什麼是 $2\Delta t_i^2$？
     apply: |
       $3\Delta t_i^2 - \Delta t_i^2 = 2\Delta t_i^2$。
@@ -109,7 +109,7 @@ steps:
   - from: [1]
     to: [1]
     why: inequality-bounding
-    label: '[[inequality-bounding|放大成最大值]]'
+    label: '每段 Δtᵢ 不超過最長那段 δₙ：[[inequality-bounding|放大成最大值]]'
     ask: 為什麼可以把一個 $\Delta t_i$ 換成 $\delta_n$？
     apply: |
       $\Delta t_i^2 = \Delta t_i \cdot \Delta t_i$。每一段都不超過最長的一段，$\Delta t_i \le \delta_n$，所以把其中一個 $\Delta t_i$ 換成 $\delta_n$，只會變大：$\Delta t_i^2 \le \delta_n\,\Delta t_i$。
@@ -117,7 +117,7 @@ steps:
   - from: [1]
     to: [2]
     why: sum-of-pieces
-    label: '[[sum-of-pieces|每段長度加總]]'
+    label: '2δₙ 提出來，ΣΔtᵢ = t'
     ask: 為什麼等於 $2\delta_n t$？
     apply: |
       $2\delta_n$ 是共同的常數，提出來以後剩 $\sum \Delta t_i = t$。
@@ -125,7 +125,7 @@ steps:
   - from: [1]
     to: [3]
     why: limit-of-sequence
-    label: '[[limit-of-sequence|δₙ → 0]]'
+    label: '切得越細，[[limit-of-sequence|δₙ → 0]]'
     ask: 為什麼趨近 0？
     apply: |
       題目設定切得越來越細，最長一段 $\delta_n \to 0$，所以 $2\delta_n t \to 0$。變異數不會小於 0，又不超過 $2\delta_n t$，所以 $\mathrm{Var}(Q_n) \to 0$。
@@ -139,7 +139,7 @@ steps:
   - from: [1]
     to: [1]
     why: limit-of-sequence
-    label: '[[limit-of-sequence|變異數 → 0]]'
+    label: 'Var(Qₙ) ≤ 2δₙt，[[limit-of-sequence|趨近 0]]'
     ask: 第一項為什麼趨近 0？
     apply: |
       上一步證明了 $\mathrm{Var}(Q_n) \le 2\delta_n t \to 0$。
@@ -147,7 +147,7 @@ steps:
   - from: [2]
     to: [2]
     why: combine-terms
-    label: '[[combine-terms|E(Qₙ) − t = 0]]'
+    label: 'E(Qₙ) = t，偏差是 0'
     ask: 第二項為什麼是 0？
     apply: |
       第 2 步算出 $E(Q_n) = t$，所以 $E(Q_n) - t = 0$，平方也是 0。
@@ -155,7 +155,7 @@ steps:
   - from: [1, 2]
     to: [3]
     why: variance-zero-converges
-    label: '[[variance-zero-converges|Qₙ → t]]'
+    label: '平均平方距離 → 0 ⇒ [[variance-zero-converges|Qₙ → t]]'
     ask: 為什麼可以說 $[B,B](t) = t$？
     apply: |
       $E[(Q_n - t)^2] \to 0$，就是 $Q_n$ 在 $L^2$ 的意義下趨近 $t$。二次變異 $[B,B](t)$ 定義成 $Q_n$ 的極限，所以 $[B,B](t) = t$。

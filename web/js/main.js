@@ -494,7 +494,13 @@ function fitPage(page) {
 function termLabel(t) {
   const C = state.data.concepts;
   const text = /\[\[/.test(t.label) ? t.label : `[[${t.why}|${t.label}]]`;
-  return text.replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g, (m, id, w) => `<a class="slink" data-concept="${id}">${esc(w || (C[id] ? C[id].title : id))}</a>`);
+  const re = /\[\[([\w-]+)(?:\|((?:(?!\]\]).)+))?\]\]/g;
+  let out = "", last = 0, m;
+  while ((m = re.exec(text))) {
+    out += esc(text.slice(last, m.index)) + `<a class="slink" data-concept="${m[1]}">${esc(m[2] || (C[m[1]] ? C[m[1]].title : m[1]))}</a>`;
+    last = re.lastIndex;
+  }
+  return out + esc(text.slice(last));
 }
 function markTerm(e, k) {
   e.classList.add("term");

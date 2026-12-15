@@ -23,7 +23,7 @@ steps:
   - from: [1, 2]
     to: [1, 2]
     why: basic-probability
-    label: '[[basic-probability|結果 × 機率再相加]]'
+    label: '[[basic-probability|期望值]] = 每種結果 × 機率，再相加'
     ask: 期望值為什麼是「值乘機率」再相加？
     apply: |
       只有幾種結果的隨機變數，期望值就是每種結果乘上它的機率，再加起來：
@@ -35,7 +35,7 @@ steps:
   - from: [1, 2]
     to: [3]
     why: combine-terms
-    label: '[[combine-terms|上下抵消]]'
+    label: '½√Δt − ½√Δt = 0，上下抵消'
     ask: 為什麼剛好是 0？
     apply: |
       $\tfrac12\sqrt{\Delta t} - \tfrac12\sqrt{\Delta t} = 0$。往上和往下的距離一樣、機率一樣，所以互相抵消。
@@ -49,7 +49,7 @@ steps:
   - from: [1]
     to: [1]
     why: variance
-    label: '[[variance|離平均的距離平方]]'
+    label: '[[variance|變異數]] = E((X − 平均)²)，平均是 0'
     ask: 這裡的變異數怎麼算？
     apply: |
       變異數的定義是 $E\big[(X - E[X])^2\big]$。上一步算出 $E[\Delta z_t] = 0$，所以每種結果減 0 再平方，乘上機率 $\tfrac12$，再相加。
@@ -57,7 +57,7 @@ steps:
   - from: [1]
     to: [2]
     why: combine-terms
-    label: '[[combine-terms|(±√Δt)² = Δt]]'
+    label: '(+√Δt)² 和 (−√Δt)² 都是 Δt'
     ask: 為什麼等於 $\Delta t$？
     apply: |
       $(\sqrt{\Delta t})^2 = \Delta t$，$(-\sqrt{\Delta t})^2 = \Delta t$，所以 $\tfrac12\Delta t + \tfrac12\Delta t = \Delta t$。
@@ -71,7 +71,7 @@ steps:
   - from: [1]
     to: [1]
     why: sum-of-pieces
-    label: '[[sum-of-pieces|Xₛ 是 n 步相加]]'
+    label: 'Xₛ 是走 n 步的[[sum-of-pieces|總和]]，n = s/Δt'
     ask: $X_s$ 為什麼是 $n$ 步相加？
     apply: |
       $X_0 = 0$，走到時間 $s$ 一共走了 $n = s/\Delta t$ 步，所以 $X_s = A_1 + \cdots + A_n$。已知 $X_s = B$，就是這 $n$ 步加起來剛好是 $B$。
@@ -79,7 +79,7 @@ steps:
   - from: [2]
     to: [2, 3]
     why: sum-of-pieces
-    label: '[[sum-of-pieces|Xₜ 是前 k 步]]'
+    label: 't < s，Xₜ 只走了前 k 步，k = t/Δt'
     ask: $X_t$ 為什麼是前 $k$ 步？
     apply: |
       $t < s$，走到 $t$ 只走了 $k = t/\Delta t$ 步，所以 $X_t$ 是前 $k$ 步相加，$k < n$。
@@ -93,7 +93,7 @@ steps:
   - from: [1]
     to: [1]
     why: conditional-expectation
-    label: '[[conditional-expectation|每一步地位相同]]'
+    label: 'n 步規則都一樣 ⇒ [[conditional-expectation|每步的條件期望值]]都是 B/n'
     ask: 為什麼每一步的條件期望值都是 $B/n$？
     apply: |
       每一步 $A_1,\dots,A_n$ 的機率規則完全一樣，已知總和是 $B$ 以後，沒有哪一步比較特別，所以它們的條件期望值都一樣。$n$ 個一樣的數加起來是 $B$，每一個就是 $B/n$。
@@ -101,7 +101,7 @@ steps:
   - from: [1]
     to: [2]
     why: expectation-linearity
-    label: '[[expectation-linearity|期望值可以拆開]]'
+    label: '[[expectation-linearity|期望值可以拆開]]：k 步就是 k × B/n'
     ask: $X_t$ 的條件期望值為什麼是 $k\cdot B/n$？
     apply: |
       $X_t$ 是前 $k$ 步相加，期望值可以拆開，每一步都是 $B/n$，所以是 $k\cdot\frac{B}{n}$。
@@ -109,7 +109,7 @@ steps:
   - from: [1]
     to: [3]
     why: cancel-common-factor
-    label: '[[cancel-common-factor|Δt 約掉]]'
+    label: 'k/n = (t/Δt)/(s/Δt)，[[cancel-common-factor|Δt 約掉]]'
     ask: $k/n$ 為什麼等於 $t/s$？
     apply: |
       $\dfrac{k}{n} = \dfrac{t/\Delta t}{s/\Delta t} = \dfrac{t}{s}$，$\Delta t$ 約掉。
@@ -123,7 +123,7 @@ steps:
   - from: [1]
     to: [1]
     why: variance-properties
-    label: '[[variance-properties|變異數加共變異數]]'
+    label: '已知總和後各步不獨立，[[variance-properties|加總的變異數]]要加共變異數 c'
     ask: 為什麼是 $k\,v + (k^2 - k)\,c$？
     apply: |
       設每一步的條件變異數是 $v$，任兩步的條件共變異數是 $c$。$k$ 項加總的變異數，是 $k$ 個變異數，加上所有兩兩配對的共變異數：
@@ -135,7 +135,7 @@ steps:
   - from: [1]
     to: [2]
     why: variance
-    label: '[[variance|v = E(A²) − E(A)²]]'
+    label: 'Aᵢ² 一定是 Δt，[[variance|v = E(Aᵢ²) − E(Aᵢ)²]]'
     ask: $v$ 為什麼是 $\Delta t - (\frac{\Delta t}{s}B)^2$？
     apply: |
       $v = E[A_i^2] - E[A_i]^2$。每一步不是 $+\sqrt{\Delta t}$ 就是 $-\sqrt{\Delta t}$，平方一定是 $\Delta t$，所以 $E[A_i^2] = \Delta t$。條件期望值是 $\frac{B}{n} = \frac{\Delta t}{s}B$。
@@ -149,7 +149,7 @@ steps:
   - from: [1]
     to: [1]
     why: variance
-    label: '[[variance|總和固定，變異數是 0]]'
+    label: '總和固定是 B ⇒ [[variance|變異數是 0]]'
     ask: 為什麼 $n$ 步總和的條件變異數是 0？
     apply: |
       已知 $X_s = B$，$n$ 步加起來一定等於 $B$，是確定的數，沒有變動，所以變異數是 0。套用上一步同樣的公式，把 $k$ 換成 $n$，就得到 $n\,v + (n^2 - n)\,c = 0$。
@@ -157,7 +157,7 @@ steps:
   - from: [1]
     to: [2]
     why: equation-both-sides
-    label: '[[equation-both-sides|移項求 c]]'
+    label: 'n·v + n(n−1)·c = 0，[[equation-both-sides|移項]]得 c'
     ask: $c$ 怎麼解出來？
     apply: |
       $(n^2 - n)\,c = -n\,v$，兩邊除以 $n^2 - n = n(n-1)$：
@@ -173,7 +173,7 @@ steps:
   - from: [1]
     to: [1]
     why: limit-of-sequence
-    label: '[[limit-of-sequence|Δt → 0]]'
+    label: 'k·v = t − (帶 Δt 的項)，[[limit-of-sequence|Δt → 0]] 剩 t'
     ask: $k\,v$ 為什麼趨近 $t$？
     apply: |
       $$k\,v = \frac{t}{\Delta t}\Big(\Delta t - \frac{\Delta t^2}{s^2}B^2\Big) = t - \frac{t\,\Delta t}{s^2}B^2$$
@@ -183,7 +183,7 @@ steps:
   - from: [2]
     to: [2]
     why: limit-of-sequence
-    label: '[[limit-of-sequence|比值趨近 t/s]]'
+    label: '(k−1)/(n−1) = (t−Δt)/(s−Δt) → t/s'
     ask: 第二項為什麼趨近 $t\cdot\frac{t}{s}$？
     apply: |
       $(k^2 - k)\dfrac{v}{n-1} = k\,v\cdot\dfrac{k-1}{n-1}$。$k\,v \to t$，而
@@ -193,7 +193,7 @@ steps:
   - from: [1, 2]
     to: [3]
     why: fraction-common-denominator
-    label: '[[fraction-common-denominator|通分]]'
+    label: 't − t²/s [[fraction-common-denominator|通分]]'
     ask: $t - \frac{t^2}{s}$ 怎麼變成 $\frac{t(s-t)}{s}$？
     apply: |
       通分：$t - \dfrac{t^2}{s} = \dfrac{ts - t^2}{s} = \dfrac{t(s-t)}{s}$。
