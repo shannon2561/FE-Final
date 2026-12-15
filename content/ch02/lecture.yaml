@@ -447,10 +447,10 @@ handout:
     slides:
       - id: ito-lemma
         title: 3. Itô lemma
-        lead: ②股價變動了，衍生性商品的價格怎麼跟著變動？用 Itô lemma 算出 $df_t$：
+        lead: ②已知股價的變動 $dX_t = a\,dt + b\,dz_t$，衍生性商品的價格 $f(X_t, t)$ 怎麼跟著變動？
         math: 'df_t = \Big(\frac{\partial f}{\partial t} + a\,\frac{\partial f}{\partial X} + {\color{#c9622a}\tfrac{1}{2}\, b^2\,\frac{\partial^2 f}{\partial X^2}}\Big)\,dt + b\,\frac{\partial f}{\partial X}\,dz_t'
         body: |
-          橘色那一項是一般微積分的[[chain-rule|連鎖律]]沒有的。
+          這條式子就是 Itô lemma，也就是考慮隨機項 $b\,dz_t$ 之後的[[chain-rule|連鎖律]]。橘色那一項是普通微積分的連鎖律沒有的。
 
           [[partial-in-t|偏微分]]
       - id: derive-1
@@ -469,7 +469,7 @@ handout:
           $$\begin{array}{c|cc} \times & dt & dz_t \\ \hline dt & 0 & 0 \\ dz_t & 0 & dt \end{array}$$
 
           所以 $(dt)^2$、$dt\,dX_t$ 和三次以上的項都等於 0。
-        lead: $(dX_t)^2$ 裡有 $(dz_t)^2 = dt$，不能像一般微積分一樣省略：
+        lead: 普通微積分裡，$(dx)^2$ 比 $dx$ 小很多，所以泰勒展開的二次項都會省略。但 $(dX_t)^2$ 裡有 $(dz_t)^2 = dt$，跟 $dt$ 一樣大，不能省略：
         math: '\begin{aligned} (dX_t)^2 &= a^2\,(dt)^2 + 2ab\,dt\,dz_t + b^2\,(dz_t)^2 \\ &= 0 \;+\; 0 \;+\; b^2\,dt \end{aligned}'
         body: |
           [[@quadratic-variation|(dz)² = dt 從哪來]]　　[[@multiplication-table|乘法表怎麼來]]
