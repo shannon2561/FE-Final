@@ -67,7 +67,8 @@
 .slide .spre p{margin:0;text-align:left}
 .slide .spre .m-disp{margin:0 0 14px}
 .slide .spre+.slead{margin-top:30px}
-/* 公式很高的頁：只縮說明句與公式、公式與連結之間的空白，字和公式大小不變 */
-.slide.tight .slead{margin-bottom:0}
+/* 公式很高的頁：說明句字小一點、公式上下的隱形留白拿掉，公式大小不變，字與公式之間仍留空白 */
+.slide.tight .slead{font-size:23px;margin-bottom:18px}
 .slide.tight .fm{margin:-32px 0 -32px}
-.slide.tight .fm+.sbody{margin-top:0}
+.slide.tight .fm+.sbody{margin-top:20px}
+.slide.tight .sexs{margin-top:24px}
