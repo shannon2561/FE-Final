@@ -104,11 +104,3 @@ steps:
 
       $$S_t X_t(\mu_S + \mu_X + \rho\,\sigma_S\sigma_X) = (\mu_S + \mu_X + \rho\,\sigma_S\sigma_X)\,f_t$$
     say: dt 前面三項都有 S 乘 X，提出來就是 f，括號裡剩 μ S 加 μ X 加 ρ σ S σ X。
-  - from: [2]
-    to: [2]
-    why: combine-terms
-    label: 'dz 項的 S·X 也[[combine-terms|換成 f]]'
-    ask: $dz$ 那兩項怎麼整理？
-    apply: |
-      $X_t\sigma_S S_t = \sigma_S f_t$，$S_t\sigma_X X_t = \sigma_X f_t$。
-    say: 隨機的部分也一樣，S 乘 X 換成 f，剩 σ S 乘 f，和 σ X 乘 f。

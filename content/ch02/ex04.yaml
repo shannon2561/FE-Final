@@ -86,11 +86,3 @@ steps:
     apply: |
       $-\frac12\cdot\frac{1}{S^2}\cdot\sigma^2 S^2$，$S^2$ 約掉，剩 $-\frac{\sigma^2}{2}$。這一項就是 Itô 定理比普通連鎖律多出來的那一項。
     say: 負二分之一乘 1 除以 S 平方乘 σ 平方 S 平方，S 平方約掉，剩負二分之 σ 平方。
-  - from: [4]
-    to: [3]
-    why: cancel-common-factor
-    label: '(1/S)·σS = σ'
-    ask: $dz_t$ 前面為什麼剩 $\sigma$？
-    apply: |
-      $\frac1S\cdot\sigma S = \sigma$。
-    say: dz 那一項，1 除以 S 乘 σ S，剩 σ。

@@ -88,11 +88,3 @@ steps:
     apply: |
       它乘上 $\frac{\partial^2 f}{\partial S^2} = 0$，整項是 0。所以這題沒有 Itô 定理多出來的那一項。
     say: 二分之一那一項乘上 0，整項消失。
-  - from: [4]
-    to: [2]
-    why: combine-terms
-    label: '1 × σS = σS，[[combine-terms|乘 1 不變]]'
-    ask: $dz_t$ 前面為什麼是 $\sigma S$？
-    apply: |
-      $1\times\sigma S = \sigma S$。$f$ 和 $S$ 只差一個不隨機的數，所以隨機的部分完全一樣。
-    say: dz 前面乘 1 不變，是 σ S。

@@ -136,22 +136,6 @@ steps:
   to: '\fb{1}{\to 0} + \fb{2}{0} \quad\Rightarrow\quad \fb{3}{Q_n \to t\ \text{in}\ L^2,\quad [B,B](t) = t}'
   narration: 最後把兩項放回來。
   terms:
-  - from: [1]
-    to: [1]
-    why: limit-of-sequence
-    label: 'Var(Qₙ) ≤ 2δₙt，[[limit-of-sequence|趨近 0]]'
-    ask: 第一項為什麼趨近 0？
-    apply: |
-      上一步證明了 $\mathrm{Var}(Q_n) \le 2\delta_n t \to 0$。
-    say: 變異數剛剛證明了趨近 0。
-  - from: [2]
-    to: [2]
-    why: combine-terms
-    label: 'E(Qₙ) = t，偏差是 0'
-    ask: 第二項為什麼是 0？
-    apply: |
-      第 2 步算出 $E(Q_n) = t$，所以 $E(Q_n) - t = 0$，平方也是 0。
-    say: 期望值減 t 是 0，平方還是 0。
   - from: [1, 2]
     to: [3]
     why: variance-zero-converges

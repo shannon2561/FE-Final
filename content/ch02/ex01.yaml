@@ -108,11 +108,3 @@ steps:
     apply: |
       $\varepsilon_i$ 服從標準常態 $N(0,1)$，變異數就是 1。$N$ 個 1 加起來是 $N$。
     say: 每個 ε 的變異數是 1，N 個加起來是 N。
-  - from: [1]
-    to: [3]
-    why: combine-terms
-    label: '[[combine-terms|N·Δt = T]]'
-    ask: $\Delta t\cdot N$ 為什麼等於 $T$？
-    apply: |
-      第一步設定 $N = T/\Delta t$，所以 $\Delta t\cdot N = \Delta t\cdot\frac{T}{\Delta t} = T$。這對任何 $N$ 都成立，不用取極限。
-    say: N 是 T 除以 Δt，乘上 Δt 剛好是 T。
