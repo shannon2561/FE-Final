@@ -94,19 +94,11 @@ steps:
     label: '[[wiener-process|各段獨立]] ⇒ 共變異數是 0 ⇒ [[variance-properties|變異數才能直接相加]]'
     ask: 變異數為什麼可以直接拆成每一項相加？
     apply: |
-      加總的變異數，一般要加上共變異數。先看兩項，令 $\mu_X = E(X)$、$\mu_Y = E(Y)$，照定義展開：
+      一般來說，加總的變異數還要加上兩兩的共變異數：
 
-      $$\begin{aligned} \mathrm{Var}(X+Y) &= E\big[(X+Y-\mu_X-\mu_Y)^2\big] \\ &= E\big[(X-\mu_X)^2\big] + E\big[(Y-\mu_Y)^2\big] + 2E\big[(X-\mu_X)(Y-\mu_Y)\big] \\ &= \mathrm{Var}(X) + \mathrm{Var}(Y) + 2\,\mathrm{Cov}(X,Y) \end{aligned}$$
+      $$\mathrm{Var}(X+Y) = \mathrm{Var}(X) + \mathrm{Var}(Y) + 2\,\mathrm{Cov}(X,Y)$$
 
-      共變異數就是平方展開時多出來的交叉項。$N$ 項的時候，每一對都有一個交叉項：
-
-      $$\mathrm{Var}\Big(\sum_{i=1}^N \varepsilon_i\Big) = \sum_{i=1}^N \mathrm{Var}(\varepsilon_i) + \sum_{i\ne j} \mathrm{Cov}(\varepsilon_i,\varepsilon_j)$$
-
-      標準 Wiener 過程不重疊時段的變動互相獨立，所以 $\varepsilon_1,\dots,\varepsilon_N$ 互相獨立。獨立時 $E(\varepsilon_i\varepsilon_j) = E(\varepsilon_i)E(\varepsilon_j)$，所以
-
-      $$\mathrm{Cov}(\varepsilon_i,\varepsilon_j) = E(\varepsilon_i\varepsilon_j) - E(\varepsilon_i)E(\varepsilon_j) = 0$$
-
-      交叉項全部是 0，變異數可以直接相加。
+      標準 Wiener 過程不重疊時段的變動互相獨立，所以 $\varepsilon_1,\dots,\varepsilon_N$ 獨立且都服從 $N(0,1)$，共變異數都是 0，只剩變異數相加。
     say: 標準 Wiener 過程不同時段的變動互相獨立，共變異數都是 0，所以變異數可以直接相加。
   - from: [1]
     to: [2]

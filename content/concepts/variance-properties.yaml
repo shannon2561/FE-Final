@@ -8,13 +8,32 @@ keywords:
 - 變異數可加性
 - independent random variables
 body: |
+  常數提出來要平方：
+
   $$\mathrm{Var}(cX) = c^2\,\mathrm{Var}(X)$$
 
-          若 $X_1, \dots, X_n$ 互相獨立：
+  例：$\mathrm{Var}(\sqrt{\Delta t}\,\varepsilon) = \Delta t\,\mathrm{Var}(\varepsilon)$。
 
-          $$\mathrm{Var}\Big(\sum_{i=1}^{n} X_i\Big) = \sum_{i=1}^{n}\mathrm{Var}(X_i)$$
+  加總的變異數：
 
-          不獨立時要多加共變異數的項。例：$\mathrm{Var}(\sqrt{\Delta t}\,\varepsilon) = \Delta t\,\mathrm{Var}(\varepsilon)$。
+  先看兩項。令 $\mu_X = E(X)$、$\mu_Y = E(Y)$，照定義展開：
+
+  $$\begin{aligned} \mathrm{Var}(X+Y) &= E\big[(X+Y-\mu_X-\mu_Y)^2\big] \\ &= E\big[(X-\mu_X)^2\big] + E\big[(Y-\mu_Y)^2\big] + 2E\big[(X-\mu_X)(Y-\mu_Y)\big] \\ &= \mathrm{Var}(X) + \mathrm{Var}(Y) + 2\,\mathrm{Cov}(X,Y) \end{aligned}$$
+
+  共變異數就是平方展開時多出來的交叉項。$n$ 項的時候，每一對都有一個交叉項：
+
+  $$\mathrm{Var}\Big(\sum_{i=1}^{n} X_i\Big) = \sum_{i=1}^{n}\mathrm{Var}(X_i) + \sum_{i\ne j}\mathrm{Cov}(X_i, X_j)$$
+
+  獨立時可以直接相加：
+
+  $X_i$、$X_j$ 獨立時 $E(X_iX_j) = E(X_i)E(X_j)$，所以
+
+  $$\mathrm{Cov}(X_i, X_j) = E(X_iX_j) - E(X_i)E(X_j) = 0$$
+
+  交叉項全部是 0：
+
+  $$\mathrm{Var}\Big(\sum_{i=1}^{n} X_i\Big) = \sum_{i=1}^{n}\mathrm{Var}(X_i)$$
+
 links:
 - variance
 - covariance-correlation
