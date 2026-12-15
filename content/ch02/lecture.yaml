@@ -496,6 +496,7 @@ handout:
           - { id: ch02-ex04, label: 習題 4 }
       - id: ito-2d
         title: 二維 Itô lemma
+        tight: true
         lead: |
           已知兩個資產的變動 $dX_{1t} = a_1\,dt + b_1\,dz_{1t}$、$dX_{2t} = a_2\,dt + b_2\,dz_{2t}$。
 

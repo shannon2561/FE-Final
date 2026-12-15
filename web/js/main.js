@@ -378,7 +378,7 @@ function renderSlide(L, p, b) {
       <div class="oflow">${box(d.left, f.left_symbol, f.left)}<div class="oarr"><div class="oover">${f.arrow ? esc(f.arrow) : ask(d.arrow.ask)}</div><div class="oshaft"></div></div>${box(d.right, f.right_symbol, f.right)}</div></div>`;
   } else {
     const sl = p.sl;
-    b.innerHTML = `<div class="page slide">${sl.title ? `<div class="tit"><span>${esc(sl.title)}${sl.added ? '<span class="added">補充說明</span>' : ""}</span></div>` : ""}
+    b.innerHTML = `<div class="page slide${sl.tight ? " tight" : ""}">${sl.title ? `<div class="tit"><span>${esc(sl.title)}${sl.added ? '<span class="added">補充說明</span>' : ""}</span></div>` : ""}
       ${sl.pre ? `<div class="spre">${slideLinks(md(sl.pre))}</div>` : ""}
       ${sl.lead ? `<div class="slead">${slideLinks(md(sl.lead)).replace(/[①-⑨]/g, (m) => `<span class="qmark">${m}</span>`)}</div>` : ""}
       ${sl.figure ? figureHtml(sl.figure) : ""}
