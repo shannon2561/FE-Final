@@ -458,23 +458,27 @@ handout:
         lead: |
           $f$ 是 $X_t$ 和 $t$ 的函數，$dX_t = a\,dt + b\,dz_t$。
 
-          把 $df_t$ 泰勒展開到二次項，再代入 $dX_t$：
-        math: '\begin{aligned} df_t &= \frac{\partial f}{\partial t}\,dt + \frac{\partial f}{\partial X}\,dX_t + \tfrac{1}{2}\,\frac{\partial^2 f}{\partial X^2}\,(dX_t)^2 + \cdots \\ &= \frac{\partial f}{\partial t}\,dt + \frac{\partial f}{\partial X}\,(a\,dt + b\,dz_t) + \tfrac{1}{2}\,\frac{\partial^2 f}{\partial X^2}\,(dX_t)^2 + \cdots \end{aligned}'
+          把 $df_t$ 泰勒展開到二次項：
+        math: '\begin{aligned} df_t = {}& \Big(\frac{\partial f}{\partial t}\,dt + \frac{\partial f}{\partial X}\,dX_t\Big) \\ &+ \tfrac{1}{2}\Big(\frac{\partial^2 f}{\partial t^2}\,(dt)^2 + 2\,\frac{\partial^2 f}{\partial t\,\partial X}\,dt\,dX_t + \frac{\partial^2 f}{\partial X^2}\,(dX_t)^2\Big) + O(t^3, X^3) \end{aligned}'
         body: |
           [[taylor-expansion|泰勒展開]]　　[[partial-in-t|偏微分]]
-      - id: extra-term
+      - id: simplify
+        tight: true
         pre: |
           根據二次變異的結果，可以得到以下計算法則：
 
           $$\begin{array}{c|cc} \times & dt & dz_t \\ \hline dt & 0 & 0 \\ dz_t & 0 & dt \end{array}$$
 
-          所以 $(dt)^2$、$dt\,dX_t$ 和三次以上的項都等於 0。
+          所以 $(dt)^2$、$dt\,dX_t$ 和三次以上的項都等於 0，再代入 $dX_t$：
+        math: '\begin{aligned} df_t &= \frac{\partial f}{\partial t}\,dt + \frac{\partial f}{\partial X}\,dX_t + \tfrac{1}{2}\,\frac{\partial^2 f}{\partial X^2}\,(dX_t)^2 \\ &= \frac{\partial f}{\partial t}\,dt + \frac{\partial f}{\partial X}\,(a\,dt + b\,dz_t) + \tfrac{1}{2}\,\frac{\partial^2 f}{\partial X^2}\,(dX_t)^2 \end{aligned}'
+        body: |
+          [[@multiplication-table|乘法表怎麼來]]
+      - id: extra-term
         lead: 普通微積分裡，$(dx)^2$ 比 $dx$ 小很多，所以泰勒展開的二次項都會省略。但 $(dX_t)^2$ 裡有 $(dz_t)^2 = dt$，跟 $dt$ 一樣大，不能省略：
         math: '\begin{aligned} (dX_t)^2 &= a^2\,(dt)^2 + 2ab\,dt\,dz_t + b^2\,(dz_t)^2 \\ &= 0 \;+\; 0 \;+\; b^2\,dt \end{aligned}'
         body: |
-          [[@quadratic-variation|(dz)² = dt 從哪來]]　　[[@multiplication-table|乘法表怎麼來]]
+          [[@quadratic-variation|(dz)² = dt 從哪來]]
       - id: derive-2
-        title: 推導過程（續）
         lead: 把 $(dX_t)^2 = b^2\,dt$ 代回去，整理成 $dt$ 項和 $dz_t$ 項：
         math: '\begin{aligned} df_t &= \frac{\partial f}{\partial t}\,dt + \frac{\partial f}{\partial X}\,(a\,dt + b\,dz_t) + \tfrac{1}{2}\,\frac{\partial^2 f}{\partial X^2}\,b^2\,dt \\ &= \underbrace{\Big(\frac{\partial f}{\partial t} + a\,\frac{\partial f}{\partial X} + {\color{#c9622a}\tfrac{1}{2}\, b^2\,\frac{\partial^2 f}{\partial X^2}}\Big)}_{a^*}\,dt + \underbrace{b\,\frac{\partial f}{\partial X}}_{b^*}\,dz_t \end{aligned}'
       - id: use-derivative
