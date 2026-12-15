@@ -79,9 +79,9 @@
 .page.ex .arrow{margin:18px 0}
 .page.ex .whys{margin-top:40px}
 /* 習題：箭頭旁的編號短句（每個詞連到概念頁），播放時講到哪一項就亮哪一句 */
-.page.ex .arow{display:flex;align-items:center;justify-content:flex-start;gap:22px;margin:18px 0 18px 40px}
+.page.ex .arow{display:flex;align-items:center;justify-content:center;gap:28px;margin:18px 0}
 .page.ex .arow .arrow{margin:0}
-.page.ex .alabs{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;font-size:22px;color:var(--ink)}
+.page.ex .alabs{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:flex-start;text-align:left;font-size:22px;color:var(--ink)}
 .page.ex .alab{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:6px;transition:background .15s}
 .page.ex .alab b{display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:var(--ink-soft)}
 .page.ex .alab .slink{border-bottom-width:2px}
