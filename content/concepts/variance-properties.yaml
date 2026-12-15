@@ -14,7 +14,11 @@ body: |
 
           $$\mathrm{Var}\Big(\sum_{i=1}^{n} X_i\Big) = \sum_{i=1}^{n}\mathrm{Var}(X_i)$$
 
-          不獨立時要多加共變異數的項。例：$\mathrm{Var}(\sqrt{\Delta t}\,\varepsilon) = \Delta t\,\mathrm{Var}(\varepsilon)$。
+          不獨立時要多加共變異數的項。令 $\mu_X = E(X)$、$\mu_Y = E(Y)$：
+
+          $$\begin{aligned} Var(X+Y) &= E\big[(X+Y-\mu_X-\mu_Y)^2\big] \\ &= E\big[(X-\mu_X)^2\big] + E\big[(Y-\mu_Y)^2\big] + 2E\big[(X-\mu_X)(Y-\mu_Y)\big] \\ &= Var(X) + Var(Y) + 2\,Cov(X,Y) \end{aligned}$$
+
+          例：$\mathrm{Var}(\sqrt{\Delta t}\,\varepsilon) = \Delta t\,\mathrm{Var}(\varepsilon)$。
 links:
 - variance
 - covariance-correlation
