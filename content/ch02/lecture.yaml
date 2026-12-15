@@ -481,8 +481,6 @@ handout:
         title: 用途一：找到衍生性商品動態價格
         lead: 股價是 GBM 時，代入 $a = \mu S_t$、$b = \sigma S_t$，就得到任何衍生性商品 $f(S_t, t)$ 的變動：
         math: 'df_t = \Big(\frac{\partial f}{\partial t} + \mu S_t\,\frac{\partial f}{\partial S} + \tfrac{1}{2}\,\sigma^2 S_t^2\,\frac{\partial^2 f}{\partial S^2}\Big)\,dt + \sigma S_t\,\frac{\partial f}{\partial S}\,dz_t'
-        body: |
-          第 3 章推 Black-Scholes 模型，就從這條式子開始。
         exercises:
           - { id: ch02-ex05, label: 習題 5 }
       - id: use-sde
