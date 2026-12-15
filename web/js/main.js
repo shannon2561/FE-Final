@@ -253,6 +253,19 @@ function buildSlides(doc) {
   }));
   return pages;
 }
+// 習題第一頁的「回簡報」：找出簡報裡放了這題按鈕的那一頁
+function lectureSlideFor(L) {
+  const lec = L.chapter.lecture;
+  if (!lec || !isSlides(lec, "lecture")) return null;
+  const pages = buildSlides(lec);
+  const index = pages.findIndex((pg) => pg.type === "slide" && (pg.sl.exercises || []).some((e) => e.id === L.doc.id));
+  return index < 0 ? null : { index, title: pages[index].sl.title || pages[index].sec.title || "" };
+}
+async function openLectureAt(chapter, index) {
+  stopLesson();
+  await startLesson(chapter, "lecture");
+  goPage(index);
+}
 function voiceUrl(L, key) { return `assets/voice/${L.chapter.id}/${key}.mp3`; }
 function hasVoice(L) { return state.voice.chapters.includes(L.chapter.id) && !params.get("mute"); }
 
@@ -332,7 +345,9 @@ function renderPage(L) {
   const b = $("#boards-in");
   if (L.manual) { renderSlide(L, p, b); renderSteps(L); $("#h-count").textContent = `第 ${L.i + 1} 頁，共 ${L.pages.length} 頁`; return; }
   if (p.type === "problem") {
-    b.innerHTML = `<div class="prob"><span class="tag">題目</span>${md(p.doc.problem)}</div>`;
+    const back = lectureSlideFor(L);
+    b.innerHTML = `<div class="prob"><span class="tag">題目</span>${md(p.doc.problem)}${back ? `<div class="sexs"><button class="sex" data-back>${esc(back.title)}<span>›</span></button></div>` : ""}</div>`;
+    if (back) b.querySelector("[data-back]").onclick = () => openLectureAt(L.chapter, back.index);
     fitPage(b.querySelector(".prob"));
   } else if (p.type === "answer") {
     b.innerHTML = `<div class="prob"><span class="tag">答案</span><div class="fm" data-fit><div>${tex(p.doc.answer, true)}</div></div></div>`;
@@ -348,7 +363,7 @@ function renderPage(L) {
       <div class="fm" data-fit><div>${tex(s.from, true)}</div></div>
       ${labeled ? `<div class="arow"><span class="arrow">⇓</span><div class="alabs">${(s.terms || []).map((t, k) => (t.label ? `<span class="alab" data-k="${k}"><b>${circ(k + 1)}</b>${termLabel(t)}</span>` : "")).join("")}</div></div>` : `<div class="arrow">⇓</div>`}
       <div class="fm" data-fit><div>${tex(s.to, true)}</div></div>
-      ${labeled ? `<div class="tools"><span>用到的工具</span>${tools.map((w) => `<a class="slink" data-tool="${w}">${esc(state.data.concepts[w].title)}</a>`).join("")}</div>` : `<div class="whys">${whys.map((w) => `<button class="chip" data-why="${w}"><b>為什麼</b>${esc(state.data.concepts[w].title)}</button>`).join("")}</div>`}
+      ${labeled ? `<div class="tools">${tools.map((w) => `<a class="slink" data-tool="${w}">${esc(state.data.concepts[w].title)}</a>`).join("")}</div>` : `<div class="whys">${whys.map((w) => `<button class="chip" data-why="${w}"><b>為什麼</b>${esc(state.data.concepts[w].title)}</button>`).join("")}</div>`}
     </div>`;
     const page = b.querySelector(".page");
     (s.terms || []).forEach((t, k) => {
