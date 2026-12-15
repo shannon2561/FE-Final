@@ -57,6 +57,11 @@ def main():
                     if n not in fb:
                         print(f"[錯] {p.name} {step['id']}: terms 的 to 第 {n} 項，但新式沒有標 \\fb{{{n}}}")
                         problems += 1
+                if t.get("label"):
+                    for lid in re.findall(r"\[\[([\w-]+)", t["label"]):
+                        if lid not in concepts:
+                            print(f"[錯] {p.name} {step['id']}: label 連到的概念頁 {lid} 不存在")
+                            problems += 1
                 why = t["why"]
                 referenced.add(why)
                 if why not in concepts:

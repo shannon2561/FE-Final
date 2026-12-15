@@ -21,6 +21,7 @@ steps:
   - from: [1]
     to: [1]
     why: partial-in-t
+    label: '[[partial-in-t|式子裡沒有 t]]'
     ask: 對 $t$ 的偏微分為什麼是 0？
     apply: |
       $f = S X$ 的式子裡沒有 $t$。
@@ -28,6 +29,7 @@ steps:
   - from: [1]
     to: [2]
     why: partial-in-t
+    label: '[[partial-in-t|另一個當常數]]'
     ask: 對 $S$ 微分為什麼是 $X$？
     apply: |
       對 $S$ 偏微分時，$X$ 當常數，$\frac{\partial}{\partial S}(S X) = X$。對 $X$ 偏微分時同理，結果是 $S$。
@@ -35,6 +37,7 @@ steps:
   - from: [1]
     to: [3]
     why: constant-derivative-zero
+    label: '[[constant-derivative-zero|再微分是 0]]'
     ask: 兩個二次偏微分為什麼是 0？
     apply: |
       $\frac{\partial f}{\partial S} = X$，裡面沒有 $S$，再對 $S$ 微分是 0。$\frac{\partial f}{\partial X} = S$ 也一樣。
@@ -42,6 +45,7 @@ steps:
   - from: [1]
     to: [4]
     why: partial-in-t
+    label: '[[partial-in-t|交叉偏微分]]'
     ask: 交叉偏微分為什麼是 1？
     apply: |
       先對 $S$ 微分得 $X$，再對 $X$ 微分得 1。
@@ -55,6 +59,7 @@ steps:
   - from: [1]
     to: [1]
     why: ito-lemma-2d
+    label: '[[ito-lemma-2d|一次項]]'
     ask: 一次偏微分那兩項怎麼來？
     apply: |
       對 $t$ 的偏微分是 0。$\mu_S S_t$ 乘上 $\frac{\partial f}{\partial S} = X_t$，$\mu_X X_t$ 乘上 $\frac{\partial f}{\partial X} = S_t$。
@@ -62,6 +67,7 @@ steps:
   - from: [2]
     to: []
     why: constant-derivative-zero
+    label: '[[constant-derivative-zero|乘 0 劃掉]]'
     ask: 二次偏微分那兩項為什麼劃掉？
     apply: |
       兩項都乘上二次偏微分 0，整項是 0。
@@ -69,6 +75,7 @@ steps:
   - from: [3]
     to: [2]
     why: ito-lemma-2d
+    label: '[[ito-lemma-2d|交叉項]]＋[[correlated-brownian|dz·dz = ρdt]]'
     ask: 交叉項為什麼是 $\rho\,\sigma_S S_t\,\sigma_X X_t$？
     apply: |
       二維 Itô 定理的交叉項是 $\rho\,b_1 b_2\frac{\partial^2 f}{\partial S\,\partial X}$，來自乘法表的 $dz_{S,t}\,dz_{X,t} = \rho\,dt$。這裡 $b_1 = \sigma_S S_t$、$b_2 = \sigma_X X_t$，交叉偏微分是 1。
@@ -76,6 +83,7 @@ steps:
   - from: [4]
     to: [3]
     why: ito-lemma-2d
+    label: '[[ito-lemma-2d|dz 項]]'
     ask: $dz$ 那兩項怎麼來？
     apply: |
       $\sigma_S S_t$ 乘上 $\frac{\partial f}{\partial S} = X_t$，$\sigma_X X_t$ 乘上 $\frac{\partial f}{\partial X} = S_t$。
@@ -89,6 +97,7 @@ steps:
   - from: [1]
     to: [1]
     why: combine-terms
+    label: '[[combine-terms|提出 f]]'
     ask: $dt$ 前面怎麼整理？
     apply: |
       三項都有 $S_t X_t$，提出來：
@@ -98,6 +107,7 @@ steps:
   - from: [2]
     to: [2]
     why: combine-terms
+    label: '[[combine-terms|提出 f]]'
     ask: $dz$ 那兩項怎麼整理？
     apply: |
       $X_t\sigma_S S_t = \sigma_S f_t$，$S_t\sigma_X X_t = \sigma_X f_t$。

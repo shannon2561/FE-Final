@@ -340,12 +340,13 @@ function renderPage(L) {
   } else {
     const s = p.s;
     const whys = [...new Set((s.terms || []).map((t) => t.why))].filter((w) => state.data.concepts[w]);
+    const labeled = (s.terms || []).some((t) => t.label);
     b.innerHTML = `<div class="page${L.kind === "exercise" ? " ex" : ""}">
       <div class="tit"><span>${esc(s.title)}${s.added ? '<span class="added">補充說明</span>' : ""}</span><span class="sec">${esc(p.sec)}</span></div>
       <div class="fm" data-fit><div>${tex(s.from, true)}</div></div>
-      <div class="arrow">⇓</div>
+      ${labeled ? `<div class="arow"><span class="arrow">⇓</span><div class="alabs">${(s.terms || []).map((t, k) => (t.label ? `<span class="alab" data-k="${k}"><b>${circ(k + 1)}</b>${termLabel(t)}</span>` : "")).join("")}</div></div>` : `<div class="arrow">⇓</div>`}
       <div class="fm" data-fit><div>${tex(s.to, true)}</div></div>
-      <div class="whys">${whys.map((w) => `<button class="chip" data-why="${w}"><b>為什麼</b>${esc(state.data.concepts[w].title)}</button>`).join("")}</div>
+      ${labeled ? "" : `<div class="whys">${whys.map((w) => `<button class="chip" data-why="${w}"><b>為什麼</b>${esc(state.data.concepts[w].title)}</button>`).join("")}</div>`}
     </div>`;
     const page = b.querySelector(".page");
     (s.terms || []).forEach((t, k) => {
@@ -356,6 +357,12 @@ function renderPage(L) {
       e.addEventListener("mouseenter", () => lightTerm(page, e, true));
       e.addEventListener("mouseleave", () => lightTerm(page, e, false));
       e.addEventListener("click", () => { const k = +e.dataset.k.split(",")[0]; openConcept(s.terms[k].why, { s, k }); });
+    });
+    // 箭頭旁的說明：每個詞連到它用到的概念頁，彈出時先顯示這一項的說明
+    page.querySelectorAll(".alab").forEach((lab) => {
+      const k = +lab.dataset.k;
+      lab.querySelectorAll("[data-concept]").forEach((x) => x.addEventListener("click", () => openConcept(x.dataset.concept, { s, k })));
+      lab.addEventListener("mouseenter", () => setMark(k));
     });
     page.querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => { const k = (s.terms || []).findIndex((t) => t.why === c.dataset.why); openConcept(c.dataset.why, { s, k }); }));
     fitPage(page);
@@ -461,6 +468,12 @@ function fitPage(page) {
   const k = Math.min(1, (SURF.boards.h - 8) / page.scrollHeight);
   if (k < 1) page.style.transform = `scale(${k})`;
 }
+// 習題箭頭旁的短句：有 [[概念|詞]] 就照寫，沒有就整句連到這一項的 why
+function termLabel(t) {
+  const C = state.data.concepts;
+  const text = /\[\[/.test(t.label) ? t.label : `[[${t.why}|${t.label}]]`;
+  return text.replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g, (m, id, w) => `<a class="slink" data-concept="${id}">${esc(w || (C[id] ? C[id].title : id))}</a>`);
+}
 function markTerm(e, k) {
   e.classList.add("term");
   e.dataset.k = e.dataset.k ? e.dataset.k + "," + k : String(k);
@@ -484,6 +497,12 @@ function setMark(k) {
     t.classList.toggle("mark", on);
     for (let c = 1; c < 4; c++) t.classList.remove("hl-" + c);
     if (on) t.classList.add("hl-" + (k % 4));
+  });
+  page.querySelectorAll(".alab").forEach((lab) => {
+    const on = k !== null && lab.dataset.k === String(k);
+    lab.classList.toggle("on", on);
+    for (let c = 0; c < 4; c++) lab.classList.remove("hl-" + c);
+    if (on) lab.classList.add("hl-" + (k % 4));
   });
 }
 

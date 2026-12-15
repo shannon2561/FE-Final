@@ -21,6 +21,7 @@ steps:
   - from: [1]
     to: [1]
     why: ito-lemma
+    label: '[[ito-lemma|a = μS]]'
     ask: $a$ 是什麼？
     apply: |
       $dt$ 前面是 $\mu S_t$，所以 $a = \mu S_t$。
@@ -28,6 +29,7 @@ steps:
   - from: [2]
     to: [2, 3]
     why: ito-lemma
+    label: '[[ito-lemma|b = σS]]'
     ask: $b$ 是什麼？
     apply: |
       $dz_t$ 前面是 $\sigma S_t$，所以 $b = \sigma S_t$，放在二次偏微分前面時要平方。
@@ -41,6 +43,7 @@ steps:
   - from: [1]
     to: [1]
     why: exp-derivative
+    label: '[[exp-derivative|指數微分]]＋[[chain-rule|連鎖律]]'
     ask: 對 $t$ 微分為什麼多乘一個 $r$？
     apply: |
       對 $t$ 微分時 $S$ 當常數，微分是 0，只要處理 $-Ke^{-r(T-t)}$。指數是 $-r(T-t) = -rT + rt$，對 $t$ 微分是 $r$。用連鎖律：
@@ -50,6 +53,7 @@ steps:
   - from: [1]
     to: [2]
     why: power-rule
+    label: '[[power-rule|S 對 S 微分]]'
     ask: 對 $S$ 微分為什麼是 1？
     apply: |
       $S$ 對 $S$ 微分是 1。$Ke^{-r(T-t)}$ 裡沒有 $S$，對 $S$ 來說是常數，微分是 0。
@@ -57,6 +61,7 @@ steps:
   - from: [1]
     to: [3]
     why: constant-derivative-zero
+    label: '[[constant-derivative-zero|常數微分是 0]]'
     ask: 二次偏微分為什麼是 0？
     apply: |
       一次偏微分是常數 1，常數再微分是 0。$f$ 對 $S$ 是一條直線，沒有彎曲。
@@ -70,6 +75,7 @@ steps:
   - from: [1, 2]
     to: [1]
     why: combine-terms
+    label: '[[combine-terms|整理 dt 項]]'
     ask: $dt$ 前面怎麼整理？
     apply: |
       第一項把 $r$ 移到前面寫成 $-rKe^{-r(T-t)}$。第二項 $1\times\mu S = \mu S$。
@@ -77,6 +83,7 @@ steps:
   - from: [3]
     to: []
     why: constant-derivative-zero
+    label: '[[constant-derivative-zero|乘 0 消失]]'
     ask: 二分之一那一項去哪了？
     apply: |
       它乘上 $\frac{\partial^2 f}{\partial S^2} = 0$，整項是 0。所以這題沒有 Itô 定理多出來的那一項。
@@ -84,6 +91,7 @@ steps:
   - from: [4]
     to: [2]
     why: combine-terms
+    label: '[[combine-terms|乘 1 不變]]'
     ask: $dz_t$ 前面為什麼是 $\sigma S$？
     apply: |
       $1\times\sigma S = \sigma S$。$f$ 和 $S$ 只差一個不隨機的數，所以隨機的部分完全一樣。
