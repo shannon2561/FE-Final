@@ -753,12 +753,9 @@ handout:
 
       '
   - id: answer-2
-    title: 得到②價格對各個變數的變動
-    flow:
-      left_symbol: C_t
-      left: C_t = S_t N(d_1) - K e^{-r(T-t)} N(d_2)
-      arrow: 偏微分
-      right: \Delta = N(d_1),\ \ \Gamma,\ \ \mathcal{V},\ \ \rho,\ \ \theta
+    title: 得到②避險參數
+    math: \begin{aligned} \Delta &= N(d_1) \\ \Gamma &= \frac{n(d_1)}{S_t\,\sigma\sqrt{T-t}} \\ \mathcal{V} &= S_t\sqrt{T-t}\;n(d_1) \\ \rho &= K(T-t)\,e^{-r(T-t)}N(d_2) \\ \theta &= -\frac{S_t\,\sigma}{2\sqrt{T-t}}\,n(d_1) - K r e^{-r(T-t)} N(d_2) \end{aligned}
+    lead: 買權價格對各個變數偏微分：
   pages:
   - id: delta
     title: Delta 的推導

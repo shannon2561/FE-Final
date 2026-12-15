@@ -985,11 +985,8 @@ handout:
       '
   - id: answer-2
     title: 得到②外匯選擇權的價格
-    flow:
-      left_symbol: C_t
-      left: S_t e^{-q\tau} N(d_1) - K e^{-r\tau} N(d_2)
-      arrow: q = r_f
-      right: S_t e^{-r_f\tau} N(d_1) - K e^{-r\tau} N(d_2)
+    math: \begin{aligned} C_t &= S_t e^{-r_f\tau} N(d_1) - K e^{-r\tau} N(d_2) \\ &= e^{-r\tau}\big[F_t N(d_1) - K N(d_2)\big] \end{aligned}
+    lead: 外匯選擇權（$q = r_f$），用遠期匯率 $F_t$ 改寫就是第二行：
   pages:
   - id: fx
     title: 外匯與遠期外匯選擇權
