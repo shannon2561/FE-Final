@@ -1,13 +1,13 @@
 id: ch02-ex05
 chapter: ch02
-source: Problem Set 2 Exercise 5
+source: 講義第 3 章習題 7（Problem Set 2 Exercise 5）
 title: 遠期價格的變動過程
 problem: |
-  假設股價服從 $dS_t = \mu S_t\,dt + \sigma S_t\,dz_t$，且
+  假設股價的變動過程為
 
-  $$f_t = S_t - Ke^{-r\tau},\qquad \tau = T - t$$
+  $$\begin{aligned} dS_t &= \mu S_t\,dt + \sigma S_t\,dz_t \\ f_t &= S_t - Ke^{-r\tau}\quad (\tau = T - t) \end{aligned}$$
 
-  求 $f_t$ 的變動過程。
+  試求 $f_t$ 的變動過程為何？
 intro: f 是股價減掉一個隨時間變化的數，K e 的負 r 乘 T 減 t 次方。跟上一題一樣，先認出 a 和 b，再算偏微分，最後代進 Itô 定理。
 answer: df_t = \big(-rKe^{-r(T-t)} + \mu S_t\big)dt + \sigma S_t\,dz_t
 outro: 漂移是負 r K e 的負 r 乘 T 減 t 次方，加上 μ S；擴散是 σ S，跟股價一樣。

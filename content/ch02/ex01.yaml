@@ -1,15 +1,13 @@
 id: ch02-ex01
 chapter: ch02
-source: Problem Set 2 Exercise 1
+source: 講義第 3 章習題 1（Problem Set 2 Exercise 1）
 title: Wiener 過程在 [0,T] 的期望值與變異數
 problem: |
-  令 $z_t$ 為標準 Wiener 過程。在 $[0,T]$ 上定義
+  在 $[0,T]$ 時間下，請證明：
 
-  $$\Delta z_T = z_T - z_0$$
+  (1) $E(\Delta z_T) = 0$，其中 $\Delta z_T = z_T - z_0$
 
-  證明
-
-  $$E[\Delta z_T] = 0,\qquad \mathrm{Var}(\Delta z_T) = T$$
+  (2) $Var(\Delta z_T) = T$
 intro: 這題要證明，標準 Wiener 過程從 0 走到 T，總變動的期望值是 0，變異數是 T。做法是把 0 到 T 切成很多小段，先看每一小段，再加起來。
 answer: E[\Delta z_T]=0,\qquad \mathrm{Var}(\Delta z_T)=T
 outro: 期望值是 0，變異數是 T。變異數會等於 T，是因為 N 段各自獨立，每段貢獻 Δt，N 乘 Δt 剛好是 T。

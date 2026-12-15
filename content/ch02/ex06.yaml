@@ -1,13 +1,13 @@
 id: ch02-ex06
 chapter: ch02
-source: Problem Set 2 Exercise 6
+source: 講義第 3 章習題 9（1）（Problem Set 2 Exercise 6）
 title: 以新台幣計價的 IBM 股價
 problem: |
-  IBM 股價 $S_t$ 和匯率 $X_t$ 分別服從
+  假設 IBM 的股價（美元）過程及匯率變動過程如下：
 
-  $$\begin{aligned} dS_t &= \mu_S S_t\,dt + \sigma_S S_t\,dz_{S,t} \\ dX_t &= \mu_X X_t\,dt + \sigma_X X_t\,dz_{X,t} \end{aligned}$$
+  $$\begin{aligned} dS_t &= \mu_S S_t\,dt + \sigma_S S_t\,dz_{S,t} \\ dX_t &= \mu_X X_t\,dt + \sigma_X X_t\,dz_{X,t} \\ Cov(dz_{S,t}, dz_{X,t}) &= \rho\,dt \end{aligned}$$
 
-  且 $Cov(dz_{S,t}, dz_{X,t}) = \rho\,dt$。以新台幣計價的 IBM 股價為 $f_t = f(t, S_t, X_t) = S_t X_t$，用二維 Itô 定理求 $f_t$ 的變動過程。
+  若匯率採取間接報價 $f_t = f(t, S_t, X_t) = S_t X_t$，試求以新台幣計價之 IBM 股價為何？
 intro: IBM 股價用美元計價，乘上匯率就是新台幣價格。f 同時跟股價和匯率兩個隨機過程有關，所以用二維 Itô 定理。
 answer: '\begin{aligned} df_t = {}& (\mu_S + \mu_X + \rho\,\sigma_S\sigma_X)\,f_t\,dt \\ &+ \sigma_S f_t\,dz_{S,t} + \sigma_X f_t\,dz_{X,t} \end{aligned}'
 outro: 新台幣價格的漂移，是股價的 μ 加匯率的 μ，再加上 ρ 乘兩個 σ。最後這一項來自股價和匯率的相關性。

@@ -1,9 +1,13 @@
 id: ch02-ex04
 chapter: ch02
-source: Problem Set 2 Exercise 4
+source: 講義第 3 章習題 6（Problem Set 2 Exercise 4）
 title: 股價取自然對數的變動過程
 problem: |
-  假設股價服從 $dS_t = \mu S_t\,dt + \sigma S_t\,dz_t$。令 $f(S_t) = \ln S_t$，用 Itô 定理求 $\ln S_t$ 的隨機微分方程。
+  假設股價的變動過程為
+
+  $$\begin{aligned} dS_t &= \mu S_t\,dt + \sigma S_t\,dz_t \\ f_t &= \ln S_t \end{aligned}$$
+
+  試求 $f_t$ 的變動過程為何？
 intro: 股價服從幾何布朗運動，要求 ln S 的變動過程。先認出 a 和 b，再算 f 的偏微分，最後代進 Itô 定理。
 answer: d\ln S_t = \Big(\mu - \frac{\sigma^2}{2}\Big)dt + \sigma\,dz_t
 outro: ln S 的漂移是 μ 減二分之 σ 平方，擴散是 σ，兩個都是常數。

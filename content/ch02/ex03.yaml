@@ -1,11 +1,13 @@
 id: ch02-ex03
 chapter: ch02
-source: Problem Set 2 Exercise 3
+source: 講義第 3 章習題 5（Problem Set 2 Exercise 3）
 title: 布朗運動的二次變異
 problem: |
-  設 $B(t)$ 為標準布朗運動。把 $[0,t]$ 切成 $0 = t_0 < t_1 < \cdots < t_n = t$，最長一段為 $\delta_n = \max_i \Delta t_i \to 0$。證明
+  請證明 Brownian 運動的二次變異在 $[0,t]$ 時為 $t$。
 
-  $$[B,B](t) = \lim_{n\to\infty}\sum_{i=1}^{n}\big(B(t_i) - B(t_{i-1})\big)^2 = t$$
+  $$[B,B](t) = \lim_{n\to\infty}\sum_{i=1}^{n}\big|B(t_i^n) - B(t_{i-1}^n)\big|^2$$
+
+  其中 $\{t_i^n\}$ 為 $[0,t]$ 中的小時間區間，所有切割的小時間區間極限值為 $\delta_n = \max(t_{i+1}^n - t_i^n) \to 0$，$n \to \infty$。
 intro: 二次變異是把每一小段的變動平方，再全部加起來。這題要證明，切得越來越細時，這個加總會趨近 t。
 answer: '[B,B](t) = t'
 outro: 二次變異等於 t。這就是第 3 節乘法表裡，dz 平方等於 dt 的來源。

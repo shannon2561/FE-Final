@@ -1,15 +1,15 @@
 id: ch02-ex02
 chapter: ch02
-source: Problem Set 2 Exercise 2
+source: 講義第 3 章習題 3（Problem Set 2 Exercise 2）
 title: Wiener 過程的性質與條件分配
 problem: |
-  用隨機漫步的建構方式，證明 Wiener 過程的兩個性質：
+  請證明 Wiener 過程在隨機漫步下具有以下的性質：
 
-  $$E[\Delta z_t] = 0,\qquad \mathrm{Var}(\Delta z_t) = \Delta t$$
+  $$E(\Delta z_t) = 0,\qquad Var(\Delta z_t) = \Delta t$$
 
-  另外，設 $t < s$，求
+  假設當時點 $t < s$ 時，
 
-  $$E[X_t \mid X_s = B],\qquad \mathrm{Var}(X_t \mid X_s = B)$$
+  $$\begin{aligned} E(X_t \mid X_s = B) &= B\frac{t}{s} \\ Var(X_t \mid X_s = B) &= (s-t)\frac{t}{s} \end{aligned}$$
 intro: 隨機漫步的建構方式是：每經過 Δt，往上走根號 Δt，或往下走根號 Δt，機率各一半。先用這個設定算一步的期望值和變異數，再算已知 s 時刻的值是 B 時，t 時刻的條件期望值和條件變異數。
 answer: '\begin{aligned} E[\Delta z_t] &= 0,\qquad \mathrm{Var}(\Delta z_t) = \Delta t \\ E[X_t\mid X_s=B] &= \frac{t}{s}B,\qquad \mathrm{Var}(X_t\mid X_s=B)=\frac{t(s-t)}{s} \end{aligned}'
 outro: 條件期望值是 t 除以 s 乘 B，條件變異數是 t 乘 s 減 t，再除以 s。
