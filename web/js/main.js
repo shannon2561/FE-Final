@@ -382,7 +382,7 @@ function renderSlide(L, p, b) {
       ${sl.pre ? `<div class="spre">${slideLinks(md(sl.pre))}</div>` : ""}
       ${sl.lead ? `<div class="slead">${slideLinks(md(sl.lead)).replace(/[①-⑨]/g, (m) => `<span class="qmark">${m}</span>`)}</div>` : ""}
       ${sl.figure ? figureHtml(sl.figure) : ""}
-      ${sl.math ? `<div class="fm" data-fit><div>${tex(sl.math, true)}</div></div>` : ""}
+      ${sl.math ? `<div class="fm" data-fit><div${sl.math_size ? ` style="font-size:${sl.math_size}px"` : ""}>${tex(sl.math, true)}</div></div>` : ""}
       <div class="sbody">${slideLinks(md(sl.body || ""))}</div>
       ${(sl.exercises || []).length ? `<div class="sexs">${sl.exercises.map((e) => `<button class="sex" ${e.note ? `data-note="${esc(e.note)}"` : `data-ex="${esc(e.id)}"`}>${esc(e.label)}<span>›</span></button>`).join("")}</div>` : ""}</div>`;
   }

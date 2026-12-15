@@ -464,6 +464,7 @@ handout:
           [[taylor-expansion|泰勒展開]]　　[[partial-in-t|偏微分]]
       - id: simplify
         tight: true
+        math_size: 32
         pre: |
           根據二次變異的結果，可以得到以下計算法則：
 
