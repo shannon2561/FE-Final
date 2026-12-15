@@ -10,5 +10,14 @@ body: |
 
   第一項是原來的值，第二項用斜率估計變化，第三項再修正彎曲的程度。
   $h$ 越小，後面的項消失得越快。
+
+  兩個變數時，例如 $f(X, t)$，兩個都動一小段：$X$ 動 $dX$，$t$ 動 $dt$。每個變數各寫一次，一次項有兩項，二次項有三項：
+
+  $$\begin{aligned} df &= f(X + dX,\ t + dt) - f(X, t) \\ &= \frac{\partial f}{\partial t}\,dt + \frac{\partial f}{\partial X}\,dX \\ &\quad + \tfrac{1}{2}\Big(\frac{\partial^2 f}{\partial t^2}(dt)^2 + 2\,\frac{\partial^2 f}{\partial t\,\partial X}\,dt\,dX + \frac{\partial^2 f}{\partial X^2}(dX)^2\Big) + \cdots \end{aligned}$$
+
+  跟一個變數對照：$\frac{\partial f}{\partial t}\,dt$ 和 $\frac{\partial f}{\partial X}\,dX$ 對應 $f'(x)\,h$，是兩個方向各自的斜率乘上移動量。二次項括號裡是 $(dt)^2$、$dt\,dX$、$(dX)^2$，係數 1、2、1 跟 $(a+b)^2 = a^2 + 2ab + b^2$ 一樣。
+
+  在 Itô lemma 的推導裡，$(dt)^2$ 和 $dt\,dX$ 都是 0，$(dX)^2 = b^2\,dt$ 不是 0，所以二次項只剩 $\frac{1}{2}\frac{\partial^2 f}{\partial X^2}\,b^2\,dt$。
 links:
   - derivative
+  - partial-in-t
