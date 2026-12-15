@@ -21,7 +21,7 @@ steps:
   - from: [1]
     to: [1]
     why: sum-of-pieces
-    label: '[[sum-of-pieces|分段加總]]：中間的點一加一減，全部抵消'
+    label: '[[sum-of-pieces|分段加總]]'
     ask: 為什麼 $z_T - z_0$ 等於每一段的變動相加？
     apply: |
       每一段的變動是 $\Delta z_i = z_{t_i} - z_{t_{i-1}}$。全部加起來：
@@ -33,7 +33,7 @@ steps:
   - from: [1]
     to: [2]
     why: sum-of-pieces
-    label: '每段長 Δt，所以 [[sum-of-pieces|N = T/Δt]]'
+    label: '[[sum-of-pieces|總長 ÷ 每段長]]'
     ask: $N$ 為什麼是 $T/\Delta t$？
     apply: |
       總長度 $T$，每段長 $\Delta t$，所以段數是 $N = T/\Delta t$，也就是 $N\,\Delta t = T$。最後算變異數時會用到這個關係。
@@ -47,7 +47,7 @@ steps:
   - from: [1]
     to: [1]
     why: expectation-linearity
-    label: '[[expectation-linearity|期望值可以拆開]]：E(X+Y) = E(X)+E(Y)，不需要獨立'
+    label: '[[expectation-linearity|期望值可以拆開]]'
     ask: 加總的期望值為什麼可以拆成每一項的期望值？
     apply: |
       期望值是線性的：$E[X+Y] = E[X] + E[Y]$。這條不需要 $X$、$Y$ 獨立，有限多項都成立。
@@ -55,7 +55,7 @@ steps:
   - from: [1]
     to: [2]
     why: wiener-process
-    label: '[[wiener-process|Δzᵢ = εᵢ√Δt]]，√Δt 是常數，提到外面'
+    label: '[[wiener-process|Δz = ε√Δt]]'
     ask: $\Delta z_i$ 為什麼可以寫成 $\varepsilon_i\sqrt{\Delta t}$？
     apply: |
       標準 Wiener 過程每一小段的變動是 $\Delta z_i = \varepsilon_i\sqrt{\Delta t}$，$\varepsilon_i$ 服從標準常態 $N(0,1)$。$\sqrt{\Delta t}$ 是常數，可以提到期望值外面。
@@ -63,7 +63,7 @@ steps:
   - from: [1]
     to: [3]
     why: standard-normal
-    label: '[[standard-normal|εᵢ ~ N(0,1)]]，平均是 0'
+    label: '[[standard-normal|E(ε) = 0]]'
     ask: 為什麼整個加起來是 0？
     apply: |
       $\varepsilon_i$ 服從標準常態，平均數是 0，所以每一項 $\sqrt{\Delta t}\,E(\varepsilon_i) = 0$，$N$ 個 0 加起來還是 0。
@@ -77,7 +77,7 @@ steps:
   - from: [1]
     to: [1]
     why: variance-properties
-    label: '[[variance-properties|常數提出變異數要平方]]：Var(cX) = c²Var(X)'
+    label: '[[variance-properties|常數提出要平方]]'
     ask: $\sqrt{\Delta t}$ 提出來，為什麼變成 $\Delta t$？
     apply: |
       常數提出變異數要平方：$\mathrm{Var}(cX) = c^2\,\mathrm{Var}(X)$。這裡 $c = \sqrt{\Delta t}$，$c^2 = \Delta t$。
@@ -91,7 +91,7 @@ steps:
   - from: [1]
     to: [1]
     why: variance-properties
-    label: '[[wiener-process|各段獨立]] ⇒ 共變異數是 0 ⇒ [[variance-properties|變異數才能直接相加]]'
+    label: '[[wiener-process|各段獨立]]，[[variance-properties|變異數直接相加]]'
     ask: 變異數為什麼可以直接拆成每一項相加？
     apply: |
       一般來說，加總的變異數還要加上兩兩的共變異數：
@@ -103,7 +103,7 @@ steps:
   - from: [1]
     to: [2]
     why: standard-normal
-    label: '[[standard-normal|εᵢ ~ N(0,1)]]，變異數是 1'
+    label: '[[standard-normal|Var(ε) = 1]]'
     ask: $\mathrm{Var}(\varepsilon_i)$ 為什麼是 1？
     apply: |
       $\varepsilon_i$ 服從標準常態 $N(0,1)$，變異數就是 1。$N$ 個 1 加起來是 $N$。
@@ -111,7 +111,7 @@ steps:
   - from: [1]
     to: [3]
     why: combine-terms
-    label: 'N·Δt = (T/Δt)·Δt = T，不用取極限'
+    label: '[[combine-terms|N·Δt = T]]'
     ask: $\Delta t\cdot N$ 為什麼等於 $T$？
     apply: |
       第一步設定 $N = T/\Delta t$，所以 $\Delta t\cdot N = \Delta t\cdot\frac{T}{\Delta t} = T$。這對任何 $N$ 都成立，不用取極限。
