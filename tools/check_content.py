@@ -85,7 +85,7 @@ def main():
 
         for sec in doc.get("handout", []):
             for sl in sec.get("slides", []):
-                problems += check_links(sl.get("lead", "") + " " + sl.get("body", "") + " " + sl.get("math", ""), f"簡報 {sec['id']}/{sl['id']}")
+                problems += check_links(sl.get("pre", "") + " " + sl.get("lead", "") + " " + sl.get("body", "") + " " + sl.get("math", ""), f"簡報 {sec['id']}/{sl['id']}")
                 for e in sl.get("exercises", []):
                     if e.get("note"):
                         if e["note"] not in page_ids:

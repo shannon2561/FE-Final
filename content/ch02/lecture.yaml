@@ -461,16 +461,16 @@ handout:
           把 $df_t$ 泰勒展開到二次項，再代入 $dX_t$：
         math: '\begin{aligned} df_t &= \frac{\partial f}{\partial t}\,dt + \frac{\partial f}{\partial X}\,dX_t + \tfrac{1}{2}\,\frac{\partial^2 f}{\partial X^2}\,(dX_t)^2 + \cdots \\ &= \frac{\partial f}{\partial t}\,dt + \frac{\partial f}{\partial X}\,(a\,dt + b\,dz_t) + \tfrac{1}{2}\,\frac{\partial^2 f}{\partial X^2}\,(dX_t)^2 + \cdots \end{aligned}'
         body: |
-          $\cdots$ 是 $(dt)^2$、$dt\,dX_t$ 和三次以上的項，下一頁說明為什麼都是 0。
-
           [[taylor-expansion|泰勒展開]]　　[[partial-in-t|偏微分]]
       - id: extra-term
         title: 多出來的一項從哪來
+        pre: |
+          $$\begin{array}{c|cc} \times & dt & dz_t \\ \hline dt & 0 & 0 \\ dz_t & 0 & dt \end{array}$$
+
+          所以 $(dt)^2$、$dt\,dX_t$ 和三次以上的項都等於 0。
         lead: $(dX_t)^2$ 裡有 $(dz_t)^2 = dt$，不能像一般微積分一樣省略：
         math: '\begin{aligned} (dX_t)^2 &= a^2\,(dt)^2 + 2ab\,dt\,dz_t + b^2\,(dz_t)^2 \\ &= 0 \;+\; 0 \;+\; b^2\,dt \end{aligned}'
         body: |
-          $$\begin{array}{c|cc} \times & dt & dz_t \\ \hline dt & 0 & 0 \\ dz_t & 0 & dt \end{array}$$
-
           [[@quadratic-variation|(dz)² = dt 從哪來]]　　[[@multiplication-table|乘法表怎麼來]]
       - id: derive-2
         title: 推導過程（續）

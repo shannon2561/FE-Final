@@ -379,6 +379,7 @@ function renderSlide(L, p, b) {
   } else {
     const sl = p.sl;
     b.innerHTML = `<div class="page slide"><div class="tit"><span>${esc(sl.title)}${sl.added ? '<span class="added">補充說明</span>' : ""}</span></div>
+      ${sl.pre ? `<div class="spre">${slideLinks(md(sl.pre))}</div>` : ""}
       ${sl.lead ? `<div class="slead">${slideLinks(md(sl.lead)).replace(/[①-⑨]/g, (m) => `<span class="qmark">${m}</span>`)}</div>` : ""}
       ${sl.figure ? figureHtml(sl.figure) : ""}
       ${sl.math ? `<div class="fm" data-fit><div>${tex(sl.math, true)}</div></div>` : ""}
