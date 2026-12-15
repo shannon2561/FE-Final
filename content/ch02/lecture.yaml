@@ -464,7 +464,7 @@ handout:
           [[taylor-expansion|泰勒展開]]　　[[partial-in-t|偏微分]]
       - id: extra-term
         pre: |
-          泰勒展開的二次項裡，$dt$、$dz_t$ 會兩兩相乘。乘起來等於多少，看乘法表：
+          根據二次變異的結果，可以得到以下計算法則：
 
           $$\begin{array}{c|cc} \times & dt & dz_t \\ \hline dt & 0 & 0 \\ dz_t & 0 & dt \end{array}$$
 
