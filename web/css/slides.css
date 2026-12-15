@@ -69,5 +69,5 @@
 .slide .spre+.slead{margin-top:30px}
 /* 公式很高的頁：只縮說明句與公式、公式與連結之間的空白，字和公式大小不變 */
 .slide.tight .slead{margin-bottom:0}
-.slide.tight .fm{margin:-24px 0 -24px}
+.slide.tight .fm{margin:-32px 0 -32px}
 .slide.tight .fm+.sbody{margin-top:0}

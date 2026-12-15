@@ -446,8 +446,8 @@ handout:
     title: Itô lemma
     slides:
       - id: ito-lemma
-        title: 3. Itô 定理
-        lead: ②已知股價的變動 $dX_t = a\,dt + b\,dz_t$，衍生性商品的價格 $f(X_t, t)$ 怎麼跟著變動？
+        title: Itô 定理
+        lead: ②已知股價的變動 $dX_t = a\,dt + b\,dz_t$，衍生性商品 $f(X_t, t)$ 的價格怎麼跟著變動？
         math: 'df_t = \Big(\frac{\partial f}{\partial t} + a\,\frac{\partial f}{\partial X} + {\color{#c9622a}\tfrac{1}{2}\, b^2\,\frac{\partial^2 f}{\partial X^2}}\Big)\,dt + b\,\frac{\partial f}{\partial X}\,dz_t'
         body: |
           這條式子就是 Itô lemma，也就是考慮隨機項 $b\,dz_t$ 之後的[[chain-rule|連鎖律]]。橘色那一項是普通微積分的連鎖律沒有的。
@@ -498,7 +498,7 @@ handout:
         title: 二維 Itô lemma
         tight: true
         lead: |
-          已知兩個資產的變動 $dX_{1t} = a_1\,dt + b_1\,dz_{1t}$、$dX_{2t} = a_2\,dt + b_2\,dz_{2t}$。
+          已知兩個資產的變動 $dX_{1t} = a_1\,dt + b_1\,dz_{1t}$、$dX_{2t} = a_2\,dt + b_2\,dz_{2t}$，$Cov(dz_{1t}, dz_{2t}) = \rho_{12}\,dt$。
 
           $f_t = f(X_{1t}, X_{2t}, t)$ 是 $X_{1t}$ 和 $X_{2t}$ 兩個資產的衍生性商品，則：
         math: '\begin{aligned} df_t = \Big(&\frac{\partial f}{\partial t} + a_1\frac{\partial f}{\partial X_1} + a_2\frac{\partial f}{\partial X_2} + \tfrac{1}{2}b_1^2\frac{\partial^2 f}{\partial X_1^2} + \tfrac{1}{2}b_2^2\frac{\partial^2 f}{\partial X_2^2} \\ &+ {\color{#c9622a}\rho_{12}\,b_1 b_2\frac{\partial^2 f}{\partial X_1\,\partial X_2}}\Big)\,dt + b_1\frac{\partial f}{\partial X_1}\,dz_{1t} + b_2\frac{\partial f}{\partial X_2}\,dz_{2t} \end{aligned}'
