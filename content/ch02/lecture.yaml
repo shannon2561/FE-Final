@@ -495,11 +495,14 @@ handout:
         exercises:
           - { id: ch02-ex04, label: 習題 4 }
       - id: ito-2d
-        title: 兩個變數的 Itô lemma
-        lead: $f$ 同時跟兩個資產 $X_1$、$X_2$ 有關時，乘法表多一格，$df_t$ 多一個交叉項：
-        math: 'dz_{1t}\,dz_{2t} = \rho_{12}\,dt \qquad\Longrightarrow\qquad \text{多出}\ \ \rho_{12}\, b_1 b_2\,\frac{\partial^2 f}{\partial X_1 \partial X_2}\,dt'
+        title: 二維 Itô lemma
+        lead: |
+          已知兩個資產的變動 $dX_{1t} = a_1\,dt + b_1\,dz_{1t}$、$dX_{2t} = a_2\,dt + b_2\,dz_{2t}$。
+
+          $f_t = f(X_{1t}, X_{2t}, t)$ 是 $X_{1t}$ 和 $X_{2t}$ 兩個資產的衍生性商品，則：
+        math: '\begin{aligned} df_t = \Big(&\frac{\partial f}{\partial t} + a_1\frac{\partial f}{\partial X_1} + a_2\frac{\partial f}{\partial X_2} + \tfrac{1}{2}b_1^2\frac{\partial^2 f}{\partial X_1^2} + \tfrac{1}{2}b_2^2\frac{\partial^2 f}{\partial X_2^2} \\ &+ {\color{#c9622a}\rho_{12}\,b_1 b_2\frac{\partial^2 f}{\partial X_1\,\partial X_2}}\Big)\,dt + b_1\frac{\partial f}{\partial X_1}\,dz_{1t} + b_2\frac{\partial f}{\partial X_2}\,dz_{2t} \end{aligned}'
         body: |
-          [[@ito-2d-formula|完整式子]]　　[[covariance-correlation|相關係數 ρ]]
+          [[@ito-2d-formula|完整推導與二維乘法表]]　　[[covariance-correlation|相關係數 ρ]]
         exercises:
           - { id: ch02-ex06, label: 習題 6 }
       - id: answer-2
@@ -531,19 +534,26 @@ handout:
               簡報 p.25 忽略隨機項時，用一般微積分得到 $S_t = S_0 e^{\mu t}$。兩者差在 $-\tfrac{1}{2}\sigma^2$，它就是 Itô lemma 多出來那一項 $\tfrac{1}{2}b^2\frac{\partial^2 f}{\partial S^2}$ 在 $f = \ln S$ 時的值。完整的推導是習題 4。
 
       - id: ito-2d-formula
-        title: 兩個變數的 Itô lemma 完整式子
+        title: 二維 Itô lemma：完整推導與二維乘法表
         source_pages: [34, 35, 36, 37]
         blocks:
           - text: |
-              兩個隨機過程：$dX_{1t} = a_1\,dt + b_1\,dz_{1t}$、$dX_{2t} = a_2\,dt + b_2\,dz_{2t}$，$Cov(dz_{1t}, dz_{2t}) = \rho_{12}\,dt$。$f = f(t, X_{1t}, X_{2t})$：
-          - math: '\begin{aligned} df_t = \Big(&\frac{\partial f}{\partial t} + a_1\frac{\partial f}{\partial X_1} + a_2\frac{\partial f}{\partial X_2} + \tfrac{1}{2}b_1^2\frac{\partial^2 f}{\partial X_1^2} + \tfrac{1}{2}b_2^2\frac{\partial^2 f}{\partial X_2^2} + \rho_{12}\,b_1 b_2\frac{\partial^2 f}{\partial X_1\partial X_2}\Big)dt \\ &+ b_1\frac{\partial f}{\partial X_1}dz_{1t} + b_2\frac{\partial f}{\partial X_2}dz_{2t} \end{aligned}'
-            label: 簡報 p.34
-          - text: |
-              推導方法跟一個變數一樣：泰勒展開到二次，用乘法表代掉。乘法表多了一格：$dz_{1t}\,dz_{2t} = \rho_{12}\,dt$。
+              兩個資產的變動：$dX_{1t} = a_1\,dt + b_1\,dz_{1t}$、$dX_{2t} = a_2\,dt + b_2\,dz_{2t}$，$Cov(dz_{1t}, dz_{2t}) = \rho_{12}\,dt$。衍生性商品價格 $f_t = f(X_{1t}, X_{2t}, t)$。
+          - math: '\begin{array}{c|ccc} \times & dt & dz_{1t} & dz_{2t} \\ \hline dt & 0 & 0 & 0 \\ dz_{1t} & 0 & dt & {\color{#c9622a}\rho_{12}\,dt} \\ dz_{2t} & 0 & {\color{#c9622a}\rho_{12}\,dt} & dt \end{array}'
+            label: 二維乘法表
           - added: true
             text: |
-              交叉項前面沒有 $\tfrac{1}{2}$：泰勒展開的二次項裡，交叉項是 $\tfrac{1}{2}\cdot 2\,\frac{\partial^2 f}{\partial X_1\partial X_2}dX_1\,dX_2$，$\tfrac{1}{2}$ 和 2 相乘剛好是 1。
-
+              $dt$ 那一行和那一列都是 0，對角線 $(dz_{1t})^2 = (dz_{2t})^2 = dt$，跟一維的乘法表一樣。新的是橘色那兩格：$Cov(dz_{1t}, dz_{2t}) = \rho_{12}\,dt$，把每一小段的 $dz_{1t}\,dz_{2t}$ 加總，結果接近 $\rho_{12}\,t$，不會趨近 0，所以 $dz_{1t}\,dz_{2t} = \rho_{12}\,dt$。這跟[[@quadratic-variation|二次變異]]得到 $(dz_t)^2 = dt$ 是同樣的道理。
+          - text: |
+              1. 泰勒展開到二次。$f$ 有 $X_1$、$X_2$、$t$ 三個變數，一次項三項。二次項裡含 $dt$ 的都是 0，只寫出不含 $dt$ 的三項：
+          - math: 'df_t = \frac{\partial f}{\partial t}dt + \frac{\partial f}{\partial X_1}dX_{1t} + \frac{\partial f}{\partial X_2}dX_{2t} + \tfrac{1}{2}\Big(\frac{\partial^2 f}{\partial X_1^2}(dX_{1t})^2 + \frac{\partial^2 f}{\partial X_2^2}(dX_{2t})^2 + 2\,\frac{\partial^2 f}{\partial X_1\,\partial X_2}\,dX_{1t}\,dX_{2t}\Big)'
+          - text: |
+              2. 用乘法表算二次項：
+          - math: '\begin{aligned} (dX_{1t})^2 &= b_1^2\,(dz_{1t})^2 = b_1^2\,dt \\ (dX_{2t})^2 &= b_2^2\,(dz_{2t})^2 = b_2^2\,dt \\ dX_{1t}\,dX_{2t} &= b_1 b_2\,dz_{1t}\,dz_{2t} = {\color{#c9622a}\rho_{12}\,b_1 b_2\,dt} \end{aligned}'
+          - text: |
+              3. 代回去，整理成 $dt$ 項和 $dz$ 項。交叉項的係數是 $\tfrac{1}{2}\times 2 = 1$，所以前面沒有 $\tfrac{1}{2}$：
+          - math: '\begin{aligned} df_t = \Big(&\frac{\partial f}{\partial t} + a_1\frac{\partial f}{\partial X_1} + a_2\frac{\partial f}{\partial X_2} + \tfrac{1}{2}b_1^2\frac{\partial^2 f}{\partial X_1^2} + \tfrac{1}{2}b_2^2\frac{\partial^2 f}{\partial X_2^2} \\ &+ {\color{#c9622a}\rho_{12}\,b_1 b_2\frac{\partial^2 f}{\partial X_1\,\partial X_2}}\Big)\,dt + b_1\frac{\partial f}{\partial X_1}\,dz_{1t} + b_2\frac{\partial f}{\partial X_2}\,dz_{2t} \end{aligned}'
+            label: 結果（簡報 p.34）
 sections:
   - id: l5-1
     title: "5.1 Itô 定理要解決什麼問題"
