@@ -74,3 +74,7 @@
 .slide.tight .sexs{margin-top:24px}
 .slide.tight .spre+.fm{margin-top:22px}
 .slide.tight .spre+.fm+.sbody{margin-top:46px}
+/* 習題影片：標題、公式、箭頭、為什麼按鈕之間留白 */
+.page.ex .tit{margin-bottom:34px}
+.page.ex .arrow{margin:18px 0}
+.page.ex .whys{margin-top:40px}

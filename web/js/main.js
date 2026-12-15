@@ -289,9 +289,42 @@ function pageKey(L, p) { return p.type === "step" ? `${L.doc.id}.${p.s.id}` : ""
 function pageSeconds(L, p) {
   const k = pageKey(L, p);
   if (k && L.dur[k]) return L.dur[k];
-  if (p.type === "step") return Math.max(3, (p.s.narration || "").length * 0.3 + 1.5);
+  const segs = pageSegs(p);
+  if (segs.length) return Math.max(3, segs.reduce((n, g) => n + g.text.length, 0) * 0.3 + 1.5);
   if (p.type === "problem") return Math.max(5, p.doc.problem.length * 0.12);
   return 5;
+}
+// 一頁的口白分成幾段：開場（不標項目），接著每一項的 say（講到哪一項就標哪一項、字幕換成那一段）
+function pageSegs(p) {
+  if (p.type === "problem") return p.doc.intro ? [{ text: p.doc.intro, mark: null }] : [];
+  if (p.type === "answer") return p.doc.outro ? [{ text: p.doc.outro, mark: null }] : [];
+  if (p.type !== "step") return [];
+  const terms = p.s.terms || [];
+  if (!terms.some((t) => t.say)) return p.s.narration ? [{ text: p.s.narration, mark: null, old: true }] : [];
+  const segs = p.s.narration ? [{ text: p.s.narration, mark: null }] : [];
+  terms.forEach((t, k) => { if (t.say) segs.push({ text: t.say, mark: k }); });
+  return segs;
+}
+// 依時間比例找現在講到哪一段（每段時間按字數分配）
+function segAt(segs, u) {
+  const total = segs.reduce((n, g) => n + g.text.length, 0) || 1;
+  let acc = 0;
+  for (let i = 0; i < segs.length; i++) { acc += segs[i].text.length / total; if (u < acc) return i; }
+  return segs.length - 1;
+}
+// 每一格畫面：標哪一項、字幕顯示哪一段
+function playFrame(L, p, u) {
+  const segs = pageSegs(p);
+  const terms = p.type === "step" ? p.s.terms || [] : [];
+  if (segs.length && !segs[0].old) {
+    const i = segAt(segs, u);
+    if (L.seg !== i) { L.seg = i; caption(segs[i].text); setMark(segs[i].mark); }
+    return;
+  }
+  if (terms.length) {
+    const f = (u - 0.12) / 0.8;                          // 舊格式：前 12% 先看整頁，之後每一項平均分到時間
+    setMark(f < 0 || f > 1 ? (f > 1 ? terms.length - 1 : null) : Math.min(terms.length - 1, Math.floor(f * terms.length)));
+  }
 }
 
 function renderPage(L) {
@@ -300,12 +333,14 @@ function renderPage(L) {
   if (L.manual) { renderSlide(L, p, b); renderSteps(L); $("#h-count").textContent = `第 ${L.i + 1} 頁，共 ${L.pages.length} 頁`; return; }
   if (p.type === "problem") {
     b.innerHTML = `<div class="prob"><span class="tag">題目</span>${md(p.doc.problem)}</div>`;
+    fitPage(b.querySelector(".prob"));
   } else if (p.type === "answer") {
-    b.innerHTML = `<div class="prob"><span class="tag">答案</span><div class="fm"><div>${tex(p.doc.answer, true)}</div></div></div>`;
+    b.innerHTML = `<div class="prob"><span class="tag">答案</span><div class="fm" data-fit><div>${tex(p.doc.answer, true)}</div></div></div>`;
+    fitPage(b.querySelector(".prob"));
   } else {
     const s = p.s;
     const whys = [...new Set((s.terms || []).map((t) => t.why))].filter((w) => state.data.concepts[w]);
-    b.innerHTML = `<div class="page">
+    b.innerHTML = `<div class="page${L.kind === "exercise" ? " ex" : ""}">
       <div class="tit"><span>${esc(s.title)}${s.added ? '<span class="added">補充說明</span>' : ""}</span><span class="sec">${esc(p.sec)}</span></div>
       <div class="fm" data-fit><div>${tex(s.from, true)}</div></div>
       <div class="arrow">⇓</div>
@@ -471,9 +506,10 @@ function goPage(i) {
   renderPage(L);
   if (L.manual) { caption(""); return; }
   const p = L.pages[L.i];
-  caption(p.type === "step" ? p.s.narration || "" : "");
+  L.seg = -1;
+  const segs0 = pageSegs(p);
+  caption(segs0.length ? segs0[0].text : "");
   const dur = pageSeconds(L, p);
-  const terms = p.type === "step" ? p.s.terms || [] : [];
   const key = pageKey(L, p);
   const useAudio = key && L.dur[key];
   L.clock = { t: 0, dur, start: performance.now(), base: 0 };
@@ -489,11 +525,7 @@ function goPage(i) {
     if (useAudio) t = L.audio.currentTime;
     else { t = L.clock.base + (L.playing ? (performance.now() - L.clock.start) / 1000 : 0); }
     L.clock.t = t;
-    const u = t / dur;
-    if (terms.length) {
-      const f = (u - 0.12) / 0.8;                          // 前 12% 先看整頁，之後每一項平均分到時間
-      setMark(f < 0 || f > 1 ? (f > 1 ? terms.length - 1 : null) : Math.min(terms.length - 1, Math.floor(f * terms.length)));
-    }
+    playFrame(L, p, t / dur);
     const finished = useAudio ? L.audio.ended : t >= dur;
     if (finished && L.playing) {
       L.next = setTimeout(() => { if (token === L.token && L.playing) { if (L.i < L.pages.length - 1) goPage(L.i + 1); else endOfLesson(); } }, 800);
@@ -527,15 +559,13 @@ function goPageContinue(L, t0) {
   // 從目前進度接著播（不重畫頁面、不重新播口白）
   const token = ++L.token;
   const p = L.pages[L.i], dur = pageSeconds(L, p);
-  const terms = p.type === "step" ? p.s.terms || [] : [];
   const key = pageKey(L, p), useAudio = key && L.dur[key];
   L.clock.base = t0; L.clock.start = performance.now();
   const loop = () => {
     if (token !== L.token) return;
     const t = useAudio ? L.audio.currentTime : L.clock.base + (L.playing ? (performance.now() - L.clock.start) / 1000 : 0);
     L.clock.t = t;
-    const f = (t / dur - 0.12) / 0.8;
-    if (terms.length) setMark(f < 0 ? null : f > 1 ? terms.length - 1 : Math.min(terms.length - 1, Math.floor(f * terms.length)));
+    playFrame(L, p, t / dur);
     const finished = useAudio ? L.audio.ended : t >= dur;
     if (finished && L.playing) {
       L.next = setTimeout(() => { if (token === L.token && L.playing) { if (L.i < L.pages.length - 1) goPage(L.i + 1); else endOfLesson(); } }, 800);

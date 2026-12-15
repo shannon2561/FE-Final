@@ -1,38 +1,90 @@
 id: ch02-ex05
 chapter: ch02
-source: "2 股價動態過程及Ito定理.pdf p.33 習題5"
+source: Problem Set 2 Exercise 5
 title: 遠期價格的變動過程
 problem: |
-  假設股價的變動過程為 $dS_t = \mu S_t\,dt + \sigma S_t\,dz_t$，
-  且 $f_t = S_t - Ke^{-r\tau}$，其中 $\tau = T - t$。求 $f$ 的變動過程。
-answer: "df_t = \\left(\\mu S_t - rKe^{-r\\tau}\\right)dt + \\sigma S_t\\,dz_t"
+  假設股價服從 $dS_t = \mu S_t\,dt + \sigma S_t\,dz_t$，且
 
+  $$f_t = S_t - Ke^{-r\tau},\qquad \tau = T - t$$
+
+  求 $f_t$ 的變動過程。
+intro: f 是股價減掉一個隨時間變化的數，K e 的負 r 乘 T 減 t 次方。跟上一題一樣，先認出 a 和 b，再算偏微分，最後代進 Itô 定理。
+answer: df_t = \big(-rKe^{-r(T-t)} + \mu S_t\big)dt + \sigma S_t\,dz_t
+outro: 漂移是負 r K e 的負 r 乘 T 減 t 次方，加上 μ S；擴散是 σ S，跟股價一樣。
 steps:
-  - id: s1
-    title: 套用 Itô 定理
-    from: "dS_t = \\fa{1}{\\mu S_t\\,dt} + \\fa{2}{\\sigma S_t\\,dz_t}"
-    to: "df = \\fb{1}{\\frac{\\partial f}{\\partial t}dt} + \\fb{2}{\\frac{\\partial f}{\\partial S}\\mu S_t\\,dt} + \\fb{3}{\\frac12\\frac{\\partial^2 f}{\\partial S^2}\\sigma^2S_t^2\\,dt} + \\fb{4}{\\frac{\\partial f}{\\partial S}\\sigma S_t\\,dz_t}"
-    terms:
-      - { from: [1], to: [2], why: ito-lemma, ask: "原式的 $\\mu S_t\\,dt$ 怎麼變成第 2 項？前面多的 $\\frac{\\partial f}{\\partial S}$ 是什麼？", apply: "泰勒展開的一階項是 $\\frac{\\partial f}{\\partial S}dS$，$f$ 對 $S$ 的斜率乘上 $S$ 的變動量。代入 $dS=\\mu S_t\\,dt+\\sigma S_t\\,dz_t$：\n\n$$\\frac{\\partial f}{\\partial S}dS=\\frac{\\partial f}{\\partial S}\\mu S_t\\,dt+\\frac{\\partial f}{\\partial S}\\sigma S_t\\,dz_t$$\n\n前一份是新式第 2 項，後一份是第 4 項。漂移 $\\mu S_t\\,dt$ 沒有改，只是整個被 $\\frac{\\partial f}{\\partial S}$ 乘上。" }
-      - { from: [2], to: [3, 4], why: ito-lemma, ask: "$\\sigma S_t\\,dz_t$ 為什麼分到第 3、4 兩項？第 3 項的 $\\sigma^2S_t^2$ 哪來的？", apply: "第 4 項來自一階項（見上一項）。第 3 項來自二階項：\n\n$$(dS)^2=\\sigma^2S_t^2(dz_t)^2+(\\text{高階})=\\sigma^2S_t^2\\,dt$$\n\n這裡用了 $(dz_t)^2\\to dt$，$\\mu S_t\\,dt$ 的平方和交叉項是高階小量，丟掉。再乘上二階泰勒的係數 $\\frac12\\frac{\\partial^2f}{\\partial S^2}$，得 $\\frac12\\frac{\\partial^2f}{\\partial S^2}\\sigma^2S_t^2\\,dt$，這是第 3 項。$\\sigma$ 被平方是因為 $dz_t$ 被平方。" }
-    narration: "f 是 S 和 t 的函數，漂移是 μ S，波動是 σ S，直接套 Itô 定理。"
+- id: s1
+  title: 認出 a、b，寫出 Itô 定理
+  from: 'dS_t = \fa{1}{\mu S_t}\,dt + \fa{2}{\sigma S_t}\,dz_t'
+  to: 'df = \Big(\frac{\partial f}{\partial t} + \fb{1}{\mu S}\frac{\partial f}{\partial S} + \tfrac12\fb{2}{\sigma^2 S^2}\frac{\partial^2 f}{\partial S^2}\Big)dt + \fb{3}{\sigma S}\frac{\partial f}{\partial S}\,dz_t'
+  narration: 股價的式子和上一題一樣。
+  terms:
+  - from: [1]
+    to: [1]
+    why: ito-lemma
+    ask: $a$ 是什麼？
+    apply: |
+      $dt$ 前面是 $\mu S_t$，所以 $a = \mu S_t$。
+    say: a 等於 μ S。
+  - from: [2]
+    to: [2, 3]
+    why: ito-lemma
+    ask: $b$ 是什麼？
+    apply: |
+      $dz_t$ 前面是 $\sigma S_t$，所以 $b = \sigma S_t$，放在二次偏微分前面時要平方。
+    say: b 等於 σ S，放在二次偏微分前面時要平方。
+- id: s2
+  title: 算 f 的偏微分
+  from: '\fa{1}{f = S - Ke^{-r(T-t)}}'
+  to: '\fb{1}{\frac{\partial f}{\partial t} = -Ke^{-r(T-t)}\cdot r},\qquad \fb{2}{\frac{\partial f}{\partial S} = 1},\qquad \fb{3}{\frac{\partial^2 f}{\partial S^2} = 0}'
+  narration: 接著算三個偏微分。這題的 f 裡面有 t，所以對 t 的偏微分不是 0。
+  terms:
+  - from: [1]
+    to: [1]
+    why: exp-derivative
+    ask: 對 $t$ 微分為什麼多乘一個 $r$？
+    apply: |
+      對 $t$ 微分時 $S$ 當常數，微分是 0，只要處理 $-Ke^{-r(T-t)}$。指數是 $-r(T-t) = -rT + rt$，對 $t$ 微分是 $r$。用連鎖律：
 
-  - id: s2
-    title: 算出三個偏微分
-    from: "\\fa{1}{f(t,S)=S-Ke^{-r(T-t)}}"
-    to: "\\fb{1}{\\frac{\\partial f}{\\partial t}=-rKe^{-r(T-t)}},\\quad \\fb{2}{\\frac{\\partial f}{\\partial S}=1},\\quad \\fb{3}{\\frac{\\partial^2 f}{\\partial S^2}=0}"
-    terms:
-      - { from: [1], to: [1], why: exp-derivative, ask: "$\\frac{\\partial f}{\\partial t}$ 為什麼是 $-rKe^{-r\\tau}$？指數裡的 $t$ 微分後為什麼多一個 $r$，而且符號變正？", apply: "$f=S-Ke^{-r(T-t)}$ 對 $t$ 偏微分時 $S$ 當常數，只需要處理指數項。用鏈鎖律，令 $g(t)=-r(T-t)=-rT+rt$：\n\n$$g'(t)=r,\\qquad \\frac{d}{dt}e^{g(t)}=e^{g(t)}\\,g'(t)=r\\,e^{-r(T-t)}$$\n\n$g'(t)=+r$ 是因為 $T-t$ 對 $t$ 的導數是 $-1$，和前面的負號相乘變正。再乘上前面的 $-K$：\n\n$$\\frac{\\partial f}{\\partial t}=-K\\cdot r\\,e^{-r(T-t)}=-rKe^{-r\\tau}$$\n\n新式第 1 項。" }
-      - { from: [1], to: [2], why: power-rule, ask: "對 $S$ 微分為什麼是 1？$Ke^{-r\\tau}$ 呢？", apply: "$f$ 是兩項的差。第一項 $S$ 對 $S$ 的導數是 1。第二項 $Ke^{-r(T-t)}$ 只含 $K,r,T,t$，對 $S$ 來說是常數，導數 0。所以\n\n$$\\frac{\\partial f}{\\partial S}=1-0=1$$\n\n新式第 2 項。" }
-      - { from: [1], to: [3], why: constant-derivative-zero, ask: "二階偏微分為什麼是 0？", apply: "$\\frac{\\partial f}{\\partial S}=1$ 是常數，常數的導數是 0，所以 $\\frac{\\partial^2f}{\\partial S^2}=0$。\n\n意義：$f$ 對 $S$ 是一條直線，沒有曲率。Itô 定理多出的二階修正正比於曲率，所以這題沒有修正項。" }
-    narration: "對 t 微分時，S 當常數，只剩 K e 的負 r 乘 T 減 t 次方。指數裡 t 前面是負號，所以微分出來多一個 r，整體變成負的 r K e 的負 r τ 次方。對 S 微分是 1，再微分一次是 0。"
-
-  - id: s3
-    title: 代入並整理
-    from: "df = \\left(\\fa{1}{-rKe^{-r\\tau}} + \\fa{2}{1\\cdot\\mu S_t} + \\fa{3}{\\tfrac12\\cdot 0\\cdot\\sigma^2S_t^2}\\right)dt + \\fa{4}{1\\cdot\\sigma S_t\\,dz_t}"
-    to: "df = \\fb{1}{\\left(\\mu S_t - rKe^{-r\\tau}\\right)}dt + \\fb{2}{\\sigma S_t\\,dz_t}"
-    terms:
-      - { from: [1, 2], to: [1], why: combine-terms, ask: "漂移的 $-rKe^{-r\\tau}$ 和 $\\mu S_t$ 怎麼合成一個括號？", apply: "Itô 定理 $dt$ 的係數是三項之和：$\\frac{\\partial f}{\\partial t}+\\frac{\\partial f}{\\partial S}\\mu S_t+\\frac12\\frac{\\partial^2f}{\\partial S^2}\\sigma^2S_t^2$。代入上一步的偏微分：\n\n$$-rKe^{-r\\tau}+1\\cdot\\mu S_t+0$$\n\n第二項的 1 乘上去不變，第三項為 0。重新排列：$\\mu S_t-rKe^{-r\\tau}$，用括號圍起來就是新式第 1 項。" }
-      - { from: [3], to: [], why: constant-derivative-zero, ask: "二階那項為什麼可以直接不見？", apply: "第三項是 $\\frac12\\cdot0\\cdot\\sigma^2S_t^2$。任何數乘以 0 還是 0，整項等於 0。加 0 不改變式子，所以新式的括號裡沒有它。" }
-      - { from: [4], to: [2], why: combine-terms, ask: "$dz_t$ 前面的 1 去哪了？", apply: "波動項是 $\\frac{\\partial f}{\\partial S}\\sigma S_t\\,dz_t=1\\cdot\\sigma S_t\\,dz_t$。乘 1 不變，所以直接寫成 $\\sigma S_t\\,dz_t$。\n\n意思是 $f$ 的波動和 $S$ 完全一樣，因為 $f=S-(\\text{確定的數})$。" }
-    narration: "二階項乘上 0 就消失了。其他乘 1 的地方直接拿掉 1，剩下漂移 μ S 減 r K e 的負 r τ 次方，波動還是 σ S。"
+      $$\frac{\partial}{\partial t}\Big(-Ke^{-r(T-t)}\Big) = -Ke^{-r(T-t)}\cdot r$$
+    say: 對 t 微分時，S 當常數。指數是負 r T 加 r t，對 t 微分是 r，所以前面多乘一個 r。
+  - from: [1]
+    to: [2]
+    why: power-rule
+    ask: 對 $S$ 微分為什麼是 1？
+    apply: |
+      $S$ 對 $S$ 微分是 1。$Ke^{-r(T-t)}$ 裡沒有 $S$，對 $S$ 來說是常數，微分是 0。
+    say: S 對 S 微分是 1，後面那項沒有 S，微分是 0。
+  - from: [1]
+    to: [3]
+    why: constant-derivative-zero
+    ask: 二次偏微分為什麼是 0？
+    apply: |
+      一次偏微分是常數 1，常數再微分是 0。$f$ 對 $S$ 是一條直線，沒有彎曲。
+    say: 一次微分是常數 1，再微分一次是 0。
+- id: s3
+  title: 代入 Itô 定理
+  from: '\begin{aligned} df = {}& \Big(\fa{1}{-Ke^{-r(T-t)}\,r} + \fa{2}{1\times\mu S} + \fa{3}{\tfrac12\times 0\times\sigma^2 S^2}\Big)dt \\ &+ \fa{4}{1\times\sigma S}\,dz_t \end{aligned}'
+  to: '= \fb{1}{\big(-rKe^{-r(T-t)} + \mu S\big)}dt + \fb{2}{\sigma S}\,dz_t'
+  narration: 把偏微分代進去。
+  terms:
+  - from: [1, 2]
+    to: [1]
+    why: combine-terms
+    ask: $dt$ 前面怎麼整理？
+    apply: |
+      第一項把 $r$ 移到前面寫成 $-rKe^{-r(T-t)}$。第二項 $1\times\mu S = \mu S$。
+    say: 第一項把 r 寫到前面，第二項乘 1 不變，是 μ S。
+  - from: [3]
+    to: []
+    why: constant-derivative-zero
+    ask: 二分之一那一項去哪了？
+    apply: |
+      它乘上 $\frac{\partial^2 f}{\partial S^2} = 0$，整項是 0。所以這題沒有 Itô 定理多出來的那一項。
+    say: 二分之一那一項乘上 0，整項消失。
+  - from: [4]
+    to: [2]
+    why: combine-terms
+    ask: $dz_t$ 前面為什麼是 $\sigma S$？
+    apply: |
+      $1\times\sigma S = \sigma S$。$f$ 和 $S$ 只差一個不隨機的數，所以隨機的部分完全一樣。
+    say: dz 前面乘 1 不變，是 σ S。
