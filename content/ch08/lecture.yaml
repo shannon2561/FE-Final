@@ -436,7 +436,7 @@ handout:
 
       '
   - id: reduced-value
-    title: 價值
+    title: 減縮部份權利金買權的價值
     lead: $\alpha$ 是常數，提到期望值外面，剩下的就是 Black-Scholes 買權：
     math: \begin{aligned} C_t &= \alpha\big[S_tN(d_1) - Ke^{-r\tau}N(d_2)\big] \\ \delta &= \alpha\,N(d_1) \end{aligned}
     body: '權利金和避險參數都變成 $\alpha$ 倍。
@@ -669,7 +669,7 @@ handout:
 
       '
   - id: capped-value
-    title: 價值
+    title: 上限型買權的價值
     lead: 兩個買權的價值相減：
     math: \begin{aligned} C_t &= \big[S_tN(d_{1,1}) - K_1e^{-r\tau}N(d_{2,1})\big] \\ &\quad - \big[S_tN(d_{1,2}) - K_2e^{-r\tau}N(d_{2,2})\big] \end{aligned}
     body: '$d_{1,1}$、$d_{2,1}$ 用 $K_1$ 算，$d_{1,2}$、$d_{2,2}$ 用 $K_2$ 算。
@@ -1044,7 +1044,7 @@ handout:
 
       '
   - id: partial-value
-    title: 價值
+    title: 局部支付型買權的價值
     lead: 拆成含 $S_T$ 的一項（換到 $R$ 測度）和常數一項：
     math: \begin{aligned} C_t &= \alpha S_t\big[N(d_{1,1}) - N(d_{1,2})\big] \\ &\quad + (y - \alpha K_1)e^{-r\tau}\big[N(d_{2,1}) - N(d_{2,2})\big] \end{aligned}
     body: '[[change-of-measure|換測度]]　　[[@partial|推導]]
@@ -1253,7 +1253,7 @@ handout:
     lead: 股價要超過 $H$（$H > K$）才履約，履約時一樣拿 $S_T - K$：
     math: C_T = (S_T - K)\cdot 1_{\{S_T > H\}}
   - id: pc-value
-    title: 價值
+    title: 抵付型買權的價值
     lead: 和 Black-Scholes 一樣拆兩項，只是機率裡的門檻從 $K$ 換成 $H$：
     math: C_t = S_tN(d_{1,H}) - Ke^{-r\tau}N(d_{2,H})
     body: '$d_{1,H}$、$d_{2,H}$ 是把 $d_1$、$d_2$ 裡的 $K$ 換成 $H$。
