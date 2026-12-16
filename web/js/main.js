@@ -280,10 +280,12 @@ async function startLesson(chapter, kind, exId) {
     await t.early;
   }
   const manual = isSlides(doc, kind);
-  const L = state.lesson = { chapter, kind, doc, pages: manual ? buildSlides(doc) : buildPages(doc, kind), i: 0, playing: !manual, manual, audio: new Audio(), dur: {}, tick: 0, token: 0, concepts: [], path: [] };
+  const L = state.lesson = { chapter, kind, doc, pages: manual ? buildSlides(doc) : buildPages(doc, kind), i: 0, playing: !manual, manual, audio: new Audio(), dur: {}, segt: {}, tick: 0, token: 0, concepts: [], path: [] };
   $("#h-play").hidden = manual;
+  $("#h-ai").hidden = !hasVoice(L);
   if (hasVoice(L)) {
     try { L.dur = await fetch(`assets/voice/${chapter.id}/durations.json`).then((r) => r.json()); } catch (e) { L.dur = {}; }
+    try { L.segt = await fetch(`assets/voice/${chapter.id}/segments.json`).then((r) => r.json()); } catch (e) { L.segt = {}; }
   }
   setView("board");
   showHud();
@@ -298,7 +300,12 @@ function stopLesson() {
   clearTimeout(L.next);
   state.lesson = null;
 }
-function pageKey(L, p) { return p.type === "step" ? `${L.doc.id}.${p.s.id}` : ""; }
+function pageKey(L, p) {
+  if (p.type === "step") return `${L.doc.id}.${p.s.id}`;
+  if (p.type === "problem" && p.doc.intro) return `${L.doc.id}.intro`;
+  if (p.type === "answer" && p.doc.outro) return `${L.doc.id}.outro`;
+  return "";
+}
 function pageSeconds(L, p) {
   const k = pageKey(L, p);
   if (k && L.dur[k]) return L.dur[k];
@@ -330,7 +337,12 @@ function playFrame(L, p, u) {
   const segs = pageSegs(p);
   const terms = p.type === "step" ? p.s.terms || [] : [];
   if (segs.length && !segs[0].old) {
-    const i = segAt(segs, u);
+    const st = L.segt[pageKey(L, p)];
+    let i;
+    if (st && st.length === segs.length && L.dur[pageKey(L, p)]) {   // 有每段開始時間：照實際口白換字幕
+      const t = u * L.clock.dur;
+      i = 0; while (i + 1 < st.length && t >= st[i + 1]) i++;
+    } else i = segAt(segs, u);
     if (L.seg !== i) { L.seg = i; caption(segs[i].text); setMark(segs[i].mark); }
     return;
   }
