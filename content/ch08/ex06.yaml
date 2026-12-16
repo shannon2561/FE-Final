@@ -7,7 +7,7 @@ problem: |
   $C_t=\big[S_tN(d_{1,K})-Ke^{-r\tau}N(d_{2,K})\big]-(1-\alpha)\big[S_tN(d_{1,H})-Ke^{-r\tau}N(d_{2,H})\big]$。
   求 $\rho=\dfrac{\partial C_t}{\partial r}$ 和 $\theta=\dfrac{\partial C_t}{\partial t}$。
 intro: 這個權證的報酬，是一個一般買權減掉一減 α 個抵付型買權。ρ 和 θ 直接用習題 1 和習題 5 的結果組合。
-answer: \begin{aligned}\rho&=K\tau e^{-r\tau}N(d_{2,K})-(1-\alpha)\left[K\tau e^{-r\tau}N(d_{2,H})+(H-K)\tfrac{\sqrt\tau}{\sigma}e^{-r\tau}n(d_{2,H})\right]\\[2pt]\theta&=\left[-\tfrac{\sigma S_t}{2\sqrt\tau}n(d_{1,K})-rKe^{-r\tau}N(d_{2,K})\right]-(1-\alpha)\left\{e^{-r\tau}n(d_{2,H})\left[(H-K)m_H-\tfrac{H\sigma}{2\sqrt\tau}\right]-rKe^{-r\tau}N(d_{2,H})\right\}\end{aligned}
+answer: \begin{aligned}\rho&=K\tau e^{-r\tau}N(d_{2,K}) \\ &\quad-(1-\alpha)\left[K\tau e^{-r\tau}N(d_{2,H})+(H-K)\tfrac{\sqrt\tau}{\sigma}e^{-r\tau}n(d_{2,H})\right]\\ \theta&=-\tfrac{\sigma S_t}{2\sqrt\tau}n(d_{1,K})-rKe^{-r\tau}N(d_{2,K}) \\ &\quad-(1-\alpha)\Big\{e^{-r\tau}n(d_{2,H})\left[(H-K)m_H-\tfrac{H\sigma}{2\sqrt\tau}\right] \\ &\qquad-rKe^{-r\tau}N(d_{2,H})\Big\}\end{aligned}
 outro: ρ 和 θ 都是一般買權的值，減掉一減 α 倍抵付型買權的值。
 steps:
 - id: s1

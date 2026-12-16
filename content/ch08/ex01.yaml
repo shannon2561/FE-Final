@@ -7,7 +7,7 @@ problem: |
   價值為 $C_t=\big[S_tN(d_{1,1})-K_1e^{-r\tau}N(d_{2,1})\big]-\big[S_tN(d_{1,2})-K_2e^{-r\tau}N(d_{2,2})\big]$，$\tau=T-t$。
   求避險參數 $\rho=\dfrac{\partial C_t}{\partial r}$ 和 $\theta=\dfrac{\partial C_t}{\partial t}$。
 intro: 上限型買權是兩個買權相減，所以先對一個買權求 ρ 和 θ，再把履約價換成 K₁、K₂ 相減。
-answer: \begin{aligned} &\rho=\tau e^{-r\tau}\left[K_1N(d_{2,1})-K_2N(d_{2,2})\right] \\ &\theta=-\dfrac{\sigma S_t}{2\sqrt\tau}\left[n(d_{1,1})-n(d_{1,2})\right]-re^{-r\tau}\left[K_1N(d_{2,1})-K_2N(d_{2,2})\right] \end{aligned}
+answer: \begin{aligned} \rho&=\tau e^{-r\tau}\left[K_1N(d_{2,1})-K_2N(d_{2,2})\right] \\ \theta&=-\dfrac{\sigma S_t}{2\sqrt\tau}\left[n(d_{1,1})-n(d_{1,2})\right] \\ &\quad-re^{-r\tau}\left[K_1N(d_{2,1})-K_2N(d_{2,2})\right] \end{aligned}
 outro: ρ 和 θ 都是兩個買權的 ρ、θ 相減。
 steps:
 - id: s1

@@ -150,7 +150,7 @@ steps:
 - id: s5
   title: 對 t 微分
   from: \fa{1}{C_t=S_tN(d_{1,H})-Ke^{-r\tau}N(d_{2,H})}
-  to: \dfrac{\partial C_t}{\partial t}=\fb{1}{S_t\,n(d_{1,H})\left(m_H-\dfrac{\sigma}{2\sqrt\tau}\right)}\ \fb{2}{-rKe^{-r\tau}N(d_{2,H})}\ \fb{3}{-Ke^{-r\tau}n(d_{2,H})\,m_H}
+  to: \begin{aligned}\dfrac{\partial C_t}{\partial t}=&\fb{1}{S_t\,n(d_{1,H})\left(m_H-\dfrac{\sigma}{2\sqrt\tau}\right)} \\ &\fb{2}{-rKe^{-r\tau}N(d_{2,H})}\ \fb{3}{-Ke^{-r\tau}n(d_{2,H})\,m_H}\end{aligned}
   terms:
   - from:
     - 1

@@ -7,7 +7,7 @@ problem: |
   $C_t=\alpha S_t\left[N(d_{1,1})-N(d_{1,2})\right]+(y-\alpha K_1)e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]$。
   求 $\rho=\dfrac{\partial C_t}{\partial r}$ 和 $\theta=\dfrac{\partial C_t}{\partial t}$。
 intro: 把局部支付型買權的價值記成 A、D 兩種零件，分別對 r 和 t 微分，再用恆等式合併。
-answer: \begin{aligned}\rho&=-\tau\beta e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]+\dfrac{e^{-r\tau}\sqrt\tau}{\sigma}\left[y_1n(d_{2,1})-y_2n(d_{2,2})\right]\\[2pt]\theta&=r\beta e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]+e^{-r\tau}\left[y_1n(d_{2,1})m_1-y_2n(d_{2,2})m_2\right]-\dfrac{\alpha\sigma e^{-r\tau}}{2\sqrt\tau}\left[K_1n(d_{2,1})-K_2n(d_{2,2})\right]\\[2pt]&\text{其中 }\beta=y-\alpha K_1,\ y_1=y,\ y_2=y+\alpha(K_2-K_1),\ m_i=\dfrac{\ln(S_t/K_i)-(r-\frac12\sigma^2)\tau}{2\sigma\tau^{3/2}}\end{aligned}
+answer: \begin{aligned}\rho&=-\tau\beta e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right] \\ &\quad+\dfrac{e^{-r\tau}\sqrt\tau}{\sigma}\left[y_1n(d_{2,1})-y_2n(d_{2,2})\right]\\ \theta&=r\beta e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right] \\ &\quad+e^{-r\tau}\left[y_1n(d_{2,1})m_1-y_2n(d_{2,2})m_2\right] \\ &\quad-\dfrac{\alpha\sigma e^{-r\tau}}{2\sqrt\tau}\left[K_1n(d_{2,1})-K_2n(d_{2,2})\right]\end{aligned}
 outro: 得到 ρ 和 θ；α 等於 0 時就是複合數據買權的結果。
 steps:
 - id: s1
@@ -284,7 +284,7 @@ steps:
 - id: s7
   title: 再用恆等式，組合出 θ
   from: \fa{1}{\theta=\alpha\sum_i\pm S_t\,n(d_{1,i})\left(m_i-\dfrac{\sigma}{2\sqrt\tau}\right)}+\fa{2}{\beta\sum_i\pm\left[rD_i+e^{-r\tau}n(d_{2,i})m_i\right]}
-  to: \fb{1}{r\beta e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]}+\fb{2}{e^{-r\tau}\left[y_1n(d_{2,1})m_1-y_2n(d_{2,2})m_2\right]}\ \fb{3}{-\dfrac{\alpha\sigma e^{-r\tau}}{2\sqrt\tau}\left[K_1n(d_{2,1})-K_2n(d_{2,2})\right]}
+  to: \begin{aligned} &\fb{1}{r\beta e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]} \\ &+\fb{2}{e^{-r\tau}\left[y_1n(d_{2,1})m_1-y_2n(d_{2,2})m_2\right]} \\ &\fb{3}{-\dfrac{\alpha\sigma e^{-r\tau}}{2\sqrt\tau}\left[K_1n(d_{2,1})-K_2n(d_{2,2})\right]} \end{aligned}
   terms:
   - from:
     - 2

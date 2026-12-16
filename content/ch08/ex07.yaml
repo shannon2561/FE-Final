@@ -7,7 +7,7 @@ problem: |
   $C_t=ye^{-r\tau}\big[N(d_{2,K_1})-N(d_{2,K_2})\big]+\alpha\big[S_tN(d_{1,K_2})-K_2e^{-r\tau}N(d_{2,K_2})\big]$。
   求 $\rho=\dfrac{\partial C_t}{\partial r}$ 和 $\theta=\dfrac{\partial C_t}{\partial t}$。
 intro: 這個權證的報酬，拆成一個複合數據買權加 α 個買權。兩塊各自求 ρ 和 θ，買權那塊用習題 1 的結果。
-answer: \begin{aligned}\rho&=ye^{-r\tau}\left\{-\tau\left[N(d_{2,K_1})-N(d_{2,K_2})\right]+\tfrac{\sqrt\tau}{\sigma}\left[n(d_{2,K_1})-n(d_{2,K_2})\right]\right\}+\alpha K_2\tau e^{-r\tau}N(d_{2,K_2})\\[2pt]\theta&=ye^{-r\tau}\left\{r\left[N(d_{2,K_1})-N(d_{2,K_2})\right]+n(d_{2,K_1})m_1-n(d_{2,K_2})m_2\right\}+\alpha\left[-\tfrac{\sigma S_t}{2\sqrt\tau}n(d_{1,K_2})-rK_2e^{-r\tau}N(d_{2,K_2})\right]\end{aligned}
+answer: \begin{aligned}\rho&=ye^{-r\tau}\Big\{-\tau\left[N(d_{2,K_1})-N(d_{2,K_2})\right] \\ &\qquad+\tfrac{\sqrt\tau}{\sigma}\left[n(d_{2,K_1})-n(d_{2,K_2})\right]\Big\}+\alpha K_2\tau e^{-r\tau}N(d_{2,K_2})\\ \theta&=ye^{-r\tau}\Big\{r\left[N(d_{2,K_1})-N(d_{2,K_2})\right]+n(d_{2,K_1})m_1-n(d_{2,K_2})m_2\Big\} \\ &\quad+\alpha\left[-\tfrac{\sigma S_t}{2\sqrt\tau}n(d_{1,K_2})-rK_2e^{-r\tau}N(d_{2,K_2})\right]\end{aligned}
 outro: ρ 和 θ 都是數據買權那塊加上 α 倍買權那塊。
 steps:
 - id: s1
@@ -145,7 +145,7 @@ steps:
 - id: s5
   title: 合起來，得到 ρ
   from: \fa{1}{\rho=y\left(\dfrac{\partial D_1}{\partial r}-\dfrac{\partial D_2}{\partial r}\right)+\alpha\rho_c(K_2)}
-  to: \fb{1}{\rho=ye^{-r\tau}\left\{-\tau\left[N(d_{2,K_1})-N(d_{2,K_2})\right]+\dfrac{\sqrt\tau}{\sigma}\left[n(d_{2,K_1})-n(d_{2,K_2})\right]\right\}+\alpha K_2\tau e^{-r\tau}N(d_{2,K_2})}
+  to: \fb{1}{\begin{aligned}\rho=&\,ye^{-r\tau}\Big\{-\tau\left[N(d_{2,K_1})-N(d_{2,K_2})\right] \\ &+\dfrac{\sqrt\tau}{\sigma}\left[n(d_{2,K_1})-n(d_{2,K_2})\right]\Big\} \\ &+\alpha K_2\tau e^{-r\tau}N(d_{2,K_2})\end{aligned}}
   terms:
   - from:
     - 1
@@ -240,7 +240,7 @@ steps:
 - id: s8
   title: θ：合起來，買權那一塊用習題 1 的結果
   from: \begin{aligned} &\fa{1}{\theta=y\left(\dfrac{\partial D_1}{\partial t}-\dfrac{\partial D_2}{\partial t}\right)}+\fa{2}{\alpha\,\theta_c(K_2)} \\ &\theta_c(K_2)=-\dfrac{\sigma S_t}{2\sqrt\tau}n(d_{1,K_2})-rK_2e^{-r\tau}N(d_{2,K_2}) \end{aligned}
-  to: \fb{1}{\theta=ye^{-r\tau}\left\{r\left[N(d_{2,K_1})-N(d_{2,K_2})\right]+n(d_{2,K_1})m_1-n(d_{2,K_2})m_2\right\}}+\fb{2}{\alpha\left[-\dfrac{\sigma S_t}{2\sqrt\tau}n(d_{1,K_2})-rK_2e^{-r\tau}N(d_{2,K_2})\right]}
+  to: \begin{aligned} \theta=&\fb{1}{ye^{-r\tau}\left\{r\left[N(d_{2,K_1})-N(d_{2,K_2})\right]+n(d_{2,K_1})m_1-n(d_{2,K_2})m_2\right\}} \\ &+\fb{2}{\alpha\left[-\dfrac{\sigma S_t}{2\sqrt\tau}n(d_{1,K_2})-rK_2e^{-r\tau}N(d_{2,K_2})\right]} \end{aligned}
   terms:
   - from:
     - 1

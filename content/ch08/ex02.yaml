@@ -165,7 +165,7 @@ steps:
 - id: s5
   title: 組合起來
   from: \fa{1}{p(K)=Ke^{-r\tau}N(-d_2)-S_tN(-d_1)}
-  to: \fb{1}{P_t=\left[K_2e^{-r\tau}N(-d_{2,2})-S_tN(-d_{1,2})\right]-\left[K_1e^{-r\tau}N(-d_{2,1})-S_tN(-d_{1,1})\right]}
+  to: \fb{1}{\begin{aligned}P_t=&\left[K_2e^{-r\tau}N(-d_{2,2})-S_tN(-d_{1,2})\right] \\ &-\left[K_1e^{-r\tau}N(-d_{2,1})-S_tN(-d_{1,1})\right]\end{aligned}}
   terms:
   - from:
     - 1
@@ -184,7 +184,7 @@ steps:
   narration: 把 K 換成 K 2 再減掉 K 換成 K 1，就是答案。K 2 那一張是賣權買進，K 1 那一張是賣出。
 - id: s6
   title: 和簡報 p.24 的式子比較
-  from: \fa{1}{\text{簡報 p.24：}\left[K_1e^{-r\tau}N(-d_{2,1})-S_tN(-d_{1,1})\right]-\left[K_2e^{-r\tau}N(-d_{2,2})-S_tN(-d_{1,2})\right]}
+  from: \fa{1}{\begin{aligned}\text{簡報 p.24：}&\left[K_1e^{-r\tau}N(-d_{2,1})-S_tN(-d_{1,1})\right] \\ &-\left[K_2e^{-r\tau}N(-d_{2,2})-S_tN(-d_{1,2})\right]\end{aligned}}
   to: \fb{1}{=-P_t\le 0}
   terms:
   - from:
