@@ -165,38 +165,5 @@ steps:
   title: 兩期合成一個式子
   from: \fa{1}{P_0=e^{-r}\left[q\,f_B+(1-q)\,f_C\right]}
   to: \fb{1}{\begin{aligned} P_0=e^{-2r}\big[&q^2\cdot0+2q(1-q)\cdot4 \\ &+(1-q)^2\cdot20\big] \end{aligned}}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: combine-terms
-    label: 外層、內層各一個 e⁻ʳ，[[exponent-rules|相乘]]得 e⁻²ʳ
-    ask: 把 $f_B$、$f_C$ 代進 $P_0$，折現為什麼變成 $e^{-2r}$？括號裡的項怎麼對應？
-    apply: |-
-      $f_B=e^{-r}\left[q\cdot0+(1-q)\cdot4\right]$，$f_C=e^{-r}\left[q\cdot4+(1-q)\cdot20\right]$。代進 $P_0=e^{-r}\left[qf_B+(1-q)f_C\right]$，外層和內層各一個 $e^{-r}$：
-
-      $$e^{-r}\cdot e^{-r}=e^{-2r}$$
-
-      括號內是：
-
-      $$q\left[q\cdot0+(1-q)\cdot4\right]+(1-q)\left[q\cdot4+(1-q)\cdot20\right]$$
-
-      展開後有四項，中間兩項是下一項要處理的。
-    say: 把 B 和 C 的式子代進來，外面一個折現、裡面一個折現，合起來是 e 的負二 r 次方。
-  - from:
-    - 1
-    to:
-    - 1
-    why: expand-square
-    label: 先上後下、先下後上都到 E，兩項[[combine-terms|合併]]成 2q(1 − q)
-    ask: 為什麼會有 $2q(1-q)\cdot4$ 和 $q^2\cdot0$、$(1-q)^2\cdot20$？
-    apply: |-
-      把括號展開：
-
-      $$q^2\cdot0+q(1-q)\cdot4+(1-q)q\cdot4+(1-q)^2\cdot20$$
-
-      兩端是同一個機率連乘兩次。連上兩次，機率 $q\cdot q=q^2$，報酬 0。連下兩次，機率 $(1-q)^2$，報酬 20。中間兩項都是 $q(1-q)\cdot4$，先上後下和先下後上走到同一個終點 E，合併成 $2q(1-q)\cdot4$。
-    say: 先上再下和先下再上都走到報酬四的那個終點，兩項一樣，合起來係數是二。
   narration: 把 B 和 C 的式子代進 A，會看到中間那條路徑，先上再下和先下再上合併，所以係數是二。這就是下一題二項分配的樣子。
   added: true

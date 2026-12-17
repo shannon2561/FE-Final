@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = Path(os.environ.get("NARRATION_DIR", ROOT / "narration"))
-DST = ROOT / "web" / "assets" / "voice"
+DST = Path(os.environ.get("VOICE_DST", ROOT / "web" / "assets" / "voice"))
 idx_p = DST / "index.json"
 idx = json.loads(idx_p.read_text(encoding="utf-8")) if idx_p.exists() else {"chapters": []}
 for ch in sys.argv[1:] or [d.name for d in SRC.iterdir() if (d / "durations.json").exists()]:

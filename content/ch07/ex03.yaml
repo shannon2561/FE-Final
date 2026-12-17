@@ -27,8 +27,8 @@ steps:
     - 2
     to:
     - 1
-    why: substitution
-    label: Q̃ = R、β = σ [[substitution|代入]]：dw^Q = dwᴿ + σ dt
+    why: girsanov-theorem
+    label: 'Q̃ = R、β = σ：dw^Q = dwᴿ + σ dt'
     ask: 把 $\tilde Q=R$、$\beta_t=\sigma$ 代進去就是答案嗎？
     apply: 是。這是替換符號：新測度命名為 $R$，$\beta_t$ 取常數 $\sigma$。通式 $dw^Q=dw^{\tilde Q}+\beta_t\,dt$ 逐項變成 $dw^Q_t=dw^R_t+\sigma\,dt$，正是題目要說明的關係式。
     say: 把新測度叫做 R，β 取 σ，代進去就是答案。
@@ -37,22 +37,6 @@ steps:
   title: 這時候的密度長什麼樣子
   from: \fa{1}{\xi_t=e^{\int_0^t\beta_s\,dw^{Q}_s-\frac12\int_0^t\beta_s^2\,ds}},\quad \beta_s=\sigma
   to: \xi_t=e^{\fb{1}{\sigma\,w^{Q}_t}-\fb{2}{\frac12\sigma^2 t}}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    - 2
-    why: integral-of-constant
-    label: β = σ 是常數：∫σ dw = σwₜ，∫σ² dt = σ²t，[[integral-of-constant|常數積分]]
-    ask: $\beta$ 是常數，積分怎麼算出 $\sigma w^Q_t$ 和 $\frac12\sigma^2t$？
-    apply: |-
-      常數可以提出積分：
-
-      $$\int_0^t\sigma\,dw^Q_s=\sigma\int_0^tdw^Q_s=\sigma\,(w^Q_t-w^Q_0)=\sigma\,w^Q_t$$
-
-      （$w_0=0$），這是新式第 1 項。$\frac12\int_0^t\sigma^2ds=\frac12\sigma^2\cdot t$，是第 2 項。所以密度 $\xi_t=e^{\sigma w^Q_t-\frac12\sigma^2t}$。簡報沒有把 $\beta=\sigma$ 代進密度，所以這一步標 `added`。
-    say: σ 是常數，對 dw 積分是 σ 乘 w t，對 dt 積分是 σ 平方乘 t。
   narration: 貝它是常數西格瑪，積分就簡單了。對布朗運動積分，得到西格瑪乘 w。對時間積分，得到西格瑪平方乘 t。
   added: true
 - id: s3
@@ -89,61 +73,9 @@ steps:
   title: R 測度下的股價
   from: dS_t/S_t=r\,dt+\sigma\,\fa{1}{dw^{Q}_t},\quad \fa{1}{dw^{Q}_t=dw^{R}_t+\sigma\,dt}
   to: \dfrac{dS_t}{S_t}=\fb{1}{(r+\sigma^2)\,dt}+\fb{2}{\sigma\,dw^{R}_t}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    - 2
-    why: substitution
-    label: dw^Q 換成 dwᴿ + σ dt，[[substitution|代入]]展開
-    ask: 把 $dw^Q$ 換成 $dw^R+\sigma\,dt$ 之後，式子怎麼展開？
-    apply: |-
-      在 $\frac{dS}{S}=r\,dt+\sigma\,dw^Q$ 中，$dw^Q=dw^R+\sigma\,dt$ 代入，$\sigma$ 分配到括號內：
-
-      $$r\,dt+\sigma\left(dw^R+\sigma\,dt\right)=r\,dt+\sigma\,dw^R+\sigma^2\,dt$$
-
-      $\sigma\,dw^R$ 是新式第 2 項。
-    say: 把 dw Q 換成 dw R 加 σ dt，σ 乘進去多出 σ 平方 dt。
-  - from:
-    - 1
-    to:
-    - 1
-    why: combine-terms
-    label: r dt + σ² dt [[combine-terms|合併]]
-    ask: $dt$ 的係數怎麼合成 $r+\sigma^2$？
-    apply: 同是 $dt$ 的係數：$r\,dt$ 與 $\sigma^2\,dt$ 直接相加，$(r+\sigma^2)\,dt$，是新式第 1 項。$R$ 下漂移比 $Q$ 下多 $\sigma^2$，因為 $dw^Q$ 比 $dw^R$ 多了 $\sigma\,dt$ 的漂移，乘上波動 $\sigma$。
-    say: r dt 和 σ 平方 dt 合併，漂移是 r 加 σ 平方。
   narration: 把 Q 的布朗運動換成 R 的布朗運動加上西格瑪 dt。股價的漂移變成 r 加西格瑪平方，波動還是西格瑪。簡報 p.14 寫的就是這個結果。
 - id: s5
   title: 解出 R 下的股價
   from: S_t=S_0\,e^{\fa{1}{(r-\frac12\sigma^2)t}+\fa{2}{\sigma w^{Q}_t}},\quad w^{Q}_t=w^{R}_t+\sigma t
   to: S_t=S_0\,e^{\fb{1}{(r+\frac12\sigma^2)t}+\fb{2}{\sigma w^{R}_t}}
-  terms:
-  - from:
-    - 1
-    - 2
-    to:
-    - 1
-    - 2
-    why: substitution
-    label: w^Q = wᴿ + σt 代進指數，多出 σ²t
-    ask: 把 $w^Q_t=w^R_t+\sigma t$ 代進指數，會多出什麼？
-    apply: 指數是 $(r-\frac12\sigma^2)t+\sigma w^Q_t$。代入 $w^Q_t=w^R_t+\sigma t$：$\sigma w^Q_t=\sigma w^R_t+\sigma^2t$。$\sigma w^R_t$ 成為新式第 2 項，多出的 $\sigma^2t$ 與第 1 項的 $t$ 係數合併。
-    say: 把 w Q 換成 w R 加 σ t，指數裡多出 σ 平方 t。
-  - from:
-    - 1
-    - 2
-    to:
-    - 1
-    why: combine-terms
-    label: −½σ² + σ² = ½σ²，[[combine-terms|t 的係數合併]]
-    ask: $t$ 的係數怎麼從 $r-\frac12\sigma^2$ 變成 $r+\frac12\sigma^2$？
-    apply: |-
-      $t$ 的係數相加：
-
-      $$\left(r-\tfrac12\sigma^2\right)+\sigma^2=r+\tfrac12\sigma^2$$
-
-      所以指數是 $(r+\frac12\sigma^2)t+\sigma w^R_t$，與 s4 的漂移 $r+\sigma^2$ 對照：$r+\sigma^2-\frac12\sigma^2=r+\frac12\sigma^2$，一致。
-    say: 負二分之一 σ 平方加 σ 平方是正二分之一 σ 平方。
   narration: 指數裡把 w Q 換掉，會多出西格瑪平方 t。它跟原來的負二分之一西格瑪平方 t 合併，變成正二分之一西格瑪平方 t。

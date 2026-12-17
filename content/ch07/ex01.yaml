@@ -38,21 +38,6 @@ steps:
   title: 兩邊乘 β(t)
   from: \dfrac{H(t)}{\beta(t)}=\fa{1}{E^{Q}\!\left[\dfrac{H(T)}{\beta(T)}\,\Big|\,\mathcal F_t\right]}
   to: H(t)=\fb{1}{\beta(t)\,E^{Q}\!\left[\dfrac{H(T)}{\beta(T)}\,\Big|\,\mathcal F_t\right]}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: equation-both-sides
-    label: 兩邊[[equation-both-sides|同乘]] β(t)，左邊剩 H(t)
-    ask: 為什麼乘 $\beta(t)$ 就能把 $H(t)$ 單獨留在左邊？
-    apply: |-
-      左邊是 $\frac{H(t)}{\beta(t)}$，乘上 $\beta(t)$：
-
-      $$\frac{H(t)}{\beta(t)}\cdot\beta(t)=H(t)$$
-
-      分母的 $\beta(t)$ 約掉。右邊同乘（等式兩邊做同樣的運算），就是在期望前面多一個 $\beta(t)$，成為新式第 1 項。目的是看出 $H(t)$ 是未來報酬折現後的期望，而不是相對價格。
-    say: 兩邊同乘 β t，左邊就只剩 H t。
   narration: 我們要的是 H 在 t 時的價格，所以兩邊同乘貝它 t，左邊的分母就約掉了。
 - id: s3
   title: β(t) 已知，搬進期望值
@@ -84,20 +69,6 @@ steps:
     - 1
     to:
     - 1
-    why: exponent-rules
-    label: e^(∫₀ᵗ r) / e^(∫₀ᵀ r) = e^(−∫ₜᵀ r)，[[exponent-rules|指數相減]]
-    ask: $\frac{\beta(t)}{\beta(T)}$ 怎麼變成 $e^{-\int_t^Tr}$？
-    apply: |-
-      代入 $\beta$ 的定義，同底指數相除，指數相減：
-
-      $$\frac{e^{\int_0^tr}}{e^{\int_0^Tr}}=e^{\int_0^tr(u)du-\int_0^Tr(u)du}$$
-
-      積分區間可加 $\int_0^T=\int_0^t+\int_t^T$，所以指數是 $-\int_t^Tr(u)\,du$。這就是新式。
-    say: 兩個指數相除，指數相減，剩下 t 到 T 的積分，前面是負號。
-  - from:
-    - 1
-    to:
-    - 1
     why: discount-factor
     label: 把 T 的錢換算成 t 的錢：[[discount-factor|折現因子]]
     ask: 這個量為什麼叫折現因子？
@@ -114,8 +85,8 @@ steps:
     - 2
     to:
     - 1
-    why: substitution
-    label: H(T) 換成買權報酬，[[substitution|代入]]
+    why: call-option-payoff
+    label: 'H(T) 換成[[call-option-payoff|買權報酬]]'
     ask: $H(T)$ 換成 $\max(S_T-K,0)$ 是在哪裡替換？
     apply: 期望裡的 $H(T)$ 是還沒指定的到期報酬。題目的商品是歐式買權，到期報酬為 $\max(S_T-K,0)$，直接代入 $H(T)$ 的位置，前面的 $e^{-\int_t^Tr\,du}$ 保持不動，得新式第 1 項。
     say: 把一般的到期報酬 H T 換成買權的報酬。
@@ -134,15 +105,6 @@ steps:
   from: H(t)=E^{Q}\!\left[\fa{1}{e^{-\int_t^T r\,du}}\cdot\max(S_T-K,0)\,\Big|\,\mathcal F_t\right]
   to: H(t)=\fb{1}{e^{-r(T-t)}}\,E^{Q}\!\left[\max(S_T-K,0)\,\Big|\,\mathcal F_t\right]
   terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: integral-of-constant
-    label: r 是常數：∫ₜᵀ r du = r(T − t)，[[integral-of-constant|常數積分]]
-    ask: 利率固定時，$\int_t^Tr\,du$ 怎麼變成 $r(T-t)$？
-    apply: $r$ 是常數，不依賴 $u$：$\int_t^Tr\,du=r\int_t^Tdu=r(T-t)$。所以 $e^{-\int_t^Tr\,du}=e^{-r(T-t)}$，是確定的數字。簡報這裡先寫變動利率版本，常數利率版本在 p.20 才出現，所以這一步標 `added`。
-    say: 利率固定時，r 從 t 積到 T 就是 r 乘 T 減 t。
   - from:
     - 1
     to:

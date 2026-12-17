@@ -66,8 +66,8 @@ steps:
     - 1
     to:
     - 1
-    why: inequality-rearrange
-    label: '[[inequality-rearrange|S_T > K ⇔ Z > −d₂]]'
+    why: normal-cdf
+    label: '[[normal-cdf|S_T > K ⇔ Z > −d₂]]'
     ask: S_T>K 怎麼一步步變成 Z>−d_2？
     apply: |-
       $S_T>K$ 代入：

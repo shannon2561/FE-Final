@@ -92,14 +92,6 @@ steps:
     apply: |
       平均 0、變異數 $\sigma^2$ 的常態分配，四次方的期望值是 $3\sigma^4$。這裡 $\sigma^2 = \Delta t_i$，所以 $E[(\Delta B_i)^4] = 3\Delta t_i^2$。另外 $E[(\Delta B_i)^2] = \Delta t_i$，平方是 $\Delta t_i^2$。
     say: 常態分配四次方的期望值是變異數平方的三倍，所以是 3 Δt i 平方，再減掉 Δt i 平方。
-  - from: [1]
-    to: [3]
-    why: combine-terms
-    label: '3Δtᵢ² − Δtᵢ² = 2Δtᵢ²'
-    ask: 最後為什麼是 $2\Delta t_i^2$？
-    apply: |
-      $3\Delta t_i^2 - \Delta t_i^2 = 2\Delta t_i^2$。
-    say: 三倍減一倍，剩下 2 Δt i 平方。
 - id: s4
   title: 變異數趨近 0
   from: '\fa{1}{\delta_n = \max_i \Delta t_i \ge \Delta t_i}'
@@ -114,14 +106,6 @@ steps:
     apply: |
       $\Delta t_i^2 = \Delta t_i \cdot \Delta t_i$。每一段都不超過最長的一段，$\Delta t_i \le \delta_n$，所以把其中一個 $\Delta t_i$ 換成 $\delta_n$，只會變大：$\Delta t_i^2 \le \delta_n\,\Delta t_i$。
     say: Δt i 平方是 Δt i 乘 Δt i。每一段都不超過最長的 δ n，所以把其中一個換成 δ n，只會變大。
-  - from: [1]
-    to: [2]
-    why: sum-of-pieces
-    label: '2δₙ 提出來，ΣΔtᵢ = t'
-    ask: 為什麼等於 $2\delta_n t$？
-    apply: |
-      $2\delta_n$ 是共同的常數，提出來以後剩 $\sum \Delta t_i = t$。
-    say: 2 δ n 提出來，剩下每段長度加總，就是 t。
   - from: [1]
     to: [3]
     why: limit-of-sequence

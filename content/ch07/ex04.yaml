@@ -16,22 +16,6 @@ steps:
   terms:
   - from:
     - 1
-    - 2
-    to:
-    - 1
-    - 2
-    why: integral-of-constant
-    label: β 是常數，[[integral-of-constant|積分]]就是 βwₜ 和 ½β²t
-    ask: 為什麼 $\beta$ 是常數時積分這麼簡單？
-    apply: |-
-      常數可以提出積分：$\int_0^t\beta\,dw^P_s=\beta\,w^P_t$（$w_0=0$），$\frac12\int_0^t\beta^2ds=\frac12\beta^2t$。代入 $\beta=-\frac{\mu-r}{\sigma}$：
-
-      $$\beta\,w^P_t=-\frac{\mu-r}{\sigma}w^P_t,\qquad \frac12\beta^2t=\frac12\left(\frac{\mu-r}{\sigma}\right)^2t$$
-
-      前者是新式第 1 項，後者是第 2 項。
-    say: β 是常數，積分直接是 β 乘 w t，和二分之一 β 平方乘 t。
-  - from:
-    - 1
     to:
     - 1
     - 2
@@ -56,16 +40,6 @@ steps:
     ask: 為什麼 $w^P_t$ 可以寫成 $\sqrt t\,\varepsilon$？
     apply: 布朗運動的分布：$w^P_t\sim N(0,t)$（$P$ 下）。除以標準差 $\sqrt t$ 得標準常態：$\varepsilon=\frac{w^P_t}{\sqrt t}\sim N(0,1)$，反過來 $w^P_t=\sqrt t\,\varepsilon$。這樣密度只含一個隨機變數 $\varepsilon$，之後可以用常態密度計算。
     say: 布朗運動 w t 是平均零、變異數 t 的常態，可以寫成根號 t 乘 ε。
-  - from:
-    - 2
-    to:
-    - 1
-    - 2
-    why: substitution
-    label: 代入後：一項乘 ε，一項是常數
-    ask: 代進密度之後，兩項長什麼樣子？
-    apply: 第 1 項：$-\frac{\mu-r}{\sigma}\cdot\sqrt t\,\varepsilon=-\frac{(\mu-r)\sqrt t}{\sigma}\varepsilon$。第 2 項是時間項 $\frac12\left(\frac{\mu-r}{\sigma}\right)^2t=\frac{(\mu-r)^2}{2\sigma^2}t$，與 $w$ 無關，只是整理成同一種分式寫法，沒有其他變化。
-    say: 代進密度，第一項乘著 ε，第二項和 ε 無關。
   narration: 布朗運動在時間 t 的值，等於根號 t 乘上一個標準常態 艾普西隆。代進去，密度就只剩艾普西隆一個隨機變數。
 - id: s3
   title: 新測度的密度，配方
@@ -106,20 +80,6 @@ steps:
     - 1
     to:
     - 1
-    why: equation-both-sides
-    label: ε̃ = ε + a，兩邊乘 √t [[equation-both-sides|換回 w]]
-    ask: 怎麼從 $\tilde\varepsilon=\varepsilon+a$ 得到 $w^Q_t=w^P_t+\frac{\mu-r}{\sigma}t$？
-    apply: |-
-      $\tilde\varepsilon=\varepsilon+\frac{(\mu-r)\sqrt t}{\sigma}$。兩邊乘 $\sqrt t$：
-
-      $$\sqrt t\,\tilde\varepsilon=\sqrt t\,\varepsilon+\frac{(\mu-r)t}{\sigma}=w^P_t+\frac{\mu-r}{\sigma}t$$
-
-      把 $\sqrt t\,\tilde\varepsilon$ 定義為 $w^Q_t$，就是新式。
-    say: 令 ε 波浪等於 ε 加平移量，兩邊乘根號 t，就是 w Q 等於 w P 加 μ 減 r 除以 σ 乘 t。
-  - from:
-    - 1
-    to:
-    - 1
     why: normal-density
     label: 配方後的密度是 ε̃ 的[[normal-density|標準常態]]
     ask: 為什麼 $\tilde\varepsilon$ 在 $Q$ 下是標準常態？
@@ -130,21 +90,6 @@ steps:
   title: 寫成微分形式
   from: \fa{1}{w^{Q}_t=w^{P}_t+\dfrac{\mu-r}{\sigma}\,t}
   to: \fb{1}{dw^{P}_t=dw^{Q}_t-\dfrac{\mu-r}{\sigma}\,dt}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: derivative
-    label: 兩邊[[derivative|微分]]：t 的係數變成 dt
-    ask: 從 $w$ 的式子怎麼變成 $dw$ 的式子？
-    apply: |-
-      $w^Q_t=w^P_t+\frac{\mu-r}{\sigma}t$ 對時間取微小變化，$\frac{\mu-r}{\sigma}$ 是常數：
-
-      $$dw^Q_t=dw^P_t+\frac{\mu-r}{\sigma}\,dt$$
-
-      把 $dw^P_t$ 移到左邊、其餘移到右邊：$dw^P_t=dw^Q_t-\frac{\mu-r}{\sigma}\,dt$，就是新式。與 Girsanov 的 $dw^{\text{舊}}=dw^{\text{新}}+\beta\,dt$ 比，$\beta=-\frac{\mu-r}{\sigma}$，正是 s1 選的值。
-    say: 兩邊對時間微分，w 變成 dw，t 變成 dt。
   narration: 兩邊對 t 取微小變化，再把 w P 移到一邊，就是簡報最後一行。這跟 Girsanov 定理的公式一致：貝它是負的風險價格。
 - id: s6
   title: 驗證：股價在 Q 下的漂移是 r
@@ -156,8 +101,8 @@ steps:
     to:
     - 1
     - 2
-    why: substitution
-    label: dwᴾ 換成 dw^Q − (μ − r)/σ dt，[[substitution|代入]]
+    why: girsanov-theorem
+    label: 'dwᴾ 換成 dw^Q − (μ − r)/σ dt'
     ask: 代入 $dw^P$ 之後，式子怎麼展開？
     apply: |-
       $\frac{dS}{S}=\mu\,dt+\sigma\,dw^P$，把 $dw^P=dw^Q-\frac{\mu-r}{\sigma}dt$ 代入：
@@ -166,23 +111,5 @@ steps:
 
       $\sigma\,dw^Q$ 是新式第 2 項，其餘是 $dt$ 項。
     say: 把 dw P 換成 dw Q 減 μ 減 r 除以 σ dt，代進股價。
-  - from:
-    - 1
-    to:
-    - 1
-    why: cancel-common-factor
-    label: σ × (μ − r)/σ = μ − r，[[cancel-common-factor|約掉 σ]]
-    ask: $\sigma$ 是怎麼和分母的 $\sigma$ 約掉的？
-    apply: $\sigma\cdot\frac{\mu-r}{\sigma}=\frac{\sigma(\mu-r)}{\sigma}=\mu-r$，分子分母的 $\sigma$ 約掉（$\sigma>0$）。所以 $dt$ 項是 $\mu\,dt-(\mu-r)\,dt$。
-    say: σ 乘進去，和分母的 σ 約掉，剩 μ 減 r。
-  - from:
-    - 1
-    to:
-    - 1
-    why: combine-terms
-    label: μ − (μ − r) = r，[[combine-terms|μ 消失]]
-    ask: $\mu$ 為什麼會消失，剩下 $r\,dt$？
-    apply: $dt$ 的係數相加：$\mu-(\mu-r)=r$，$\mu$ 抵消，漂移是 $r\,dt$（新式第 1 項）。所以 $Q$ 下股價漂移是無風險利率，$\beta$ 的選法正是為此設計。簡報 p.12 有這段證明，但沒有跟習題 4 連起來，所以這一步標 `added`。
-    say: μ 減掉 μ 減 r，剩下 r，Q 下的漂移是 r。
   narration: 這個貝它的選法有它的道理。代回股價，西格瑪跟分母的西格瑪約掉，繆減掉繆減 r，剩下 r。所以在 Q 測度下，股價的平均成長率就是無風險利率。
   added: true

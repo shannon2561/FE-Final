@@ -20,7 +20,7 @@ steps:
     to:
     - 1
     why: discount-factor
-    label: fᵤ、f_d 代進 f，兩個 e^(−rΔt) [[exponent-rules|相乘]]
+    label: 'fᵤ、f_d 代進 f，兩個 e^(−rΔt) 相乘'
     ask: 三個一期公式合成兩期公式時，折現因子為什麼變成 $e^{-2r\Delta t}$？
     apply: |-
       三個式子各含一個 $e^{-r\Delta t}$。$f$ 的式子裡的 $f_u$、$f_d$ 又各自展開成含 $e^{-r\Delta t}$ 的式子，代入後外層一個、內層一個，相乘：
@@ -29,53 +29,6 @@ steps:
 
       兩個折現因子相同，可以提到括號外面，就是新式第 1 項。
     say: f u 和 f d 代進 f 以後，外面一個折現、裡面一個折現，相乘是 e 的負二 r Δ t。
-  - from:
-    - 1
-    - 2
-    to:
-    - 2
-    why: combine-terms
-    label: q × q fᵤᵤ：連上兩次，機率 q²
-    ask: $q^2f_{uu}$ 是怎麼冒出來的？
-    apply: |-
-      $f$ 的式子裡有 $qf_u$，把 $f_u=e^{-r\Delta t}\left[qf_{uu}+(1-q)f_{ud}\right]$ 代入，括號裡這一份是：
-
-      $$q\cdot\left[qf_{uu}+(1-q)f_{ud}\right]=q^2f_{uu}+q(1-q)f_{ud}$$
-
-      $q^2f_{uu}$ 是新式第 2 項。終點 $uu$ 只能從上升再上升到達，機率就是 $q\cdot q$。
-    say: 連續上升兩次才會到 u u，機率是 q 乘 q。
-  - from:
-    - 1
-    - 2
-    - 3
-    to:
-    - 3
-    why: combine-terms
-    label: f_(ud) 從 fᵤ、f_d 各來一次，[[combine-terms|合併]]成 2q(1 − q)
-    ask: $f_{ud}$ 的係數為什麼是 $2q(1-q)$？
-    apply: |-
-      $f_{ud}$ 有兩個來源：
-
-      $f_u$ 這條路徑：外層 $q$ 乘 $f_u$ 內的 $(1-q)f_{ud}$，得 $q(1-q)f_{ud}$。
-      $f_d$ 這條路徑：外層 $(1-q)$ 乘 $f_d$ 內的 $qf_{ud}$，得 $(1-q)q\,f_{ud}$。
-
-      兩項相同，加起來 $2q(1-q)f_{ud}$，是新式第 3 項。對應走到 $ud$ 的兩條路徑：先上後下和先下後上。
-    say: u d 有兩條路可以到，先上後下、先下後上，兩項一樣，係數是二。
-  - from:
-    - 1
-    - 3
-    to:
-    - 4
-    why: combine-terms
-    label: (1 − q) × (1 − q) f_(dd)：連下兩次
-    ask: $(1-q)^2f_{dd}$ 是怎麼來的？
-    apply: |-
-      $f$ 的式子裡有 $(1-q)f_d$，把 $f_d=e^{-r\Delta t}\left[qf_{ud}+(1-q)f_{dd}\right]$ 代入，取含 $f_{dd}$ 的那份：
-
-      $$(1-q)\cdot(1-q)f_{dd}=(1-q)^2f_{dd}$$
-
-      $dd$ 只能連下兩次到達，機率 $(1-q)^2$。是新式第 4 項。
-    say: 連續下降兩次才會到 d d，機率是一減 q 的平方。
   narration: 兩期的時候，把 f u 和 f d 代進 f，折現因子乘兩次，變成 e 的負二 r Δ t。三個終點的係數是 q 平方、二 q 乘一減 q、一減 q 的平方。中間的二，是先上再下、先下再上兩條路徑加起來。
 - id: s2
   title: N 期，終點有 N+1 個
@@ -188,53 +141,11 @@ steps:
 
       這是新式的 max 項。
     say: 買權的報酬是終點股價減履約價，負的當成零。
-  - from:
-    - 1
-    to:
-    - 1
-    why: substitution
-    label: 把 fⱼ [[substitution|代進去]]，式子只剩已知數
-    ask: 把 $f_j$ 代進去以後怎麼就是答案了？
-    apply: s3 的 $C_0=e^{-rT}\sum_{j=0}^N\binom Nj q^{j}(1-q)^{N-j}f_j$ 裡只有 $f_j$ 沒有具體化。把它換成上一項的 $\max(\cdot)$，式子就只含已知量 $S_0,u,d,K,r,T,q$，直接就是題目要的買權價格。
-    say: 把這個報酬代進上一步的式子，就是 N 期買權的價格。
   narration: 買權到期的報酬是股價減履約價，不夠就是零。把它代進去，就是這題的答案。
 - id: s5
   title: 只有價內的終點有貢獻
   from: \fa{1}{S_0u^{j}d^{N-j}>K}
   to: \fb{1}{j\ge a},\quad a=\left\lceil \dfrac{\ln\!\left(K/(S_0d^{N})\right)}{\ln(u/d)}\right\rceil
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: inequality-rearrange
-    label: 兩邊除以 S₀ dᴺ，把 j [[inequality-rearrange|移到一邊]]
-    ask: 怎麼從 $S_0u^jd^{N-j}>K$ 變成 $\left(\frac ud\right)^j>\frac{K}{S_0d^N}$？
-    apply: |-
-      兩邊除以 $S_0d^{N}$（正數，不等號不變）：
-
-      $$\frac{S_0u^{j}d^{N-j}}{S_0d^{N}}=u^{j}d^{N-j-N}=u^{j}d^{-j}=\left(\frac ud\right)^{j}$$
-
-      所以條件是 $\left(\frac ud\right)^{j}>\dfrac{K}{S_0d^{N}}$。目的是把 $j$ 隔離在一邊。
-    say: 兩邊同除 S 零乘 d 的 N 次方，左邊變成 u 除 d 的 j 次方。
-  - from:
-    - 1
-    to:
-    - 1
-    why: log-and-exp
-    label: '[[log-and-exp|取對數]]，再除以 ln(u/d) > 0，不等號不變'
-    ask: 取對數以後怎麼得到 $j\ge a$？天花板函數是怎麼來的？
-    apply: |-
-      兩邊取對數（對數遞增，不等號方向不變）：
-
-      $$j\ln\frac ud>\ln\frac{K}{S_0d^{N}}$$
-
-      $u>d$，$\ln(u/d)>0$，兩邊除過去不等號方向不變：
-
-      $$j>\frac{\ln\!\left(K/(S_0d^{N})\right)}{\ln(u/d)}$$
-
-      $j$ 是整數，所以最小的 $j$ 是這個數的上取整 $a$。若右邊剛好是整數，$j=a$ 的報酬是 0，多算進去不影響結果。
-    say: 取對數，再除以 u 除 d 的對數，這個數是正的，不等號方向不變。
   narration: 報酬不是零的條件是股價高過履約價。兩邊取對數整理，就是上升次數 j 要大過某個門檻 a。a 以下的項報酬是零，可以直接丟掉，求和從 a 開始。
   added: true
 - id: s6
@@ -246,8 +157,8 @@ steps:
     - 1
     to:
     - 1
-    why: exponent-rules
-    label: e⁻ʳᵀ 拆成 N 個 e^(−rΔt)，[[exponent-rules|分給]]上升和下降
+    why: discount-factor
+    label: 'e⁻ʳᵀ 拆成 N 個 e^(−rΔt)，分給上升和下降'
     ask: $e^{-rT}$ 為什麼可以拆成 $N$ 份分給上升和下降的因子？
     apply: |-
       $e^{-rT}=\left(e^{-r\Delta t}\right)^{N}=\left(e^{-r\Delta t}\right)^{j}\left(e^{-r\Delta t}\right)^{N-j}$，因為 $N\Delta t=T$。
@@ -285,8 +196,8 @@ steps:
     - 1
     to:
     - 1
-    why: sum-of-pieces
-    label: 股價項用 q′：[[sum-of-pieces|拆開加總]]
+    why: binomial-distribution
+    label: '股價項用 q′'
     ask: 含股價的那項為什麼變成 $S_0\sum\binom Nj(q')^j(1-q')^{N-j}$？
     apply: |-
       把 $\left(S_0u^jd^{N-j}-K\right)$ 拆成兩項，先看含股價的那項。由 s6，
@@ -299,8 +210,8 @@ steps:
     - 1
     to:
     - 2
-    why: sum-of-pieces
-    label: K 項保留 q，K e⁻ʳᵀ 和 j 無關，提到外面
+    why: binomial-distribution
+    label: 'K 項保留 q'
     ask: 含 $-K$ 的那項為什麼是 $Ke^{-rT}\sum\binom Nj q^j(1-q)^{N-j}$？
     apply: |-
       $-K$ 那一項保持原來的機率 $q$，不需要改寫：

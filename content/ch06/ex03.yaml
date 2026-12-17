@@ -28,22 +28,6 @@ steps:
   title: 套用逆轉換，指數合併
   from: \fa{1}{f(x)=\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}}e^{-i\lambda x}F(\lambda)\,d\lambda}
   to: f(x)=\frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}e^{\fb{1}{-i\lambda(x-\mu)}\fb{2}{-\frac12\sigma^2\lambda^2}}\,d\lambda
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    - 2
-    why: exponent-rules
-    label: e^(−iλx) × e^(iμλ)：指數[[exponent-rules|相加]]成 −iλ(x − μ)
-    ask: 逆轉換的 $e^{-i\lambda x}$ 和 $F$ 裡的 $e^{i\mu\lambda}$ 是怎麼合併成 $-i\lambda(x-\mu)$ 的？
-    apply: |-
-      逆轉換 $f(x)=\int\frac{1}{\sqrt{2\pi}}e^{-i\lambda x}F(\lambda)\,d\lambda$ 代入 $F=e^{i\mu\lambda-\frac12\sigma^2\lambda^2}$，被積函數是三個指數相乘：
-
-      $$e^{-i\lambda x}\cdot e^{i\mu\lambda}\cdot e^{-\frac12\sigma^2\lambda^2}=e^{-i\lambda x+i\mu\lambda-\frac12\sigma^2\lambda^2}$$
-
-      同底相乘指數相加。前兩項提出 $-i\lambda$：$-i\lambda x+i\mu\lambda=-i\lambda(x-\mu)$，成為新式第 1 項；$-\frac12\sigma^2\lambda^2$ 原樣搬下來，成為第 2 項。
-    say: 逆轉換的 e 的負 i λ x，乘上 e 的 i μ λ，指數相加是負 i λ 乘 x 減 μ。
   narration: 把特徵函數代進逆轉換。e 的負 i 蘭姆達 x 次方，乘上 e 的 i μ 蘭姆達次方，指數相加，變成負 i 蘭姆達乘 x 減 μ。另一項是負二分之一 σ 平方蘭姆達平方。
 - id: s3
   title: 對蘭姆達配方
@@ -95,21 +79,6 @@ steps:
   from: f(x)=\fa{1}{\frac{1}{\sqrt{2\pi}}}\cdot\fa{2}{\frac{\sqrt{2\pi}}{\sigma}}\cdot\fa{3}{e^{-\frac{(x-\mu)^2}{2\sigma^2}}}
   to: f(x)=\fb{1}{\frac{1}{\sigma}\,e^{-\frac{(x-\mu)^2}{2\sigma^2}}}
   terms:
-  - from:
-    - 1
-    - 2
-    to:
-    - 1
-    why: cancel-common-factor
-    label: 1/√(2π) × √(2π)/σ = 1/σ，[[cancel-common-factor|約分]]
-    ask: $\sqrt{2\pi}$ 是怎麼約掉的？
-    apply: |-
-      逆轉換最前面有 $\frac{1}{\sqrt{2\pi}}$，上一步高斯積分的結果是 $\frac{\sqrt{2\pi}}{\sigma}$，兩者相乘：
-
-      $$\frac{1}{\sqrt{2\pi}}\cdot\frac{\sqrt{2\pi}}{\sigma}=\frac1\sigma$$
-
-      分子分母同一個 $\sqrt{2\pi}$ 約掉，剩 $\frac1\sigma$。
-    say: 根號二 π 分之一乘根號二 π 除以 σ，根號二 π 約掉，剩 σ 分之一。
   - from:
     - 3
     to:

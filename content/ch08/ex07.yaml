@@ -94,35 +94,6 @@ steps:
   title: ρ：數據選擇權那一塊
   from: \fa{1}{D_i=e^{-r\tau}N(d_{2,K_i})}
   to: \dfrac{\partial D_i}{\partial r}=\fb{1}{-\tau D_i}+\fb{2}{e^{-r\tau}n(d_{2,K_i})\dfrac{\sqrt\tau}{\sigma}}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: exp-derivative
-    label: '[[exp-derivative|e^(−rτ) → −τ]]'
-    ask: D_i 對 r 微分，−τD_i 是怎麼出現的？
-    apply: |-
-      $D_i=e^{-r\tau}N(d_{2,K_i})$ 的乘積法則，微分 $e^{-r\tau}$ 的那一項：
-
-      $$\frac{\partial e^{-r\tau}}{\partial r}N(d_{2,K_i})=-\tau e^{-r\tau}N(d_{2,K_i})=-\tau D_i.$$
-
-      指數 $-r\tau$ 對 $r$ 的導數是 $-\tau$，乘回 $D_i$。這是新式第 1 項。
-    say: e 的負 r τ 對 r 微分，多一個負 τ。
-  - from:
-    - 1
-    to:
-    - 2
-    why: chain-rule
-    label: '[[chain-rule|n(d₂)·√τ/σ]]'
-    ask: 第二項 e^{−rτ}n(d_{2,K_i})√τ/σ 是怎麼來的？
-    apply: |-
-      乘積法則的另一項，$e^{-r\tau}$ 不動，微分 $N(d_{2,K_i})$。連鎖律用 $N'=n$：
-
-      $$e^{-r\tau}n(d_{2,K_i})\frac{\partial d_{2,K_i}}{\partial r}.$$
-
-      $d_{2,K_i}$ 的分子含 $r\tau$，除以 $\sigma\sqrt\tau$，所以 $\dfrac{\partial d_{2,K_i}}{\partial r}=\dfrac{\tau}{\sigma\sqrt\tau}=\dfrac{\sqrt\tau}{\sigma}$。這是新式第 2 項。
-    say: N d 二對 r 微分，是 n d 二乘根號 τ 除以 σ。
   narration: 數據選擇權的核心是 D，e 的負 r 剩餘期限乘 N d 2。對 r 微分，e 的指數那一塊多出負的剩餘期限乘 D。N d 2 對 r 微分，得到 n d 2 乘根號剩餘期限除以西格瑪。
 - id: s4
   title: ρ：買權那一塊，用習題 1 的結果
@@ -146,116 +117,23 @@ steps:
   title: 合起來，得到 ρ
   from: \fa{1}{\rho=y\left(\dfrac{\partial D_1}{\partial r}-\dfrac{\partial D_2}{\partial r}\right)+\alpha\rho_c(K_2)}
   to: \fb{1}{\begin{aligned}\rho=&\,ye^{-r\tau}\Big\{-\tau\left[N(d_{2,K_1})-N(d_{2,K_2})\right] \\ &+\dfrac{\sqrt\tau}{\sigma}\left[n(d_{2,K_1})-n(d_{2,K_2})\right]\Big\} \\ &+\alpha K_2\tau e^{-r\tau}N(d_{2,K_2})\end{aligned}}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: combine-terms
-    label: '[[combine-terms|e^(−rτ) 提出來]]'
-    ask: 為什麼要把 e^{−rτ} 提出來，再把 N 差和 n 差分開？
-    apply: |-
-      $y(\partial_rD_1-\partial_rD_2)$，代入 s3 的 $\partial_rD_i=-\tau D_i+e^{-r\tau}n(d_{2,K_i})\dfrac{\sqrt\tau}{\sigma}$。每一項都含 $e^{-r\tau}$：
-
-      $$\partial_rD_i=e^{-r\tau}\Big[-\tau N(d_{2,K_i})+\frac{\sqrt\tau}{\sigma}n(d_{2,K_i})\Big].$$
-
-      $i=1$ 減 $i=2$，提出 $ye^{-r\tau}$，再把 $N$ 的差與 $n$ 的差各自放在一起。這裡沒有恆等式可用，因為兩個履約價各自的 $n$ 不抵消。再加上 $\alpha\rho_c(K_2)$，就是答案。
-    say: 把 y e 的負 r τ 提出來，N 差和 n 差分開。
   narration: 數據選擇權那塊乘 y，履約價 K 1 的減 K 2 的。買權那塊乘 α。兩塊加起來，就是答案。
 - id: s6
   title: d₂ 對 t 微分
   from: \fa{1}{d_{2,K_i}=\dfrac{\ln(S_t/K_i)}{\sigma\sqrt\tau}+\dfrac{\left(r-\frac12\sigma^2\right)\sqrt\tau}{\sigma}}
   to: \fb{1}{m_i=\dfrac{\partial d_{2,K_i}}{\partial t}=\dfrac{\ln(S_t/K_i)-\left(r-\frac12\sigma^2\right)\tau}{2\sigma\tau^{3/2}}}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: power-rule
-    label: '[[power-rule|τ^(−1/2) 微分]]'
-    ask: m_i 是怎麼算出來的？
-    apply: |-
-      $d_{2,K_i}$ 寫成 $\tau$ 的冪（把 $\ln(S_t/K_i)$ 當常數）：
-
-      $$d_{2,K_i}=\frac{\ln(S_t/K_i)}{\sigma}\tau^{-1/2}+\frac{r-\frac12\sigma^2}{\sigma}\tau^{1/2}$$
-
-      冪次法則，對 $\tau$ 微分：
-
-      $$\frac{\partial d_{2,K_i}}{\partial\tau}=-\frac{\ln(S_t/K_i)}{2\sigma}\tau^{-3/2}+\frac{r-\frac12\sigma^2}{2\sigma}\tau^{-1/2}.$$
-
-      $\tau=T-t$，$\dfrac{\partial\tau}{\partial t}=-1$，所以對 $t$ 的微分是上式取負號。通分到分母 $2\sigma\tau^{3/2}$：
-
-      $$m_i=\frac{\ln(S_t/K_i)-\big(r-\frac12\sigma^2\big)\tau}{2\sigma\tau^{3/2}}.$$
-    say: d 二裡有 τ 的負二分之一次方，用次方規則微分。
-  - from:
-    - 1
-    to:
-    - 1
-    why: chain-rule
-    label: '[[chain-rule|∂τ/∂t = −1]]'
-    ask: 為什麼對 t 的微分要乘 −1？
-    apply: |-
-      $d_{2,K_i}$ 是 $\tau=T-t$ 的函數。$t$ 增加 1，$\tau$ 減少 1，所以
-
-      $$\frac{\partial d}{\partial t}=\frac{\partial d}{\partial\tau}\cdot\frac{\partial\tau}{\partial t}=-\frac{\partial d}{\partial\tau}.$$
-
-      這是連鎖律。上一個 term 算的是 $\dfrac{\partial d}{\partial\tau}$，這裡乘 $-1$ 轉成對 $t$ 的偏微分，得 $m_i$。
-    say: τ 是 T 減 t，對 t 微分要乘負一。
   narration: 對 t 微分等於對剩餘期限微分再變號，用冪次法則微分兩項，再通分，就是 m i。
   added: true
 - id: s7
   title: θ：數據選擇權那一塊
   from: \fa{1}{D_i=e^{-r\tau}N(d_{2,K_i})}
   to: \dfrac{\partial D_i}{\partial t}=\fb{1}{rD_i}+\fb{2}{e^{-r\tau}n(d_{2,K_i})\,m_i}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: exp-derivative
-    label: '[[exp-derivative|e^(−rτ) → +r]]'
-    ask: D_i 對 t 微分，rD_i 這一項哪來的？
-    apply: |-
-      乘積法則，微分 $e^{-r\tau}$：$\dfrac{\partial\tau}{\partial t}=-1$，所以
-
-      $$\frac{\partial e^{-r\tau}}{\partial t}=e^{-r\tau}\cdot(-r)(-1)=re^{-r\tau}.$$
-
-      乘 $N(d_{2,K_i})$ 得 $rD_i$。$t$ 增加使 $\tau$ 縮短，折現因子變大，符號為正。
-    say: e 的負 r τ 對 t 微分是正的 r。
-  - from:
-    - 1
-    to:
-    - 2
-    why: chain-rule
-    label: '[[chain-rule|n(d₂)·mᵢ]]'
-    ask: 第二項為什麼是 e^{−rτ}n(d_{2,K_i})m_i？
-    apply: |-
-      乘積法則的另一項，$e^{-r\tau}$ 不動，微分 $N(d_{2,K_i})$：
-
-      $$e^{-r\tau}n(d_{2,K_i})\frac{\partial d_{2,K_i}}{\partial t}=e^{-r\tau}n(d_{2,K_i})\,m_i.$$
-
-      $\dfrac{\partial d_{2,K_i}}{\partial t}=m_i$ 由 s6 得到。
-    say: N d 二對 t 微分，是 n d 二乘 m i。
   narration: 對 t 微分，t 增加剩餘期限變短，e 的指數項微分是正的 r 乘 D。N d 2 的微分是 n d 2 乘 m i。
 - id: s8
   title: θ：合起來，買權那一塊用習題 1 的結果
   from: \begin{aligned} &\fa{1}{\theta=y\left(\dfrac{\partial D_1}{\partial t}-\dfrac{\partial D_2}{\partial t}\right)}+\fa{2}{\alpha\,\theta_c(K_2)} \\ &\theta_c(K_2)=-\dfrac{\sigma S_t}{2\sqrt\tau}n(d_{1,K_2})-rK_2e^{-r\tau}N(d_{2,K_2}) \end{aligned}
   to: \begin{aligned} \theta=&\fb{1}{ye^{-r\tau}\left\{r\left[N(d_{2,K_1})-N(d_{2,K_2})\right]+n(d_{2,K_1})m_1-n(d_{2,K_2})m_2\right\}} \\ &+\fb{2}{\alpha\left[-\dfrac{\sigma S_t}{2\sqrt\tau}n(d_{1,K_2})-rK_2e^{-r\tau}N(d_{2,K_2})\right]} \end{aligned}
   terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: combine-terms
-    label: '[[combine-terms|y e^(−rτ) 提出來]]'
-    ask: θ 的數據選擇權那一塊，為什麼可以把 e^{−rτ} 提出來？
-    apply: |-
-      $y(\partial_tD_1-\partial_tD_2)$，代入 s7 的 $\partial_tD_i=rD_i+e^{-r\tau}n(d_{2,K_i})m_i$。兩項都含 $e^{-r\tau}$，因為 $D_i=e^{-r\tau}N(d_{2,K_i})$：
-
-      $$\partial_tD_i=e^{-r\tau}\big[rN(d_{2,K_i})+n(d_{2,K_i})m_i\big].$$
-
-      $i=1$ 減 $i=2$，提出 $ye^{-r\tau}$，得 $ye^{-r\tau}\{r[N(d_{2,K_1})-N(d_{2,K_2})]+n(d_{2,K_1})m_1-n(d_{2,K_2})m_2\}$。$m_i$ 隨履約價變，不能提出。
-    say: 數據買權那塊每一項都有 y e 的負 r τ，可以提出來。
   - from:
     - 2
     to:

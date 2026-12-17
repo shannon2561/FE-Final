@@ -17,39 +17,7 @@ steps:
   from: '\fa{1}{f_t = S_t X_t}'
   to: '\begin{aligned} &\fb{1}{\frac{\partial f_t}{\partial t} = 0},\qquad \fb{2}{\frac{\partial f_t}{\partial S_t} = X_t,\quad \frac{\partial f_t}{\partial X_t} = S_t} \\ &\fb{3}{\frac{\partial^2 f_t}{\partial S_t^2} = 0,\quad \frac{\partial^2 f_t}{\partial X_t^2} = 0},\qquad \fb{4}{\frac{\partial^2 f_t}{\partial S_t\,\partial X_t} = 1} \end{aligned}'
   narration: 先算 f 等於 S 乘 X 的六個偏微分。
-  terms:
-  - from: [1]
-    to: [1]
-    why: partial-in-t
-    label: 'S·X 裡沒有 t ⇒ [[partial-in-t|∂f/∂t = 0]]'
-    ask: 對 $t$ 的偏微分為什麼是 0？
-    apply: |
-      $f = S X$ 的式子裡沒有 $t$。
-    say: S 乘 X 裡面沒有 t，對 t 微分是 0。
-  - from: [1]
-    to: [2]
-    why: partial-in-t
-    label: '對 S 微分時 [[partial-in-t|X 當常數]]，反過來也一樣'
-    ask: 對 $S$ 微分為什麼是 $X$？
-    apply: |
-      對 $S$ 偏微分時，$X$ 當常數，$\frac{\partial}{\partial S}(S X) = X$。對 $X$ 偏微分時同理，結果是 $S$。
-    say: 對 S 微分時 X 當常數，結果是 X；對 X 微分時 S 當常數，結果是 S。
-  - from: [1]
-    to: [3]
-    why: constant-derivative-zero
-    label: 'X 裡沒有 S ⇒ [[constant-derivative-zero|再微分是 0]]'
-    ask: 兩個二次偏微分為什麼是 0？
-    apply: |
-      $\frac{\partial f}{\partial S} = X$，裡面沒有 $S$，再對 $S$ 微分是 0。$\frac{\partial f}{\partial X} = S$ 也一樣。
-    say: 對 S 微分的結果 X 裡面沒有 S，再微分一次是 0。對 X 也一樣。
-  - from: [1]
-    to: [4]
-    why: partial-in-t
-    label: '先對 S 得 X，再對 X 得 1：[[partial-in-t|交叉偏微分]]'
-    ask: 交叉偏微分為什麼是 1？
-    apply: |
-      先對 $S$ 微分得 $X$，再對 $X$ 微分得 1。
-    say: 先對 S 微分得到 X，再對 X 微分，得到 1。
+  see: [partial-in-t]
 - id: s2
   title: 代入二維 Itô 定理
   from: '\begin{aligned} df_t = \Big(&\fa{1}{0 + X_t\,\mu_S S_t + S_t\,\mu_X X_t} \fa{2}{\cancel{+ \tfrac12\cdot 0\cdot\sigma_S^2 S_t^2 + \tfrac12\cdot 0\cdot\sigma_X^2 X_t^2}} \\ &\fa{3}{+ \rho\cdot 1\cdot\sigma_S S_t\,\sigma_X X_t}\Big)dt \\ &+ \fa{4}{X_t\,\sigma_S S_t\,dz_{S,t} + S_t\,\sigma_X X_t\,dz_{X,t}} \end{aligned}'
@@ -64,14 +32,6 @@ steps:
     apply: |
       對 $t$ 的偏微分是 0。$\mu_S S_t$ 乘上 $\frac{\partial f}{\partial S} = X_t$，$\mu_X X_t$ 乘上 $\frac{\partial f}{\partial X} = S_t$。
     say: 對 t 的偏微分是 0。μ S 乘 S 乘上 X，加上 μ X 乘 X 乘上 S。
-  - from: [2]
-    to: []
-    why: constant-derivative-zero
-    label: '二次偏微分是 0，[[constant-derivative-zero|整項劃掉]]'
-    ask: 二次偏微分那兩項為什麼劃掉？
-    apply: |
-      兩項都乘上二次偏微分 0，整項是 0。
-    say: 兩個二次偏微分都是 0，這兩項劃掉。
   - from: [3]
     to: [2]
     why: ito-lemma-2d
@@ -93,14 +53,3 @@ steps:
   from: '\begin{aligned} df_t = {}& \big(\fa{1}{X_t\mu_S S_t + S_t\mu_X X_t + \rho\,\sigma_S S_t\,\sigma_X X_t}\big)dt \\ &+ \fa{2}{X_t\sigma_S S_t\,dz_{S,t} + S_t\sigma_X X_t\,dz_{X,t}} \end{aligned}'
   to: '\begin{aligned} df_t = {}& \fb{1}{(\mu_S + \mu_X + \rho\,\sigma_S\sigma_X)\,f_t}\,dt \\ &+ \fb{2}{\sigma_S f_t\,dz_{S,t} + \sigma_X f_t\,dz_{X,t}} \end{aligned}'
   narration: 每一項都有 S 乘 X，也就是 f。
-  terms:
-  - from: [1]
-    to: [1]
-    why: combine-terms
-    label: '每一項都有 S·X，[[combine-terms|提出來就是 f]]'
-    ask: $dt$ 前面怎麼整理？
-    apply: |
-      三項都有 $S_t X_t$，提出來：
-
-      $$S_t X_t(\mu_S + \mu_X + \rho\,\sigma_S\sigma_X) = (\mu_S + \mu_X + \rho\,\sigma_S\sigma_X)\,f_t$$
-    say: dt 前面三項都有 S 乘 X，提出來就是 f，括號裡剩 μ S 加 μ X 加 ρ σ S σ X。

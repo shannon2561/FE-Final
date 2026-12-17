@@ -27,16 +27,6 @@ steps:
   title: 假設 n = k 成立，把 f^(k) 當成新的函數
   from: \fa{1}{\mathcal F\left[f^{(k)}\right]=(-i\lambda)^kF},\quad \fa{2}{g=f^{(k)}}
   to: \fb{1}{\mathcal F\left[f^{(k+1)}\right]=\mathcal F\left[g^{\prime}\right]}
-  terms:
-  - from:
-    - 2
-    to:
-    - 1
-    why: substitution
-    label: 令 g = f⁽ᵏ⁾，f⁽ᵏ⁺¹⁾ = g′
-    ask: 為什麼可以把 $f^{(k)}$ 當成一個新的函數 $g$？$k+1$ 階導數怎麼變成 $g'$？
-    apply: 導數的定義就是逐次微分：$f^{(k+1)}=\frac{d}{dx}\left(f^{(k)}\right)$。令 $g=f^{(k)}$，$g$ 只是一個函數（假設 $f$ 夠平滑、各階導數在兩端衰減，習題 1 要的條件對 $g$ 也成立），則 $f^{(k+1)}=g'$，所以 $\mathcal F[f^{(k+1)}]=\mathcal F[g']$。這樣做的好處是 $g'$ 恰好是習題 1 處理過的「一階導數」形式。
-    say: 把 k 階導數叫做 g，k 加一階導數就是 g 再微分一次。
   narration: 假設 k 階的時候成立。k 加一階導數，是 k 階導數再微分一次，把 k 階導數叫做 g，那 k 加一階導數就是 g 的一次微分。
 - id: s3
   title: 對 g 用習題 1
@@ -56,20 +46,11 @@ steps:
     - 1
     to:
     - 2
-    why: substitution
-    label: F[g] = F[f⁽ᵏ⁾] = (−iλ)ᵏ F，[[substitution|歸納假設]]
+    why: fourier-transform
+    label: 'F[g] = F[f⁽ᵏ⁾] = (−iλ)ᵏ F，用歸納假設'
     ask: $\mathcal F[g]$ 為什麼能換成 $(-i\lambda)^kF$？
     apply: $g=f^{(k)}$，所以 $\mathcal F[g]=\mathcal F[f^{(k)}]$。歸納假設（$n=k$ 成立）正是 $\mathcal F[f^{(k)}]=(-i\lambda)^kF$，直接代入上式的 $\mathcal F[g]$，得 $-i\lambda\cdot(-i\lambda)^kF$，第二個因子 $(-i\lambda)^kF$ 就是新式的第 2 項。
     say: g 的轉換就是 k 階導數的轉換，由歸納假設等於負 i λ 的 k 次方乘 F。
-  - from:
-    - 1
-    to:
-    - 3
-    why: exponent-rules
-    label: (−iλ)¹(−iλ)ᵏ = (−iλ)ᵏ⁺¹，[[exponent-rules|指數相加]]
-    ask: 兩個因子相乘為什麼是 $k+1$ 次方？這樣就證完了嗎？
-    apply: $(-i\lambda)$ 是 $(-i\lambda)^1$，同底的冪相乘，指數相加：$(-i\lambda)^1(-i\lambda)^k=(-i\lambda)^{k+1}$。這就是 $n=k+1$ 的公式。歸納法的完整論證是：$n=1$ 成立；若 $n=k$ 成立則 $n=k+1$ 成立；所以每個正整數 $n$ 都成立。
-    say: 同底數相乘指數相加，得到 k 加一次方，對每個 n 都成立。
   narration: g 的一次微分，轉換是負 i 蘭姆達乘 g 的轉換。g 的轉換，就是剛剛假設的負 i 蘭姆達的 k 次方乘 F。兩個相乘，指數加一，得到 k 加一次方。所以對每一個 n 都成立。
 - id: s4
   title: 用在熱傳導：n = 2

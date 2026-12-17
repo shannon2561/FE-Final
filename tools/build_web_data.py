@@ -36,8 +36,7 @@ def main():
 
         def note(step_owner_title, kind, owner_id, steps):
             for s in steps:
-                for t in s.get("terms", []):
-                    why = t["why"]
+                for why in [t["why"] for t in s.get("terms", [])] + list(s.get("see") or []):   # see：這一步只放連結、不放箭頭的概念
                     ref = {"kind": kind, "id": owner_id, "title": step_owner_title, "step": s["id"]}
                     if ref not in concepts[why]["backlinks"]:
                         concepts[why]["backlinks"].append(ref)

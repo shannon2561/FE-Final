@@ -40,24 +40,6 @@ steps:
     - 1
     to:
     - 1
-    why: log-and-exp
-    label: '[[log-and-exp|取對數]]：J ln u + (N − J) ln d'
-    ask: 取對數怎麼得到 $\sigma\sqrt{\Delta t}\,(2J-N)$？
-    apply: |-
-      $S_T=S_0u^{J}d^{N-J}$，取對數：
-
-      $$\ln\frac{S_T}{S_0}=J\ln u+(N-J)\ln d$$
-
-      代入 $\ln u=\sigma\sqrt{\Delta t}$、$\ln d=-\sigma\sqrt{\Delta t}$：
-
-      $$\sigma\sqrt{\Delta t}\left[J-(N-J)\right]=\sigma\sqrt{\Delta t}\,(2J-N)$$
-
-      取對數把連乘變成連加，後面才能用平均和變異數的性質。
-    say: 取對數以後，乘法變加法，上升 J 次、下降 N 減 J 次。
-  - from:
-    - 1
-    to:
-    - 1
     why: binomial-distribution
     label: J = 上升次數，每期獨立 → [[binomial-distribution|Bin(N, q)]]
     ask: 為什麼 $J$ 服從二項分配？
@@ -74,20 +56,6 @@ steps:
   from: \fa{1}{q=\dfrac{e^{r\Delta t}-d}{u-d}}
   to: 2q-1=\fb{1}{\dfrac{2e^{r\Delta t}-u-d}{u-d}}\approx\fb{2}{\dfrac{\left(r-\frac12\sigma^2\right)\sqrt{\Delta t}}{\sigma}}
   terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: combine-terms
-    label: 1 寫成 (u − d)/(u − d) 再[[combine-terms|通分]]
-    ask: $2q-1$ 怎麼通分成 $\dfrac{2e^{r\Delta t}-u-d}{u-d}$？
-    apply: |-
-      代入 $q=\dfrac{e^{r\Delta t}-d}{u-d}$，$1=\dfrac{u-d}{u-d}$：
-
-      $$2q-1=\frac{2(e^{r\Delta t}-d)-(u-d)}{u-d}=\frac{2e^{r\Delta t}-2d-u+d}{u-d}=\frac{2e^{r\Delta t}-u-d}{u-d}$$
-
-      $-2d+d=-d$，所以分子是 $2e^{r\Delta t}-u-d$。
-    say: 一寫成 u 減 d 分之 u 減 d，通分以後分子是二倍 e 的 r Δ t 減 u 減 d。
   - from:
     - 1
     to:
@@ -112,21 +80,6 @@ steps:
   from: \fa{1}{E\!\left[\ln\tfrac{S_T}{S_0}\right]=N\,\sigma\sqrt{\Delta t}\,(2q-1)},\quad \fa{2}{N\Delta t=T}
   to: \fb{1}{\left(r-\tfrac12\sigma^2\right)T}
   terms:
-  - from:
-    - 1
-    - 2
-    to:
-    - 1
-    why: substitution
-    label: √Δt × √Δt = Δt，N Δt = T
-    ask: 代入以後，$\sqrt{\Delta t}\cdot\sqrt{\Delta t}$ 和 $N$ 是怎麼變成 $T$ 的？
-    apply: |-
-      對數報酬的平均是 $E\!\left[\sigma\sqrt{\Delta t}(2J-N)\right]=\sigma\sqrt{\Delta t}\,(2Nq-N)=N\sigma\sqrt{\Delta t}\,(2q-1)$。代入 s3 的 $2q-1$：
-
-      $$N\sigma\sqrt{\Delta t}\cdot\frac{(r-\frac12\sigma^2)\sqrt{\Delta t}}{\sigma}=N\Delta t\,\left(r-\tfrac12\sigma^2\right)$$
-
-      $\sigma$ 約掉，$\sqrt{\Delta t}\cdot\sqrt{\Delta t}=\Delta t$。再用 $N\Delta t=T$，得 $\left(r-\frac12\sigma^2\right)T$。
-    say: 根號 Δ t 乘根號 Δ t 是 Δ t，再乘 N 就是 T。
   - from:
     - 1
     to:

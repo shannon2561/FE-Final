@@ -119,8 +119,8 @@ steps:
     - 1
     to:
     - 1
-    why: inequality-rearrange
-    label: '[[inequality-rearrange|S_T < K ⇔ Z < −d₂]]'
+    why: normal-cdf
+    label: '[[normal-cdf|S_T < K ⇔ Z < −d₂]]'
     ask: S_T<K 是怎麼一步步變成 Z<−d_2 的？
     apply: |-
       Q 下 $\ln S_T=\ln S_t+(r-\frac12\sigma^2)\tau+\sigma\sqrt\tau Z$，$Z\sim N(0,1)$。取對數是遞增變換，不等號方向不變：
@@ -137,8 +137,8 @@ steps:
     - 2
     to:
     - 2
-    why: inequality-rearrange
-    label: '[[inequality-rearrange|R 下是 d₁]]'
+    why: normal-cdf
+    label: '[[normal-cdf|R 下是 d₁]]'
     ask: R 測度下為什麼是 d_1？
     apply: |-
       R 與 Q 的差別是 $\ln S_T$ 的漂移。R 下是 $r+\frac12\sigma^2$（Girsanov：$z^R_t=z^Q_t-\sigma t$ 是 R 下的布朗運動，$S$ 的漂移改變後，$\ln S$ 的漂移變成 $r+\frac12\sigma^2$）：
@@ -166,21 +166,6 @@ steps:
   title: 組合起來
   from: \fa{1}{p(K)=Ke^{-r\tau}N(-d_2)-S_tN(-d_1)}
   to: \fb{1}{\begin{aligned}P_t=&\left[K_2e^{-r\tau}N(-d_{2,2})-S_tN(-d_{1,2})\right] \\ &-\left[K_1e^{-r\tau}N(-d_{2,1})-S_tN(-d_{1,1})\right]\end{aligned}}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: substitution
-    label: '[[substitution|K 換成 K₂、K₁]]'
-    ask: 單一賣權的結果為什麼直接套進 K=K_2 和 K=K_1 就好？
-    apply: |-
-      $p(K)=Ke^{-r\tau}N(-d_2)-S_tN(-d_1)$ 對任意履約價 $K$ 都成立，$d_1,d_2$ 是 $K$ 的函數。
-
-      把 $K=K_2$ 代入：$p(K_2)=K_2e^{-r\tau}N(-d_{2,2})-S_tN(-d_{1,2})$。把 $K=K_1$ 代入：$p(K_1)=K_1e^{-r\tau}N(-d_{2,1})-S_tN(-d_{1,1})$。
-
-      依 s2，$P_t=p(K_2)-p(K_1)$，兩個中括號相減就是新式。$d_{i,j}$ 的第一個下標是 $d_1$ 或 $d_2$，第二個下標是履約價編號。
-    say: 把單一賣權的結果代入 K 二和 K 一，再相減。
   narration: 把 K 換成 K 2 再減掉 K 換成 K 1，就是答案。K 2 那一張是賣權買進，K 1 那一張是賣出。
 - id: s6
   title: 和簡報 p.24 的式子比較

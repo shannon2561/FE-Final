@@ -39,52 +39,9 @@ steps:
   from: '\fa{1}{f = S - Ke^{-r(T-t)}}'
   to: '\fb{1}{\frac{\partial f}{\partial t} = -Ke^{-r(T-t)}\cdot r},\qquad \fb{2}{\frac{\partial f}{\partial S} = 1},\qquad \fb{3}{\frac{\partial^2 f}{\partial S^2} = 0}'
   narration: 接著算三個偏微分。這題的 f 裡面有 t，所以對 t 的偏微分不是 0。
-  terms:
-  - from: [1]
-    to: [1]
-    why: exp-derivative
-    label: '指數 −r(T−t) 對 t 微分是 +r：[[exp-derivative|指數微分]]＋[[chain-rule|連鎖律]]'
-    ask: 對 $t$ 微分為什麼多乘一個 $r$？
-    apply: |
-      對 $t$ 微分時 $S$ 當常數，微分是 0，只要處理 $-Ke^{-r(T-t)}$。指數是 $-r(T-t) = -rT + rt$，對 $t$ 微分是 $r$。用連鎖律：
-
-      $$\frac{\partial}{\partial t}\Big(-Ke^{-r(T-t)}\Big) = -Ke^{-r(T-t)}\cdot r$$
-    say: 對 t 微分時，S 當常數。指數是負 r T 加 r t，對 t 微分是 r，所以前面多乘一個 r。
-  - from: [1]
-    to: [2]
-    why: power-rule
-    label: 'S 對 S 微分是 1，Ke^(−r(T−t)) 裡沒有 S：[[power-rule|微分]]'
-    ask: 對 $S$ 微分為什麼是 1？
-    apply: |
-      $S$ 對 $S$ 微分是 1。$Ke^{-r(T-t)}$ 裡沒有 $S$，對 $S$ 來說是常數，微分是 0。
-    say: S 對 S 微分是 1，後面那項沒有 S，微分是 0。
-  - from: [1]
-    to: [3]
-    why: constant-derivative-zero
-    label: 'f 對 S 是直線 ⇒ [[constant-derivative-zero|二次微分是 0]]'
-    ask: 二次偏微分為什麼是 0？
-    apply: |
-      一次偏微分是常數 1，常數再微分是 0。$f$ 對 $S$ 是一條直線，沒有彎曲。
-    say: 一次微分是常數 1，再微分一次是 0。
+  see: [partial-in-t]
 - id: s3
   title: 代入 Itô 定理
   from: '\begin{aligned} df = {}& \Big(\fa{1}{-Ke^{-r(T-t)}\,r} + \fa{2}{1\times\mu S} + \fa{3}{\tfrac12\times 0\times\sigma^2 S^2}\Big)dt \\ &+ \fa{4}{1\times\sigma S}\,dz_t \end{aligned}'
   to: '= \fb{1}{\big(-rKe^{-r(T-t)} + \mu S\big)}dt + \fb{2}{\sigma S}\,dz_t'
   narration: 把偏微分代進去。
-  terms:
-  - from: [1, 2]
-    to: [1]
-    why: combine-terms
-    label: 'dt 項：−rKe^(−r(T−t)) + μS，[[combine-terms|整理]]'
-    ask: $dt$ 前面怎麼整理？
-    apply: |
-      第一項把 $r$ 移到前面寫成 $-rKe^{-r(T-t)}$。第二項 $1\times\mu S = \mu S$。
-    say: 第一項把 r 寫到前面，第二項乘 1 不變，是 μ S。
-  - from: [3]
-    to: []
-    why: constant-derivative-zero
-    label: '乘上 0，Itô 多出來的那一項[[constant-derivative-zero|消失]]'
-    ask: 二分之一那一項去哪了？
-    apply: |
-      它乘上 $\frac{\partial^2 f}{\partial S^2} = 0$，整項是 0。所以這題沒有 Itô 定理多出來的那一項。
-    say: 二分之一那一項乘上 0，整項消失。

@@ -30,14 +30,6 @@ steps:
 
       中間的 $z_{t_1}, z_{t_2},\dots$ 都是一次加、一次減，互相抵消，只剩 $z_T - z_0$。
     say: 從 0 走到 T 的總變動，等於每一小段的變動加起來，中間的點一加一減都抵消了。
-  - from: [1]
-    to: [2]
-    why: sum-of-pieces
-    label: '[[sum-of-pieces|總長 ÷ 每段長]]'
-    ask: $N$ 為什麼是 $T/\Delta t$？
-    apply: |
-      總長度 $T$，每段長 $\Delta t$，所以段數是 $N = T/\Delta t$，也就是 $N\,\Delta t = T$。最後算變異數時會用到這個關係。
-    say: 總長 T，每段 Δt，所以一共有 T 除以 Δt 段。
 - id: s2
   title: 期望值
   from: '\fa{1}{E[\Delta z_T]} = E[\Delta z_1 + \cdots + \Delta z_N]'

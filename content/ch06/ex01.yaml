@@ -71,15 +71,6 @@ steps:
   to: \fb{1}{-i\lambda}\,\fb{2}{F(\lambda)}
   terms:
   - from:
-    - 1
-    to:
-    - 1
-    why: definite-integral
-    label: iλ 和 x 無關，[[definite-integral|提出積分]]，和負號合成 −iλ
-    ask: $i\lambda$ 為什麼能搬到積分外面？前面那個負號到哪去了？
-    apply: 積分變數是 $x$，$i\lambda$ 與 $x$ 無關，對積分來說是常數，常數可以提出（積分的線性）。式子原本是 $-\int i\lambda\,(\cdots)\,dx$，負號在整個積分前面，提出 $i\lambda$ 後負號和它留在一起，合成一個常數 $-i\lambda$，這就是新式第 1 項。
-    say: i λ 跟 x 無關，可以提到積分外面，和前面的負號合在一起是負 i λ。
-  - from:
     - 2
     to:
     - 2

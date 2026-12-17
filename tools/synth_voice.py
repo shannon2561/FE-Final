@@ -34,6 +34,7 @@ ap.add_argument("--out", default=str(REPO / "narration"))
 ap.add_argument("--ref", type=int, default=5)
 ap.add_argument("--cpu", action="store_true", help="沒有 GPU 時用 CPU（很慢）")
 a = ap.parse_args()
+a.out = str(Path(a.out).resolve())   # 後面會切到 GPT-SoVITS 資料夾，相對路徑要先轉成絕對路徑
 
 cj = json.load(open(REPO / "web" / "data" / "content.json", encoding="utf-8"))
 

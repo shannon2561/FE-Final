@@ -15,21 +15,8 @@ steps:
   title: 對折現後的價格 e⁻ʳᵗC 用 Itô 定理
   from: \begin{aligned} &\fa{1}{g(t,S_t)=e^{-rt}C(t,S_t)} \\ &\fa{2}{dS_t=rS_t\,dt+\sigma S_t\,dz^{Q}_t} \end{aligned}
   to: \begin{aligned} dg &= e^{-rt}\Big(\fb{1}{C_t-rC}+\fb{2}{rS_tC_S}+\fb{3}{\tfrac12\sigma^2S_t^2C_{SS}}\Big)dt \\ &\quad + \fb{4}{e^{-rt}\sigma S_tC_S\,dz^{Q}_t} \end{aligned}
+  see: [partial-in-t]
   terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: partial-in-t
-    label: e⁻ʳᵗ 和 C 都含 t，[[product-rule|乘法規則]]多出 −rC
-    ask: e^{-rt} 本來只是折現因子，為什麼對 t 偏微分會多出一個 −rC？
-    apply: |-
-      $g=e^{-rt}C(t,S)$ 是兩個都跟 $t$ 有關的因子相乘：折現因子隨 $t$ 縮小，$C$ 自己也顯含 $t$。所以對 $t$ 微分要用乘法規則，兩個因子各被微分一次：
-
-      $$\frac{\partial g}{\partial t}=\underbrace{(-r e^{-rt})\,C}_{\text{折現因子在動}}+\underbrace{e^{-rt}\,C_t}_{C\text{ 顯含 }t}=e^{-rt}\,(C_t-rC)$$
-
-      多出的 $-rC$ 來自第一塊。提出 $e^{-rt}$ 後括號裡的 $C_t-rC$ 就是新式第 1 項。
-    say: e 的負 r t 和 C 都跟 t 有關，用乘法規則微分，多出負 r C 這一項。
   - from:
     - 2
     to:
@@ -152,22 +139,6 @@ steps:
     - 1
     to:
     - 1
-    why: equation-both-sides
-    label: 兩邊乘 eʳᵗ：eʳᵗe⁻ʳᵀ = e⁻ʳ⁽ᵀ⁻ᵗ⁾
-    ask: e^{-rT} 和 e^{-rt} 怎麼變成 e^{-r(T−t)}？
-    apply: |-
-      由 $g_T=e^{-rT}C_T$、$g_t=e^{-rt}C_t$，martingale 式 $E^Q[g_T\mid\mathcal F_t]=g_t$ 變成
-
-      $$e^{-rT}E^Q[C_T\mid\mathcal F_t]=e^{-rt}C_t$$
-
-      兩邊同乘 $e^{rt}$：右邊剩 $C_t$，左邊係數 $e^{rt}e^{-rT}=e^{-r(T-t)}$。所以
-
-      $$C_t=e^{-r(T-t)}E^Q[C_T\mid\mathcal F_t]$$
-    say: 兩邊同乘 e 的 r t，左邊合起來是 e 的負 r 乘 T 減 t。
-  - from:
-    - 1
-    to:
-    - 1
     why: known-factor-out
     label: e⁻ʳᵀ 是常數，[[known-factor-out|提出期望值]]
     ask: e^{-rT} 為什麼可以從條件期望裡拿出來？
@@ -253,39 +224,6 @@ steps:
   title: 股價高過履約價，等於 ε 大於 −d₂
   from: \fa{1}{S_T>K}
   to: \fb{1}{\varepsilon>-d_2},\quad d_2=\dfrac{\ln\frac{S_t}{K}+\left(r-\frac12\sigma^2\right)\tau}{\sigma\sqrt\tau}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: log-and-exp
-    label: ln 遞增，[[log-and-exp|取對數]]不等號不變
-    ask: 兩邊取對數，不等號為什麼不用變向？
-    apply: |-
-      $\ln$ 是嚴格遞增函數，$S_T>K\iff\ln S_T>\ln K$。把上一步的 $\ln S_T$ 代入：
-
-      $$\ln S_t+(r-\tfrac12\sigma^2)\tau+\sigma\sqrt\tau\,\varepsilon>\ln K$$
-
-      這樣就把乘法的條件變成加法，$\varepsilon$ 單獨出現在左邊的一項裡。
-    say: 對數是遞增函數，兩邊取對數，不等號方向不變。
-  - from:
-    - 1
-    to:
-    - 1
-    why: inequality-rearrange
-    label: ε 以外移到右邊，除以 σ√τ > 0：ε > −d₂
-    ask: 不等式怎麼一步步變成 ε>−d₂？
-    apply: |-
-      把 $\varepsilon$ 以外的項移到右邊：
-
-      $$\sigma\sqrt\tau\,\varepsilon>\ln K-\ln S_t-(r-\tfrac12\sigma^2)\tau=-\Big[\ln\frac{S_t}{K}+(r-\tfrac12\sigma^2)\tau\Big]$$
-
-      除以 $\sigma\sqrt\tau>0$（方向不變）：
-
-      $$\varepsilon>-\frac{\ln\frac{S_t}{K}+(r-\frac12\sigma^2)\tau}{\sigma\sqrt\tau}=-d_2$$
-
-      分數正好是 $d_2$ 的定義，所以條件就是 $\varepsilon>-d_2$。
-    say: 把 ε 以外的項移到右邊，再除以正的 σ 根號 τ，得到 ε 大於負 d 二。
   narration: 兩邊取對數，再把 ε 以外的東西移到另一邊，條件變成 ε 大於負的 d 二。簡報這裡把右邊整個寫出來，d 二就是 d 一減西格瑪根號 τ。
 - id: s8
   title: E₂ 是一個機率
@@ -328,20 +266,6 @@ steps:
   from: \fa{1}{E_1=e^{-r\tau}E^{Q}\!\left[S_te^{(r-\frac12\sigma^2)\tau+\sigma\sqrt\tau\,\varepsilon}\,1_{\{\varepsilon>-d_2\}}\right]}
   to: E_1=\fb{1}{S_te^{-\frac12\sigma^2\tau}}\int_{-d_2}^{\infty}\fb{2}{e^{\sigma\sqrt\tau\,\varepsilon}}\,\fb{3}{\tfrac{1}{\sqrt{2\pi}}e^{-\varepsilon^2/2}}\,d\varepsilon
   terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: exponent-rules
-    label: e^(−rτ) × e^(rτ) = 1，剩下常數 Sₜ e^(−½σ²τ) [[exponent-rules|移出去]]
-    ask: e^{−rτ} 和 e^{rτ} 怎麼消掉？剩下的常數為什麼可以移到外面？
-    apply: |-
-      把 $S_T$ 代入並合併指數：
-
-      $$e^{-r\tau}\cdot S_te^{(r-\frac12\sigma^2)\tau+\sigma\sqrt\tau\varepsilon}=S_t\,e^{-r\tau+r\tau}\,e^{-\frac12\sigma^2\tau}\,e^{\sigma\sqrt\tau\varepsilon}=S_te^{-\frac12\sigma^2\tau}\,e^{\sigma\sqrt\tau\varepsilon}$$
-
-      $S_t$ 在時刻 $t$ 已知，$\sigma,\tau$ 是常數，所以 $S_te^{-\frac12\sigma^2\tau}$ 不含 $\varepsilon$，可以放到期望值（積分）外面，是新式第 1 項。
-    say: 前面的 e 的負 r τ 和股價裡的 e 的 r τ 抵消，剩下的常數放到積分外面。
   - from:
     - 1
     to:
@@ -448,8 +372,8 @@ steps:
     - 2
     to:
     - 1
-    why: substitution
-    label: d₁ = d₂ + σ√τ，(r − ½σ²) 變成 (r + ½σ²)
+    why: black-scholes-formula
+    label: 'd₁ = d₂ + σ√τ，(r − ½σ²) 變成 (r + ½σ²)'
     ask: d₁ 和 d₂ 的關係是怎麼定下來的？
     apply: |-
       s7 得到的是 $d_2=\dfrac{\ln\frac{S_t}{K}+(r-\frac12\sigma^2)\tau}{\sigma\sqrt\tau}$。s11 換元時 $E_1$ 的上限是 $d_2+\sigma\sqrt\tau$，把它定義成 $d_1$：

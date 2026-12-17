@@ -41,21 +41,6 @@ steps:
   - from:
     - 1
     to:
-    - 1
-    - 2
-    why: exponent-rules
-    label: eᵃ⁺ᵇ = eᵃ eᵇ：[[exponent-rules|拆成]]確定 × 隨機
-    ask: $S_T$ 怎麼拆成確定的部分乘上隨機的部分？
-    apply: |-
-      $S_T=S_te^{(r-\frac12\sigma^2)\tau+\sigma\Delta w^Q}$，指數 $(r-\frac12\sigma^2)\tau=r\tau-\frac12\sigma^2\tau$。同底相乘指數相加的反向：
-
-      $$e^{(r-\frac12\sigma^2)\tau+\sigma\Delta w}=e^{r\tau}\cdot e^{-\frac12\sigma^2\tau+\sigma\Delta w}$$
-
-      $S_te^{r\tau}$ 在 $t$ 時已知，是新式第 1 項；$e^{-\frac12\sigma^2\tau+\sigma\Delta w}$ 含 $\Delta w$，是第 2 項。
-    say: 指數可以拆開，確定的部分是 S t 乘 e 的 r τ，隨機的部分是剩下那塊。
-  - from:
-    - 1
-    to:
     - 2
     why: gbm-solution
     label: Q 下 S_T = Sₜ e^((r−½σ²)τ+σΔw^Q)：[[gbm-solution|GBM 的解]]
@@ -117,20 +102,11 @@ steps:
   to: E_1=\fb{1}{S_t\,\Pr{}^{R}\!\left(S_T>K\mid\mathcal F_t\right)}
   terms:
   - from:
-    - 1
-    to:
-    - 1
-    why: exponent-rules
-    label: e^(−rτ) × e^(rτ) = 1，[[exponent-rules|指數相加為 0]]
-    ask: $e^{-r\tau}$ 和 $e^{r\tau}$ 為什麼互相抵消？
-    apply: $E_1=e^{-r\tau}\cdot S_te^{r\tau}\cdot\Pr^R(\cdots)$。同底相乘指數相加：$e^{-r\tau}\cdot e^{r\tau}=e^{-r\tau+r\tau}=e^0=1$。折現與複利成長相反，抵消後 $S_t$ 的係數是 1。
-    say: 前面的 e 的負 r τ 和 e 的 r τ 相乘是一。
-  - from:
     - 2
     to:
     - 1
-    why: cancel-common-factor
-    label: 剩 Sₜ 乘 R 下的機率
+    why: change-of-measure
+    label: '剩 Sₜ 乘 R 下的機率'
     ask: 所以 $E_1$ 為什麼只剩 $S_t$ 乘機率？
     apply: 抵消後沒有任何與 $S_T$ 有關的隨機因子：$S_te^{r\tau}$ 在 $t$ 時已知，提到期望外；期望裡剩下的 $e^{-\frac12\sigma^2\tau+\sigma\Delta w}1_{\{S_T>K\}}$ 在 s4 已被換成 $\Pr^R(S_T>K\mid\mathcal F_t)$。所以 $E_1=S_t\cdot\Pr^R(S_T>K\mid\mathcal F_t)$。
     say: 抵消以後只剩 S t 乘上 R 測度下股價大於履約價的機率。
@@ -144,24 +120,10 @@ steps:
     - 1
     to:
     - 1
-    why: substitution
-    label: Girsanov：dw^Q = dw^(Q̃) + β dt，[[substitution|代入]]
+    why: girsanov-theorem
+    label: '[[girsanov-theorem|Girsanov]]：dw^Q = dw^(Q̃) + β dt'
     ask: 為什麼可以把 $dw^Q$ 換成 $dw^{\tilde Q}+\beta_t\,dt$？
     apply: 這是 Girsanov 定理的結論（l3-b）：新測度下，原來的布朗運動 $w^Q$ 多出漂移 $\beta_t\,dt$。因為 $dw^Q$ 本身是 $\tilde Q$ 下「布朗運動加漂移」。用這個恆等式把 $dS_t/S_t=r\,dt+\sigma\,dw^Q$ 中的 $dw^Q$ 替換：$r\,dt+\sigma(dw^{\tilde Q}+\beta_t\,dt)$。
     say: 依 Girsanov 定理，Q 下的布朗運動等於新的布朗運動加 β dt，代進股價。
-  - from:
-    - 1
-    to:
-    - 1
-    why: combine-terms
-    label: r dt + σβ dt [[combine-terms|合併]]成 (r + σβ)dt
-    ask: 漂移項怎麼合併成 $(r+\sigma\beta_t)dt$？
-    apply: |-
-      展開 $\sigma(dw^{\tilde Q}+\beta_t\,dt)=\sigma\,dw^{\tilde Q}+\sigma\beta_t\,dt$。$dt$ 的係數是 $r$ 與 $\sigma\beta_t$，相加：
-
-      $$r\,dt+\sigma\beta_t\,dt+\sigma\,dw^{\tilde Q}=(r+\sigma\beta_t)\,dt+\sigma\,dw^{\tilde Q}$$
-
-      $\beta_t$ 是自由選擇的，所以新測度下股價的漂移可以調整。簡報習題 2 沒有答案，這一步是補充。
-    say: r dt 和 σ β dt 合在一起，新的漂移是 r 加 σ β。
   narration: 轉換測度還有另一個作用：布朗運動的漂移可以自己選。貝它選多少，股價的漂移就變成 r 加西格瑪乘貝它。選得好，式子就變簡單。
   added: true

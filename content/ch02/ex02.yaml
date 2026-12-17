@@ -19,27 +19,6 @@ steps:
   from: '\Delta z_t = \fa{1}{+\sqrt{\Delta t}}\ \text{或}\ \fa{2}{-\sqrt{\Delta t}},\quad\text{機率各}\ \tfrac12'
   to: 'E[\Delta z_t] = \fb{1}{\tfrac12\times\sqrt{\Delta t}} + \fb{2}{\tfrac12\times(-\sqrt{\Delta t})} = \fb{3}{0}'
   narration: 每一步只有兩種結果，往上走根號 Δt，或往下走根號 Δt，機率各一半。
-  terms:
-  - from: [1, 2]
-    to: [1, 2]
-    why: basic-probability
-    label: '[[basic-probability|期望值]] = 每種結果 × 機率，再相加'
-    ask: 期望值為什麼是「值乘機率」再相加？
-    apply: |
-      只有幾種結果的隨機變數，期望值就是每種結果乘上它的機率，再加起來：
-
-      $$E[X] = \sum (\text{結果}) \times (\text{機率})$$
-
-      這裡兩種結果是 $+\sqrt{\Delta t}$ 和 $-\sqrt{\Delta t}$，機率都是 $\tfrac12$。
-    say: 期望值是每種結果乘上機率再相加，一半乘根號 Δt，加上一半乘負根號 Δt。
-  - from: [1, 2]
-    to: [3]
-    why: combine-terms
-    label: '½√Δt − ½√Δt = 0，上下抵消'
-    ask: 為什麼剛好是 0？
-    apply: |
-      $\tfrac12\sqrt{\Delta t} - \tfrac12\sqrt{\Delta t} = 0$。往上和往下的距離一樣、機率一樣，所以互相抵消。
-    say: 往上和往下距離一樣、機率一樣，互相抵消，期望值是 0。
 - id: s2
   title: 一步的變異數
   from: '\mathrm{Var}(\Delta z_t) = E\big[(\Delta z_t - \fa{1}{E[\Delta z_t]})^2\big]'
@@ -54,14 +33,6 @@ steps:
     apply: |
       變異數的定義是 $E\big[(X - E[X])^2\big]$。上一步算出 $E[\Delta z_t] = 0$，所以每種結果減 0 再平方，乘上機率 $\tfrac12$，再相加。
     say: 平均數是 0，所以兩種結果各自減 0 再平方，乘上一半，再相加。
-  - from: [1]
-    to: [2]
-    why: combine-terms
-    label: '(+√Δt)² 和 (−√Δt)² 都是 Δt'
-    ask: 為什麼等於 $\Delta t$？
-    apply: |
-      $(\sqrt{\Delta t})^2 = \Delta t$，$(-\sqrt{\Delta t})^2 = \Delta t$，所以 $\tfrac12\Delta t + \tfrac12\Delta t = \Delta t$。
-    say: 根號 Δt 平方是 Δt，兩邊各一半，加起來是 Δt。
 - id: s3
   title: 把 Xₜ、Xₛ 寫成很多步相加
   from: '\fa{1}{X_s = B},\qquad \fa{2}{X_t}'
@@ -106,14 +77,6 @@ steps:
     apply: |
       $X_t$ 是前 $k$ 步相加，期望值可以拆開，每一步都是 $B/n$，所以是 $k\cdot\frac{B}{n}$。
     say: X t 是前 k 步相加，每一步是 B 除以 n，所以是 k 乘 B 除以 n。
-  - from: [1]
-    to: [3]
-    why: cancel-common-factor
-    label: 'k/n = (t/Δt)/(s/Δt)，[[cancel-common-factor|Δt 約掉]]'
-    ask: $k/n$ 為什麼等於 $t/s$？
-    apply: |
-      $\dfrac{k}{n} = \dfrac{t/\Delta t}{s/\Delta t} = \dfrac{t}{s}$，$\Delta t$ 約掉。
-    say: k 除以 n，Δt 約掉，就是 t 除以 s。
 - id: s5
   title: 條件變異數的形式
   from: '\mathrm{Var}(X_t \mid X_s = B) = \fa{1}{\mathrm{Var}(A_1 + \cdots + A_k \mid X_s = B)}'
@@ -154,16 +117,6 @@ steps:
     apply: |
       已知 $X_s = B$，$n$ 步加起來一定等於 $B$，是確定的數，沒有變動，所以變異數是 0。套用上一步同樣的公式，把 $k$ 換成 $n$，就得到 $n\,v + (n^2 - n)\,c = 0$。
     say: 已知總和是 B，n 步的總和不會變，變異數是 0。套同一個公式，把 k 換成 n。
-  - from: [1]
-    to: [2]
-    why: equation-both-sides
-    label: 'n·v + n(n−1)·c = 0，[[equation-both-sides|移項]]得 c'
-    ask: $c$ 怎麼解出來？
-    apply: |
-      $(n^2 - n)\,c = -n\,v$，兩邊除以 $n^2 - n = n(n-1)$：
-
-      $$c = -\frac{n\,v}{n(n-1)} = -\frac{v}{n-1}$$
-    say: 移項後兩邊除以 n 乘 n 減 1，c 等於負的 v 除以 n 減 1。
 - id: s7
   title: 代回並讓 Δt → 0
   from: '\mathrm{Var}(X_t \mid X_s = B) = \fa{1}{k\,v} - \fa{2}{(k^2 - k)\frac{v}{n - 1}}'
@@ -190,13 +143,3 @@ steps:
 
       $$\frac{k-1}{n-1} = \frac{t/\Delta t - 1}{s/\Delta t - 1} = \frac{t - \Delta t}{s - \Delta t} \to \frac{t}{s}$$
     say: 第二項可以寫成 k 乘 v，再乘 k 減 1 除以 n 減 1。後面這個比值，Δt 趨近 0 時就是 t 除以 s。
-  - from: [1, 2]
-    to: [3]
-    why: fraction-common-denominator
-    label: 't − t²/s [[fraction-common-denominator|通分]]'
-    ask: $t - \frac{t^2}{s}$ 怎麼變成 $\frac{t(s-t)}{s}$？
-    apply: |
-      通分：$t - \dfrac{t^2}{s} = \dfrac{ts - t^2}{s} = \dfrac{t(s-t)}{s}$。
-
-      檢查：$t = s$ 時是 0，已經知道 $X_s$，$X_t$ 就沒有不確定性；$t$ 接近 0 時也趨近 0，因為一開始一定從 0 出發。
-    say: t 減 t 平方除以 s，通分以後是 t 乘 s 減 t，再除以 s。

@@ -48,6 +48,10 @@ def main():
         for step in steps:
             fa = {int(n) for n in re.findall(r"\\fa\{(\d+)\}", step.get("from", ""))}
             fb = {int(n) for n in re.findall(r"\\fb\{(\d+)\}", step.get("to", ""))}
+            for w in step.get("see") or []:
+                referenced.add(w)
+                if w not in concepts:
+                    print(f"[錯] {p.name} {step['id']}: see 連到的概念頁 {w} 不存在")
             for t in step.get("terms", []):
                 for n in t.get("from", []):
                     if n not in fa:
