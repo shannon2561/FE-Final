@@ -282,7 +282,6 @@ async function startLesson(chapter, kind, exId) {
   const manual = isSlides(doc, kind);
   const L = state.lesson = { chapter, kind, doc, pages: manual ? buildSlides(doc) : buildPages(doc, kind), i: 0, playing: !manual, manual, audio: new Audio(), dur: {}, segt: {}, tick: 0, token: 0, concepts: [], path: [] };
   $("#h-play").hidden = manual;
-  $("#h-ai").hidden = !hasVoice(L);
   if (hasVoice(L)) {
     try { L.dur = await fetch(`assets/voice/${chapter.id}/durations.json`).then((r) => r.json()); } catch (e) { L.dur = {}; }
     try { L.segt = await fetch(`assets/voice/${chapter.id}/segments.json`).then((r) => r.json()); } catch (e) { L.segt = {}; }
