@@ -1,8 +1,6 @@
 // 財務工程教室：Blender 預先算好的教室畫面（assets/scene/*.mp4）＋貼在白板和投影幕上的內容
 import { quadMatrix } from "./warp.js";
 import { tex, md, esc } from "./content.js";
-// ?voice=bm / ?voice=bz 切到其他模型合成的比較版本，預設是 GPT-SoVITS D 版
-const VOICE = { bm: "assets/voice-bm", bz: "assets/voice-bz" }[new URLSearchParams(location.search).get("voice")] || "assets/voice";
 
 const $ = (s) => document.querySelector(s);
 const params = new URLSearchParams(location.search);
@@ -103,7 +101,7 @@ function skipClip() {
 // ---------- 載入 ----------
 async function load() {
   const j = (u) => fetch(u).then((r) => (r.ok ? r.json() : null));
-  const [data, scene, voice] = await Promise.all([j("data/content.json"), j("assets/scene/scene.json"), j(`${VOICE}/index.json`)]);
+  const [data, scene, voice] = await Promise.all([j("data/content.json"), j("assets/scene/scene.json"), j("assets/voice/index.json")]);
   state.data = data; state.scene = scene; state.voice = voice || { chapters: [] };
   showStill("door_still");
   layout();
@@ -268,7 +266,7 @@ async function openLectureAt(chapter, index) {
   await startLesson(chapter, "lecture");
   goPage(index);
 }
-function voiceUrl(L, key) { return `${VOICE}/${L.chapter.id}/${key}.mp3`; }
+function voiceUrl(L, key) { return `assets/voice/${L.chapter.id}/${key}.mp3`; }
 function hasVoice(L) { return state.voice.chapters.includes(L.chapter.id) && !params.get("mute"); }
 
 async function startLesson(chapter, kind, exId) {
@@ -286,8 +284,8 @@ async function startLesson(chapter, kind, exId) {
   $("#h-play").hidden = manual;
   $("#h-ai").hidden = !hasVoice(L);
   if (hasVoice(L)) {
-    try { L.dur = await fetch(`${VOICE}/${chapter.id}/durations.json`).then((r) => r.json()); } catch (e) { L.dur = {}; }
-    try { L.segt = await fetch(`${VOICE}/${chapter.id}/segments.json`).then((r) => r.json()); } catch (e) { L.segt = {}; }
+    try { L.dur = await fetch(`assets/voice/${chapter.id}/durations.json`).then((r) => r.json()); } catch (e) { L.dur = {}; }
+    try { L.segt = await fetch(`assets/voice/${chapter.id}/segments.json`).then((r) => r.json()); } catch (e) { L.segt = {}; }
   }
   setView("board");
   showHud();
