@@ -214,10 +214,10 @@ function previewChapter(chId) {
   if (state.view !== "seat") return;
   if (!chId) { a.innerHTML = ""; fitScreen(); return; }
   const c = state.data.chapters.find((x) => x.id === chId);
-  const secs = c.lecture ? c.lecture.sections.map((s) => s.title) : [];
+  const L = c.lecture, secs = !L ? [] : (L.handout && L.handout.length ? L.handout : L.sections || []).map((s) => s.title);   // 新版簡報用 handout 的節
   const more = (arr, n) => arr.slice(0, n).map((t) => `<li>${esc(t)}</li>`).join("") + (arr.length > n ? `<li>⋯⋯還有 ${arr.length - n} 項</li>` : "");
   a.innerHTML = `<h3>${esc(c.title)}</h3>
-    ${secs.length ? `<h4>課程講解（${secs.length} 節）</h4><ul>${more(secs, 3)}</ul>` : ""}
+    ${secs.length ? `<h4>簡報（${secs.length} 節）</h4><ul>${more(secs, 5)}</ul>` : ""}
     ${c.exercises.length ? `<h4>習題（${c.exercises.length} 題）</h4><ul>${more(c.exercises.map((e) => e.title), 3)}</ul>` : ""}`;
   fitScreen();
 }
