@@ -261,6 +261,16 @@ function lectureSlideFor(L) {
   const index = pages.findIndex((pg) => pg.type === "slide" && (pg.sl.exercises || []).some((e) => e.id === L.doc.id));
   return index < 0 ? null : { index, title: pages[index].sl.title || pages[index].sec.title || "" };
 }
+function lectureSlideById(L, id) {
+  const lec = L.chapter.lecture;
+  if (!lec || !isSlides(lec, "lecture")) return null;
+  const pages = buildSlides(lec);
+  const index = pages.findIndex((pg) => pg.type === "slide" && pg.sl.id === id);
+  return index < 0 ? null : { index, title: pages[index].sl.title || pages[index].sec.title || "" };
+}
+function page_slides(b, L) {
+  b.querySelectorAll("[data-slide]").forEach((x) => x.addEventListener("click", () => openLectureAt(L.chapter, +x.dataset.slide)));
+}
 async function openLectureAt(chapter, index) {
   stopLesson();
   await startLesson(chapter, "lecture");
@@ -368,13 +378,16 @@ function renderPage(L) {
     const labeled = (s.terms || []).some((t) => t.label);
     // 底部「用到的工具」：這一步所有項目用到的概念（why 和短句裡的連結），不重複
     const tools = [...new Set([...(s.see || []), ...(s.terms || []).flatMap((t) => [t.why, ...[...(t.label || "").matchAll(/\[\[([\w-]+)/g)].map((m) => m[1])])])].filter((w) => state.data.concepts[w]);
+    // 底部「簡報：…」：連回講義簡報裡的那一頁（step 的 slides: [簡報頁 id]）
+    const slides = (s.slides || []).map((id) => lectureSlideById(L, id)).filter(Boolean);
     b.innerHTML = `<div class="page${L.kind === "exercise" ? " ex" : ""}">
       <div class="tit"><span>${esc(s.title)}${s.added ? '<span class="added">補充說明</span>' : ""}</span><span class="sec">${esc(p.sec)}</span></div>
       <div class="fm" data-fit><div>${tex(s.from, true)}</div></div>
       ${labeled ? `<div class="arow"><span class="arrow">⇓</span><div class="alabs">${(s.terms || []).map((t, k) => (t.label ? `<span class="alab" data-k="${k}"><b>${circ(k + 1)}</b>${termLabel(t)}</span>` : "")).join("")}</div></div>` : `<div class="arrow">⇓</div>`}
       <div class="fm" data-fit><div>${tex(s.to, true)}</div></div>
-      ${tools.length ? `<div class="tools">${tools.map((w) => `<a class="slink" data-tool="${w}">${esc(state.data.concepts[w].title)}</a>`).join("")}</div>` : ""}
+      ${tools.length || slides.length ? `<div class="tools">${slides.map((x) => `<a class="slink" data-slide="${x.index}">簡報：${esc(x.title)}</a>`).join("")}${tools.map((w) => `<a class="slink" data-tool="${w}">${esc(state.data.concepts[w].title)}</a>`).join("")}</div>` : ""}
     </div>`;
+    page_slides(b, L);
     const page = b.querySelector(".page");
     (s.terms || []).forEach((t, k) => {
       (t.from || []).forEach((n) => page.querySelectorAll(".fa-" + n).forEach((e) => markTerm(e, k)));
@@ -574,6 +587,7 @@ function goPage(i) {
     L.audio.src = voiceUrl(L, key);
     L.audio.currentTime = 0;
     L.audio.muted = !!params.get("mute");
+    // 瀏覽器不准自動播放聲音（還沒點過頁面）時，先停在這一頁，等按「播放」再開始
     if (L.playing) L.audio.play().catch(() => {});
   }
   const loop = () => {

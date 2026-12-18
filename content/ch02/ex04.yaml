@@ -17,6 +17,7 @@ steps:
   from: 'dS_t = \fa{1}{\mu S_t}\,dt + \fa{2}{\sigma S_t}\,dz_t'
   to: 'df = \Big(\frac{\partial f}{\partial t} + \fb{1}{\mu S}\frac{\partial f}{\partial S} + \tfrac12\fb{2}{\sigma^2 S^2}\frac{\partial^2 f}{\partial S^2}\Big)dt + \fb{3}{\sigma S}\frac{\partial f}{\partial S}\,dz_t'
   narration: 先把股價以 Itô 定理展開，令 a = μS，b = σS。
+  slides: [ito-lemma]
   terms:
   - from: [1]
     to: [1]
@@ -26,14 +27,6 @@ steps:
     apply: |
       Itô 定理的前提是變數能寫成 $dX_t = a\,dt + b\,dz_t$。股價的式子正好是這個形式，$a = \mu S_t$、$b = \sigma S_t$，所以 $S$ 的任何函數都能用 Itô 定理求它的變動。
     say: 股價能寫成 dt 項加 dz 項，所以可以用 Itô 定理。
-  - from: [2]
-    to: [2]
-    why: dz-squared-dt
-    label: '多出 ½b² 那一項，是因為 [[dz-squared-dt|(dz)² = dt]]（第 3 題的二次變異）'
-    ask: 為什麼 dt 項裡會有 ½b²？
-    apply: |
-      泰勒展開到二次時，$(dS)^2$ 裡的 $b^2(dz)^2$ 不會消失，因為 $(dz)^2 = dt$。所以 $\tfrac12 b^2\frac{\partial^2 f}{\partial S^2}$ 會併進 $dt$ 項，這就是第 3 題算的二次變異。
-    say: 多出二分之一 b 平方那一項，是因為 dz 平方等於 dt，也就是第 3 題的二次變異。
 - id: s2
   title: 算 f 的偏微分
   from: '\fa{1}{f = \ln S}'

@@ -48,6 +48,13 @@ def main():
         for step in steps:
             fa = {int(n) for n in re.findall(r"\\fa\{(\d+)\}", step.get("from", ""))}
             fb = {int(n) for n in re.findall(r"\\fb\{(\d+)\}", step.get("to", ""))}
+            if step.get("slides"):
+                lec = p.parent / "lecture.yaml"
+                ids = set(re.findall(r"^\s+- id: ([\w-]+)", lec.read_text(encoding="utf-8"), re.M)) if lec.exists() else set()
+                for sid in step["slides"]:
+                    if sid not in ids:
+                        print(f"[錯] {p.name} {step['id']}: slides 連到的簡報頁 {sid} 不存在")
+                        problems += 1
             for w in step.get("see") or []:
                 referenced.add(w)
                 if w not in concepts:
