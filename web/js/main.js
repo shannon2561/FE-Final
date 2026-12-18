@@ -376,6 +376,7 @@ function renderPage(L) {
   } else {
     const s = p.s;
     const labeled = (s.terms || []).some((t) => t.label);
+    const nlab = (s.terms || []).filter((t) => t.label).length;   // 只有一個箭頭說明時不編號
     // 底部「用到的工具」：這一步所有項目用到的概念（why 和短句裡的連結），不重複
     const tools = [...new Set([...(s.see || []), ...(s.terms || []).flatMap((t) => [t.why, ...[...(t.label || "").matchAll(/\[\[([\w-]+)/g)].map((m) => m[1])])])].filter((w) => state.data.concepts[w]);
     // 底部「簡報：…」：連回講義簡報裡的那一頁（step 的 slides: [簡報頁 id]）
@@ -383,7 +384,7 @@ function renderPage(L) {
     b.innerHTML = `<div class="page${L.kind === "exercise" ? " ex" : ""}">
       <div class="tit"><span>${esc(s.title)}${s.added ? '<span class="added">補充說明</span>' : ""}</span><span class="sec">${esc(p.sec)}</span></div>
       <div class="fm" data-fit><div>${tex(s.from, true)}</div></div>
-      ${labeled ? `<div class="arow"><span class="arrow">⇓</span><div class="alabs">${(s.terms || []).map((t, k) => (t.label ? `<span class="alab" data-k="${k}"><b>${circ(k + 1)}</b>${termLabel(t)}</span>` : "")).join("")}</div></div>` : `<div class="arrow">⇓</div>`}
+      ${labeled ? `<div class="arow"><span class="arrow">⇓</span><div class="alabs">${(s.terms || []).map((t, k) => (t.label ? `<span class="alab" data-k="${k}">${nlab > 1 ? `<b>${circ(k + 1)}</b>` : ""}${termLabel(t)}</span>` : "")).join("")}</div></div>` : `<div class="arrow">⇓</div>`}
       <div class="fm" data-fit><div>${tex(s.to, true)}</div></div>
       ${tools.length || slides.length ? `<div class="tools">${slides.map((x) => `<a class="slink" data-slide="${x.index}">簡報：${esc(x.title)}</a>`).join("")}${tools.map((w) => `<a class="slink" data-tool="${w}">${esc(state.data.concepts[w].title)}</a>`).join("")}</div>` : ""}
     </div>`;
@@ -699,7 +700,7 @@ function stepBlock(L) {
   const s = c.s, t = c.k !== null && c.k !== undefined ? (s.terms || [])[c.k] : null;
   const mark = t ? `<div class="mformula">${tex(s.from, true)}</div><div class="arrow">⇓</div><div class="mformula">${tex(s.to, true)}</div>` : "";
   const plain = (x) => x.replace(/\[\[[\w-]+\|([^\]]+)\]\]/g, "$1").replace(/\[\[([\w-]+)\]\]/g, "$1");
-  const ask = t && t.label ? `<div class="ask">${circ(c.k + 1)} ${esc(plain(t.label))}</div>` : "";
+  const ask = t && t.label ? `<div class="ask">${(c.s.terms || []).filter((x) => x.label).length > 1 ? circ(c.k + 1) + " " : ""}${esc(plain(t.label))}</div>` : "";
   const apply = t && t.apply ? `<div class="apply">${md(t.apply)}</div>` : "";
   const auto = t && !t.apply ? `<div class="apply">這一項在原式的第 ${(t.from || []).join("、") || "—"} 項，變成新式的第 ${(t.to || []).join("、") || "—"} 項，用到下面的概念。</div>` : "";
   return `<section class="stepbox"><h4>這一步：${esc(s.title)}</h4>${mark}${ask}${apply}${auto}</section>`;
