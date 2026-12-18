@@ -17,7 +17,6 @@ steps:
   from: 'dS_t = \fa{1}{\mu S_t}\,dt + \fa{2}{\sigma S_t}\,dz_t'
   to: 'df = \Big(\frac{\partial f}{\partial t} + \fb{1}{\mu S}\frac{\partial f}{\partial S} + \tfrac12\fb{2}{\sigma^2 S^2}\frac{\partial^2 f}{\partial S^2}\Big)dt + \fb{3}{\sigma S}\frac{\partial f}{\partial S}\,dz_t'
   narration: 先把股價以 Itô 定理展開，令 a = μS，b = σS。
-  slides: [ito-lemma]
   terms:
   - from: [1]
     to: [1]
