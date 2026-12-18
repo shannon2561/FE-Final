@@ -10,7 +10,7 @@ problem: |
   試求 $f_t$ 的變動過程為何？
 intro: 股價的 a、b 都帶著 S，變動是按比例的，沒辦法直接積分。這題換個角度，看 ln S 怎麼動。
 answer: d\ln S_t = \Big(\mu - \frac{\sigma^2}{2}\Big)dt + \sigma\,dz_t
-outro: 這個 −σ²/2，就是第 3 章 BS 公式裡 d₂ 有 (r − σ²/2) 的原因。
+outro: ln S 的漂移多的 −σ²/2 是 Itô 定理的結果。漂移和波動都是常數，積分後 ln S_T 服從常態分配，平均是 ln S_0 + (μ − σ²/2)T，變異數是 σ²T。由這個分配得到股價落在某個區間的機率，是之後推導定價公式的基礎。
 steps:
 - id: s1
   title: 認出 a、b，寫出 Itô 定理
