@@ -277,7 +277,8 @@ async function openLectureAt(chapter, index) {
   goPage(index);
 }
 function voiceUrl(L, key) { return `assets/voice/${L.chapter.id}/${key}.mp3`; }
-function hasVoice(L) { return state.voice.chapters.includes(L.chapter.id) && !params.get("mute"); }
+// index.json 的 chapters 是整章有語音，exercises 是只有這幾題有語音
+function hasVoice(L) { return (state.voice.chapters.includes(L.chapter.id) || (state.voice.exercises || []).includes(L.doc.id)) && !params.get("mute"); }
 
 async function startLesson(chapter, kind, exId) {
   const doc = kind === "lecture" ? chapter.lecture : chapter.exercises.find((e) => e.id === exId) || chapter.exercises[0];
@@ -589,7 +590,7 @@ function goPage(i) {
     L.audio.currentTime = 0;
     L.audio.muted = !!params.get("mute");
     // 瀏覽器不准自動播放聲音（還沒點過頁面）時，先停在這一頁，等按「播放」再開始
-    if (L.playing) L.audio.play().catch(() => {});
+    if (L.playing) L.audio.play().catch((e) => { if (e && e.name === "NotAllowedError") pauseLesson(); });
   }
   const loop = () => {
     if (token !== L.token) return;

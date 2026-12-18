@@ -63,7 +63,10 @@ jobs = [j for d in docs for j in page_segments(d)]
 print(len(jobs), "頁要合成", flush=True)
 
 sys.path.insert(0, str(PACK / "scripts"))
-from pronounce import to_speech
+from pronounce import to_speech as pack_speech
+sys.path.insert(0, str(REPO / "tools"))
+from speak import to_speech as zh_speech   # 英文、數字、符號先轉成中文唸法
+to_speech = lambda t: pack_speech(zh_speech(t))
 os.chdir(GSV); sys.path.insert(0, str(GSV)); sys.path.insert(0, str(GSV / "GPT_SoVITS"))
 import numpy as np, soundfile as sf, torch, torchaudio
 
