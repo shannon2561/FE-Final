@@ -6,86 +6,39 @@ problem: |
   抵付型買權到期的收益為 $C_T=S_T-K$（$S_T>H$），否則為 $0$（$H>K$）。價值為
   $C_t=S_tN(d_{1,H})-Ke^{-r\tau}N(d_{2,H})$。
   求 $\rho=\dfrac{\partial C_t}{\partial r}$ 和 $\theta=\dfrac{\partial C_t}{\partial t}$。
-intro: 抵付型買權的價值和一般買權一樣，只是 d 裡的履約價換成 H。照一般買權的方法對 r 和 t 微分，再用以 H 計的恆等式整理。
+intro: 抵付型買權的報酬和一般買權一樣是 S_T − K，但股價要超過 H 才給付，所以價值公式裡的 d 用 H 算，付出的仍是 K。ρ 和 θ 照一般買權的方法微分，差別在恆等式要用 H。
 answer: \begin{aligned} &\rho=K\tau e^{-r\tau}N(d_{2,H})+(H-K)\dfrac{\sqrt\tau}{\sigma}e^{-r\tau}n(d_{2,H}) \\ &\theta=e^{-r\tau}n(d_{2,H})\left[(H-K)m_H-\dfrac{H\sigma}{2\sqrt\tau}\right]-rKe^{-r\tau}N(d_{2,H}) \\ &m_H=\dfrac{\ln(S_t/H)-\left(r-\frac12\sigma^2\right)\tau}{2\sigma\tau^{3/2}} \end{aligned}
-outro: 一般買權 H 等於 K，多出來的 H 減 K 那一項就是零，結果和一般買權一致。
+outro: H = K 時多出來的 (H − K) 那一項是 0，結果回到一般買權的 ρ 和 θ，可以用來檢查。
 steps:
 - id: s1
   title: 對 r 微分
   from: \begin{aligned} &\fa{1}{C_t=S_tN(d_{1,H})-Ke^{-r\tau}N(d_{2,H})} \\ &\fa{2}{\dfrac{\partial d_{1,H}}{\partial r}=\dfrac{\partial d_{2,H}}{\partial r}=\dfrac{\sqrt\tau}{\sigma}} \end{aligned}
   to: \dfrac{\partial C_t}{\partial r}=\fb{1}{S_t\,n(d_{1,H})\dfrac{\sqrt\tau}{\sigma}}\ \fb{2}{+K\tau e^{-r\tau}N(d_{2,H})}\ \fb{3}{-Ke^{-r\tau}n(d_{2,H})\dfrac{\sqrt\tau}{\sigma}}
-  narration: 跟一般買權一樣的算法，只是 d 裡面的履約價換成 H。N 的微分是 n，d 對 r 的微分是根號剩餘期限除以西格瑪。e 的負 r 剩餘期限對 r 微分，多出負的剩餘期限，所以第二項是正的。
+  narration: d₁、d₂ 和折現因子都跟 r 有關，算法和一般買權相同。
 - id: s2
   title: 恆等式，H 取代 K，第一項和第三項只剩 H − K
   from: \fa{1}{S_t\,n(d_{1,H})\dfrac{\sqrt\tau}{\sigma}}\ \fa{2}{-Ke^{-r\tau}n(d_{2,H})\dfrac{\sqrt\tau}{\sigma}}
   to: \fb{1}{(H-K)\dfrac{\sqrt\tau}{\sigma}e^{-r\tau}n(d_{2,H})}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: bs-density-identity
-    label: '[[bs-density-identity|S n(d₁,H) = H e^(−rτ) n(d₂,H)]]'
-    ask: 恆等式為什麼要用 H 不是 K？換成 K 會怎樣？
-    apply: |-
-      恆等式的內容取決於 $d$ 是用哪個履約價算的。這裡 $d_{1,H},d_{2,H}$ 都以 $H$ 計：
-
-      恆等式來自兩個常態密度的比值。因為 $d_{1,H}=d_{2,H}+\sigma\sqrt\tau$，
-
-      $$\frac{n(d_{1,H})}{n(d_{2,H})}=e^{-\frac12(d_{1,H}^2-d_{2,H}^2)},\qquad d_{1,H}^2-d_{2,H}^2=(d_{1,H}-d_{2,H})(d_{1,H}+d_{2,H})=\sigma\sqrt\tau\cdot\frac{2\ln(S/H)+2r\tau}{\sigma\sqrt\tau}=2\ln\frac{S}{H}+2r\tau$$
-
-      代回去得 $\dfrac{n(d_{1,H})}{n(d_{2,H})}=\dfrac{H}{S}e^{-r\tau}$，也就是 $S\,n(d_{1,H})=H\,e^{-r\tau}n(d_{2,H})$。
-
-      所以第 1 項 $S_tn(d_{1,H})$ 換成 $He^{-r\tau}n(d_{2,H})$。如果硬換成 $K$，$S_tn(d_{1,H})=Ke^{-r\tau}n(d_{2,H})$ 不成立，兩邊的比值是 $H/K\ne1$。
-    say: d 用 H 算，所以恆等式裡也是 H。
-  narration: 這裡要小心。恆等式要用履約價配的那一個水準。d 1 H 是用 H 算的，所以 S 乘 n d 1 H，等於 H 乘 e 的負 r 剩餘期限乘 n d 2 H，而不是 K。第三項裡的履約價才是 K。兩項合併，係數是 H 減 K。
+  narration: 恆等式要用 d 裡面的那個水準。d₁,H 是用 H 算的，所以 S n(d₁,H) = He^(−rτ)n(d₂,H)，不是 K。一般買權這兩項會完全抵消，抵付型因為 H ≠ K，留下 H − K。
+  see: [bs-density-identity]
 - id: s3
   title: ρ
   from: \fa{1}{\rho=(H-K)\dfrac{\sqrt\tau}{\sigma}e^{-r\tau}n(d_{2,H})+K\tau e^{-r\tau}N(d_{2,H})}
   to: \fb{1}{\rho=K\tau e^{-r\tau}N(d_{2,H})+(H-K)\dfrac{\sqrt\tau}{\sigma}e^{-r\tau}n(d_{2,H})}
-  narration: 整理成答案。一項是一般買權的 柔，只是 N 裡面的 d 2 用 H 算。另一項是 H 減 K 乘 e 乘 n d 2 H，乘根號剩餘期限除以西格瑪，是抵付型多出來的部分。H 等於 K 的時候，第二項沒有了，就回到一般買權。
+  narration: 第一項是一般買權的 ρ，只是 N 裡的 d₂ 用 H 算；第二項是抵付型多出來的部分，來自觸發水準 H 和履約價 K 不同。
 - id: s4
   title: d₂ 對 t 微分
   from: \fa{1}{d_{2,H}=\dfrac{\ln(S_t/H)}{\sigma\sqrt\tau}+\dfrac{\left(r-\frac12\sigma^2\right)\sqrt\tau}{\sigma}}
   to: \begin{aligned} &\fb{1}{m_H=\dfrac{\partial d_{2,H}}{\partial t}=\dfrac{\ln(S_t/H)-\left(r-\frac12\sigma^2\right)\tau}{2\sigma\tau^{3/2}}} \\ &\dfrac{\partial d_{1,H}}{\partial t}=m_H-\dfrac{\sigma}{2\sqrt\tau} \end{aligned}
-  narration: 對 t 微分等於對剩餘期限微分再變號。兩項分別是剩餘期限的負二分之一次方和二分之一次方，微分以後通分，就是這個式子。d 1 H 比 d 2 H 多了西格瑪乘根號剩餘期限，所以微分以後再多減西格瑪除以 2 倍根號剩餘期限。
+  narration: θ 是對日曆時間微分，t 增加時 τ 減少，所以等於對 τ 微分再變號。
   added: true
 - id: s5
   title: 對 t 微分
   from: \fa{1}{C_t=S_tN(d_{1,H})-Ke^{-r\tau}N(d_{2,H})}
   to: \begin{aligned}\dfrac{\partial C_t}{\partial t}=&\fb{1}{S_t\,n(d_{1,H})\left(m_H-\dfrac{\sigma}{2\sqrt\tau}\right)} \\ &\fb{2}{-rKe^{-r\tau}N(d_{2,H})}\ \fb{3}{-Ke^{-r\tau}n(d_{2,H})\,m_H}\end{aligned}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    - 3
-    why: black-scholes-formula
-    label: '[[black-scholes-formula|d₁ = d₂ + σ√τ]]'
-    ask: N(d_{1,H}) 與 N(d_{2,H}) 對 t 微分時，哪一項該用 m_H？
-    apply: |-
-      $S_tN(d_{1,H})$ 對 $t$ 微分時，$S_t$ 固定，連鎖律得 $S_tn(d_{1,H})\dfrac{\partial d_{1,H}}{\partial t}$。用 s4：$\dfrac{\partial d_{1,H}}{\partial t}=m_H-\dfrac{\sigma}{2\sqrt\tau}$，是新式第 1 項。
-
-      $-Ke^{-r\tau}N(d_{2,H})$ 中 $e^{-r\tau}$ 不動，微分 $N$：$-Ke^{-r\tau}n(d_{2,H})\dfrac{\partial d_{2,H}}{\partial t}=-Ke^{-r\tau}n(d_{2,H})m_H$，是第 3 項。$d_1$ 對應 $m_H-\frac{\sigma}{2\sqrt\tau}$，$d_2$ 對應 $m_H$。
-    say: d 二的微分是 m H，d 一再多一項負 σ 除以二根號 τ。
-  narration: 對 t 微分，N d 1 H 的微分是 n 乘 d 1 H 對 t 的微分。e 的負 r 剩餘期限對 t 微分是正的 r 乘 e，前面本來有負號。N d 2 H 的微分是 n 乘 m H。
+  narration: 折現因子對 t 微分是正的 rKe^(−rτ)，前面原本有負號，所以這一項是負的。
 - id: s6
   title: 恆等式，整理成 θ
   from: \fa{1}{S_t\,n(d_{1,H})\left(m_H-\dfrac{\sigma}{2\sqrt\tau}\right)}\fa{2}{-rKe^{-r\tau}N(d_{2,H})}\fa{3}{-Ke^{-r\tau}n(d_{2,H})\,m_H}
   to: \fb{1}{\theta=e^{-r\tau}n(d_{2,H})\left[(H-K)m_H-\dfrac{H\sigma}{2\sqrt\tau}\right]-rKe^{-r\tau}N(d_{2,H})}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: bs-density-identity
-    label: '[[bs-density-identity|換成 H e^(−rτ) n(d₂,H)]]'
-    ask: 為什麼要把 S_t n(d_{1,H}) 換成 He^{−rτ}n(d_{2,H})？
-    apply: |-
-      換的目的是讓三項中含 $n$ 的項都帶相同的因子 $e^{-r\tau}n(d_{2,H})$，才能提出合併。恆等式（s2 已證明）：
-
-      $$S_t\,n(d_{1,H})=He^{-r\tau}n(d_{2,H}).$$
-
-      第 1 項變成 $He^{-r\tau}n(d_{2,H})\Big(m_H-\dfrac{\sigma}{2\sqrt\tau}\Big)$。第 3 項 $-Ke^{-r\tau}n(d_{2,H})m_H$ 原本就有這個因子。
-    say: 用恆等式，讓所有 n 項都變成 n d 二 H。
-  narration: S 乘 n d 1 H 換成 H 乘 e 乘 n d 2 H。m H 的係數，一個是 H，一個是負 K，合起來是 H 減 K。西格瑪除以 2 倍根號剩餘期限那一塊，係數是 H，留下來。最後一項負 r K e N d 2 H 不動。
+  narration: 同樣用以 H 計的恆等式，m_H 的係數合成 H − K；−σ/(2√τ) 那一項只出現在 S 那一項，係數是 H。

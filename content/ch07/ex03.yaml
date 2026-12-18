@@ -5,77 +5,36 @@ title: 選擇 β = σ，從 Q 轉到 R
 problem: |
   若選擇 $\beta_t = \sigma$，說明 $Q$ 測度與 $R$ 測度下的布朗運動關係為
   $dw_t^Q = dw_t^R + \sigma\,dt$，並求 $R$ 測度下股價的變動過程。
-intro: 在 Girsanov 定理裡選 β 等於 σ，從 Q 轉到 R。寫出密度，看出它就是股價的相對價格，再算 R 測度下股價的漂移和解。
+intro: 習題 2 發現 E₁ 裡有一塊剛好是 β = σ 的 Girsanov 密度。這題把那個測度 R 寫清楚：布朗運動怎麼換、股價在 R 之下怎麼動。算 E₁ 的機率時，要用的就是 R 之下的股價分配。
 answer: \begin{aligned} &dw^{Q}_t=dw^{R}_t+\sigma\,dt \\ &\dfrac{dS_t}{S_t}=(r+\sigma^2)\,dt+\sigma\,dw^{R}_t \end{aligned}
-outro: R 測度下，dw^Q = dw^R + σ dt，股價的漂移是 r 加 σ 平方。
+outro: R 之下 dw^Q = dw^R + σdt，股價的漂移變成 r + σ²。用這個分配算 Prᴿ(S_T > K) 會得到 N(d₁)，d₁ 比 d₂ 多出的 σ√τ 就來自這個多出來的 σ²。
 steps:
 - id: s1
   title: 套用 Girsanov 定理
   from: \fa{1}{dw^{Q}_t=dw^{\tilde Q}_t+\beta_t\,dt},\quad \fa{2}{\tilde Q=R,\ \ \beta_t=\sigma}
   to: \fb{1}{dw^{Q}_t=dw^{R}_t+\sigma\,dt}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: girsanov-theorem
-    label: '[[girsanov-theorem|Girsanov]]：換測度只改布朗運動的漂移 β'
-    ask: Girsanov 定理的這個通式是在說什麼？
-    apply: Girsanov 定理說：$Q$ 換成新測度 $\tilde Q$（由密度 $\xi$ 定義，其中 $\beta_t$ 控制偏移）後，原來的布朗運動 $w^Q$ 不再是布朗運動，而是 $w^{\tilde Q}$ 加上漂移 $\beta_t\,dt$：$dw^Q_t=dw^{\tilde Q}_t+\beta_t\,dt$。其中 $w^{\tilde Q}$ 是 $\tilde Q$ 下真正的布朗運動。
-    say: Girsanov 定理說，換測度以後，布朗運動多了一個漂移 β dt。
-  - from:
-    - 2
-    to:
-    - 1
-    why: girsanov-theorem
-    label: 'Q̃ = R、β = σ：dw^Q = dwᴿ + σ dt'
-    ask: 把 $\tilde Q=R$、$\beta_t=\sigma$ 代進去就是答案嗎？
-    apply: 是。這是替換符號：新測度命名為 $R$，$\beta_t$ 取常數 $\sigma$。通式 $dw^Q=dw^{\tilde Q}+\beta_t\,dt$ 逐項變成 $dw^Q_t=dw^R_t+\sigma\,dt$，正是題目要說明的關係式。
-    say: 把新測度叫做 R，β 取 σ，代進去就是答案。
-  narration: Girsanov 定理說，Q 的布朗運動等於新測度的布朗運動加上貝它 dt。把新測度叫 R，貝它換成西格瑪，就得到習題要的式子。
+  narration: Girsanov 定理說換測度只改變布朗運動的漂移，波動不變。β 取 σ，是因為習題 2 裡 E₁ 那一塊的密度就是 β = σ。
+  see: [girsanov-theorem]
 - id: s2
   title: 這時候的密度長什麼樣子
   from: \fa{1}{\xi_t=e^{\int_0^t\beta_s\,dw^{Q}_s-\frac12\int_0^t\beta_s^2\,ds}},\quad \beta_s=\sigma
   to: \xi_t=e^{\fb{1}{\sigma\,w^{Q}_t}-\fb{2}{\frac12\sigma^2 t}}
-  narration: 貝它是常數西格瑪，積分就簡單了。對布朗運動積分，得到西格瑪乘 w。對時間積分，得到西格瑪平方乘 t。
+  narration: β 是常數，兩個積分都能直接算出來。
   added: true
 - id: s3
   title: 這個密度就是 Sₜ 的相對價格
   from: \fa{1}{S_t=S_0\,e^{(r-\frac12\sigma^2)t+\sigma w^{Q}_t}}
   to: \fb{1}{\dfrac{S_t}{S_0\,e^{rt}}}=e^{\sigma w^{Q}_t-\frac12\sigma^2 t}=\xi_t
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: gbm-solution
-    label: Q 下 Sₜ = S₀ e^((r−½σ²)t+σw^Q)，除以 S₀ eʳᵗ
-    ask: 為什麼把 $S_t$ 除以 $S_0e^{rt}$ 會得到 $\xi_t$？
-    apply: |-
-      $S_t=S_0e^{(r-\frac12\sigma^2)t+\sigma w^Q_t}$。兩邊除以 $S_0e^{rt}$，同底相除指數相減：
-
-      $$\frac{S_t}{S_0e^{rt}}=e^{(r-\frac12\sigma^2)t+\sigma w^Q_t-rt}=e^{\sigma w^Q_t-\frac12\sigma^2t}$$
-
-      $r\,t$ 被消掉，結果與 s2 的 $\xi_t$ 完全相同。
-    say: Q 下的股價除以 S 零乘 e 的 r t，剩下的正好是這個密度。
-  - from:
-    - 1
-    to:
-    - 1
-    why: numeraire
-    label: 密度 = 股價 ÷ 貨幣帳戶，R 用股票當[[numeraire|計價單位]]
-    ask: 這個等式的意思是什麼？$R$ 為什麼叫以股票為計價單位？
-    apply: $\frac{S_t}{S_0e^{rt}}$ 是股價除以起點為 $S_0$ 的貨幣帳戶，也就是以貨幣帳戶計價的相對價格（歸一化）。它等於 $\xi_t=\frac{dR}{dQ}$，所以 $R$ 的密度就是股票相對於貨幣帳戶的價值比。以股票為計價單位時，股票價值是 1，沒有隨機性，這個測度就叫 $R$。簡報沒有說明 $R$ 的意義，所以這一步標 `added`。
-    say: 密度就是股價相對貨幣帳戶的價值，所以 R 是用股票當計價單位的測度。
-  narration: 股價除以它起點乘 e 的 r t 次方，剛好等於上一步的密度。也就是說，R 測度是拿股票當計價單位的測度。
+  narration: 這個密度剛好等於股價除以貨幣帳戶，再除以起點的值，所以 R 是用股票當計價單位的測度。這也說明了習題 2 裡 S_T 為什麼能被吸收進測度：S_T 本身就是密度的一部分。
+  see: [numeraire]
   added: true
 - id: s4
   title: R 測度下的股價
   from: dS_t/S_t=r\,dt+\sigma\,\fa{1}{dw^{Q}_t},\quad \fa{1}{dw^{Q}_t=dw^{R}_t+\sigma\,dt}
   to: \dfrac{dS_t}{S_t}=\fb{1}{(r+\sigma^2)\,dt}+\fb{2}{\sigma\,dw^{R}_t}
-  narration: 把 Q 的布朗運動換成 R 的布朗運動加上西格瑪 dt。股價的漂移變成 r 加西格瑪平方，波動還是西格瑪。簡報 p.14 寫的就是這個結果。
+  narration: 股價的漂移從 r 變成 r + σ²。R 用股票當單位，股價高的情況被加重權重，所以在 R 之下股價長得比較快。
 - id: s5
   title: 解出 R 下的股價
   from: S_t=S_0\,e^{\fa{1}{(r-\frac12\sigma^2)t}+\fa{2}{\sigma w^{Q}_t}},\quad w^{Q}_t=w^{R}_t+\sigma t
   to: S_t=S_0\,e^{\fb{1}{(r+\frac12\sigma^2)t}+\fb{2}{\sigma w^{R}_t}}
-  narration: 指數裡把 w Q 換掉，會多出西格瑪平方 t。它跟原來的負二分之一西格瑪平方 t 合併，變成正二分之一西格瑪平方 t。
+  narration: 解也跟著改：指數裡多出 σ²t，和原本的 −σ²t/2 合併成 +σ²t/2。這就是 d₁ 的分子裡是 r + σ²/2 的原因。

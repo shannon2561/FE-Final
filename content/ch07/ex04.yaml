@@ -5,111 +5,40 @@ title: 選擇 β = −(μ−r)/σ，從 P 轉到 Q
 problem: |
   若選擇 $\beta_t = -\dfrac{\mu - r}{\sigma}$，求 $P$ 測度與 $Q$ 測度下布朗運動的關係。
   （簡報有示範，這裡照它的順序重做，並補上每一步的原因。）
-intro: 在 Girsanov 定理裡選 β 等於負的 μ 減 r 除以 σ，從真實的 P 轉到風險中立的 Q。寫出密度，乘上原本的常態密度後配方，看出新的變數仍是標準常態。
+intro: 股價在真實機率 P 之下的漂移是 μ，定價卻要在漂移為 r 的 Q 之下算。這題用 Girsanov 定理說明怎麼從 P 換到 Q：選對 β，就能把股價的漂移從 μ 改成 r。
 answer: dw^{P}_t=dw^{Q}_t-\dfrac{\mu-r}{\sigma}\,dt
-outro: dw^P = dw^Q − (μ − r)/σ dt，代回股價，Q 下的漂移是 r。
+outro: dw^P = dw^Q − (μ − r)/σ dt。(μ − r)/σ 是每單位風險的超額報酬，也就是風險的市場價格；換到 Q 等於把這部分拿掉，所以 Q 之下股價的漂移是 r。
 steps:
 - id: s1
   title: 寫出密度，β 是常數
   from: \begin{aligned} &\fa{1}{\xi_t=\dfrac{dQ}{dP}\Big|_{\mathcal F_0}=e^{\int_0^t\beta\,dw^{P}_s-\frac12\int_0^t\beta^2\,ds}} \\ &\fa{2}{\beta=-\dfrac{\mu-r}{\sigma}} \end{aligned}
   to: \xi_t=e^{\fb{1}{-\frac{\mu-r}{\sigma}\,w^{P}_t}-\fb{2}{\frac12\left(\frac{\mu-r}{\sigma}\right)^2 t}}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    - 2
-    why: girsanov-theorem
-    label: 選 β = −(μ − r)/σ，股價漂移才會從 μ 變成 r：[[girsanov-theorem|Girsanov]]
-    ask: 這個密度為什麼是從 $P$ 到 $Q$ 的？為什麼 $\beta$ 要選這個值？
-    apply: $\xi_t=\frac{dQ}{dP}$ 是 Girsanov 的密度，舊測度 $P$、新測度 $Q$。$\beta=-\frac{\mu-r}{\sigma}$ 的選擇是反推的：要讓 $Q$ 下股價漂移是 $r$，而 $dw^P=dw^Q+\beta\,dt$ 代入 $\frac{dS}S=\mu\,dt+\sigma\,dw^P$ 得漂移 $\mu+\sigma\beta$，令它等於 $r$ 解出 $\beta=-\frac{\mu-r}{\sigma}$。s6 會驗證這點。
-    say: β 選負的 μ 減 r 除以 σ，換測度以後股價的漂移才會從 μ 變成 r。
-  narration: 這一題的起點是 P 測度，新測度是 Q。貝它是常數，等於負的繆減 r 除以西格瑪。積分簡化以後，指數裡有兩項，一項跟布朗運動有關，一項跟時間有關。
+  narration: β 是倒推出來的：要讓股價的漂移從 μ 變成 r，就要扣掉 μ − r，再除以 σ 換算成布朗運動要平移多少。最後一步會驗證這件事。
+  see: [girsanov-theorem]
 - id: s2
   title: 布朗運動寫成標準常態
   from: \fa{1}{w^{P}_t}=\fa{2}{\sqrt t\,\varepsilon},\quad \varepsilon\sim N(0,1)
   to: \xi_t=e^{\fb{1}{-\frac{(\mu-r)\sqrt t}{\sigma}\,\varepsilon}-\fb{2}{\frac{(\mu-r)^2}{2\sigma^2}\,t}}
-  terms:
-  - from:
-    - 1
-    - 2
-    to:
-    - 1
-    why: wiener-process
-    label: wᴾ ~ N(0, t)，和 √t ε [[wiener-process|同分配]]
-    ask: 為什麼 $w^P_t$ 可以寫成 $\sqrt t\,\varepsilon$？
-    apply: 布朗運動的分布：$w^P_t\sim N(0,t)$（$P$ 下）。除以標準差 $\sqrt t$ 得標準常態：$\varepsilon=\frac{w^P_t}{\sqrt t}\sim N(0,1)$，反過來 $w^P_t=\sqrt t\,\varepsilon$。這樣密度只含一個隨機變數 $\varepsilon$，之後可以用常態密度計算。
-    say: 布朗運動 w t 是平均零、變異數 t 的常態，可以寫成根號 t 乘 ε。
-  narration: 布朗運動在時間 t 的值，等於根號 t 乘上一個標準常態 艾普西隆。代進去，密度就只剩艾普西隆一個隨機變數。
+  narration: 把布朗運動寫成 √t ε，密度就只剩 ε 一個隨機變數，下一步可以直接和常態密度相乘。
 - id: s3
   title: 新測度的密度，配方
   from: dQ=\fa{1}{\xi_t}\cdot\fa{2}{dP},\quad \fa{2}{dP=\dfrac{1}{\sqrt{2\pi}}e^{-\varepsilon^2/2}}
   to: dQ=\dfrac{1}{\sqrt{2\pi}}\,e^{-\frac12\fb{1}{\left[\varepsilon+\frac{(\mu-r)\sqrt t}{\sigma}\right]^2}}
-  terms:
-  - from:
-    - 1
-    - 2
-    to:
-    - 1
-    why: complete-the-square
-    label: dQ = ξ · dP，指數合併後[[complete-the-square|配方]]
-    ask: 為什麼把 $\xi_t$ 乘上 $dP$ 就得到新的密度 $dQ$？配方怎麼配？
-    apply: |-
-      定義 $\xi=\frac{dQ}{dP}$ 就是 $dQ=\xi\,dP$。$dP$ 是標準常態密度 $\frac{1}{\sqrt{2\pi}}e^{-\varepsilon^2/2}$（$\varepsilon\sim N(0,1)$）。令 $a=\frac{(\mu-r)\sqrt t}{\sigma}$，則 $\xi=e^{-a\varepsilon-\frac12a^2}$（因 $\frac12a^2=\frac{(\mu-r)^2t}{2\sigma^2}$）。相乘，指數相加：
-
-      $$-\frac{\varepsilon^2}{2}-a\varepsilon-\frac{a^2}{2}=-\frac12\left(\varepsilon^2+2a\varepsilon+a^2\right)=-\frac12(\varepsilon+a)^2$$
-
-      $\xi$ 的第二項 $-\frac12a^2$ 剛好補成完全平方，沒有餘項。新式的平方括號就是 $(\varepsilon+a)^2$。
-    say: 新測度等於密度乘上原本的機率，指數合在一起配方，變成一個完全平方。
-  - from:
-    - 2
-    to:
-    - 1
-    why: normal-density
-    label: P 下 ε 是標準常態：dP = [[normal-density|常態密度]]
-    ask: $dP$ 為什麼是 $\frac{1}{\sqrt{2\pi}}e^{-\varepsilon^2/2}$？
-    apply: $P$ 下 $\varepsilon=\frac{w^P_t}{\sqrt t}$ 是標準常態，標準常態的密度就是 $\frac{1}{\sqrt{2\pi}}e^{-\varepsilon^2/2}$。測度 $dP$ 在對 $\varepsilon$ 積分時用這個密度表示，所以 $dQ=\xi\cdot\frac{1}{\sqrt{2\pi}}e^{-\varepsilon^2/2}\,d\varepsilon$。前面的 $\frac{1}{\sqrt{2\pi}}$ 沒有被動，保留在新式。
-    say: 在 P 下 ε 是標準常態，所以 dP 是標準常態的密度。
-  narration: 新的機率密度，是舊的密度乘上這個比值。指數裡有艾普西隆的平方，一次項跟常數項，把它們配成一個完整的平方。結果還是鐘形曲線，只是中心位置動了。
+  narration: 新測度下的密度，是舊的常態密度乘上 ξ。指數合在一起是 ε 的二次式，配方以後還是鐘形曲線，只是中心移動了。
+  see: [complete-the-square, normal-density]
 - id: s4
   title: 平移後的變數仍是標準常態
   from: \fa{1}{\tilde\varepsilon=\varepsilon+\dfrac{(\mu-r)\sqrt t}{\sigma}}
   to: \fb{1}{w^{Q}_t=w^{P}_t+\dfrac{\mu-r}{\sigma}\,t}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: normal-density
-    label: 配方後的密度是 ε̃ 的[[normal-density|標準常態]]
-    ask: 為什麼 $\tilde\varepsilon$ 在 $Q$ 下是標準常態？
-    apply: s3 得到 $Q$ 下 $\varepsilon$ 的密度為 $\frac{1}{\sqrt{2\pi}}e^{-\frac12(\varepsilon+a)^2}$，等於標準常態密度在 $\varepsilon+a$ 處的值，所以 $\tilde\varepsilon=\varepsilon+a$ 在 $Q$ 下服從 $N(0,1)$。因此 $\sqrt t\,\tilde\varepsilon\sim N(0,t)$，正是布朗運動在時間 $t$ 的分布，可以當作 $Q$ 下的 $w^Q_t$。
-    say: 配方以後的密度是 ε 波浪的標準常態密度，所以 ε 波浪在 Q 下是標準常態。
-  narration: 配方以後，在 Q 測度下，艾普西隆加上一個常數的這個新變數，是標準常態。兩邊乘根號 t，左邊就是 Q 下的布朗運動，右邊是 P 下的布朗運動，再加上繆減 r 除以西格瑪乘 t。
+  narration: 配方後的密度是 ε̃ 的標準常態，所以 ε̃ 在 Q 之下是標準常態，乘上 √t 就是 Q 之下的布朗運動。P 和 Q 的布朗運動只差一個隨時間線性增加的平移。
 - id: s5
   title: 寫成微分形式
   from: \fa{1}{w^{Q}_t=w^{P}_t+\dfrac{\mu-r}{\sigma}\,t}
   to: \fb{1}{dw^{P}_t=dw^{Q}_t-\dfrac{\mu-r}{\sigma}\,dt}
-  narration: 兩邊對 t 取微小變化，再把 w P 移到一邊，就是簡報最後一行。這跟 Girsanov 定理的公式一致：貝它是負的風險價格。
+  narration: 寫成微分形式，和 Girsanov 定理的 dw^P = dw^Q + β dt 對得上。
 - id: s6
   title: 驗證：股價在 Q 下的漂移是 r
   from: \begin{aligned} &\dfrac{dS_t}{S_t}=\mu\,dt+\sigma\,\fa{1}{dw^{P}_t} \\ &\fa{1}{dw^{P}_t=dw^{Q}_t-\frac{\mu-r}{\sigma}dt} \end{aligned}
   to: \dfrac{dS_t}{S_t}=\fb{1}{r\,dt}+\fb{2}{\sigma\,dw^{Q}_t}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    - 2
-    why: girsanov-theorem
-    label: 'dwᴾ 換成 dw^Q − (μ − r)/σ dt'
-    ask: 代入 $dw^P$ 之後，式子怎麼展開？
-    apply: |-
-      $\frac{dS}{S}=\mu\,dt+\sigma\,dw^P$，把 $dw^P=dw^Q-\frac{\mu-r}{\sigma}dt$ 代入：
-
-      $$\mu\,dt+\sigma\,dw^Q-\sigma\cdot\frac{\mu-r}{\sigma}\,dt$$
-
-      $\sigma\,dw^Q$ 是新式第 2 項，其餘是 $dt$ 項。
-    say: 把 dw P 換成 dw Q 減 μ 減 r 除以 σ dt，代進股價。
-  narration: 這個貝它的選法有它的道理。代回股價，西格瑪跟分母的西格瑪約掉，繆減掉繆減 r，剩下 r。所以在 Q 測度下，股價的平均成長率就是無風險利率。
+  narration: 代回股價驗證：μ dt 減掉 (μ − r) dt，剩下 r dt。所以在 Q 之下，股價的平均成長率就是無風險利率。
   added: true

@@ -6,149 +6,51 @@ problem: |
   局部支付型買權到期的收益為 $C_T=y+\alpha(S_T-K_1)$（$K_1<S_T<K_2$），其他情況為 $0$。價值為
   $C_t=\alpha S_t\left[N(d_{1,1})-N(d_{1,2})\right]+(y-\alpha K_1)e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]$。
   求 $\rho=\dfrac{\partial C_t}{\partial r}$ 和 $\theta=\dfrac{\partial C_t}{\partial t}$。
-intro: 把局部支付型買權的價值記成 A、D 兩種零件，分別對 r 和 t 微分，再用恆等式合併。
+intro: 局部支付型買權的價值只由 S N(d₁) 和 e^(−rτ) N(d₂) 兩種零件組成，差在履約價不同。把這兩種零件各微分一次，就能組出 ρ 和 θ，不用對整個式子重算。
 answer: \begin{aligned}\rho&=-\tau\beta e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right] \\ &\quad+\dfrac{e^{-r\tau}\sqrt\tau}{\sigma}\left[y_1n(d_{2,1})-y_2n(d_{2,2})\right]\\ \theta&=r\beta e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right] \\ &\quad+e^{-r\tau}\left[y_1n(d_{2,1})m_1-y_2n(d_{2,2})m_2\right] \\ &\quad-\dfrac{\alpha\sigma e^{-r\tau}}{2\sqrt\tau}\left[K_1n(d_{2,1})-K_2n(d_{2,2})\right]\end{aligned}
-outro: 得到 ρ 和 θ；α 等於 0 時就是複合數據買權的結果。
+outro: 得到 ρ 和 θ。α = 0 時就是複合數據買權的結果，可以拿來檢查。
 steps:
 - id: s1
   title: 把價值寫成 A 和 D 兩種零件
   from: \fa{1}{C_t=\alpha S_t\left[N(d_{1,1})-N(d_{1,2})\right]}+\fa{2}{(y-\alpha K_1)e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]}
   to: \begin{aligned} &C_t=\fb{1}{\alpha\left(A_1-A_2\right)}+\fb{2}{\beta\left(D_1-D_2\right)} \\ &A_i=S_tN(d_{1,i}),\ D_i=e^{-r\tau}N(d_{2,i}),\ \beta=y-\alpha K_1 \end{aligned}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: black-scholes-formula
-    label: '[[black-scholes-formula|A = S N(d₁)、D = e^(−rτ) N(d₂)]]'
-    ask: 為什麼要把 N(d_1) 和 N(d_2) 的式子記成 A、D？
-    apply: |-
-      原式有四個含 $N$ 的項，微分時每個都要處理。觀察結構：
-
-      $$\alpha S_t\big[N(d_{1,1})-N(d_{1,2})\big]=\alpha(A_1-A_2),\qquad A_i=S_tN(d_{1,i}).$$
-
-      兩項的形式相同，只差履約價。先對一般的 $A_i$ 算一次，兩個履約價共用結果。
-    say: 把重複出現的兩種式子記成 A 和 D，比較好微分。
-  narration: 價值有兩塊。一塊是 S 乘 N d 1 這種，叫它 A。另一塊是 e 的負 r 剩餘期限乘 N d 2，叫它 D。係數 y 減 α K 1 是常數，叫 貝它。這樣只要算 A 和 D 對 r 跟對 t 的微分。
+  narration: 整個價值只由兩種零件組成，換履約價就是換 K₁、K₂。先處理零件，後面組合時只要加減。
 - id: s2
   title: A 和 D 對 r 微分
   from: \begin{aligned} &\fa{1}{A_i=S_tN(d_{1,i})} \\ &\fa{2}{D_i=e^{-r\tau}N(d_{2,i})} \\ &\fa{3}{\dfrac{\partial d_{1,i}}{\partial r}=\dfrac{\partial d_{2,i}}{\partial r}=\dfrac{\sqrt\tau}{\sigma}} \end{aligned}
   to: \begin{aligned} &\dfrac{\partial A_i}{\partial r}=\fb{1}{S_t\,n(d_{1,i})\dfrac{\sqrt\tau}{\sigma}} \\ &\dfrac{\partial D_i}{\partial r}=\fb{2}{-\tau D_i}+\fb{3}{e^{-r\tau}n(d_{2,i})\dfrac{\sqrt\tau}{\sigma}} \end{aligned}
-  narration: A 裡面只有 N d 1 跟 r 有關，連鎖律，得到 S 乘 n d 1 乘根號剩餘期限除以西格瑪。D 有兩個地方跟 r 有關，一個是 e 的指數，微分以後多負的剩餘期限乘 D 本身，另一個是 N d 2，微分得到 n d 2 乘根號剩餘期限除以西格瑪。
+  narration: A 只有 d₁ 跟 r 有關；D 除了 d₂，折現因子也跟 r 有關，所以多一項 −τD。
 - id: s3
   title: 用恆等式，把 S·n(d₁) 換成 K·e·n(d₂)，合併
   from: \fa{1}{\alpha S_t\,n(d_{1,i})\dfrac{\sqrt\tau}{\sigma}}+\fa{2}{\beta\,e^{-r\tau}n(d_{2,i})\dfrac{\sqrt\tau}{\sigma}}
   to: \begin{aligned} &\fb{1}{(\alpha K_i+\beta)}\,e^{-r\tau}n(d_{2,i})\dfrac{\sqrt\tau}{\sigma} \\ &\fb{2}{\alpha K_1+\beta=y_1,\ \ \alpha K_2+\beta=y_2} \end{aligned}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: bs-density-identity
-    label: '[[bs-density-identity|S n(d₁) = K e^(−rτ) n(d₂)]]'
-    ask: S_t n(d_{1,i}) 為什麼能換成含 n(d_{2,i}) 的東西？
-    apply: |-
-      目標是把兩個含 $n$ 的項變成同一個函數，才能合併係數。第 1 項含 $S_tn(d_{1,i})$，第 2 項含 $n(d_{2,i})$。
-
-      恆等式來自兩個常態密度的比值。因為 $d_{1,i}=d_{2,i}+\sigma\sqrt\tau$，
-
-      $$\frac{n(d_{1,i})}{n(d_{2,i})}=e^{-\frac12(d_{1,i}^2-d_{2,i}^2)},\qquad d_{1,i}^2-d_{2,i}^2=(d_{1,i}-d_{2,i})(d_{1,i}+d_{2,i})=\sigma\sqrt\tau\cdot\frac{2\ln(S/K_i)+2r\tau}{\sigma\sqrt\tau}=2\ln\frac{S}{K_i}+2r\tau$$
-
-      代回去得 $\dfrac{n(d_{1,i})}{n(d_{2,i})}=\dfrac{K_i}{S}e^{-r\tau}$，也就是 $S\,n(d_{1,i})=K_i\,e^{-r\tau}n(d_{2,i})$。
-
-      第 1 項因此變成 $\alpha K_ie^{-r\tau}n(d_{2,i})\dfrac{\sqrt\tau}{\sigma}$。
-    say: 用恆等式把 S 乘 n d 一換成 K 乘 e 乘 n d 二。
-  narration: A 的那一項有 S 乘 n d 1，用恆等式換成 K i 乘 e 的負 r 剩餘期限乘 n d 2。這樣兩項都有 e 乘 n d 2 乘根號剩餘期限除以西格瑪，係數合併成 α K i 加 貝它。履約價是 K 1 的時候，這個係數剛好是 y。履約價是 K 2 的時候，是 y 加 α 乘 K 2 減 K 1，也就是區間上端的收益。
+  narration: 用恆等式把 A 的 n(d₁) 換成 n(d₂)，兩種零件的 n 項才能合併。合併後的係數 αK_i + β，剛好是報酬在 K₁ 和 K₂ 的高度 y₁、y₂，所以 ρ 裡的 n 項大小由兩個端點的報酬決定。
+  see: [bs-density-identity]
 - id: s4
   title: 組合出 ρ
   from: \fa{1}{\rho=\alpha\left(\dfrac{\partial A_1}{\partial r}-\dfrac{\partial A_2}{\partial r}\right)+\beta\left(\dfrac{\partial D_1}{\partial r}-\dfrac{\partial D_2}{\partial r}\right)}
   to: \fb{1}{-\tau\beta e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]}+\fb{2}{\dfrac{e^{-r\tau}\sqrt\tau}{\sigma}\left[y_1n(d_{2,1})-y_2n(d_{2,2})\right]}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: option-greeks
-    label: '[[option-greeks|−τβD]]'
-    ask: ρ 裡 −τβ 那一項是怎麼來的？
-    apply: |-
-      $\rho=\alpha\big(\partial_rA_1-\partial_rA_2\big)+\beta\big(\partial_rD_1-\partial_rD_2\big)$。$\partial_rD_i$ 中含 $-\tau D_i$ 的部分，乘上係數 $\beta$ 並相減：
-
-      $$\beta\big(-\tau D_1+\tau D_2\big)=-\tau\beta e^{-r\tau}\big[N(d_{2,1})-N(d_{2,2})\big].$$
-
-      這一項來自折現因子對 $r$ 的微分，與 $A_i$ 無關，所以沒有和別的項合併。這是新式第 1 項。
-    say: 負 τ β 那一項，來自 D 前面的 e 對 r 微分。
-  narration: 把 i 等於 1 的減去 i 等於 2 的。負的剩餘期限乘 D 那一塊，只剩 貝它 乘 N d 2 1 減 N d 2 2。其餘的合併成 e 乘根號剩餘期限除以西格瑪，乘 y 1 乘 n d 2 1 減 y 2 乘 n d 2 2。這是 柔。
+  narration: −τβ 那一項來自 D 的折現因子：利率上升，β 那部分現金的現值下降。
 - id: s5
   title: d₂ 對 t 微分
   from: \fa{1}{d_{2,i}=\dfrac{\ln(S_t/K_i)}{\sigma\sqrt\tau}+\dfrac{\left(r-\frac12\sigma^2\right)\sqrt\tau}{\sigma}}
   to: \begin{aligned} &\fb{1}{m_i=\dfrac{\partial d_{2,i}}{\partial t}=\dfrac{\ln(S_t/K_i)-\left(r-\frac12\sigma^2\right)\tau}{2\sigma\tau^{3/2}}} \\ &\dfrac{\partial d_{1,i}}{\partial t}=m_i-\dfrac{\sigma}{2\sqrt\tau} \end{aligned}
-  narration: 對 t 微分，其實是對剩餘期限微分再變號。第一項是剩餘期限的負二分之一次方，微分得到負二分之一乘剩餘期限的負二分之三次方，第二項是剩餘期限的二分之一次方。合起來通分，就是這個式子，我叫它 m i。d 1 比 d 2 多一個西格瑪根號剩餘期限，所以 d 1 的微分比 m i 再少西格瑪除以 2 倍根號剩餘期限。
+  narration: θ 是對日曆時間 t 微分，t 增加時 τ 減少，所以等於對 τ 微分再變號。d₁ 比 d₂ 多 σ√τ，微分也只多這一項。
   added: true
 - id: s6
   title: A 和 D 對 t 微分
   from: \fa{1}{A_i=S_tN(d_{1,i})},\quad \fa{2}{D_i=e^{-r\tau}N(d_{2,i})}
   to: \begin{aligned} &\dfrac{\partial A_i}{\partial t}=\fb{1}{S_t\,n(d_{1,i})\left(m_i-\dfrac{\sigma}{2\sqrt\tau}\right)} \\ &\dfrac{\partial D_i}{\partial t}=\fb{2}{rD_i}+\fb{3}{e^{-r\tau}n(d_{2,i})\,m_i} \end{aligned}
-  narration: A 對 t 微分，是 S 乘 n d 1，乘上 d 1 對 t 的微分。D 對 t 微分，e 的指數那一項，因為 t 增加剩餘期限變短，是正的 r 乘 D，另一項是 e 乘 n d 2 乘 m i。
+  narration: D 的折現因子對 t 微分是 +rD：越接近到期，同一筆現金的現值越高。
 - id: s7
   title: 再用恆等式，組合出 θ
   from: \fa{1}{\theta=\alpha\sum_i\pm S_t\,n(d_{1,i})\left(m_i-\dfrac{\sigma}{2\sqrt\tau}\right)}+\fa{2}{\beta\sum_i\pm\left[rD_i+e^{-r\tau}n(d_{2,i})m_i\right]}
   to: \begin{aligned} &\fb{1}{r\beta e^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]} \\ &+\fb{2}{e^{-r\tau}\left[y_1n(d_{2,1})m_1-y_2n(d_{2,2})m_2\right]} \\ &\fb{3}{-\dfrac{\alpha\sigma e^{-r\tau}}{2\sqrt\tau}\left[K_1n(d_{2,1})-K_2n(d_{2,2})\right]} \end{aligned}
-  terms:
-  - from:
-    - 1
-    - 2
-    to:
-    - 2
-    why: bs-density-identity
-    label: '[[bs-density-identity|mᵢ 項合成 yᵢ]]'
-    ask: 含 m_i 的項怎麼合成 y_1、y_2？
-    apply: |-
-      第 1 項的 $\alpha S_tn(d_{1,i})m_i$ 用恆等式 $S_tn(d_{1,i})=K_ie^{-r\tau}n(d_{2,i})$ 換成 $\alpha K_ie^{-r\tau}n(d_{2,i})m_i$，與 $\beta$ 那一塊的 $\beta e^{-r\tau}n(d_{2,i})m_i$ 有相同因子。合併：
-
-      $$(\alpha K_i+\beta)\,e^{-r\tau}n(d_{2,i})\,m_i=y_i\,e^{-r\tau}n(d_{2,i})\,m_i.$$
-
-      $i=1$ 減 $i=2$：$e^{-r\tau}\big[y_1n(d_{2,1})m_1-y_2n(d_{2,2})m_2\big]$。$m_i$ 隨履約價變，不能提出。
-    say: 含 m i 的項用恆等式，係數合成 y i。
-  - from:
-    - 1
-    to:
-    - 3
-    why: bs-density-identity
-    label: '[[bs-density-identity|−σ/(2√τ) 項係數 αKᵢ]]'
-    ask: −σ/(2√τ) 那一半為什麼單獨留下，係數是 αK_i？
-    apply: |-
-      第 1 項 $\alpha S_tn(d_{1,i})\Big(m_i-\dfrac{\sigma}{2\sqrt\tau}\Big)$ 乘開，$m_i$ 的那一半已用掉。另一半 $-\alpha S_tn(d_{1,i})\dfrac{\sigma}{2\sqrt\tau}$ 只出現在 $A_i$ 這一塊，$\beta$ 那一塊沒有對應的項，所以沒有東西可以合併。
-
-      用恆等式 $S_tn(d_{1,i})=K_ie^{-r\tau}n(d_{2,i})$：
-
-      $$-\alpha K_ie^{-r\tau}n(d_{2,i})\frac{\sigma}{2\sqrt\tau}.$$
-
-      $i=1$ 減 $i=2$，提出 $-\dfrac{\alpha\sigma e^{-r\tau}}{2\sqrt\tau}$，得 $\big[K_1n(d_{2,1})-K_2n(d_{2,2})\big]$。係數是 $\alpha K_i$，不是 $y_i$。
-    say: 負 σ 除以二根號 τ 只出現在 A，係數是 α K i。
-  narration: S 乘 n d 1 換成 K i 乘 e 乘 n d 2。m i 的係數是 α K i 加 貝它，一樣是 y 1 跟 y 2。西格瑪除以 2 倍根號剩餘期限那一塊，係數是 α K i，單獨留下。D 裡面的 r 乘 D，乘 貝它，得到第一項。這是 西塔。
+  narration: 再用一次恆等式，m_i 的係數同樣合成 y₁、y₂。−σ/(2√τ) 那一項只出現在 A，所以係數是 αK_i，單獨留下。
 - id: s8
   title: α = 0 時退化成複合數據買權
   from: \fa{1}{\alpha=0:\quad y_1=y_2=y,\ \beta=y}
   to: \fb{1}{\rho=-\tau ye^{-r\tau}\left[N(d_{2,1})-N(d_{2,2})\right]+\dfrac{ye^{-r\tau}\sqrt\tau}{\sigma}\left[n(d_{2,1})-n(d_{2,2})\right]}
-  terms:
-  - from:
-    - 1
-    to:
-    - 1
-    why: digital-option
-    label: '[[digital-option|α = 0]]'
-    ask: α=0 時，ρ 的式子怎麼變成複合數據買權的形式？
-    apply: |-
-      $\alpha=0$ 代入各個定義：
-
-      $$\beta=y-0\cdot K_1=y,\quad y_1=y,\quad y_2=y+0\cdot(K_2-K_1)=y.$$
-
-      $y_1=y_2=y$，所以 $\rho$ 第 2 項的 $y_1n(d_{2,1})-y_2n(d_{2,2})=y\big[n(d_{2,1})-n(d_{2,2})\big]$，$y$ 可以提出。第 1 項的 $\beta=y$。
-
-      $$\rho=-\tau ye^{-r\tau}\big[N(d_{2,1})-N(d_{2,2})\big]+\frac{ye^{-r\tau}\sqrt\tau}{\sigma}\big[n(d_{2,1})-n(d_{2,2})\big].$$
-
-      也就是複合數據選擇權 $ye^{-r\tau}[N(d_{2,1})-N(d_{2,2})]$ 直接對 $r$ 微分的結果。
-    say: α 等於零，就只剩現金 y 的部分，是複合數據買權。
-  narration: 簡報 p.27 說 α 等於 0 的時候，局部支付型買權變成複合數據買權。代進去，y 1 跟 y 2 都是 y，這個式子就是複合數據買權的 柔。
+  narration: α = 0 時報酬只剩固定金額 y，就是複合數據買權。代進去得到的 ρ，和直接對複合數據買權微分的結果一樣，可以用來檢查。
+  see: [digital-option]
   added: true

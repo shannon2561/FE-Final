@@ -10,136 +10,62 @@ problem: |
   假設當時點 $t < s$ 時，
 
   $$\begin{aligned} E(X_t \mid X_s = B) &= B\frac{t}{s} \\ Var(X_t \mid X_s = B) &= (s-t)\frac{t}{s} \end{aligned}$$
-intro: 隨機漫步的建構方式是：每經過 Δt，往上走根號 Δt，或往下走根號 Δt，機率各一半。先用這個設定算一步的期望值和變異數，再算已知 s 時刻的值是 B 時，t 時刻的條件期望值和條件變異數。
+intro: Wiener 過程可以看成隨機漫步的極限：每經過 Δt，往上或往下走 √Δt，機率各一半。這題先確認每一步符合 Wiener 過程的性質，再算已知 s 時刻的值是 B 時，中間 t 時刻位置的平均和變異數。
 answer: '\begin{aligned} E[\Delta z_t] &= 0,\qquad \mathrm{Var}(\Delta z_t) = \Delta t \\ E[X_t\mid X_s=B] &= \frac{t}{s}B,\qquad \mathrm{Var}(X_t\mid X_s=B)=\frac{t(s-t)}{s} \end{aligned}'
-outro: 條件期望值是 t 除以 s 乘 B，條件變異數是 t 乘 s 減 t，再除以 s。
+outro: 條件期望值是 (t/s)B，條件變異數是 t(s − t)/s。已知兩端的值，中間的位置平均落在 0 和 B 的連線上；越靠近兩端越確定，正中間最不確定。
 steps:
 - id: s1
   title: 一步的期望值
   from: '\Delta z_t = \fa{1}{+\sqrt{\Delta t}}\ \text{或}\ \fa{2}{-\sqrt{\Delta t}},\quad\text{機率各}\ \tfrac12'
   to: 'E[\Delta z_t] = \fb{1}{\tfrac12\times\sqrt{\Delta t}} + \fb{2}{\tfrac12\times(-\sqrt{\Delta t})} = \fb{3}{0}'
-  narration: 每一步只有兩種結果，往上走根號 Δt，或往下走根號 Δt，機率各一半。
+  narration: 步長取 √Δt 而不是 Δt，是為了讓每一步的變異數剛好是 Δt，和 Wiener 過程一樣。如果步長取 Δt，走到 T 的變異數是 TΔt，會趨近 0，路徑就不隨機了。
 - id: s2
   title: 一步的變異數
   from: '\mathrm{Var}(\Delta z_t) = E\big[(\Delta z_t - \fa{1}{E[\Delta z_t]})^2\big]'
   to: '= \fb{1}{\tfrac12(\sqrt{\Delta t} - 0)^2 + \tfrac12(-\sqrt{\Delta t} - 0)^2} = \fb{2}{\Delta t}'
-  narration: 變異數是離平均數的距離平方，再取期望值。
-  terms:
-  - from: [1]
-    to: [1]
-    why: variance
-    label: '[[variance|變異數]] = E((X − 平均)²)，平均是 0'
-    ask: 這裡的變異數怎麼算？
-    apply: |
-      變異數的定義是 $E\big[(X - E[X])^2\big]$。上一步算出 $E[\Delta z_t] = 0$，所以每種結果減 0 再平方，乘上機率 $\tfrac12$，再相加。
-    say: 平均數是 0，所以兩種結果各自減 0 再平方，乘上一半，再相加。
+  narration: 平均是 0，所以變異數就是每一步平方的平均，剛好是 Δt。
+  see: [variance]
 - id: s3
   title: 把 Xₜ、Xₛ 寫成很多步相加
   from: '\fa{1}{X_s = B},\qquad \fa{2}{X_t}'
   to: '\begin{aligned} &\fb{1}{A_1 + A_2 + \cdots + A_n = B} \\ &\fb{2}{X_t = A_1 + \cdots + A_k},\qquad \fb{3}{n = \frac{s}{\Delta t},\ k = \frac{t}{\Delta t}} \end{aligned}'
-  narration: 接下來算條件分配。X 從 0 出發，每一步記成 A，A 就是上面那個往上或往下走根號 Δt 的一步。
-  terms:
-  - from: [1]
-    to: [1]
-    why: sum-of-pieces
-    label: 'Xₛ 是走 n 步的[[sum-of-pieces|總和]]，n = s/Δt'
-    ask: $X_s$ 為什麼是 $n$ 步相加？
-    apply: |
-      $X_0 = 0$，走到時間 $s$ 一共走了 $n = s/\Delta t$ 步，所以 $X_s = A_1 + \cdots + A_n$。已知 $X_s = B$，就是這 $n$ 步加起來剛好是 $B$。
-    say: 走到 s 一共走了 n 步，n 是 s 除以 Δt。已知 X s 等於 B，就是這 n 步加起來等於 B。
-  - from: [2]
-    to: [2, 3]
-    why: sum-of-pieces
-    label: 't < s，Xₜ 只走了前 k 步，k = t/Δt'
-    ask: $X_t$ 為什麼是前 $k$ 步？
-    apply: |
-      $t < s$，走到 $t$ 只走了 $k = t/\Delta t$ 步，所以 $X_t$ 是前 $k$ 步相加，$k < n$。
-    say: t 比 s 早，走到 t 只走了前 k 步，k 是 t 除以 Δt。
+  narration: 把 X_t 和 X_s 都寫成同一串步伐的加總：X_t 是前 k 步，X_s 是全部 n 步。這樣「已知 X_s = B」就變成「n 步加起來是 B」這個條件。
 - id: s4
   title: 條件期望值
   from: '\fa{1}{E[A_1 + \cdots + A_n \mid X_s = B] = B}'
   to: '\begin{aligned} &\fb{1}{E[A_i \mid X_s = B] = \frac{B}{n}} \\ &E[X_t \mid X_s = B] = \fb{2}{k\cdot\frac{B}{n}} = \fb{3}{\frac{t}{s}B} \end{aligned}'
-  narration: 已知 n 步加起來是 B，那每一步的條件期望值是多少？
+  narration: 已知總和是 B，要問的是前 k 步平均分到多少。
   terms:
   - from: [1]
     to: [1]
     why: conditional-expectation
-    label: 'n 步規則都一樣 ⇒ [[conditional-expectation|每步的條件期望值]]都是 B/n'
+    label: 'n 步的規則都一樣，沒有哪一步比較特別，所以每步的[[conditional-expectation|條件期望值]]都是 B/n'
     ask: 為什麼每一步的條件期望值都是 $B/n$？
     apply: |
       每一步 $A_1,\dots,A_n$ 的機率規則完全一樣，已知總和是 $B$ 以後，沒有哪一步比較特別，所以它們的條件期望值都一樣。$n$ 個一樣的數加起來是 $B$，每一個就是 $B/n$。
-    say: n 步的機率規則都一樣，沒有哪一步比較特別，所以條件期望值都一樣。n 個加起來是 B，每一個就是 B 除以 n。
-  - from: [1]
-    to: [2]
-    why: expectation-linearity
-    label: '[[expectation-linearity|期望值可以拆開]]：k 步就是 k × B/n'
-    ask: $X_t$ 的條件期望值為什麼是 $k\cdot B/n$？
-    apply: |
-      $X_t$ 是前 $k$ 步相加，期望值可以拆開，每一步都是 $B/n$，所以是 $k\cdot\frac{B}{n}$。
-    say: X t 是前 k 步相加，每一步是 B 除以 n，所以是 k 乘 B 除以 n。
+    say: n 步的規則都一樣，沒有哪一步比較特別，所以每一步的條件期望值都是 B 除以 n。
 - id: s5
   title: 條件變異數的形式
   from: '\mathrm{Var}(X_t \mid X_s = B) = \fa{1}{\mathrm{Var}(A_1 + \cdots + A_k \mid X_s = B)}'
   to: '= \fb{1}{k\,v + (k^2 - k)\,c},\qquad \fb{2}{v = \Delta t - \Big(\frac{\Delta t}{s}B\Big)^2}'
-  narration: 再算條件變異數。這裡要注意，已知總和以後，每一步不再互相獨立。
+  narration: 知道總和以後，前面走高了，後面就要走低來補，各步不再獨立，所以變異數相加時要加上共變異數 c。
   terms:
-  - from: [1]
-    to: [1]
-    why: variance-properties
-    label: '已知總和後各步不獨立，[[variance-properties|加總的變異數]]要加共變異數 c'
-    ask: 為什麼是 $k\,v + (k^2 - k)\,c$？
-    apply: |
-      設每一步的條件變異數是 $v$，任兩步的條件共變異數是 $c$。$k$ 項加總的變異數，是 $k$ 個變異數，加上所有兩兩配對的共變異數：
-
-      $$\mathrm{Var}(A_1 + \cdots + A_k) = k\,v + (k^2 - k)\,c$$
-
-      $k^2 - k$ 是從 $k$ 項裡挑兩個不同的、有順序的配對數。已知總和是 $B$ 時，一步往上，其他步就比較可能往下，所以 $c$ 不是 0。
-    say: k 步加總的變異數，是 k 個變異數 v，加上 k 平方減 k 個共變異數 c。已知總和以後，各步互相牽制，所以 c 不是 0。
   - from: [1]
     to: [2]
     why: variance
-    label: 'Aᵢ² 一定是 Δt，[[variance|v = E(Aᵢ²) − E(Aᵢ)²]]'
+    label: '每一步的平方一定是 Δt，所以 [[variance|v]] = Δt − (條件平均)²'
     ask: $v$ 為什麼是 $\Delta t - (\frac{\Delta t}{s}B)^2$？
     apply: |
       $v = E[A_i^2] - E[A_i]^2$。每一步不是 $+\sqrt{\Delta t}$ 就是 $-\sqrt{\Delta t}$，平方一定是 $\Delta t$，所以 $E[A_i^2] = \Delta t$。條件期望值是 $\frac{B}{n} = \frac{\Delta t}{s}B$。
-    say: 每一步平方一定是 Δt，條件期望值是 Δt 除以 s 乘 B，所以 v 是 Δt 減掉它的平方。
+    say: 每一步不管往上往下，平方一定是 Δt，所以 v 是 Δt 減掉條件平均的平方。
 - id: s6
   title: 用「總和固定」求出 c
   from: '\fa{1}{\mathrm{Var}(A_1 + \cdots + A_n \mid X_s = B) = 0}'
   to: '\fb{1}{n\,v + (n^2 - n)\,c = 0}\quad\Rightarrow\quad \fb{2}{c = -\frac{v}{n - 1}}'
-  narration: c 還不知道。這裡用一個條件：n 步的總和已經確定是 B。
-  terms:
-  - from: [1]
-    to: [1]
-    why: variance
-    label: '總和固定是 B ⇒ [[variance|變異數是 0]]'
-    ask: 為什麼 $n$ 步總和的條件變異數是 0？
-    apply: |
-      已知 $X_s = B$，$n$ 步加起來一定等於 $B$，是確定的數，沒有變動，所以變異數是 0。套用上一步同樣的公式，把 $k$ 換成 $n$，就得到 $n\,v + (n^2 - n)\,c = 0$。
-    say: 已知總和是 B，n 步的總和不會變，變異數是 0。套同一個公式，把 k 換成 n。
+  narration: c 用總和固定這件事來求：n 步加起來一定是 B，總和的變異數是 0。用上一步同樣的公式，把 k 換成 n，就能解出 c。
 - id: s7
   title: 代回並讓 Δt → 0
   from: '\mathrm{Var}(X_t \mid X_s = B) = \fa{1}{k\,v} - \fa{2}{(k^2 - k)\frac{v}{n - 1}}'
   to: '\xrightarrow{\Delta t \to 0}\ \fb{1}{t} - \fb{2}{t\cdot\frac{t}{s}} = \fb{3}{\frac{t(s-t)}{s}}'
-  narration: 把 c 代回條件變異數，再讓 Δt 趨近 0。
-  terms:
-  - from: [1]
-    to: [1]
-    why: limit-of-sequence
-    label: 'k·v = t − (帶 Δt 的項)，[[limit-of-sequence|Δt → 0]] 剩 t'
-    ask: $k\,v$ 為什麼趨近 $t$？
-    apply: |
-      $$k\,v = \frac{t}{\Delta t}\Big(\Delta t - \frac{\Delta t^2}{s^2}B^2\Big) = t - \frac{t\,\Delta t}{s^2}B^2$$
-
-      $\Delta t \to 0$ 時，第二項趨近 0，所以 $k\,v \to t$。
-    say: k 乘 v 展開以後，第二項還帶著一個 Δt，Δt 趨近 0 時消失，剩下 t。
-  - from: [2]
-    to: [2]
-    why: limit-of-sequence
-    label: '(k−1)/(n−1) = (t−Δt)/(s−Δt) → t/s'
-    ask: 第二項為什麼趨近 $t\cdot\frac{t}{s}$？
-    apply: |
-      $(k^2 - k)\dfrac{v}{n-1} = k\,v\cdot\dfrac{k-1}{n-1}$。$k\,v \to t$，而
-
-      $$\frac{k-1}{n-1} = \frac{t/\Delta t - 1}{s/\Delta t - 1} = \frac{t - \Delta t}{s - \Delta t} \to \frac{t}{s}$$
-    say: 第二項可以寫成 k 乘 v，再乘 k 減 1 除以 n 減 1。後面這個比值，Δt 趨近 0 時就是 t 除以 s。
+  narration: c 代回去以後，再讓 Δt 趨近 0，從隨機漫步回到 Wiener 過程，帶著 Δt 的項都消失。
+  see: [limit-of-sequence]

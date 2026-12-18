@@ -8,82 +8,37 @@ problem: |
   (1) $E(\Delta z_T) = 0$，其中 $\Delta z_T = z_T - z_0$
 
   (2) $Var(\Delta z_T) = T$
-intro: 這題要證明，標準 Wiener 過程從 0 走到 T，總變動的期望值是 0，變異數是 T。做法是把 0 到 T 切成很多小段，先看每一小段，再加起來。
+intro: Wiener 過程是描述股價隨機部分的基本模型。這題確認它從 0 走到 T，總變動的平均是 0、變異數是 T。變異數跟時間成正比，標準差就跟 √T 成正比，之後公式裡的 σ√T 就是從這裡來的。
 answer: E[\Delta z_T]=0,\qquad \mathrm{Var}(\Delta z_T)=T
-outro: 期望值是 0，變異數是 T。變異數會等於 T，是因為 N 段各自獨立，每段貢獻 Δt，N 乘 Δt 剛好是 T。
+outro: 期望值是 0，變異數是 T。變異數隨時間線性增加，是因為各段互相獨立，每段各貢獻 Δt。
 steps:
 - id: s1
   title: 把 [0,T] 切成 N 段
   from: '\fa{1}{\Delta z_T = z_T - z_0}'
   to: '\Delta z_T = \fb{1}{\Delta z_1 + \Delta z_2 + \cdots + \Delta z_N},\qquad \fb{2}{N = \frac{T}{\Delta t}}'
-  narration: 先把 0 到 T 切成 N 段，每段長 Δt。
-  terms:
-  - from: [1]
-    to: [1]
-    why: sum-of-pieces
-    label: '[[sum-of-pieces|分段加總]]'
-    ask: 為什麼 $z_T - z_0$ 等於每一段的變動相加？
-    apply: |
-      每一段的變動是 $\Delta z_i = z_{t_i} - z_{t_{i-1}}$。全部加起來：
-
-      $$(z_{t_1}-z_0)+(z_{t_2}-z_{t_1})+\cdots+(z_T-z_{t_{N-1}})$$
-
-      中間的 $z_{t_1}, z_{t_2},\dots$ 都是一次加、一次減，互相抵消，只剩 $z_T - z_0$。
-    say: 從 0 走到 T 的總變動，等於每一小段的變動加起來，中間的點一加一減都抵消了。
+  narration: Wiener 過程只規定了每一小段 Δz = ε√Δt 怎麼走，所以先把 0 到 T 切成 N 段，用小段的性質推出整段。
 - id: s2
   title: 期望值
   from: '\fa{1}{E[\Delta z_T]} = E[\Delta z_1 + \cdots + \Delta z_N]'
   to: '\begin{aligned} &= \fb{1}{E[\Delta z_1] + \cdots + E[\Delta z_N]} \\ &= \fb{2}{\sqrt{\Delta t}\,E(\varepsilon_1) + \cdots + \sqrt{\Delta t}\,E(\varepsilon_N)} \\ &= \fb{3}{0} \end{aligned}'
-  narration: 先算期望值。
-  terms:
-  - from: [1]
-    to: [1]
-    why: expectation-linearity
-    label: '[[expectation-linearity|期望值可以拆開]]'
-    ask: 加總的期望值為什麼可以拆成每一項的期望值？
-    apply: |
-      期望值是線性的：$E[X+Y] = E[X] + E[Y]$。這條不需要 $X$、$Y$ 獨立，有限多項都成立。
-    say: 期望值可以拆開，加總的期望值等於每一段期望值的加總。
-  - from: [1]
-    to: [2]
-    why: wiener-process
-    label: '[[wiener-process|Δz = ε√Δt]]'
-    ask: $\Delta z_i$ 為什麼可以寫成 $\varepsilon_i\sqrt{\Delta t}$？
-    apply: |
-      標準 Wiener 過程每一小段的變動是 $\Delta z_i = \varepsilon_i\sqrt{\Delta t}$，$\varepsilon_i$ 服從標準常態 $N(0,1)$。$\sqrt{\Delta t}$ 是常數，可以提到期望值外面。
-    say: 每一段的變動是 ε 乘根號 Δt，根號 Δt 是常數，提到外面。
-  - from: [1]
-    to: [3]
-    why: standard-normal
-    label: '[[standard-normal|E(ε) = 0]]'
-    ask: 為什麼整個加起來是 0？
-    apply: |
-      $\varepsilon_i$ 服從標準常態，平均數是 0，所以每一項 $\sqrt{\Delta t}\,E(\varepsilon_i) = 0$，$N$ 個 0 加起來還是 0。
-    say: ε 服從標準常態，期望值是 0，所以每一項都是 0，加起來也是 0。
+  narration: 每一小段的平均都是 0，加起來平均也是 0，代表 Wiener 過程沒有往上或往下的傾向。
+  see: [wiener-process]
 - id: s3
   title: 變異數：先把 √Δt 提出來
   from: '\fa{1}{\mathrm{Var}(\Delta z_T)} = \mathrm{Var}(\varepsilon_1\sqrt{\Delta t} + \cdots + \varepsilon_N\sqrt{\Delta t})'
   to: '= \fb{1}{\Delta t \cdot \mathrm{Var}(\varepsilon_1 + \varepsilon_2 + \cdots + \varepsilon_N)}'
-  narration: 接著算變異數。每一段一樣寫成 ε 乘根號 Δt。
-  terms:
-  - from: [1]
-    to: [1]
-    why: variance-properties
-    label: '[[variance-properties|常數提出要平方]]'
-    ask: $\sqrt{\Delta t}$ 提出來，為什麼變成 $\Delta t$？
-    apply: |
-      常數提出變異數要平方：$\mathrm{Var}(cX) = c^2\,\mathrm{Var}(X)$。這裡 $c = \sqrt{\Delta t}$，$c^2 = \Delta t$。
-    say: 常數提出變異數要平方，根號 Δt 提出來變成 Δt。
+  narration: 變異數不能像期望值一樣直接拆開，先把每段共同的 √Δt 提出來。
+  see: [variance-properties]
 - id: s4
   title: 變異數：每段獨立，直接相加
   from: '\Delta t\cdot\fa{1}{\mathrm{Var}(\varepsilon_1 + \cdots + \varepsilon_N)}'
   to: '= \Delta t\cdot\fb{1}{[\mathrm{Var}(\varepsilon_1) + \cdots + \mathrm{Var}(\varepsilon_N)]} = \fb{2}{\Delta t\cdot N} = \fb{3}{T}'
-  narration: 剩下 N 個 ε 加總的變異數。
+  narration: 每一段各貢獻 Δt，N 段合起來就是 T，所以變異數跟時間成正比。
   terms:
   - from: [1]
     to: [1]
     why: variance-properties
-    label: '[[wiener-process|各段獨立]]，[[variance-properties|變異數直接相加]]'
+    label: '不同時段的變動[[wiener-process|互相獨立]]，共變異數是 0，變異數才能直接相加'
     ask: 變異數為什麼可以直接拆成每一項相加？
     apply: |
       一般來說，加總的變異數還要加上兩兩的共變異數：
@@ -91,12 +46,4 @@ steps:
       $$\mathrm{Var}(X+Y) = \mathrm{Var}(X) + \mathrm{Var}(Y) + 2\,\mathrm{Cov}(X,Y)$$
 
       標準 Wiener 過程不重疊時段的變動互相獨立，所以 $\varepsilon_1,\dots,\varepsilon_N$ 獨立且都服從 $N(0,1)$，共變異數都是 0，只剩變異數相加。
-    say: 標準 Wiener 過程不同時段的變動互相獨立，共變異數都是 0，所以變異數可以直接相加。
-  - from: [1]
-    to: [2]
-    why: standard-normal
-    label: '[[standard-normal|Var(ε) = 1]]'
-    ask: $\mathrm{Var}(\varepsilon_i)$ 為什麼是 1？
-    apply: |
-      $\varepsilon_i$ 服從標準常態 $N(0,1)$，變異數就是 1。$N$ 個 1 加起來是 $N$。
-    say: 每個 ε 的變異數是 1，N 個加起來是 N。
+    say: 不同時段的變動互相獨立，共變異數是零，所以變異數可以直接相加。

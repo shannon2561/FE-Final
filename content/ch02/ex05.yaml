@@ -8,40 +8,24 @@ problem: |
   $$\begin{aligned} dS_t &= \mu S_t\,dt + \sigma S_t\,dz_t \\ f_t &= S_t - Ke^{-r\tau}\quad (\tau = T - t) \end{aligned}$$
 
   試求 $f_t$ 的變動過程為何？
-intro: f 是股價減掉一個隨時間變化的數，K e 的負 r 乘 T 減 t 次方。跟上一題一樣，先認出 a 和 b，再算偏微分，最後代進 Itô 定理。
+intro: f = S − Ke^(−rτ) 是遠期合約多頭的價值：到期時拿到股價、付出 K，K 用無風險利率折回現在。f 同時跟 S 和時間 t 有關，所以用 Itô 定理求它怎麼動。
 answer: df_t = \big(-rKe^{-r(T-t)} + \mu S_t\big)dt + \sigma S_t\,dz_t
-outro: 漂移是負 r K e 的負 r 乘 T 減 t 次方，加上 μ S；擴散是 σ S，跟股價一樣。
+outro: f 的 dz 項和股價完全一樣，因為 f 對 S 的偏微分是 1，股價動一元，遠期合約價值也動一元。漂移多出的 −rKe^(−r(T−t)) 來自時間經過：越接近到期，要付的 K 現值越大，合約價值就往下調。
 steps:
 - id: s1
   title: 認出 a、b，寫出 Itô 定理
   from: 'dS_t = \fa{1}{\mu S_t}\,dt + \fa{2}{\sigma S_t}\,dz_t'
   to: 'df = \Big(\frac{\partial f}{\partial t} + \fb{1}{\mu S}\frac{\partial f}{\partial S} + \tfrac12\fb{2}{\sigma^2 S^2}\frac{\partial^2 f}{\partial S^2}\Big)dt + \fb{3}{\sigma S}\frac{\partial f}{\partial S}\,dz_t'
-  narration: 股價的式子和上一題一樣。
-  terms:
-  - from: [1]
-    to: [1]
-    why: ito-lemma
-    label: 'dt 前面是 [[ito-lemma|a = μS]]'
-    ask: $a$ 是什麼？
-    apply: |
-      $dt$ 前面是 $\mu S_t$，所以 $a = \mu S_t$。
-    say: a 等於 μ S。
-  - from: [2]
-    to: [2, 3]
-    why: ito-lemma
-    label: 'dz 前面是 [[ito-lemma|b = σS]]，二次項用 b²'
-    ask: $b$ 是什麼？
-    apply: |
-      $dz_t$ 前面是 $\sigma S_t$，所以 $b = \sigma S_t$，放在二次偏微分前面時要平方。
-    say: b 等於 σ S，放在二次偏微分前面時要平方。
+  narration: 股價的式子和習題 4 一樣，令 a = μS，b = σS。
+  see: [ito-lemma]
 - id: s2
   title: 算 f 的偏微分
   from: '\fa{1}{f = S - Ke^{-r(T-t)}}'
   to: '\fb{1}{\frac{\partial f}{\partial t} = -Ke^{-r(T-t)}\cdot r},\qquad \fb{2}{\frac{\partial f}{\partial S} = 1},\qquad \fb{3}{\frac{\partial^2 f}{\partial S^2} = 0}'
-  narration: 接著算三個偏微分。這題的 f 裡面有 t，所以對 t 的偏微分不是 0。
+  narration: 這題的 f 裡有 t，時間經過時 K 的現值會變，所以對 t 的偏微分不是 0。f 對 S 是一次式，二次偏微分是 0，Itô 定理多出來的 ½b² 那一項在這題會消失。
   see: [partial-in-t]
 - id: s3
   title: 代入 Itô 定理
   from: '\begin{aligned} df = {}& \Big(\fa{1}{-Ke^{-r(T-t)}\,r} + \fa{2}{1\times\mu S} + \fa{3}{\tfrac12\times 0\times\sigma^2 S^2}\Big)dt \\ &+ \fa{4}{1\times\sigma S}\,dz_t \end{aligned}'
   to: '= \fb{1}{\big(-rKe^{-r(T-t)} + \mu S\big)}dt + \fb{2}{\sigma S}\,dz_t'
-  narration: 把偏微分代進去。
+  narration: 二次偏微分是 0，所以結果和用一般微積分算的一樣。

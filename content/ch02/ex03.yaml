@@ -8,123 +8,36 @@ problem: |
   $$[B,B](t) = \lim_{n\to\infty}\sum_{i=1}^{n}\big|B(t_i^n) - B(t_{i-1}^n)\big|^2$$
 
   其中 $\{t_i^n\}$ 為 $[0,t]$ 中的小時間區間，所有切割的小時間區間極限值為 $\delta_n = \max(t_{i+1}^n - t_i^n) \to 0$，$n \to \infty$。
-intro: 二次變異是把每一小段的變動平方，再全部加起來。這題要證明，切得越來越細時，這個加總會趨近 t。
+intro: 二次變異是把每一小段的變動平方再全部加起來。一般平滑的函數切得越細，這個加總會趨近 0；布朗運動卻會趨近 t。這就是 Itô 定理裡 (dz)² 不能當成 0、要換成 dt 的原因。
 answer: '[B,B](t) = t'
-outro: 二次變異等於 t。這就是第 3 節乘法表裡，dz 平方等於 dt 的來源。
+outro: 二次變異等於 t，所以 (dz)² = dt。Itô 定理展開到二次項時，這一項會留下來，變成 ½b² 那一項。
 steps:
 - id: s1
   title: 要證明的是什麼
   from: '\fa{1}{Q_n = \sum_{i=1}^{n}(\Delta B_i)^2},\qquad \Delta B_i = B(t_i) - B(t_{i-1})'
   to: '\begin{aligned} &\text{要證明：}\ \fb{1}{E[(Q_n - t)^2] \to 0} \\ &E[(Q_n - t)^2] = \fb{2}{\mathrm{Var}(Q_n) + [E(Q_n) - t]^2} \end{aligned}'
-  narration: 把平方加總記成 Q n。要證明 Q n 趨近 t，就是證明 Q n 減 t 的平方，期望值趨近 0。
-  terms:
-  - from: [1]
-    to: [1]
-    why: variance-zero-converges
-    label: 'Qₙ 是隨機的、t 是常數：看平均平方距離（[[variance-zero-converges|L² 收斂]]）'
-    ask: 為什麼要證明 $E[(Q_n - t)^2] \to 0$？
-    apply: |
-      $Q_n$ 是隨機的，「趨近 $t$」要說清楚是哪一種趨近。這裡用的是平均平方距離：$Q_n$ 和 $t$ 的距離平方，平均起來趨近 0，稱為 $L^2$ 收斂。
-    say: Q n 是隨機的，所以要看它和 t 的距離平方，平均起來會不會趨近 0。
-  - from: [1]
-    to: [2]
-    why: variance
-    label: '[[variance|E(Y²) = Var(Y) + (E(Y))²]]，減常數 t 不改變變異數'
-    ask: $E[(Q_n - t)^2]$ 為什麼可以拆成這兩項？
-    apply: |
-      任何隨機變數 $Y$ 都有 $E[Y^2] = \mathrm{Var}(Y) + (E[Y])^2$。令 $Y = Q_n - t$：
-
-      $$E[(Q_n - t)^2] = \mathrm{Var}(Q_n - t) + [E(Q_n - t)]^2 = \mathrm{Var}(Q_n) + [E(Q_n) - t]^2$$
-
-      減一個常數 $t$ 不改變變異數。
-    say: 平方的期望值等於變異數加上期望值的平方。所以只要證明這兩項都趨近 0。
+  narration: Q_n 每次切法不同就是不同的隨機數，不能直接說它等於 t，要證明的是它和 t 的距離平方平均趨近 0。這個平均可以拆成變異數和偏差兩部分，分別證明都趨近 0。
+  see: [variance-zero-converges, variance]
 - id: s2
   title: 期望值：E(Qₙ) − t = 0
   from: '\fa{1}{\Delta B_i \sim N(0, \Delta t_i)},\qquad E[Q_n] = E\Big[\sum_{i=1}^{n}(\Delta B_i)^2\Big]'
   to: '= \fb{1}{\sum_{i=1}^{n}\big[\mathrm{Var}(\Delta B_i) + E(\Delta B_i)^2\big]} = \fb{2}{\sum_{i=1}^{n}\Delta t_i} = \fb{3}{t}'
-  narration: 先算第二項。標準布朗運動每一段的變動，服從平均 0、變異數 Δt i 的常態分配。
-  terms:
-  - from: [1]
-    to: [1]
-    why: variance
-    label: '[[variance|E((ΔBᵢ)²) = Var + 平均²]]'
-    ask: $E[(\Delta B_i)^2]$ 為什麼可以寫成 $\mathrm{Var}(\Delta B_i) + E(\Delta B_i)^2$？
-    apply: |
-      同上一步：$E[Y^2] = \mathrm{Var}(Y) + (E[Y])^2$。期望值可以拆開，所以加總的期望值等於每一項 $E[(\Delta B_i)^2]$ 相加。
-    say: 每一項平方的期望值，是變異數加上期望值的平方。
-  - from: [1]
-    to: [2]
-    why: wiener-process
-    label: '[[wiener-process|ΔBᵢ ~ N(0, Δtᵢ)]]，每段長度可以不同'
-    ask: 為什麼每一項是 $\Delta t_i$？
-    apply: |
-      $\Delta B_i \sim N(0, \Delta t_i)$，變異數是 $\Delta t_i$，期望值是 0，所以 $\Delta t_i + 0^2 = \Delta t_i$。
-    say: 每一段的變異數是 Δt i，期望值是 0，所以每一項就是 Δt i。
-  - from: [1]
-    to: [3]
-    why: sum-of-pieces
-    label: 'ΣΔtᵢ = t：[[sum-of-pieces|每段長度加總]]，不用每段一樣長'
-    ask: 為什麼加起來是 $t$？
-    apply: |
-      $\Delta t_i$ 是每一段的長度，全部加起來就是 $[0,t]$ 的總長 $t$。所以 $E[Q_n] - t = 0$。
-    say: 每段長度加起來就是總長 t，所以期望值減 t 剛好是 0。
+  narration: 每段變動的平均是 0，所以平方的平均就是變異數 Δt_i。各段長度加起來是 t，所以偏差剛好是 0，而且不需要每段一樣長。
+  see: [wiener-process]
 - id: s3
   title: 變異數：拆成每一段
   from: '\fa{1}{\mathrm{Var}(Q_n)} = \mathrm{Var}\Big(\sum_{i=1}^{n}(\Delta B_i)^2\Big)'
   to: '\begin{aligned} &= \fb{1}{\sum_{i=1}^{n}\Big(E[(\Delta B_i)^4] - E[(\Delta B_i)^2]^2\Big)} \\ &= \fb{2}{\sum_{i=1}^{n}(3\Delta t_i^2 - \Delta t_i^2)} = \fb{3}{\sum_{i=1}^{n}2\Delta t_i^2} \end{aligned}'
-  narration: 再算第一項，Q n 的變異數。
-  terms:
-  - from: [1]
-    to: [1]
-    why: variance-properties
-    label: '[[wiener-process|增量獨立]] ⇒ 平方也獨立 ⇒ [[variance-properties|變異數相加]]'
-    ask: 為什麼可以拆成每一項的變異數相加？
-    apply: |
-      標準布朗運動不重疊時段的變動互相獨立，所以 $\Delta B_1, \dots, \Delta B_n$ 獨立，它們的平方 $(\Delta B_1)^2, \dots, (\Delta B_n)^2$ 也獨立，兩兩共變異數是 0，變異數可以直接相加。
-
-      每一項用 $\mathrm{Var}(Y) = E[Y^2] - (E[Y])^2$，$Y = (\Delta B_i)^2$。
-    say: 每一段的變動互相獨立，平方以後也獨立，所以變異數可以直接相加。每一項用變異數等於平方的期望值減期望值的平方。
-  - from: [1]
-    to: [2]
-    why: normal-fourth-moment
-    label: '[[normal-fourth-moment|常態四次方的平均 = 3σ⁴]]，這裡 σ² = Δtᵢ'
-    ask: $E[(\Delta B_i)^4]$ 為什麼是 $3\Delta t_i^2$？
-    apply: |
-      平均 0、變異數 $\sigma^2$ 的常態分配，四次方的期望值是 $3\sigma^4$。這裡 $\sigma^2 = \Delta t_i$，所以 $E[(\Delta B_i)^4] = 3\Delta t_i^2$。另外 $E[(\Delta B_i)^2] = \Delta t_i$，平方是 $\Delta t_i^2$。
-    say: 常態分配四次方的期望值是變異數平方的三倍，所以是 3 Δt i 平方，再減掉 Δt i 平方。
+  narration: 布朗運動不同時段的變動互相獨立，平方以後也獨立，所以變異數可以逐段相加。每一段要用到四次方的平均，常態分配的四次方平均是變異數平方的 3 倍。
+  see: [normal-fourth-moment]
 - id: s4
   title: 變異數趨近 0
   from: '\fa{1}{\delta_n = \max_i \Delta t_i \ge \Delta t_i}'
   to: '\sum_{i=1}^{n}2\Delta t_i^2 \fb{1}{\le \sum_{i=1}^{n}2\,\delta_n\,\Delta t_i} = \fb{2}{2\,\delta_n\,t} \fb{3}{\to 0}'
-  narration: 接著證明這個變異數趨近 0。關鍵是最長那一段 δ n。
-  terms:
-  - from: [1]
-    to: [1]
-    why: inequality-bounding
-    label: '每段 Δtᵢ 不超過最長那段 δₙ：[[inequality-bounding|放大成最大值]]'
-    ask: 為什麼可以把一個 $\Delta t_i$ 換成 $\delta_n$？
-    apply: |
-      $\Delta t_i^2 = \Delta t_i \cdot \Delta t_i$。每一段都不超過最長的一段，$\Delta t_i \le \delta_n$，所以把其中一個 $\Delta t_i$ 換成 $\delta_n$，只會變大：$\Delta t_i^2 \le \delta_n\,\Delta t_i$。
-    say: Δt i 平方是 Δt i 乘 Δt i。每一段都不超過最長的 δ n，所以把其中一個換成 δ n，只會變大。
-  - from: [1]
-    to: [3]
-    why: limit-of-sequence
-    label: '切得越細，[[limit-of-sequence|δₙ → 0]]'
-    ask: 為什麼趨近 0？
-    apply: |
-      題目設定切得越來越細，最長一段 $\delta_n \to 0$，所以 $2\delta_n t \to 0$。變異數不會小於 0，又不超過 $2\delta_n t$，所以 $\mathrm{Var}(Q_n) \to 0$。
-    say: 切得越來越細，最長那段 δ n 趨近 0，所以 2 δ n t 趨近 0，變異數也被夾到 0。
+  narration: 每一項是 Δt_i 的平方，比 Δt_i 小一個量級。把其中一個 Δt_i 換成最長的 δ_n，總和變成 2δ_n t；切得越細 δ_n 越小，變異數被壓到 0。
+  see: [inequality-bounding]
 - id: s5
   title: 結論
   from: 'E[(Q_n - t)^2] = \fa{1}{\mathrm{Var}(Q_n)} + \fa{2}{[E(Q_n) - t]^2}'
   to: '\fb{1}{\to 0} + \fb{2}{0} \quad\Rightarrow\quad \fb{3}{Q_n \to t\ \text{in}\ L^2,\quad [B,B](t) = t}'
-  narration: 最後把兩項放回來。
-  terms:
-  - from: [1, 2]
-    to: [3]
-    why: variance-zero-converges
-    label: '平均平方距離 → 0 ⇒ [[variance-zero-converges|Qₙ → t]]'
-    ask: 為什麼可以說 $[B,B](t) = t$？
-    apply: |
-      $E[(Q_n - t)^2] \to 0$，就是 $Q_n$ 在 $L^2$ 的意義下趨近 $t$。二次變異 $[B,B](t)$ 定義成 $Q_n$ 的極限，所以 $[B,B](t) = t$。
-    say: 兩項加起來趨近 0，所以 Q n 趨近 t，也就是二次變異等於 t。
+  narration: 偏差是 0、變異數趨近 0，所以 Q_n 趨近 t。平滑函數的變動是 Δt 的量級，平方加總會趨近 0；布朗運動的變動是 √Δt 的量級，平方後剛好是 Δt，加總才會留下 t。
