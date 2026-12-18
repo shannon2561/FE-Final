@@ -212,7 +212,7 @@ async function leaveChapter() {
 function previewChapter(chId) {
   const a = $("#screen-in");
   if (state.view !== "seat") return;
-  if (!chId) { a.innerHTML = `<div class="hint">把滑鼠移到白板上的章節，這裡會顯示那一章講什麼。</div>`; fitScreen(); return; }
+  if (!chId) { a.innerHTML = ""; fitScreen(); return; }
   const c = state.data.chapters.find((x) => x.id === chId);
   const secs = c.lecture ? c.lecture.sections.map((s) => s.title) : [];
   const more = (arr, n) => arr.slice(0, n).map((t) => `<li>${esc(t)}</li>`).join("") + (arr.length > n ? `<li>⋯⋯還有 ${arr.length - n} 項</li>` : "");
