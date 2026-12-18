@@ -8,49 +8,50 @@ problem: |
   $$\begin{aligned} dS_t &= \mu S_t\,dt + \sigma S_t\,dz_t \\ f_t &= \ln S_t \end{aligned}$$
 
   試求 $f_t$ 的變動過程為何？
-intro: 股價服從幾何布朗運動，要求 ln S 的變動過程。先認出 a 和 b，再算 f 的偏微分，最後代進 Itô 定理。
+intro: 股價的 a、b 都帶著 S，變動是按比例的，沒辦法直接積分。這題換個角度，看 ln S 怎麼動。
 answer: d\ln S_t = \Big(\mu - \frac{\sigma^2}{2}\Big)dt + \sigma\,dz_t
-outro: ln S 的漂移是 μ 減二分之 σ 平方，擴散是 σ，兩個都是常數。
+outro: 這個 −σ²/2，就是第 3 章 BS 公式裡 d₂ 有 (r − σ²/2) 的原因。
 steps:
 - id: s1
   title: 認出 a、b，寫出 Itô 定理
   from: 'dS_t = \fa{1}{\mu S_t}\,dt + \fa{2}{\sigma S_t}\,dz_t'
   to: 'df = \Big(\frac{\partial f}{\partial t} + \fb{1}{\mu S}\frac{\partial f}{\partial S} + \tfrac12\fb{2}{\sigma^2 S^2}\frac{\partial^2 f}{\partial S^2}\Big)dt + \fb{3}{\sigma S}\frac{\partial f}{\partial S}\,dz_t'
-  narration: 先把股價的式子對到 Itô 定理。
+  narration: 先把股價以 Itô 定理展開，令 a = μS，b = σS。
   terms:
   - from: [1]
     to: [1]
     why: ito-lemma
-    label: 'dt 前面是 [[ito-lemma|a = μS]]'
-    ask: $a$ 是什麼？
+    label: 'S 能寫成「dt 項 + dz 項」，所以可以用 [[ito-lemma|Itô 定理]]'
+    ask: 為什麼股價可以用 Itô 定理？
     apply: |
-      Itô 定理寫成 $dX_t = a\,dt + b\,dz_t$ 的形式。股價的 $dt$ 前面是 $\mu S_t$，所以 $a = \mu S_t$，放在 $\frac{\partial f}{\partial S}$ 前面。
-    say: dt 前面是 μ S，所以 a 等於 μ S。
+      Itô 定理的前提是變數能寫成 $dX_t = a\,dt + b\,dz_t$。股價的式子正好是這個形式，$a = \mu S_t$、$b = \sigma S_t$，所以 $S$ 的任何函數都能用 Itô 定理求它的變動。
+    say: 股價能寫成 dt 項加 dz 項，所以可以用 Itô 定理。
   - from: [2]
-    to: [2, 3]
-    why: ito-lemma
-    label: 'dz 前面是 [[ito-lemma|b = σS]]，二次項用 b²'
-    ask: $b$ 是什麼？為什麼出現兩次？
+    to: [2]
+    why: dz-squared-dt
+    label: '多出 ½b² 那一項，是因為 [[dz-squared-dt|(dz)² = dt]]（第 3 題的二次變異）'
+    ask: 為什麼 dt 項裡會有 ½b²？
     apply: |
-      $dz_t$ 前面是 $\sigma S_t$，所以 $b = \sigma S_t$。Itô 定理裡 $b$ 出現兩次：$dt$ 項裡的 $\tfrac12 b^2\frac{\partial^2 f}{\partial S^2}$，以及 $dz_t$ 項的 $b\frac{\partial f}{\partial S}$。
-    say: dz 前面是 σ S，所以 b 等於 σ S。b 平方放在二次偏微分前面，b 放在 dz 那一項。
+      泰勒展開到二次時，$(dS)^2$ 裡的 $b^2(dz)^2$ 不會消失，因為 $(dz)^2 = dt$。所以 $\tfrac12 b^2\frac{\partial^2 f}{\partial S^2}$ 會併進 $dt$ 項，這就是第 3 題算的二次變異。
+    say: 多出二分之一 b 平方那一項，是因為 dz 平方等於 dt，也就是第 3 題的二次變異。
 - id: s2
   title: 算 f 的偏微分
   from: '\fa{1}{f = \ln S}'
   to: '\fb{1}{\frac{\partial f}{\partial t} = 0},\qquad \fb{2}{\frac{\partial f}{\partial S} = \frac1S},\qquad \fb{3}{\frac{\partial^2 f}{\partial S^2} = -\frac{1}{S^2}}'
-  narration: 接著算 ln S 的三個偏微分。
-  see: [partial-in-t]
+  narration: f 不一定是商品價格，只要是 S 的函數、能微分兩次，就能代進 Itô 定理。這題選 ln S，是因為 ln S 的變動就是股價的報酬率，而且不管 ln S 怎麼變，換回股價 S = e^(ln S) 都一定大於 0，符合股價恆正特性。
+  see: [rate-of-return, partial-in-t]
 - id: s3
   title: 代入 Itô 定理
   from: 'd\ln S = \Big(\fa{1}{0} + \fa{2}{\frac1S\,\mu S} \fa{3}{- \frac12\cdot\frac{1}{S^2}\cdot\sigma^2 S^2}\Big)dt + \fa{4}{\frac1S\,\sigma S}\,dz_t'
   to: '= \Big(\fb{1}{\mu} \fb{2}{- \frac{\sigma^2}{2}}\Big)dt + \fb{3}{\sigma}\,dz_t'
-  narration: 把偏微分代進 Itô 定理，S 會全部約掉。
+  narration: 代進去以後 S 全部約掉，漂移和波動都變成常數。所以 ln S 是一般的布朗運動，可以直接積分：ln S_T 是常態分配，股價是對數常態分配。
+  see: [lognormal-distribution]
   terms:
   - from: [3]
     to: [2]
     why: ito-lemma
-    label: '−½·(1/S²)·σ²S² = −σ²/2：[[ito-lemma|Itô 多出來的項]]'
-    ask: 為什麼剩下 $-\frac{\sigma^2}{2}$？
+    label: '−σ²/2 來自 ½b² 那一項。一般微積分沒有這項，是 [[ito-lemma|Itô 定理多出來的]]'
+    ask: 為什麼漂移是 μ − σ²/2，不是 μ？
     apply: |
-      $-\frac12\cdot\frac{1}{S^2}\cdot\sigma^2 S^2$，$S^2$ 約掉，剩 $-\frac{\sigma^2}{2}$。這一項就是 Itô 定理比普通連鎖律多出來的那一項。
-    say: 負二分之一乘 1 除以 S 平方乘 σ 平方 S 平方，S 平方約掉，剩負二分之 σ 平方。
+      一般微積分的連鎖律只有一次項，$d\ln S = \frac{dS}{S}$，漂移會是 $\mu$。Itô 定理多了 $\tfrac12 b^2\frac{\partial^2 f}{\partial S^2} = -\frac{\sigma^2}{2}$，所以 $\ln S$ 的漂移是 $\mu - \frac{\sigma^2}{2}$。
+    say: 負二分之 σ 平方來自二分之一 b 平方那一項。一般微積分沒有這項，是 Itô 定理多出來的。
